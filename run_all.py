@@ -146,6 +146,8 @@ STEPS = [
     ("empirics", "empirics/scripts/52_check_final_panels.R", ["process_final_panels", "25_analyze_patents_official", "41_analyze_industry_design"]),
     ("empirics", "empirics/scripts/53_robust_maps_no_repair.R", ["process_map_variants", "25_analyze_patents_official", "27_robust_subclass_twfe"]),
     ("empirics", "empirics/scripts/54_robust_estimators.R", ["process_final_panels"]),
+    ("empirics", "empirics/scripts/55_robust_estimators_fine.R", ["process_official_ipc_panels", "process_map_variants", "process_final_panels"]),
+    ("empirics", "empirics/scripts/56_explore_estimators_fine_figure.R", ["55_robust_estimators_fine"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run

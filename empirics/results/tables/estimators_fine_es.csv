@@ -1,0 +1,100 @@
+panel,estimator,year,beta,se
+"IPC subclasses, industry map","PPML, count (main)",2015,0.05568225151638714,0.02609951121114667
+"IPC subclasses, industry map","PPML, count (main)",2016,0.04244774815152035,0.019937253115719183
+"IPC subclasses, industry map","PPML, count (main)",2017,0.04519074299972411,0.018028136447279023
+"IPC subclasses, industry map","PPML, count (main)",2018,0.040144933202145294,0.014295229527280816
+"IPC subclasses, industry map","PPML, count (main)",2019,0.02805322246366595,0.01237879006700495
+"IPC subclasses, industry map","PPML, count (main)",2020,0.01118357134084768,0.014611522673030126
+"IPC subclasses, industry map","PPML, count (main)",2022,-0.0297767104588165,0.010182807553757198
+"IPC subclasses, industry map","PPML, count (main)",2023,-0.08010379407661428,0.01226510683610601
+"IPC subclasses, industry map","PPML, count (main)",2024,-0.07972394296356695,0.016451188596819603
+"IPC subclasses, industry map","PPML, count (main)",2025,-0.08399336917070456,0.017589873883267486
+"IPC subclasses, industry map","PPML, count (main)",2021,0,0
+"IPC subclasses, industry map","OLS, count level",2015,1.6953168179406086,1.9240286991610864
+"IPC subclasses, industry map","OLS, count level",2016,0.7274934415739713,1.488442445094884
+"IPC subclasses, industry map","OLS, count level",2017,2.7707927151636498,1.229891693245029
+"IPC subclasses, industry map","OLS, count level",2018,2.06398386913913,0.9424200394324105
+"IPC subclasses, industry map","OLS, count level",2019,0.5499358266513807,0.9644697140538526
+"IPC subclasses, industry map","OLS, count level",2020,0.42695709544686444,1.0698407500949056
+"IPC subclasses, industry map","OLS, count level",2022,-1.7317735231358833,0.8326694690498562
+"IPC subclasses, industry map","OLS, count level",2023,-7.128904018868502,2.0964971063051787
+"IPC subclasses, industry map","OLS, count level",2024,-7.294058662042837,2.2982577941701265
+"IPC subclasses, industry map","OLS, count level",2025,-5.105660867817425,1.6647732490126916
+"IPC subclasses, industry map","OLS, count level",2021,0,0
+"IPC subclasses, industry map","OLS, log(n)",2015,0.031233516928742974,0.02765852882890593
+"IPC subclasses, industry map","OLS, log(n)",2016,0.009878174549022005,0.02582270883542671
+"IPC subclasses, industry map","OLS, log(n)",2017,0.04137299843374027,0.023371641131468272
+"IPC subclasses, industry map","OLS, log(n)",2018,0.024147091367686647,0.023850456277340164
+"IPC subclasses, industry map","OLS, log(n)",2019,0.023375134024216315,0.01748560148365201
+"IPC subclasses, industry map","OLS, log(n)",2020,-0.0017252036853195526,0.017719175177272218
+"IPC subclasses, industry map","OLS, log(n)",2022,-0.005114387904619509,0.015611377791987362
+"IPC subclasses, industry map","OLS, log(n)",2023,-0.05044453384657898,0.02094235119977847
+"IPC subclasses, industry map","OLS, log(n)",2024,-0.056472313352167965,0.020791724473508445
+"IPC subclasses, industry map","OLS, log(n)",2025,-0.06130105853705959,0.023308579631095318
+"IPC subclasses, industry map","OLS, log(n)",2021,0,0
+"IPC subclasses, product-name map","PPML, count (main)",2015,0.05260836413956804,0.02836978132720086
+"IPC subclasses, product-name map","PPML, count (main)",2016,0.05559297700691464,0.02488048367894475
+"IPC subclasses, product-name map","PPML, count (main)",2017,0.057290318516903235,0.021124281989613525
+"IPC subclasses, product-name map","PPML, count (main)",2018,0.04657465998654534,0.01755377370445393
+"IPC subclasses, product-name map","PPML, count (main)",2019,0.04551676406119738,0.015960950653110473
+"IPC subclasses, product-name map","PPML, count (main)",2020,0.040757083414874884,0.01845956933013888
+"IPC subclasses, product-name map","PPML, count (main)",2022,-0.01995955706182547,0.015067831506679855
+"IPC subclasses, product-name map","PPML, count (main)",2023,-0.05528057933157526,0.02216235575759924
+"IPC subclasses, product-name map","PPML, count (main)",2024,-0.03949907225718821,0.02811452146321807
+"IPC subclasses, product-name map","PPML, count (main)",2025,-0.052450143732183374,0.027328778380087997
+"IPC subclasses, product-name map","PPML, count (main)",2021,0,0
+"IPC subclasses, product-name map","OLS, count level",2015,1.5454848954302098,1.3247941969028143
+"IPC subclasses, product-name map","OLS, count level",2016,1.6923728033082708,1.2118830323433007
+"IPC subclasses, product-name map","OLS, count level",2017,2.3052693857822284,0.9328392561923482
+"IPC subclasses, product-name map","OLS, count level",2018,1.7456809261277253,0.7854711249180052
+"IPC subclasses, product-name map","OLS, count level",2019,1.5018948332907234,0.7567807279593374
+"IPC subclasses, product-name map","OLS, count level",2020,1.6010132521138558,0.7921138342447746
+"IPC subclasses, product-name map","OLS, count level",2022,-0.7122636226870419,0.6514535500383642
+"IPC subclasses, product-name map","OLS, count level",2023,-2.9373261513337727,1.320357880775244
+"IPC subclasses, product-name map","OLS, count level",2024,-2.3205606472013462,1.5155064073463909
+"IPC subclasses, product-name map","OLS, count level",2025,-1.924612129137909,1.1875838032525028
+"IPC subclasses, product-name map","OLS, count level",2021,0,0
+"IPC subclasses, product-name map","OLS, log(n)",2015,0.014043808204094881,0.029888365421070654
+"IPC subclasses, product-name map","OLS, log(n)",2016,0.021620650857640145,0.028275786054336734
+"IPC subclasses, product-name map","OLS, log(n)",2017,0.028863967344765217,0.023847655228203382
+"IPC subclasses, product-name map","OLS, log(n)",2018,0.02001347865189667,0.026116876055854044
+"IPC subclasses, product-name map","OLS, log(n)",2019,0.023586330633405123,0.02223724648632762
+"IPC subclasses, product-name map","OLS, log(n)",2020,0.013278353098623265,0.023386285901921895
+"IPC subclasses, product-name map","OLS, log(n)",2022,0.006563641820728418,0.017563459287192534
+"IPC subclasses, product-name map","OLS, log(n)",2023,-0.005003187976057873,0.02297927136498313
+"IPC subclasses, product-name map","OLS, log(n)",2024,0.0021147941030834685,0.02310116111762323
+"IPC subclasses, product-name map","OLS, log(n)",2025,-0.029286197093869946,0.027758094468744964
+"IPC subclasses, product-name map","OLS, log(n)",2021,0,0
+NACE industries,"PPML, count (main)",2015,0.01745000060416232,0.026333666681666056
+NACE industries,"PPML, count (main)",2016,0.01244152108624143,0.018008947068014508
+NACE industries,"PPML, count (main)",2017,0.024980957338924744,0.013256026393970517
+NACE industries,"PPML, count (main)",2018,0.027078374144043283,0.012958697341453393
+NACE industries,"PPML, count (main)",2019,0.019074101836226157,0.007960569141508299
+NACE industries,"PPML, count (main)",2020,0.012418839151275094,0.009275690131088686
+NACE industries,"PPML, count (main)",2022,-0.028304104722937075,0.010140632001969048
+NACE industries,"PPML, count (main)",2023,-0.06822603757787063,0.015685985446927675
+NACE industries,"PPML, count (main)",2024,-0.06189394764824363,0.020598323336401738
+NACE industries,"PPML, count (main)",2025,-0.06285996355753468,0.019429566558816305
+NACE industries,"PPML, count (main)",2021,0,0
+NACE industries,"OLS, count level",2015,3.251815977337719,5.602169299575165
+NACE industries,"OLS, count level",2016,2.31749811654485,4.382860350487527
+NACE industries,"OLS, count level",2017,4.028077189069142,2.284132630217386
+NACE industries,"OLS, count level",2018,4.502240875975072,2.5530645998205705
+NACE industries,"OLS, count level",2019,3.3372161830906597,2.659828161156087
+NACE industries,"OLS, count level",2020,2.028994119042938,1.591176156980289
+NACE industries,"OLS, count level",2022,-4.461584328740332,1.9866166017645477
+NACE industries,"OLS, count level",2023,-11.740860520816632,5.18758759778381
+NACE industries,"OLS, count level",2024,-10.800818756314483,5.79570307781452
+NACE industries,"OLS, count level",2025,-9.86915213487752,4.198242764694693
+NACE industries,"OLS, count level",2021,0,0
+NACE industries,"OLS, log(n)",2015,0.0030484670786787155,0.025837283567588725
+NACE industries,"OLS, log(n)",2016,0.012846927818082703,0.016168417970834688
+NACE industries,"OLS, log(n)",2017,0.017474364634179618,0.01460554484215453
+NACE industries,"OLS, log(n)",2018,0.03737606158024084,0.014373296783786647
+NACE industries,"OLS, log(n)",2019,0.021297498230325815,0.008034354956442604
+NACE industries,"OLS, log(n)",2020,0.019027210438699035,0.015153128508979348
+NACE industries,"OLS, log(n)",2022,-0.007782681985474676,0.012050954520213644
+NACE industries,"OLS, log(n)",2023,-0.029244805534536643,0.014230845197030101
+NACE industries,"OLS, log(n)",2024,-0.009520321024090608,0.015526977885712792
+NACE industries,"OLS, log(n)",2025,-0.016766011954600875,0.013547856656286321
+NACE industries,"OLS, log(n)",2021,0,0
