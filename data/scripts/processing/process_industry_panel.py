@@ -15,12 +15,16 @@ Input : data/raw/concordances/iab_dorner_harhoff/horizontal tables/corrtab_ipc4_
 Output: data/processed/industry_panel/industry_year_patents.csv     nace3, year, n
         data/processed/industry_panel/industry_ban_coverage.csv     nace3, division, coverage, west_imports, n_hs
 """
+import importlib.util
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 RAW, CLEAN = ROOT / "data" / "raw", ROOT / "data" / "clean"
+_isn = importlib.util.spec_from_file_location("isic_nace", Path(__file__).resolve().parent / "isic_nace.py")
+isic_nace = importlib.util.module_from_spec(_isn)
+_isn.loader.exec_module(isic_nace)   # rule M4: official ISIC4 -> NACE2 correspondence
 
 
 def main():
@@ -46,16 +50,9 @@ def main():
     c = c[c.isic4.str.fullmatch(r"\d{4}", na=False)].drop_duplicates()
     c = c[c.isic4.str[:2] != "33"]
     c["k"] = 1 / c.groupby("hs07").isic4.transform("size")
-    c["g"] = c.isic4.str[:3].astype(int)
-    c["div"] = c.g // 10
-    direct = c[c.g.isin(groups)].assign(nace3=lambda d: d.g)
-    rest = c[~c.g.isin(groups)]
-    by_div = pd.DataFrame({"nace3": groups}).assign(div=lambda d: d.nace3 // 10)
-    split = rest.merge(by_div, on="div")
-    split["k"] = split.k / split.groupby(["hs07", "isic4"]).nace3.transform("size")
-    m = pd.concat([direct, split])[["hs07", "nace3", "k"]]
-    lost = set(rest.isic4) - set(split.isic4)
-    print(f"ISIC4 codes mapped by division split: {rest.isic4.nunique()} ({len(lost)} with no manufacturing group, dropped)")
+    # M4 (26 Nov 2026): ISIC class -> NACE groups with the official UNSD correspondence (before: first 3 ISIC digits);
+    # a NACE group missing from the Dorner-Harhoff table is spread over that table's groups of the same division.
+    m = isic_nace.to_nace3(c, "k", groups=groups)[["hs07", "nace3", "k"]]
 
     imp = pd.read_parquet(ROOT / "data" / "processed" / "ru_imports" / "ru_imports_hs6.parquet").rename(columns={"hs6": "hs07"})
     W = imp[(imp.group == "west") & imp.year.between(2019, 2021) & imp.hs07.str[:2].astype(int).between(28, 97)] \

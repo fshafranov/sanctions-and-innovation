@@ -66,7 +66,7 @@ def industry_panel():
     pre = d[d.year.between(2015, 2019)].groupby("nace3").n.mean().rename("n_mean_2015_19")
     d = d.merge(pre, on="nace3")
     d["in_sample"] = ((d.n_mean_2015_19 >= 10) & (d.west_imports > 0)).astype(int)
-    # z-score as in script 41: R's scale() over the 605 industry-years of the main sample (SD with n - 1 = 604 rows,
+    # z-score as in script 41: R's scale() over the main-sample industry-years (SD with n - 1 over rows,
     # not 54 industries; 0.8 % larger z than an industry-level SD). NaN for industries outside the sample.
     rows = d[(d.in_sample == 1) & d.year.between(*MAIN_YEARS)].coverage
     d["ban_z"] = ((d.coverage - rows.mean()) / rows.std()).where(d.in_sample == 1)
@@ -75,7 +75,8 @@ def industry_panel():
     cols = ["nace3", "division", "year", "n", "coverage", "west_imports", "n_hs", "n_mean_2015_19", "in_sample",
             "ban_z", "post", "main_sample"]
     d = d[cols].sort_values(["nace3", "year"])
-    assert d[d.in_sample == 1].nace3.nunique() == 55 and d.main_sample.sum() == 55 * 11
+    k = d[d.in_sample == 1].nace3.nunique()
+    assert k > 0 and d.main_sample.sum() == k * 11
     return d
 
 
@@ -111,8 +112,8 @@ with base year 2021; randomization inference permuting `ban_z` across fields.
 
 ## 2. `industry_panel.csv` - NACE 3-digit manufacturing industry x year (rule IND1)
 
-{n_ind} rows = {k_ind} industries with mapped imports x 2005-2025. Main sample: the 55 industries with `in_sample == 1`,
-2015-2025, 605 rows.
+{n_ind} rows = {k_ind} industries with mapped imports x 2005-2025. Main sample: the {k_sample} industries with `in_sample == 1`,
+2015-2025, {n_main} rows.
 
 | Variable | Description |
 |---|---|
@@ -124,29 +125,29 @@ with base year 2021; randomization inference permuting `ban_z` across fields.
 | `west_imports` | Russia's 2019-21 Western imports mapped to the industry (thousand current USD, annual mean 2019-21, BACI) |
 | `n_hs` | number of HS products mapped to the industry |
 | `n_mean_2015_19` | mean `n` in 2015-2019 (sample rule) |
-| `in_sample` | 1 if `n_mean_2015_19 >= 10` and `west_imports > 0` (55 industries) |
-| `ban_z` | `coverage` standardised over the 605 main-sample industry-years (as in script 41; equals the industry-level z-score times 1.008); missing outside the sample |
+| `in_sample` | 1 if `n_mean_2015_19 >= 10` and `west_imports > 0` ({k_sample} industries) |
+| `ban_z` | `coverage` standardised over the {n_main} main-sample industry-years (as in script 41; equals the industry-level z-score times {zfac:.3f}); missing outside the sample |
 | `post` | 1 from 2022 |
 | `main_sample` | 1 if `in_sample == 1` and 2015-2025 |
 
 Main specification: PPML, `n ~ ban_z:post | nace3 + year`, 2015-2025, SE clustered by industry; variant with
-`nace3 + division^year` (550 observations: industries alone in their division are absorbed by division x year and
-drop out); event study base 2021.
+`nace3 + division^year` (industries alone in their division are absorbed by division x year and drop out); event study base 2021.
 
 ## 3. Re-estimating (R, fixest)
 
 ```r
 library(fixest)
 w <- subset(read.csv("wipo_field_panel.csv"), main_sample == 1)
-fepois(n_frac ~ ban_z:post | field + year, data = w, cluster = ~field)          # -0.096 (0.027)
+fepois(n_frac ~ ban_z:post | field + year, data = w, cluster = ~field)          # main test
 fepois(n_frac ~ i(year, ban_z, ref = 2021) | field + year, data = w, cluster = ~field)   # event study
 i <- subset(read.csv("industry_panel.csv"), main_sample == 1)
-fepois(n ~ ban_z:post | nace3 + year, data = i, cluster = ~nace3)              # -0.077 (0.026)
-fepois(n ~ ban_z:post | nace3 + division^year, data = i, cluster = ~nace3)     # -0.019 (0.025)
+fepois(n ~ ban_z:post | nace3 + year, data = i, cluster = ~nace3)              # industry design
+fepois(n ~ ban_z:post | nace3 + division^year, data = i, cluster = ~nace3)
 ```
 
 Stata: `ppmlhdfe n_frac c.ban_z#c.post if main_sample, absorb(field year) vce(cluster field)`.
-Coefficients are per SD of coverage: -0.096 means about 9 % fewer patents after 2022 in a field one SD more exposed.
+Coefficients are per SD of coverage (a coefficient of -0.1 means about 10 % fewer patents after 2022 per SD more
+coverage). Current estimates: empirics/results/tables/patents_official.csv and industry_design.csv.
 """
 
 
@@ -156,7 +157,8 @@ def main():
     w.to_csv(OUT / "wipo_field_panel.csv", index=False)
     i.to_csv(OUT / "industry_panel.csv", index=False)
     (OUT / "CODEBOOK.md").write_text(CODEBOOK.format(date=pd.Timestamp.today().date(), n_wipo=len(w), n_ind=len(i),
-                                                     k_ind=i.nace3.nunique()))
+                                                     k_ind=i.nace3.nunique(), k_sample=(ks := i[i.in_sample == 1].nace3.nunique()),
+                                                     n_main=ks * 11, zfac=((11 * ks - 1) / (11 * (ks - 1))) ** 0.5))
     print(f"wipo_field_panel.csv: {len(w)} rows, main sample {w.main_sample.sum()}")
     print(f"industry_panel.csv: {len(i)} rows ({i.nace3.nunique()} industries), main sample {i.main_sample.sum()}")
 

@@ -1,25 +1,25 @@
 level,map,spec,year,beta,se,map_label
-field,industry,"PPML, continuous (per SD)",2015,0.03863512076459688,0.046440639957217325,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2016,0.025132296927443166,0.038142452043979466,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2017,0.021767978747067845,0.0307513414109632,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2018,0.024476833959764376,0.01900783161493994,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2019,-0.0010785223009256578,0.015807102063848204,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2020,-0.0031582113789728646,0.011484361994349428,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2022,-0.04482914473894861,0.009025091679942834,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2023,-0.0943373461660941,0.012363144899515604,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2024,-0.09073409998365728,0.018348589269416685,Industry map (main)
-field,industry,"PPML, continuous (per SD)",2025,-0.08901182988265922,0.02442120656238326,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2015,0.03664657902163766,0.04614622175433635,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2016,0.024139222767652332,0.03793854714920391,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2017,0.021946482205824992,0.030512259038182346,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2018,0.02604728367822523,0.019259184900263914,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2019,5.696617686812358e-4,0.015766831354100473,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2020,-4.0375375873010974e-4,0.011697837909063515,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2022,-0.04638104006235154,0.008765777764796702,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2023,-0.09454440126874633,0.012113689671333815,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2024,-0.09014945522045002,0.018283317661827683,Industry map (main)
+field,industry,"PPML, continuous (per SD)",2025,-0.08713531053240821,0.024045059420941386,Industry map (main)
 field,industry,"PPML, continuous (per SD)",2021,0,0,Industry map (main)
-field,industry_norepair,"PPML, continuous (per SD)",2015,0.041757481301445444,0.047972634088681874,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2016,0.0269475666826039,0.04048080971345036,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2017,0.02184013322479214,0.03355449609792411,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2018,0.02845583001535864,0.020930066410058134,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2019,-0.0018871657026720279,0.016309834335570546,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2020,-0.0023088332653666103,0.012347645256812673,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2022,-0.04631613592084445,0.009449192457449865,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2023,-0.09950178583821372,0.012040512022009488,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2024,-0.09558008352781408,0.02079157286241873,Industry map without repair links
-field,industry_norepair,"PPML, continuous (per SD)",2025,-0.09022681062388811,0.028447772550916066,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2015,0.036276566950803446,0.04676765852693264,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2016,0.023802539772761297,0.039723800453826216,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2017,0.01988995823121007,0.032947895149024395,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2018,0.03039952268340019,0.02130940786628034,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2019,-1.2337482443472436e-4,0.01648474212870357,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2020,0.00253567848119504,0.01278200584096255,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2022,-0.04875083419040765,0.00949578472030776,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2023,-0.10007866605388577,0.012239477723934682,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2024,-0.09389097597935234,0.02050204684819795,Industry map without repair links
+field,industry_norepair,"PPML, continuous (per SD)",2025,-0.08716123788222653,0.027651249073624037,Industry map without repair links
 field,industry_norepair,"PPML, continuous (per SD)",2021,0,0,Industry map without repair links
 field,text,"PPML, continuous (per SD)",2015,0.03596770897331997,0.0444392569485526,Product-name map
 field,text,"PPML, continuous (per SD)",2016,0.016989228102580117,0.03760267445553139,Product-name map
@@ -32,71 +32,71 @@ field,text,"PPML, continuous (per SD)",2023,-0.08891408257781089,0.0154760702336
 field,text,"PPML, continuous (per SD)",2024,-0.08827646945613082,0.021244381102472995,Product-name map
 field,text,"PPML, continuous (per SD)",2025,-0.0815638111119579,0.028005327226709967,Product-name map
 field,text,"PPML, continuous (per SD)",2021,0,0,Product-name map
-subclass,industry,"PPML, continuous (per SD)",2015,0.05248733422255295,0.027620469685199923,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2016,0.040095846230854215,0.020833162345492314,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2017,0.03861268392604079,0.01829340961018635,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2018,0.035233582484667895,0.01474502110150182,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2019,0.019709942227615428,0.012383114641910291,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2020,0.012159262607971694,0.014800978871262076,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2022,-0.029596359950966006,0.010542726797768482,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2023,-0.08110520629208838,0.012152966263944987,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2024,-0.08292793938506793,0.01634712015311386,Industry map (main)
-subclass,industry,"PPML, continuous (per SD)",2025,-0.08519361137934837,0.01778294969189802,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2015,0.05568225151638714,0.02609951121114667,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2016,0.04244774815152035,0.019937253115719183,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2017,0.04519074299972411,0.018028136447279023,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2018,0.040144933202145294,0.014295229527280816,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2019,0.02805322246366595,0.01237879006700495,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2020,0.01118357134084768,0.014611522673030126,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2022,-0.0297767104588165,0.010182807553757198,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2023,-0.08010379407661428,0.01226510683610601,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2024,-0.07972394296356695,0.016451188596819603,Industry map (main)
+subclass,industry,"PPML, continuous (per SD)",2025,-0.08399336917070456,0.017589873883267486,Industry map (main)
 subclass,industry,"PPML, continuous (per SD)",2021,0,0,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2015,0.10938029519658947,0.056157993749649276,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2016,0.04391461076639236,0.04727741605457595,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2017,0.07473649905300664,0.03565652363280807,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2018,0.0918126544233911,0.032658378090537094,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2019,0.054075825365401925,0.029704386586213664,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2020,0.05019250791670085,0.033659294587195986,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2022,-0.04448335352938032,0.027997792424991175,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2023,-0.16171739204441363,0.035686280232217815,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2024,-0.1777406596376027,0.04470596848085909,Industry map (main)
-subclass,industry,"PPML, above-median coverage",2025,-0.15460558558085907,0.04656312621426588,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2015,0.08500929773898815,0.056785492698389096,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2016,0.03486123973732024,0.04737197635092625,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2017,0.0863786484007741,0.03522793311534639,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2018,0.09056181371673823,0.0324250661658737,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2019,0.07078793810582493,0.02914299200141974,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2020,0.044068675004330954,0.03404210230523382,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2022,-0.0418280735251061,0.028652040709819172,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2023,-0.14290828421737078,0.03549367902857787,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2024,-0.14144489526211612,0.045769776857525264,Industry map (main)
+subclass,industry,"PPML, above-median coverage",2025,-0.12173789861061109,0.04706610104409859,Industry map (main)
 subclass,industry,"PPML, above-median coverage",2021,0,0,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2015,0.025982065930211143,0.05145395851105259,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2016,-0.03397531032650758,0.049978998003906545,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2017,0.028903479318505065,0.040932308497053996,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2018,0.01835955130590842,0.04251003525317545,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2019,0.010491287779713837,0.03959286671954394,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2020,0.007638109957445106,0.03985783162029871,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2022,0.008090523788371856,0.03420874929020898,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2023,-0.12489874740684945,0.04020654232773684,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2024,-0.15368212475734963,0.040167544109119456,Industry map (main)
-subclass,industry,"OLS log(1+n), above-median coverage",2025,-0.10234798484100661,0.04743438929320194,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2015,0.012966679623344302,0.05164024853420586,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2016,-0.05902129349887065,0.05007552283357626,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2017,0.035922291151081115,0.04106872104646524,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2018,0.011241036583005917,0.04258687824292522,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2019,9.91662603397489e-4,0.03972102860474696,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2020,-0.011904039637729145,0.03998658010518457,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2022,-0.0048500261797140565,0.0343309023895555,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2023,-0.08922468017386488,0.04037607820738251,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2024,-0.12809311763876646,0.04061463511162322,Industry map (main)
+subclass,industry,"OLS log(1+n), above-median coverage",2025,-0.04997062347442423,0.047783646870560324,Industry map (main)
 subclass,industry,"OLS log(1+n), above-median coverage",2021,0,0,Industry map (main)
-subclass,industry_norepair,"PPML, continuous (per SD)",2015,0.050058200156418535,0.026405692591505155,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2016,0.03708551984865089,0.020251325608850075,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2017,0.03485971623966579,0.01785778306623489,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2018,0.038639531461947874,0.014699039572247071,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2019,0.02230888166427731,0.012541477022165305,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2020,0.014353405699434121,0.013830047049613828,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2022,-0.026695030346488617,0.010496625460950345,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2023,-0.07400148765953826,0.012926669531610247,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2024,-0.07492219892217364,0.016824701670417337,Industry map without repair links
-subclass,industry_norepair,"PPML, continuous (per SD)",2025,-0.07584798850680957,0.018406610392480763,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2015,0.05331413221174372,0.02436663206206595,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2016,0.03917297128856382,0.019159835438319055,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2017,0.043493843940192026,0.017491629721384856,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2018,0.04379893523241533,0.014251961528311272,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2019,0.03212627974326271,0.01273777642183072,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2020,0.01458900697975362,0.014220303106303608,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2022,-0.026425729550085555,0.01019992022225298,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2023,-0.07208274525425061,0.013486729022228378,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2024,-0.06809772853627889,0.017137299354672227,Industry map without repair links
+subclass,industry_norepair,"PPML, continuous (per SD)",2025,-0.07145278624419502,0.01854917087791268,Industry map without repair links
 subclass,industry_norepair,"PPML, continuous (per SD)",2021,0,0,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2015,0.1167704932543687,0.055873360405856096,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2016,0.06662412270404923,0.046787670578393656,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2017,0.08382516632272799,0.03554842941198017,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2018,0.10335343983386355,0.032349226907203446,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2019,0.06029608196481437,0.029374728332674536,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2020,0.04029496051408668,0.033421894910736084,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2022,-0.03846480527439233,0.027976832900539383,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2023,-0.1478065916357421,0.0359342311170254,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2024,-0.17482560342713968,0.044602982313734864,Industry map without repair links
-subclass,industry_norepair,"PPML, above-median coverage",2025,-0.14677174459620979,0.046592245439136,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2015,0.104705281295325,0.056158601515085844,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2016,0.05148763607810191,0.047009981694135464,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2017,0.10135971450533365,0.03497342452424118,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2018,0.09823198666493496,0.0322397023028207,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2019,0.06383399871811438,0.029358071261973387,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2020,0.021074465227602354,0.03394038812280231,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2022,-0.05536034162608792,0.028101635935827797,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2023,-0.14836595418323137,0.035131238963223385,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2024,-0.14963086641204779,0.045007853625480106,Industry map without repair links
+subclass,industry_norepair,"PPML, above-median coverage",2025,-0.12877847218128957,0.047045087163429776,Industry map without repair links
 subclass,industry_norepair,"PPML, above-median coverage",2021,0,0,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2015,0.03588926942689337,0.051431253840355934,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2016,0.003780282812824637,0.05002726442259203,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2017,0.03193614713928866,0.0409227313517704,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2018,0.030857820870906202,0.04247990877616884,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2019,0.016140324579130963,0.03958774331415304,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2020,0.0011288735120543111,0.03985876557788988,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2022,0.014564548332184943,0.034199793839283225,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2023,-0.10464154114043954,0.04040987930580507,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2024,-0.14481944364889632,0.040285460300227935,Industry map without repair links
-subclass,industry_norepair,"OLS log(1+n), above-median coverage",2025,-0.10337203836447588,0.0474261509379117,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2015,0.05094134524964704,0.05155540593733095,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2016,-0.022742495102944064,0.050182261508453896,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2017,0.04859511849178737,0.04102165003986582,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2018,0.024876578808631904,0.04256601325726693,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2019,-0.004661371052218387,0.03972008651167565,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2020,-0.02051727245522491,0.03997398078972066,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2022,-0.019002337227835724,0.0343131612379902,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2023,-0.08084101807920696,0.04043972553951554,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2024,-0.11549955307723084,0.04075065415802803,Industry map without repair links
+subclass,industry_norepair,"OLS log(1+n), above-median coverage",2025,-0.053902134585008137,0.04776822816320966,Industry map without repair links
 subclass,industry_norepair,"OLS log(1+n), above-median coverage",2021,0,0,Industry map without repair links
 subclass,text,"PPML, continuous (per SD)",2015,0.05260836413956804,0.02836978132720086,Product-name map
 subclass,text,"PPML, continuous (per SD)",2016,0.05559297700691464,0.02488048367894475,Product-name map

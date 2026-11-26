@@ -27,7 +27,8 @@
 \large Appendix: matching patents and banned imports to technologies}
 \author{Fyodor Shafranov\thanks{LMU Munich. Work in progress; not for citation. Companion to the results report of
 20 November 2026. Every number comes from the replication package (\texttt{process\_map\_variants.py},
-\texttt{53\_robust\_maps\_no\_repair.R}); the robustness check (rule MAP1) was fixed before estimation.}}
+\texttt{53\_robust\_maps\_no\_repair.R}); the robustness check (rule MAP1) was fixed before estimation. All numbers use the
+corrected ISIC--NACE step (rule M4, Section~\ref{sec:m4}).}}
 \date{26 November 2026}
 
 \begin{document}
@@ -36,7 +37,7 @@
 Every design in the project combines two data sources classified in different systems: patents carry IPC technology
 codes, trade and the EU ban lists carry HS product codes. This note documents how each side is matched to the
 unit of analysis, shows real examples from the data, and tests the one choice in the product-side maps that is open to
-question. Table~\ref{tab:maps_overview} gives the overview.
+question. Section~\ref{sec:codes} introduces the code systems; Table~\ref{tab:maps_overview} gives the overview.
 
 \begin{table}[ht]
 \centering\small
@@ -46,16 +47,62 @@ question. Table~\ref{tab:maps_overview} gives the overview.
 Design & Patents $\rightarrow$ unit & Banned imports (HS) $\rightarrow$ unit \\
 \midrule
 35 WIPO fields (main) & IPC code $\rightarrow$ field, WIPO concordance \citep{Schmoch2008}; one field per code &
-\textbf{Industry map} (main): HS $\rightarrow$ ISIC4 \citep{LiaoEtAl2020} $\rightarrow$ NACE $\rightarrow$ fields,
+\textbf{Industry map} (main): HS $\rightarrow$ ISIC4 \citep{LiaoEtAl2020} $\rightarrow$ NACE (official correspondence) $\rightarrow$ fields,
 Dorner--Harhoff vertical table. \textbf{Product-name map} (check): classifier on customs product names \\
 IPC subclasses & IPC code $\rightarrow$ its subclass (first four characters) & same two maps, at subclass level \\
 55 NACE industries (IND1) & IPC subclass $\rightarrow$ industries, Dorner--Harhoff horizontal table &
-HS $\rightarrow$ ISIC4 $\rightarrow$ NACE 3-digit; repair links (ISIC 33xx) dropped \\
+HS $\rightarrow$ ISIC4 $\rightarrow$ NACE groups (official correspondence); repair links (ISIC 33xx) dropped \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Patents to technology fields}
+\section{The code systems}\label{sec:codes}
+
+Five classifications meet in this project. Two describe \emph{products} (what is traded and banned), two describe
+\emph{industries} (who makes things), one describes \emph{technologies} (what a patent is about), and the WIPO fields
+group the technologies. Each is hierarchical: a longer code is a finer category inside a shorter one.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Classifications used, from coarse to fine}\label{tab:codes}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}Xp{6.2cm}@{}}
+\toprule
+Classification & What it classifies; who maintains it & Levels used here, with an example \\
+\midrule
+HS 2007 & traded goods; World Customs Organization. Trade data (BACI) and the EU ban lists are in HS &
+chapter 85 electrical machinery $\rightarrow$ heading 8542 integrated circuits $\rightarrow$ \textbf{subheading 854231} processors and controllers (6 digits; about 5,000 codes) \\[3pt]
+ISIC Rev.~4 & economic activities (industries); UN Statistics Division &
+section C manufacturing $\rightarrow$ division 26 $\rightarrow$ group 261 $\rightarrow$ \textbf{class 2610} electronic components and boards (137 manufacturing classes) \\[3pt]
+NACE Rev.~2 & the EU version of ISIC; Eurostat. Identical to ISIC at section and division level; finer below &
+division 26 $\rightarrow$ \textbf{group 26.1} electronic components and boards $\rightarrow$ class 26.11 electronic components (manufacturing: 24 divisions, 95 groups, 230 classes). \textbf{Unit of the industry design: the group} \\[3pt]
+IPC & technologies in patents; WIPO &
+section H electricity $\rightarrow$ class H01 $\rightarrow$ \textbf{subclass H01L} semiconductor devices $\rightarrow$ group H01L 21/00 (about 650 subclasses) \\[3pt]
+WIPO fields & 35 technology fields built from IPC codes \citep{Schmoch2008} &
+\textbf{field 8 Semiconductors} = H01L (and a few groups elsewhere). \textbf{Unit of the main design} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The links between them are concordance tables, each published by someone else:
+
+\begin{itemize}
+\item \textbf{IPC $\rightarrow$ WIPO field} \citep{Schmoch2008}: each IPC code to one field (Section~\ref{sec:patents}).
+\item \textbf{HS $\rightarrow$ ISIC} \citep[R package \texttt{concordance},][]{LiaoEtAl2020}: a product to every industry that
+  makes (or repairs) it; 3.3 links per product on average, used with equal weights.
+\item \textbf{ISIC $\rightarrow$ NACE} (UN Statistics Division): each NACE class belongs to exactly one ISIC class; 50 of the
+  137 manufacturing ISIC classes are split into several NACE classes. Section~\ref{sec:m4} explains why this step
+  needed a correction.
+\item \textbf{NACE $\leftrightarrow$ IPC / WIPO field} \citep{DornerHarhoff2018}: estimated from German inventors linked to
+  the establishments they work in. The \emph{vertical} table gives, for each industry, the share of its patents in each
+  field or subclass (used to place products in technologies); the \emph{horizontal} table gives, for each subclass, the
+  share of its patents made in each industry (used to place patents in industries).
+\end{itemize}
+
+The NACE hierarchy matters for the industry design: the 3-digit \emph{group} is the unit, the 2-digit \emph{division}
+is the level of the ``division $\times$ year'' fixed effects, which compare groups only within the same division
+(e.g.\ 26.1 electronic components with 26.2 computers, never with 29.1 motor vehicles).
+
+\section{Patents to technology fields}\label{sec:patents}
 
 Each IPC code belongs to exactly one WIPO field. A patent, however, usually carries several codes: the main
 classification, listed first, and further codes for other inventive aspects. Of the 176,935 domestic invention patents
@@ -106,10 +153,10 @@ assigned to it.
 \end{itemize}
 
 The two maps measure different things and disagree often at the level of a single product: the industry map spreads a
-product over 29 fields on average (mean top weight 0.27), the product-name map concentrates it (top weight 0.51), and
-the two agree on the top field for only 34\% of products (Table~\ref{tab:hs_examples}). Aggregated to fields they
-agree well: field coverage correlates at 0.73 across the 35 fields, and the main estimate is the same ($-0.096$ under both).
-At the subclass level the correlation is 0.38, and the estimates differ more (Figure~\ref{fig:maps_subclass}).
+product over 30 fields on average (mean top weight 0.26), the product-name map concentrates it (top weight 0.51), and
+the two agree on the top field for only 37\% of products (Table~\ref{tab:hs_examples}). Aggregated to fields they
+agree well: field coverage correlates at 0.75 across the 35 fields, and the main estimate is the same ($-0.096$ under both).
+At the subclass level the correlation is 0.45, and the estimates differ more (Figure~\ref{fig:maps_subclass}).
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -120,10 +167,10 @@ HS product & Imp. & Ban & \makecell{Industry map\\(main)} & \makecell{Without\\r
 \midrule
 870323 Cars, 1.5--3\,l & 2,430 & 1.00 & Transport .47, Engines .14, Mech.\ elements .11 & unchanged & Engines .56, Transport .18, Measurement .03 \\
 854231 Processors & 216 & 1.00 & Transport .19, Electrical mach.\ .18, Measurement .08 & Electrical mach.\ .25, Semiconductors .10, Transport .10 & Electrical mach.\ .26, Materials .24, Computer tech.\ .08 \\
-847130 Laptops & 52 & 1.00 & Mech.\ elements .12, Electrical mach.\ .10, Computer tech.\ .09 & Mech.\ elements .12, Telecom .11, Electrical mach.\ .10 & Computer tech.\ .73, Audio-visual .10, Textile mach.\ .03 \\
-300490 Medicaments & 5,999 & 0.00 & Medical tech.\ .37, Pharma .15, Organic chem.\ .15 & unchanged & Pharma .55, Medical tech.\ .11, Organic chem.\ .07 \\
+847130 Laptops & 52 & 1.00 & Electrical mach.\ .10, Computer tech.\ .09, Measurement .09 & Telecom .11, Handling .10, Electrical mach.\ .09 & Computer tech.\ .73, Audio-visual .10, Textile mach.\ .03 \\
+300490 Medicaments & 5,999 & 0.00 & Medical tech.\ .36, Organic chem.\ .16, Pharma .14 & unchanged & Pharma .55, Medical tech.\ .11, Organic chem.\ .07 \\
 901890 Medical instruments & 759 & 0.00 & Medical tech.\ .17, Transport .14, Mech.\ elements .09 & Medical tech.\ .32, Audio-visual .13, Consumer goods .06 & Medical tech.\ .80, Measurement .11, Optics .02 \\
-940360 Wooden furniture & 125 & 0.00 & Transport .29, Mech.\ elements .12, Furniture .09 & unchanged & Furniture .65, Civil eng.\ .11, Electrical mach.\ .03 \\
+940360 Wooden furniture & 125 & 0.00 & Transport .29, Furniture .09, Mech.\ elements .08 & unchanged & Furniture .65, Civil eng.\ .11, Electrical mach.\ .03 \\
 \bottomrule
 \end{tabularx}
 \begin{minipage}{\textwidth}\footnotesize\smallskip
@@ -153,28 +200,28 @@ reproduce the stored maps exactly, and the estimates for the main and product-na
 & \makecell{Industry map\\(main)} & \makecell{Without\\repair links} & \makecell{Product-name\\map} \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{35 WIPO fields, PPML, field + year FE}} \\
-Ban coverage $\times$ post (per SD) & $-0.096$ (0.027) & $-0.101$ (0.032) & $-0.096$ (0.028) \\
+Ban coverage $\times$ post (per SD) & $-0.096$ (0.027) & $-0.100$ (0.031) & $-0.096$ (0.028) \\
 \quad randomization $p$ & 0.001 & 0.001 & 0.002 \\
-\quad with sector $\times$ year FE & $-0.096$ (0.030) & $-0.100$ (0.035) & $-0.100$ (0.032) \\
-Corr.\ of coverage with main map & 1 & 0.99 & 0.73 \\
+\quad with sector $\times$ year FE & $-0.096$ (0.029) & $-0.096$ (0.032) & $-0.100$ (0.032) \\
+Corr.\ of coverage with main map & 1 & 0.99 & 0.75 \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{IPC subclasses, subclass + year FE}} \\
-PPML, continuous (per SD) & $-0.099$ (0.016) & $-0.092$ (0.017) & $-0.085$ (0.023) \\
-PPML, above median & $-0.197$ (0.036) & $-0.197$ (0.036) & $-0.133$ (0.039) \\
-OLS $\log(1+n)$, above median & $-0.101$ (0.031) & $-0.102$ (0.031) & $-0.035$ (0.033) \\
-Corr.\ of coverage with main map & 1 & 0.98 & 0.38 \\
+PPML, continuous (per SD) & $-0.101$ (0.016) & $-0.093$ (0.016) & $-0.085$ (0.023) \\
+PPML, above median & $-0.172$ (0.036) & $-0.185$ (0.035) & $-0.133$ (0.039) \\
+OLS $\log(1+n)$, above median & $-0.067$ (0.031) & $-0.078$ (0.031) & $-0.035$ (0.033) \\
+Corr.\ of coverage with main map & 1 & 0.97 & 0.45 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
 \item 2015--2025, coverage at end-2023, standardised; standard errors clustered by field / subclass; randomization
 inference with 2,000 permutations of coverage across fields (main map: the stored pre-registered value is 0.0015).
-Subclasses: 282 with at least 10 patents a year in 2015--21 (product-name map: 271 with a coverage value).
+Subclasses: 280 with at least 10 patents a year in 2015--21 (product-name map: 271 with a coverage value).
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
 Dropping the repair links changes field coverage little (correlation 0.99) and leaves the estimates where they were:
-slightly larger at the field level ($-0.101$), unchanged at the subclass level. The stronger subclass results under the
+$-0.100$ against $-0.096$ at the field level, $-0.093$ against $-0.101$ (continuous) and $-0.185$ against $-0.172$ (above median) at the subclass level. The stronger subclass results under the
 industry map, compared with the product-name map, are therefore not produced by the repair links.
 
 \begin{figure}[ht]
@@ -194,15 +241,115 @@ studies show pre-period coefficients falling from about $+0.05$ (continuous) and
 in 2021 under every map; part of the post-2022 decline continues that slope (see the pre-trend section of the results report of 20 November). Second, the
 field-level estimate is the same under all three maps, although they assign individual products very differently.
 
-\section{The industry design (IND1)}
+\section{The industry design (IND1), step by step}\label{sec:ind}
 
-The industry design reverses the direction: ban coverage stays with the industry (HS $\rightarrow$ ISIC4 $\rightarrow$
-NACE 3-digit, repair links dropped, equal split), and patents are moved to industries with the Dorner--Harhoff
-\emph{horizontal} table, the share of each IPC subclass's German patents made in each industry, restricted to
-manufacturing and renormalised. For example, G01N (analysing materials) goes to pharmaceutical preparations (NACE 212)
-0.16, instruments for measuring (265) 0.13, motor-vehicle parts (293) 0.08 and medical instruments (325) 0.08;
-H01L (semiconductors) to electronic components (261) 0.35, instruments (265) 0.18; B60R (vehicle fittings) to motor-vehicle
-parts (293) 0.47 and motor vehicles (291) 0.23. The patent side is spread over industries; the ban side is not.
+The industry design measures both sides at the level of NACE groups: ban coverage directly from trade data, patents
+through the Dorner--Harhoff horizontal table.
+
+\paragraph{Ban side: HS product $\rightarrow$ ISIC class $\rightarrow$ NACE group.} Each product is split equally over
+its ISIC links (repair links 33xx dropped), each ISIC class over its NACE classes (official correspondence), and the NACE
+classes are summed to groups. An industry's coverage is the banned share of the 2019--21 Western imports assigned to it.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Products to NACE groups: ISIC links, the old rule and the official correspondence}\label{tab:isic_nace_ex}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}lp{2.6cm}X@{}}
+\toprule
+HS product & ISIC class & Old rule (first 3 digits) & Official NACE class (weight) \\
+\midrule
+930690 Ammunition & 2520 weapons, ammunition & 25.2 tanks, containers & \textbf{25.40} weapons and ammunition (1) \\
+ & 3030 aircraft & 30.3 & 30.30 aircraft and spacecraft (1) \\
+ & 3040 military vehicles & 30.4 & 30.40 military fighting vehicles (1) \\[2pt]
+540233 Nylon yarn & 2030 man-made fibres & 20.3 paints & \textbf{20.60} man-made fibres (1) \\[2pt]
+740311 Refined copper & 2420 non-ferrous metals & 24.2 steel tubes & \textbf{24.41--24.46} precious, aluminium, lead/zinc/tin, copper, other non-ferrous, nuclear fuel ($\tfrac16$ each) \\[2pt]
+843280 Agricultural machinery & 2821 agricultural machinery & 28.2 general-purpose & \textbf{28.30} agricultural and forestry machinery (1) \\[2pt]
+330499 Cosmetics & 2023 soaps, cosmetics & 20.2 pesticides & \textbf{20.41} soaps, \textbf{20.42} perfumes and toiletries ($\tfrac12$ each) \\[2pt]
+847130 Laptops & 2610 electronic components & 26.1 & 26.11, 26.12 ($\tfrac12$ each; both in group 26.1) \\
+ & 2620 computers & 26.2 & 26.20 computers (1) \\
+ & 2817 office machinery & 28.1 & \textbf{28.23} office machinery (group 28.2) \\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Bold: the official NACE group differs from the old rule. Where ISIC and NACE have the same groups (divisions 26, 27, 29,
+30, 32) the two rules agree, as for cars (ISIC 2910 $\rightarrow$ NACE 29.10) and processors (2610, 2790 $\rightarrow$ 26.1, 27.9).
+\end{minipage}
+\end{table}
+
+\paragraph{Patent side: IPC subclass $\rightarrow$ NACE groups.} The horizontal table gives, for each subclass, the
+share of its German patents made in each manufacturing group (renormalised within manufacturing). A Russian patent's
+fractional subclass counts are split accordingly, so each patent still adds up to one across industries.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Subclasses to industries (Dorner--Harhoff horizontal table, top groups)}\label{tab:dh_h}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+IPC subclass & Where German patents in it are made \\
+\midrule
+H01L semiconductor devices & 26.1 electronic components .35, 26.5 measuring instruments .18, 27.9 other electrical .09, 26.2 computers .09 \\
+B60R vehicle fittings & 29.3 vehicle parts .47, 29.1 motor vehicles .23, 26.1 .05 \\
+F02M engine fuel supply & 29.3 vehicle parts .69, 29.1 .07, 28.1 .06 \\
+A01B soil working & 28.3 agricultural machinery .71, 25.7 tools .17, 28.1 .07 \\
+G06F computing & 26.2 computers .22, 26.1 .17, 26.3 communication equipment .10, 27.1 .09 \\
+A61K medical preparations & 20.4 soaps and cosmetics .32, 21.2 pharmaceutical preparations .32, 21.1 basic pharma .15 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Before the correction, groups such as 28.3 agricultural machinery or 20.4 soaps and cosmetics received patents (A01B,
+A61K) but never imports, because no ISIC class starts with those three digits; they had no coverage and fell out of the
+sample together with their patents. With the official correspondence they are in.
+
+\section{Correction of the ISIC $\rightarrow$ NACE step (rule M4)}\label{sec:m4}
+
+Until 26 November every product- and industry-side map took ``NACE group = first three digits of the ISIC class''.
+ISIC and NACE share their divisions, but NACE splits several ISIC groups, so the same three digits can name
+different industries. The official UNSD correspondence shows that 43 of the 137 manufacturing ISIC classes were put
+in the wrong NACE group (divisions 10, 13, 17, 20, 23, 24, 25, 28; Table~\ref{tab:isic_nace_ex}). Two consequences: in
+these groups the ban measure and the patents described different industries (the weapons ban was set against patents
+of tank and container makers), and fourteen NACE-only groups (e.g.\ 28.3 agricultural machinery, 28.9 special-purpose
+machinery, 20.4 soaps and cosmetics, 25.4 weapons) could never receive imports and dropped out with their patents.
+The correction uses the official table, splits an ISIC class equally over its NACE classes, and leaves everything else
+unchanged. It applies to the field and subclass industry maps, the industry design, and both input-exposure designs.
+Results before the correction are archived (\texttt{archive/pre\_isic\_nace\_fix\_2026-11-26/}, git tag
+\texttt{pre-isic-nace-fix}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Main estimates before and after the correction}\label{tab:m4}
+\begin{threeparttable}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Before (first 3 digits) & After (official table) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{35 WIPO fields, PPML, field + year FE (pre-registered)}} \\
+Ban coverage $\times$ post (per SD) & $-0.096$ (0.027) & $-0.096$ (0.027) \\
+\quad randomization $p$; bootstrap pre-test $p$ & 0.002; 0.51 & 0.002; 0.51 \\
+\multicolumn{3}{@{}l}{\emph{IPC subclasses, PPML, subclass + year FE}} \\
+Continuous (per SD) & $-0.099$ (0.016) & $-0.101$ (0.016) \\
+Above-median coverage & $-0.197$ (0.036) & $-0.172$ (0.036) \\
+\multicolumn{3}{@{}l}{\emph{NACE industries (IND1), PPML}} \\
+Industries in the sample & 55 & 69 \\
+Industry + year FE & $-0.077$ (0.026) & $-0.072$ (0.022) \\
+\quad randomization $p$; bootstrap pre-test $p$ & 0.002; 0.85 & $<0.001$; 0.41 \\
+Industry + division $\times$ year FE & $-0.019$ (0.025) & $-0.020$ (0.015) \\
+OLS $\log(1+n)$, industry + year FE & $-0.025$ (0.014) & $-0.031$ (0.011) \\
+\multicolumn{3}{@{}l}{\emph{Input exposure}} \\
+US input-output (IN1), input exposure alone & $-0.066$ (0.009) & $-0.067$ (0.008) \\
+Rosstat (RU1), dep alone & $-0.059$ (0.018) & $-0.054$ (0.018) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Standard errors clustered by field, subclass, industry, or Rosstat column (RU1). Field coverage before and after
+correlates at 0.97; industry coverage of the 55 industries in both samples at 0.92.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The field result does not move, because field coverage is an average over many products and industries. The industry
+result keeps its size and becomes more precise with fourteen more industries. Its pre-period is close to flat: the
+bootstrap pre-test passes ($p=0.41$), but the plain Wald test is now borderline ($p=0.065$), driven by small positive
+coefficients in 2017--2019 (about $+0.02$ to $+0.03$).
 
 \begin{thebibliography}{9}\small
 \bibitem[Dorner and Harhoff(2018)]{DornerHarhoff2018}

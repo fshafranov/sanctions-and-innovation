@@ -26,6 +26,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[3]
 RAW, CLEAN = ROOT / "data" / "raw", ROOT / "data" / "clean"
 DH = RAW / "concordances" / "iab_dorner_harhoff" / "vertical tables"
+_isn = importlib.util.spec_from_file_location("isic_nace", Path(__file__).resolve().parent / "isic_nace.py")
+isic_nace = importlib.util.module_from_spec(_isn)
+_isn.loader.exec_module(isic_nace)   # rule M4: official ISIC4 -> NACE2 correspondence
 
 spec = importlib.util.spec_from_file_location("s14b", ROOT / "data" / "scripts" / "processing" / "process_title_subclasses.py")
 s14b = importlib.util.module_from_spec(spec)
@@ -83,9 +86,9 @@ def industry_map():
     c = pd.read_csv(ROOT / "data" / "clean" / "concordances" / "concord_hs_isic4.csv", dtype=str).rename(columns={"HS_6d": "hs07", "ISIC4_4d": "isic4"})
     c = c[c.isic4.str.fullmatch(r"\d{4}", na=False)].drop_duplicates()
     c["k"] = 1 / c.groupby("hs07").isic4.transform("size")
-    c["nace"] = c.isic4.str[:3].astype(int)
+    c = isic_nace.to_nace3(c, "k").rename(columns={"nace3": "nace"})   # M4: official correspondence
     has3 = c.nace.isin(set(v3.nace))
-    c.loc[~has3, "nace"] = c.loc[~has3, "isic4"].str[:2].astype(int)
+    c.loc[~has3, "nace"] = c.loc[~has3, "nace"] // 10
     x = pd.concat([c[has3].merge(v3, on="nace"), c[~has3].merge(v2, on="nace")])
     x["w"] = x.k * x.w_nf
     x = x.groupby(["hs07", "subclass"]).w.sum().reset_index()

@@ -19,6 +19,7 @@ Output: data/processed/map_variants/
           map_examples.csv             hs07, product, west_imports, ban_share, map, rank, field, w
           ipc_field_diagnostics.csv    statistic, value (patent side: IPC codes and WIPO fields per patent, 2015-2025)
           ipc_field_examples.csv       reg_no, app_year, title_ru, order, ipc, field, field_name
+          isic_nace_examples.csv       hs07, isic4, group_first3 (old rule), nace4, nace3, w (rule M4, official table)
 """
 import importlib.util
 import re
@@ -28,6 +29,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 RAW, PROC = ROOT / "data" / "raw", ROOT / "data" / "processed"
+_isn = importlib.util.spec_from_file_location("isic_nace", Path(__file__).resolve().parent / "isic_nace.py")
+isic_nace = importlib.util.module_from_spec(_isn)
+_isn.loader.exec_module(isic_nace)   # rule M4: official ISIC4 -> NACE2 correspondence
 DH = RAW / "concordances" / "iab_dorner_harhoff"
 OUT = PROC / "map_variants"
 EXAMPLES = {"870323": "Cars, petrol 1.5-3 l", "854231": "Processors and controllers", "847130": "Laptops",
@@ -56,13 +60,13 @@ def links(drop_repair):
 
 
 def industry_map(kind, drop_repair):
-    """Same steps as the main maps (M1, M3): HS07 -> ISIC4 equal split -> NACE 3-digit (2-digit where the group is
+    """Same steps as the main maps (M1, M3, M4): HS07 -> ISIC4 equal split -> NACE 3-digit (2-digit where the group is
     missing from the 3-digit table) -> field/subclass by the vertical table; weights renormalised per HS07."""
     v3, v2 = dh_vertical(3, kind), dh_vertical(2, kind)
     c = links(drop_repair)
-    c["nace"] = c.isic4.str[:3].astype(int)
+    c = isic_nace.to_nace3(c, "k").rename(columns={"nace3": "nace"})   # M4, as the main maps
     has3 = c.nace.isin(set(v3.nace))
-    c.loc[~has3, "nace"] = c.loc[~has3, "isic4"].str[:2].astype(int)
+    c.loc[~has3, "nace"] = c.loc[~has3, "nace"] // 10
     x = pd.concat([c[has3].merge(v3, on="nace"), c[~has3].merge(v2, on="nace")])
     x["w"] = x.k * x.w_nf
     x = x.groupby(["hs07", "unit"]).w.sum().reset_index()
@@ -120,9 +124,23 @@ def patent_side():
     print(pd.DataFrame(rows, columns=["statistic", "value"]).round(3).to_string(index=False))
 
 
+ISIC_EXAMPLES = ["930690", "540233", "740311", "843280", "330499", "847130", "854231", "870323"]
+
+
+def isic_nace_examples():
+    """Rule M4: for example products, each ISIC link with the NACE group of the old rule (first 3 ISIC digits) and the
+    NACE classes of the official correspondence."""
+    c = links(True)
+    cn = pd.read_csv(ROOT / "data" / "clean" / "concordances" / "concord_isic4_nace2.csv", dtype={"isic4": str, "nace4": str})
+    x = c[c.hs07.isin(ISIC_EXAMPLES)].merge(cn, on="isic4", how="left")
+    x["group_first3"] = x.isic4.str[:3]
+    x[["hs07", "isic4", "group_first3", "nace4", "nace3", "w"]].to_csv(OUT / "isic_nace_examples.csv", index=False)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     patent_side()
+    isic_nace_examples()
     fld_main = pd.read_csv(PROC / "hs_field_maps" / "hs07_field_industry.csv", dtype={"hs07": str})
     fld_text = pd.read_csv(PROC / "hs_field_maps" / "hs07_field_text.csv", dtype={"hs07": str})
     sub_main = pd.read_csv(PROC / "subclass_ban_coverage" / "hs07_subclass_industry.csv", dtype={"hs07": str})

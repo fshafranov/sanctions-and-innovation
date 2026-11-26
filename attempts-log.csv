@@ -1,3 +1,51 @@
 timestamp,actor,what,command,outcome,details,git_commit
 2026-11-20 16:56:13,run_all,pipeline run + baseline check,run_all.py --check,failure,outputs differ from baseline,1e30f2a-dirty
 2026-11-20 16:56:50,claude,verification of restructured layout,,success,"78 steps ran; 147 of 148 CSVs identical to pre-restructuring baseline; only empirics/results/tables/run_log.csv differs (02 appends a timestamped row each run: idempotency issue, to fix); figure files differ only in metadata",1e30f2a-dirty
+2026-11-26 14:29:27,run_all,pipeline run,run_all.py --only clean_isic4_nace2,success,1 steps,fd44076-dirty
+2026-11-26 14:29:32,run_all,pipeline run,run_all.py --only process_hs_field_maps,success,1 steps,fd44076-dirty
+2026-11-26 14:29:34,run_all,pipeline run,run_all.py --only process_field_exposure,success,1 steps,fd44076-dirty
+2026-11-26 14:29:35,run_all,pipeline run,run_all.py --only process_ban_coverage,success,1 steps,fd44076-dirty
+2026-11-26 14:29:45,run_all,pipeline run,run_all.py --only process_subclass_ban_coverage,success,1 steps,fd44076-dirty
+2026-11-26 14:29:46,run_all,pipeline run,run_all.py --only process_prewar_characteristics,success,1 steps,fd44076-dirty
+2026-11-26 14:29:47,run_all,pipeline run,run_all.py --only process_dualuse_2014,success,1 steps,fd44076-dirty
+2026-11-26 14:29:47,run_all,pipeline run,run_all.py --only process_industry_panel,success,1 steps,fd44076-dirty
+2026-11-26 14:29:51,run_all,pipeline run,run_all.py --only process_input_exposure,success,2 steps,fd44076-dirty
+2026-11-26 14:29:52,run_all,pipeline run,run_all.py --only process_input_exposure_ru,success,1 steps,fd44076-dirty
+2026-11-26 14:29:52,run_all,pipeline run,run_all.py --only process_final_panels,success,1 steps,fd44076-dirty
+2026-11-26 14:29:56,run_all,pipeline run,run_all.py --only process_map_variants,success,1 steps,fd44076-dirty
+2026-11-26 14:30:13,run_all,pipeline run,run_all.py --only 16_analyze_import_exposure_first_stage,success,1 steps,fd44076-dirty
+2026-11-26 14:30:16,run_all,pipeline run,run_all.py --only 17_analyze_ban_first_stage,success,1 steps,fd44076-dirty
+2026-11-26 14:30:30,run_all,pipeline run,run_all.py --only 18_analyze_patents_ban_test,success,1 steps,fd44076-dirty
+2026-11-26 14:30:31,run_all,pipeline run,run_all.py --only 19_robust_patents_ban_trends,success,1 steps,fd44076-dirty
+2026-11-26 14:30:32,run_all,pipeline run,run_all.py --only 20_analyze_patents_2014,success,1 steps,fd44076-dirty
+2026-11-26 14:30:34,run_all,pipeline run,run_all.py --only 21_robust_patents_staggered,success,1 steps,fd44076-dirty
+2026-11-26 14:31:06,run_all,pipeline run,run_all.py --only 22_robust_patents_sector_fe,success,1 steps,fd44076-dirty
+2026-11-26 14:31:08,run_all,pipeline run,run_all.py --only 23_analyze_patents_holder_region,success,1 steps,fd44076-dirty
+2026-11-26 14:31:28,run_all,pipeline run,run_all.py --only 24_analyze_patents_subclass,success,1 steps,fd44076-dirty
+2026-11-26 14:31:42,run_all,pipeline run,run_all.py --only 25_analyze_patents_official,success,1 steps,fd44076-dirty
+2026-11-26 14:31:43,run_all,pipeline run,run_all.py --only 26_explore_official_raw_series,success,1 steps,fd44076-dirty
+2026-11-26 14:31:45,run_all,pipeline run,run_all.py --only 27_robust_subclass_twfe,success,1 steps,fd44076-dirty
+2026-11-26 14:31:47,run_all,pipeline run,run_all.py --only 28_explore_pitch_figures,success,1 steps,fd44076-dirty
+2026-11-26 14:31:48,run_all,pipeline run,run_all.py --only 29_robust_pretrend_tests,success,1 steps,fd44076-dirty
+2026-11-26 14:31:50,run_all,pipeline run,run_all.py --only 30_explore_raw_lines,success,1 steps,fd44076-dirty
+2026-11-26 14:31:52,run_all,pipeline run,run_all.py --only 31_robust_leave_one_out,success,1 steps,fd44076-dirty
+2026-11-26 14:31:53,run_all,pipeline run,run_all.py --only 32_explore_summary_figure,success,1 steps,fd44076-dirty
+2026-11-26 14:32:33,run_all,pipeline run,run_all.py --only 33_robust_oriv,success,1 steps,fd44076-dirty
+2026-11-26 14:32:36,run_all,pipeline run,run_all.py --only 34_analyze_spillovers,success,1 steps,fd44076-dirty
+2026-11-26 14:32:37,run_all,pipeline run,run_all.py --only 35_robust_oriv_spillovers,success,1 steps,fd44076-dirty
+2026-11-26 14:36:19,run_all,pipeline run,run_all.py --only 36_robust_honestdid,success,1 steps,fd44076-dirty
+2026-11-26 14:38:58,run_all,pipeline run,run_all.py --only 37_robust_prewar_controls,success,1 steps,fd44076-dirty
+2026-11-26 14:39:31,run_all,pipeline run,run_all.py --only 38_robust_bootstrap_es,success,1 steps,fd44076-dirty
+2026-11-26 14:39:32,run_all,pipeline run,run_all.py --only 39_analyze_2014_official,success,1 steps,fd44076-dirty
+2026-11-26 14:41:06,run_all,pipeline run,run_all.py --only 40_analyze_dualuse_2014,success,1 steps,fd44076-dirty
+2026-11-26 14:41:46,run_all,pipeline run,run_all.py --only 41_analyze_industry_design,success,1 steps,fd44076-dirty
+2026-11-26 14:43:19,run_all,pipeline run,run_all.py --only 42_analyze_input_exposure,success,1 steps,fd44076-dirty
+2026-11-26 14:44:51,run_all,pipeline run,run_all.py --only 43_analyze_rosstat_input_exposure,success,1 steps,fd44076-dirty
+2026-11-26 14:44:52,run_all,pipeline run,run_all.py --only 44_robust_unbanned_western_inputs,success,1 steps,fd44076-dirty
+2026-11-26 14:44:53,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,failure,failed at empirics/scripts/50_robust_industry_pretrends.R,fd44076-dirty
+2026-11-26 14:44:54,run_all,pipeline run,run_all.py --only 51_explore_field_ban_measures,success,1 steps,fd44076-dirty
+2026-11-26 14:45:19,run_all,pipeline run,run_all.py --only 52_check_final_panels,success,1 steps,fd44076-dirty
+2026-11-26 14:45:59,run_all,pipeline run,run_all.py --only 53_robust_maps_no_repair,success,1 steps,fd44076-dirty
+2026-11-26 14:46:07,run_all,pipeline run,run_all.py --only process_map_variants,success,1 steps,fd44076-dirty
+2026-11-26 14:46:19,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,failure,failed at empirics/scripts/50_robust_industry_pretrends.R,fd44076-dirty
+2026-11-26 14:46:53,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,success,1 steps,fd44076-dirty

@@ -59,6 +59,7 @@ STEPS = [
     ("cleaning", "data/scripts/cleaning/clean_rospatent_api.py", []),
     ("cleaning", "data/scripts/cleaning/clean_rospatent_api_apps.py", []),
     ("cleaning", "data/scripts/cleaning/clean_bea.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_isic4_nace2.py", []),
     ("processing", "data/scripts/processing/process_country_panel.py", ["clean_gsdb"]),
     ("processing", "data/scripts/processing/process_field_panel_2014.py", []),
     ("processing", "data/scripts/processing/process_ru_patents_google.py", []),
@@ -88,6 +89,8 @@ STEPS = [
     ("processing", "data/scripts/processing/process_input_exposure.py",
      ["process_naics_isic_concord", "process_industry_panel"]),
     ("processing", "data/scripts/processing/process_input_exposure_ru.py", ["process_industry_panel"]),
+    ("processing", "data/scripts/processing/process_final_panels.py", ["process_official_ipc_panels", "process_ban_coverage", "process_industry_panel"]),
+    ("processing", "data/scripts/processing/process_map_variants.py", ["process_hs_field_maps", "process_subclass_ban_coverage", "clean_isic4_nace2"]),
     ("processing", "data/scripts/processing/process_inventor_panel.py",
      ["clean_rospatent_api", "clean_rospatent_api_apps"]),
     ("empirics", "empirics/scripts/01_explore_descriptives.R", ["process_country_panel"]),
@@ -138,6 +141,8 @@ STEPS = [
     ("empirics", "empirics/scripts/47_analyze_inventor_exit.R", ["process_inventor_panel"]),
     ("empirics", "empirics/scripts/48_explore_movers_bigquery.R", []),
     ("empirics", "empirics/scripts/49_explore_openalex_movers.py", []),
+    ("empirics", "empirics/scripts/52_check_final_panels.R", ["process_final_panels", "25_analyze_patents_official", "41_analyze_industry_design"]),
+    ("empirics", "empirics/scripts/53_robust_maps_no_repair.R", ["process_map_variants", "25_analyze_patents_official", "27_robust_subclass_twfe"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
@@ -149,7 +154,7 @@ DATA_DIRS = ["data/logs", "empirics/results/logs", "empirics/results/tables", "e
                  "title_subclasses", "ru_imports", "hs_field_maps", "field_exposure", "ban_coverage",
                  "subclass_ban_coverage", "field_holder_panel", "official_ipc_panels", "filings_panel", "tech_proximity",
                  "prewar_characteristics", "dualuse_2014", "industry_panel", "input_exposure", "input_exposure_ru",
-                 "inventor_panel", "sdid_cases"))]
+                 "inventor_panel", "sdid_cases", "final_panels", "map_variants"))]
 
 
 def stata_bin():

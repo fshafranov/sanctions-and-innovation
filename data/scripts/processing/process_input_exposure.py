@@ -8,6 +8,7 @@ Input : data/raw/bea/IOUse_Before_Redefinitions_PRO_2017_Detail.xlsx (sheet 2017
         industry_ban_coverage.csv (output exposure, script 28)
 Output: data/processed/input_exposure/industry_input_exposure.csv  nace3, input_cov, input_cov_exown, input_value
 """
+import importlib.util
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 CLEAN = ROOT / "data" / "clean"
+_isn = importlib.util.spec_from_file_location("isic_nace", Path(__file__).resolve().parent / "isic_nace.py")
+isic_nace = importlib.util.module_from_spec(_isn)
+_isn.loader.exec_module(isic_nace)   # rule M4: official ISIC4 -> NACE2 correspondence
 
 
 def nace_groups():
@@ -25,12 +29,10 @@ def nace_groups():
 
 
 def isic_to_nace(isic, groups):
-    """ISIC4 code -> list of (nace3, share): first 3 digits if a NACE group, else equal split over the division."""
-    g = int(isic[:3])
-    if g in groups:
-        return [(g, 1.0)]
-    same = [x for x in groups if x // 10 == g // 10]
-    return [(x, 1 / len(same)) for x in same]
+    """ISIC4 code -> list of (nace3, share) with the official UNSD correspondence (rule M4, 26 Nov 2026; before:
+    first 3 ISIC digits); NACE groups outside `groups` are spread over the groups of the same division."""
+    x = isic_nace.to_nace3(pd.DataFrame({"isic4": [isic], "k": [1.0]}), "k", groups=groups)
+    return list(x.groupby("nace3").k.sum().items())
 
 
 def main():

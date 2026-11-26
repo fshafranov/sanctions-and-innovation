@@ -13,6 +13,7 @@ Input : data/raw/rosstat_io/baz_tzv-2021.xlsx (Rosstat, recovered from the Wayba
 Output: data/processed/input_exposure_ru/industry_input_exposure_ru.csv  nace3, rs_col, dep, sh, west
         data/processed/input_exposure_ru/rosstat_product_shares.csv      product row, WS, b
 """
+import importlib.util
 import re
 from pathlib import Path
 
@@ -20,6 +21,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 CLEAN = ROOT / "data" / "clean"
+_isn = importlib.util.spec_from_file_location("isic_nace", Path(__file__).resolve().parent / "isic_nace.py")
+isic_nace = importlib.util.module_from_spec(_isn)
+_isn.loader.exec_module(isic_nace)   # rule M4: official ISIC4 -> NACE2 correspondence
 F = ROOT / "data" / "raw" / "rosstat_io" / "baz_tzv-2021.xlsx"
 MANUF = re.compile(r"\s*(1\d|2\d|3[0-3])(\D|$)")
 
@@ -65,8 +69,14 @@ def main():
     x = c.merge(imp.reset_index(), on="hs07")
     x["W"], x["A"] = x.k * x.west, x.k * (x.west + x.china + x.other)
     x["WB"] = x.W * x.hs07.map(b).fillna(0)
-    g3 = x.groupby(x.isic4.str[:3])[["W", "A", "WB"]].sum()
-    g2 = x.groupby(x.isic4.str[:2])[["W", "A", "WB"]].sum()
+    # M4 (26 Nov 2026): Rosstat product rows follow OKPD 2 / NACE numbering, so HS imports are aggregated to NACE
+    # groups with the official ISIC -> NACE correspondence (before: to ISIC groups with the same digits).
+    x = x.merge(isic_nace.isic_nace3(), on="isic4")
+    for col in ["W", "A", "WB"]:
+        x[col] = x[col] * x.w
+    x["key3"] = x.nace3.astype(str).str.zfill(3)
+    g3 = x.groupby("key3")[["W", "A", "WB"]].sum()
+    g2 = x.groupby(x.key3.str[:2])[["W", "A", "WB"]].sum()
 
     rows = []
     for p in mimp.index:

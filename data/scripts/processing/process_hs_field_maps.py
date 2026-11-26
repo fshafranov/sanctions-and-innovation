@@ -23,6 +23,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 RAW, CLEAN = ROOT / "data" / "raw", ROOT / "data" / "clean"
+_isn = importlib.util.spec_from_file_location("isic_nace", Path(__file__).resolve().parent / "isic_nace.py")
+isic_nace = importlib.util.module_from_spec(_isn)
+_isn.loader.exec_module(isic_nace)   # rule M4: official ISIC4 -> NACE2 correspondence
 
 spec = importlib.util.spec_from_file_location("s14", ROOT / "data" / "scripts" / "processing" / "process_title_fields.py")
 s14 = importlib.util.module_from_spec(spec)
@@ -91,10 +94,12 @@ def industry_map():
     # ISIC 1701/1702/1709 paper = NACE 17.1/17.2). Use the NACE 3-digit row where it exists, otherwise the
     # 2-digit division row. Before this fix such links were dropped and the HS code's remaining links renormalised
     # (e.g. medicaments 3004 went 2/3 to medical technology via ISIC 3250).
-    c["nace"] = c.isic4.str[:3].astype(int)
+    # M4 (26 Nov 2026): ISIC class -> NACE groups with the official UNSD correspondence (before: first 3 ISIC digits,
+    # wrong for 43 of 137 manufacturing classes). NACE groups missing from the 3-digit table use the 2-digit table (M3).
+    c = isic_nace.to_nace3(c, "k").rename(columns={"nace3": "nace"})
     has3 = c.nace.isin(set(v3.nace))
-    c.loc[~has3, "nace"] = c.loc[~has3, "isic4"].str[:2].astype(int)
-    print(f"industry map: {(~has3).sum()} HS-ISIC links use the NACE 2-digit table (ISIC group not in NACE 3-digit)")
+    c.loc[~has3, "nace"] = c.loc[~has3, "nace"] // 10
+    print(f"industry map: {(~has3).sum()} HS-NACE links use the NACE 2-digit table (group not in the 3-digit table)")
     x = pd.concat([c[has3].merge(v3, on="nace"), c[~has3].merge(v2, on="nace")])
     x["w"] = x.k * x.w_nf
     x = x.groupby(["hs07", "field"]).w.sum().reset_index()
