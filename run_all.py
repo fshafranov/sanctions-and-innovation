@@ -141,6 +141,8 @@ STEPS = [
     ("empirics", "empirics/scripts/47_analyze_inventor_exit.R", ["process_inventor_panel"]),
     ("empirics", "empirics/scripts/48_explore_movers_bigquery.R", []),
     ("empirics", "empirics/scripts/49_explore_openalex_movers.py", []),
+    ("empirics", "empirics/scripts/50_robust_industry_pretrends.R", ["process_industry_panel"]),
+    ("empirics", "empirics/scripts/51_explore_field_ban_measures.R", ["process_ban_coverage"]),
     ("empirics", "empirics/scripts/52_check_final_panels.R", ["process_final_panels", "25_analyze_patents_official", "41_analyze_industry_design"]),
     ("empirics", "empirics/scripts/53_robust_maps_no_repair.R", ["process_map_variants", "25_analyze_patents_official", "27_robust_subclass_twfe"]),
     ("empirics", "empirics/scripts/54_robust_estimators.R", ["process_final_panels"]),
