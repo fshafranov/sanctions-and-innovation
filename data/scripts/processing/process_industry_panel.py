@@ -14,6 +14,11 @@ Input : data/raw/concordances/iab_dorner_harhoff/horizontal tables/corrtab_ipc4_
         data/processed/official_ipc_panels/ru_domestic_subclass_year_official.csv, concord_hs_isic4.csv, ru_imports_hs6.parquet, eu_ban_hs07.csv
 Output: data/processed/industry_panel/industry_year_patents.csv     nace3, year, n
         data/processed/industry_panel/industry_ban_coverage.csv     nace3, division, coverage, west_imports, n_hs
+        data/processed/industry_panel/industry_ban_coverage_snapshots.csv
+            nace3, nace_en, division, event, year, version, coverage, coverage_noex: coverage at the last EU package of
+            each year 2022-2026 (2019-21 import weights) and the 2014 oil list (2011-13 weights), as for fields in
+            process_ban_coverage.py; coverage_noex drops codes banned only through "ex" codes. Names from
+            nace2_group_names.csv (hand-made, NACE Rev. 2 group titles, shortened).
 """
 import importlib.util
 from pathlib import Path
@@ -66,6 +71,7 @@ def main():
     out = pd.DataFrame({"nace3": g.index, "division": g.index // 10, "coverage": (g.num / g.den).values,
                         "west_imports": g.den.values, "n_hs": g.n_hs.values})
     out.to_csv(ROOT / "data" / "processed" / "industry_panel" / "industry_ban_coverage.csv", index=False)
+    snapshots(imp, ban, m, out)
     pre = p[p.year.between(2015, 2019)].groupby("nace3").n.mean()
     o = out.assign(pat=out.nace3.map(pre))
     keep = o[(o.pat >= 10) & (o.west_imports > 0)]
@@ -73,6 +79,39 @@ def main():
     print(keep.sort_values("coverage", ascending=False).head(8).round(3).to_string(index=False))
     print(keep.sort_values("coverage").head(6).round(3).to_string(index=False))
     print("coverage across sample: mean %.3f sd %.3f" % (keep.coverage.mean(), keep.coverage.std()))
+
+
+def snapshots(imp, ban, m, main_cov):
+    """Industry coverage at each yearly snapshot, mirroring process_ban_coverage.EVENTS (manufactured goods only)."""
+    events = {"eu2022": (range(2019, 2022), [2022, 2023, 2024, 2025, 2026]), "oil2014": (range(2011, 2014), [2014])}
+    west = imp[(imp.group == "west") & imp.hs07.str[:2].astype(int).between(28, 97)]
+    out = []
+    for lst, (pre, years) in events.items():
+        W = west[west.year.isin(pre)].groupby("hs07").v.mean().rename("W").reset_index()
+        b = ban[ban.list == lst]
+        for y in years:
+            v = b.version[b.version <= f"{y}1231"].max()
+            bv = b[b.version == v][["hs07", "share", "ex_only"]]
+            x = W.merge(m, on="hs07").merge(bv, on="hs07", how="left")
+            x["share"] = x.share.fillna(0)
+            x["share_noex"] = x.share.where(~x.ex_only.fillna(False).astype(bool), 0)
+            x["den"] = x.k * x.W
+            g = x.assign(num=x.den * x.share, num2=x.den * x.share_noex).groupby("nace3")[["num", "num2", "den"]].sum()
+            out.append(pd.DataFrame({"nace3": g.index, "event": lst, "year": y, "version": v,
+                                     "coverage": (g.num / g.den).values, "coverage_noex": (g.num2 / g.den).values}))
+    c = pd.concat(out)
+    chk = c[(c.event == "eu2022") & (c.year == 2023)].set_index("nace3").coverage
+    gap = (chk - main_cov.set_index("nace3").coverage).abs().max()
+    if not gap < 1e-12:
+        raise ValueError(f"end-2023 snapshot should equal industry_ban_coverage.csv; max gap {gap}")
+    names = pd.read_csv(Path(__file__).resolve().parent / "nace2_group_names.csv")
+    c = c.merge(names, on="nace3", how="left")
+    if c.nace_en.isna().any():
+        raise ValueError(f"NACE groups without a name: {sorted(c.nace3[c.nace_en.isna()].unique())}")
+    c["division"] = c.nace3 // 10
+    c = c.sort_values(["event", "year", "nace3"])[["nace3", "nace_en", "division", "event", "year", "version", "coverage", "coverage_noex"]]
+    c.to_csv(ROOT / "data" / "processed" / "industry_panel" / "industry_ban_coverage_snapshots.csv", index=False)
+    print(f"snapshots: {c.nace3.nunique()} industries x {c.groupby(['event', 'year']).ngroups} snapshots")
 
 
 if __name__ == "__main__":

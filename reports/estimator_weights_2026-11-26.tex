@@ -1,0 +1,270 @@
+% Estimator appendix (26 Nov 2026): how PPML, OLS on counts and OLS on log(n) weight units, and why PPML is the main
+% estimator. Standalone. Every number is a macro from empirics/results/tables/estimator_weights_macros.tex, written by
+% empirics/scripts/60_explore_estimator_weights.R from industry_high_low.csv (58), estimators.csv (54) and its own tables.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\setstretch{1.08}
+\captionsetup{font=small,labelfont=bf,margin=0.5cm}
+\graphicspath{{../empirics/results/figures/}}
+\input{../empirics/results/tables/estimator_weights_macros.tex}
+\newcommand{\Hset}{\mathcal{H}}
+\newcommand{\Lset}{\mathcal{L}}
+
+\title{\textbf{Sanctions and Russian Invention}\\[0.3em]
+\large Appendix: how the estimators weight units, and why PPML is the main estimator}
+\author{Fyodor Shafranov\thanks{LMU Munich. Work in progress; not for citation. Every number comes from the replication
+package (\texttt{54\_robust\_estimators.R}, \texttt{58\_robust\_industry\_high\_low.R},
+\texttt{60\_explore\_estimator\_weights.R}); the closed forms in Section~\ref{sec:twobytwo} are asserted against the
+regressions in script 60.}}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+The project reports three estimators side by side: Poisson pseudo-maximum likelihood on patent counts (PPML, the main
+estimator), OLS on the count level, and OLS on $\log n$. They use the same data and fixed effects but give different
+magnitudes (Table~\ref{tab:all}). This note shows that the differences come from how each estimator \emph{weights} the
+units (Sections~\ref{sec:twobytwo}--\ref{sec:general}), and explains why PPML is the main estimator
+(Section~\ref{sec:why}).
+
+\section{The running example}\label{sec:example}
+
+The \hlInd{} NACE 3-digit manufacturing industries of the industry design are split at the median of EU ban coverage
+(end-2023): \hlHigh{} \emph{High} industries above the median and \hlLow{} \emph{Low} industries below. The outcome
+$Y_{it}$ is domestic invention patents of industry $i$ in filing year $t$ (2015--2025). The model is
+\begin{equation}\label{eq:did}
+  \mathbb{E}[Y_{it}] = \exp\big(\alpha_i + \delta_t + \beta\, \text{High}_i \times \text{Post}_t\big),
+  \qquad \text{Post}_t = \mathbf{1}[t \ge 2022],
+\end{equation}
+with industry and year fixed effects; the two OLS versions replace the exponential mean by a linear one for $Y_{it}$
+or for $\log Y_{it}$. There are no zero counts in this sample, so $\log Y_{it}$ is defined everywhere.
+Figure~\ref{fig:es} shows the event studies; the pooled effects are
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & PPML (main) & OLS, count level & OLS, $\log n$ \\
+\midrule
+High $\times$ Post & $\hlPpmlBeta$ ($\hlPpmlSe$) & $\hlLvlBeta$ ($\hlLvlSe$) patents & $\hlLogBeta$ ($\hlLogSe$) \\
+Effect in \% & $\hlPpmlPct$ & $\hlLvlPct$ & $\hlLogPct$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+PPML and OLS on counts agree (about $-12$ to $-13\%$); OLS on logs is smaller. The level coefficient is expressed in
+percent of the High industries' 2021 mean (\hlBaseHigh{} patents); the two log-scale coefficients as
+$e^{\beta}-1$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig76_industry_high_low_es.pdf}
+\caption{High vs Low industries, event studies with the three estimators (base 2021, 95\% CIs clustered by industry).}
+\label{fig:es}
+\end{figure}
+
+\section{Two periods: closed forms}\label{sec:twobytwo}
+
+Collapse each industry to its yearly mean before ($Y_{i}^{\text{pre}}$, 2015--2021) and after
+($Y_{i}^{\text{post}}$, 2022--2025), and define its growth rate $g_i$ by
+\[
+  Y_{i}^{\text{post}} = Y_{i}^{\text{pre}}\,(1+g_i).
+\]
+Write $\Hset$ and $\Lset$ for the two groups, $|\Hset|$ for the number of industries in $\Hset$,
+$S_{\Hset}^{\text{pre}} = \sum_{i\in\Hset} Y_i^{\text{pre}}$ for the group total and
+$\bar Y_{\Hset}^{\text{pre}} = S_{\Hset}^{\text{pre}}/|\Hset|$ for the group mean (same for $\Lset$). With two periods,
+model~\eqref{eq:did} has industry and period fixed effects, and each estimator has a closed form.
+
+\paragraph{OLS on counts.} The coefficient is the difference in average level changes:
+\begin{equation}\label{eq:lvl}
+  \hat\beta_{\text{level}}
+  = \frac{1}{|\Hset|}\sum_{i\in\Hset}\big(Y_i^{\text{post}} - Y_i^{\text{pre}}\big)
+  - \frac{1}{|\Lset|}\sum_{i\in\Lset}\big(Y_i^{\text{post}} - Y_i^{\text{pre}}\big)
+  = \frac{1}{|\Hset|}\sum_{i\in\Hset} g_i\, Y_i^{\text{pre}} - \frac{1}{|\Lset|}\sum_{i\in\Lset} g_i\, Y_i^{\text{pre}} .
+\end{equation}
+Every observation enters with weight one, but a given growth rate moves a large industry by many more patents than a
+small one. Expressed in percent of the High group's pre-period mean,
+\begin{equation}\label{eq:lvlpct}
+  \frac{\hat\beta_{\text{level}}}{\bar Y_{\Hset}^{\text{pre}}}
+  = \sum_{i\in\Hset} w_i\, g_i \;-\; \frac{\bar Y_{\Lset}^{\text{pre}}}{\bar Y_{\Hset}^{\text{pre}}}\sum_{i\in\Lset} w_i\, g_i,
+  \qquad
+  w_i = \frac{Y_i^{\text{pre}}}{\sum_{j \in \text{group}(i)} Y_j^{\text{pre}}} .
+\end{equation}
+Within each group, growth rates are averaged with weights $w_i$ equal to the industry's share of the group's
+pre-period patents.
+
+\paragraph{OLS on $\log n$.} Since $\log Y_i^{\text{post}} - \log Y_i^{\text{pre}} = \log(1+g_i)$,
+\begin{equation}\label{eq:log}
+  \hat\beta_{\log} = \frac{1}{|\Hset|}\sum_{i\in\Hset}\log(1+g_i) - \frac{1}{|\Lset|}\sum_{i\in\Lset}\log(1+g_i):
+\end{equation}
+an \emph{unweighted} average of log growth rates. An industry with 20 patents counts as much as one with 1{,}000.
+
+\paragraph{PPML.} The Poisson first-order conditions set fitted totals equal to observed totals for every industry and
+for every group and period. With two periods this gives
+\begin{equation}\label{eq:ppml}
+  \hat\beta_{\text{PPML}}
+  = \log\frac{S_{\Hset}^{\text{post}}}{S_{\Hset}^{\text{pre}}} - \log\frac{S_{\Lset}^{\text{post}}}{S_{\Lset}^{\text{pre}}},
+  \qquad
+  \frac{S_{\Hset}^{\text{post}}}{S_{\Hset}^{\text{pre}}}
+  = \frac{\sum_{i\in\Hset} Y_i^{\text{pre}}(1+g_i)}{\sum_{i\in\Hset} Y_i^{\text{pre}}}
+  = 1 + \sum_{i\in\Hset} w_i\, g_i .
+\end{equation}
+PPML compares the growth of \emph{group totals}, which is the size-weighted average growth rate with the same
+weights $w_i$ as OLS on counts.\footnote{Derivation: with $\mu_i^{\text{pre}} = e^{\alpha_i}$ and
+$\mu_i^{\text{post}} = e^{\alpha_i + \delta + \beta\,\text{High}_i}$, the condition for $\alpha_i$ gives
+$e^{\alpha_i} = (Y_i^{\text{pre}} + Y_i^{\text{post}})/(1 + e^{\delta + \beta\,\text{High}_i})$; summing the
+conditions for $\delta$ and $\beta$ over each group's post period gives
+$e^{\delta+\beta} = S_{\Hset}^{\text{post}}/S_{\Hset}^{\text{pre}}$ and
+$e^{\delta} = S_{\Lset}^{\text{post}}/S_{\Lset}^{\text{pre}}$.}
+
+\paragraph{In the data.} Table~\ref{tab:twobytwo} computes each ingredient. The High group's total changed by
+$\ttHighGw\%$ (size-weighted growth), its average industry by only $\ttHighGu\%$ (unweighted): the decline is larger in the
+large industries. The five largest High industries hold $\ttTopFive\%$ of the group's pre-period patents, so they
+carry half of the weight in PPML and in OLS on counts. Plugging the group numbers into
+\eqref{eq:lvl}--\eqref{eq:ppml} reproduces the regression coefficients exactly; script 60 asserts this.
+
+\begin{table}[ht]
+\centering
+\begin{threeparttable}
+\caption{Two-period decomposition, High vs Low industries}\label{tab:twobytwo}
+\begin{tabular}{lcc}
+\toprule
+ & Low ($\hlLow$) & High ($\hlHigh$) \\
+\midrule
+Total patents per year, pre ($S^{\text{pre}}$) & \ttLowSpre & \ttHighSpre \\
+Total patents per year, post ($S^{\text{post}}$) & \ttLowSpost & \ttHighSpost \\
+Mean per industry, pre ($\bar Y^{\text{pre}}$) & \ttLowMpre & \ttHighMpre \\
+Size-weighted growth $\sum_i w_i g_i$ (\%) & \ttLowGw & \ttHighGw \\
+Unweighted growth $\frac{1}{|\cdot|}\sum_i g_i$ (\%) & \ttLowGu & \ttHighGu \\
+Mean log growth $\frac{1}{|\cdot|}\sum_i \log(1+g_i)$ & \ttLowDlog & \ttHighDlog \\
+Mean level change (patents) & \ttLowDy & \ttHighDy \\
+\midrule
+\multicolumn{3}{l}{\emph{Implied coefficients (High minus Low)}} \\
+OLS on counts, \eqref{eq:lvl} & \multicolumn{2}{c}{$\ttLvl$ patents ($\ttLvlPct\%$ of $\bar Y_{\Hset}^{\text{pre}}$)} \\
+OLS on $\log n$, \eqref{eq:log} & \multicolumn{2}{c}{$\ttLog$ ($\ttLogPct\%$)} \\
+PPML, \eqref{eq:ppml} & \multicolumn{2}{c}{$\ttPpml$ ($\ttPpmlPct\%$)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Pre = yearly mean 2015--2021, post = yearly mean 2022--2025, per industry. $w_i$ = industry's share of its
+group's pre-period patents. The implied coefficients equal the two-period regressions with industry and period fixed
+effects (asserted in \texttt{60\_explore\_estimator\_weights.R}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{The general case: PPML is OLS on logs weighted by expected counts}\label{sec:general}
+
+With many years and fixed effects the closed forms no longer hold exactly, but the weighting logic does. Let
+$\mu_{it} = \exp(x_{it}'\beta)$ be the PPML mean, with $x_{it}$ collecting the fixed effects and the treatment. The
+first-order conditions of the three estimators are
+\begin{align}
+  \text{OLS on counts:} &\quad \textstyle\sum_{i,t} x_{it}\,\big(Y_{it} - x_{it}'\beta\big) = 0, \label{eq:focl}\\
+  \text{OLS on } \log n\text{:} &\quad \textstyle\sum_{i,t} x_{it}\,\big(\log Y_{it} - x_{it}'\beta\big) = 0, \label{eq:foclog}\\
+  \text{PPML:} &\quad \textstyle\sum_{i,t} x_{it}\,\big(Y_{it} - \mu_{it}\big) = 0. \label{eq:focp}
+\end{align}
+A first-order expansion of the PPML residual around $\mu_{it}$,
+\[
+  Y_{it} - \mu_{it} \;\approx\; \mu_{it}\,\big(\log Y_{it} - \log\mu_{it}\big) = \mu_{it}\,\big(\log Y_{it} - x_{it}'\beta\big),
+\]
+turns \eqref{eq:focp} into
+\begin{equation}\label{eq:wls}
+  \textstyle\sum_{i,t} \mu_{it}\, x_{it}\,\big(\log Y_{it} - x_{it}'\beta\big) \approx 0 ,
+\end{equation}
+the first-order condition of OLS on $\log Y_{it}$ with \emph{weights $\mu_{it}$}. So PPML is, to first order,
+OLS on logs in which every observation is weighted by its expected count, while plain OLS on logs~\eqref{eq:foclog}
+weights all observations equally. Both work on the log (percentage) scale; they differ only in the weights.
+
+In the running example: PPML gives $\pwPpml$; OLS on $\log n$ weighted by the PPML fitted counts gives $\pwWlsMu$;
+weighted by each industry's pre-period mean, $\pwWlsPre$; unweighted, $\pwOlsLog$. Reweighting by size closes almost
+the whole gap between the log OLS and PPML estimates, so the gap is about weights, not about functional form.
+
+The same pattern holds in every design (Table~\ref{tab:all}). Where the estimators differ, it is because the effect
+differs between large and small units. For the 35 WIPO fields (industry map) the three estimates are close, and the
+log estimate is in fact slightly larger: the field effect is not concentrated in the large fields. For the 69
+industries the effect is concentrated in the large ones, so log OLS is less than half of PPML.
+
+\begin{table}[ht]
+\centering
+\begin{threeparttable}
+\caption{The three estimators across designs (effect in \%)}\label{tab:all}
+\begin{tabular}{lccc}
+\toprule
+ & PPML (main) & OLS, count level & OLS, $\log n$ \\
+\midrule
+35 WIPO fields, industry map (main design) & $\esFiPpmlPct$ & $\esFiLvlPct$ & $\esFiLogPct$ \\
+35 WIPO fields, product-name map & $\esFpPpmlPct$ & $\esFpLvlPct$ & $\esFpLogPct$ \\
+69 NACE industries, continuous coverage & $\esInPpmlPct$ & $\esInLvlPct$ & $\esInLogPct$ \\
+69 NACE industries, High vs Low & $\hlPpmlPct$ & $\hlLvlPct$ & $\hlLogPct$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Unit and year fixed effects, 2015--2025, Post = 2022+. Continuous designs: effect of one SD of ban coverage.
+PPML and log OLS: $e^{\beta}-1$; level OLS: $\beta$ in percent of the 2021 mean (the High group's 2021 mean in the
+binary design). First three rows: \texttt{54\_robust\_estimators.R} (fig69); last row: \texttt{58\_robust\_industry\_high\_low.R}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Why PPML is the main estimator}\label{sec:why}
+
+\paragraph{1. It answers the question the paper asks.} The question is how much \emph{Russian invention} fell in
+sanctioned technologies, i.e.\ the percentage change in the number of patents in the exposed group. By
+\eqref{eq:ppml}, this is what PPML estimates: the growth of group totals. OLS on logs answers a different question,
+the change in the \emph{typical} unit's growth rate, with a small field weighted like a large one. Both
+are legitimate; the first is the aggregate one. OLS on counts targets the same aggregate as PPML but in patents, and
+its percentage version depends on the chosen base mean.
+
+\paragraph{2. It is consistent under heteroskedasticity; log OLS is not.} OLS on $\log n$ estimates how the
+conditional mean of $\log Y$ responds, not that of $Y$. By Jensen's inequality,
+$\mathbb{E}[\log Y \mid x] = \log \mathbb{E}[Y\mid x] - \kappa(x)$, where $\kappa(x) \ge 0$ depends on the dispersion of
+$Y$ around its mean. If the dispersion changes with the treatment, for instance because sanctioned industries became
+more volatile after 2022, the log-OLS coefficient mixes the change in the mean with the change in $\kappa$ and is
+inconsistent for the effect on $\mathbb{E}[Y]$ \citep{SantosSilvaTenreyro2006}. PPML only requires the conditional
+mean to be correctly specified, $\mathbb{E}[Y\mid x] = \exp(x'\beta)$. The data do not have to be Poisson, and
+over-dispersion is handled by the cluster-robust standard errors \citep{GourierouxMonfortTrognon1984}. With unit fixed
+effects the Poisson estimator has no incidental-parameter problem \citep{Wooldridge1999}.
+
+\paragraph{3. Zeros.} PPML uses zero counts as they are. $\log n$ is undefined at zero, and $\log(1+n)$ makes the
+estimate depend on the units of the outcome \citep{ChenRoth2024}. There are no zeros in the field and industry panels,
+so this point does not bind for the main tests. It does bind in the regional panels (region $\times$ year zero shares up to 22\% for patents of a single holder type
+and 83\% for patents with a Western co-inventor), and using one estimator throughout keeps the designs comparable.
+
+\paragraph{4. It was fixed before estimation.} PPML with field and year fixed effects was specified as the main test on
+12 November 2026, before the first estimate (\texttt{ANALYSIS\_PLAN.md}). OLS on counts and on $\log n$ were added
+later as robustness checks (RB19, RB20) and are reported next to it.
+
+\paragraph{The cost, and how to report it.} PPML's estimate is driven by the large units: in the industry example, five
+industries carry half of the weight. A reader interested in the typical industry should look at the log-OLS estimate,
+which is always reported alongside. When the two differ, as for industries, this is informative: the decline in
+patenting is concentrated in the large industries. Neither estimator is biased by the difference; they average the
+same heterogeneous effects with different weights.
+
+\begin{thebibliography}{9}\small
+\bibitem[Chen and Roth(2024)]{ChenRoth2024}
+Chen, J.\ and J.\ Roth (2024). Logs with zeros? Some problems and solutions. \emph{Quarterly Journal of Economics}
+139(2), 891--936.
+\bibitem[Gourieroux et~al.(1984)]{GourierouxMonfortTrognon1984}
+Gourieroux, C., A.\ Monfort and A.\ Trognon (1984). Pseudo maximum likelihood methods: applications to Poisson models.
+\emph{Econometrica} 52(3), 701--720.
+\bibitem[Santos Silva and Tenreyro(2006)]{SantosSilvaTenreyro2006}
+Santos Silva, J.\ M.\ C.\ and S.\ Tenreyro (2006). The log of gravity. \emph{Review of Economics and Statistics}
+88(4), 641--658.
+\bibitem[Wooldridge(1999)]{Wooldridge1999}
+Wooldridge, J.\ M.\ (1999). Distribution-free estimation of some nonlinear panel data models. \emph{Journal of
+Econometrics} 90(1), 77--97.
+\end{thebibliography}
+
+\end{document}

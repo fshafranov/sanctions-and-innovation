@@ -6,8 +6,8 @@
 #   (d) pre-period tests on 2015-2021 only, continuous and tercile treatment, both FE sets:
 #       joint Wald on leads, linear differential pre-trend (slope per year, cluster SE and RI p),
 #       placebo "post" from 2019, and the post-2022 bias implied by extrapolating the upper-95% pre-slope.
-# Output: empirics/results/tables/industry_pretrends.csv, industry_pretrends_es.csv, industry_pretrends_tercile_totals.csv;
-#         fig58_industry_pretrends, fig59_industry_tercile_totals
+# Output: empirics/results/tables/industry_pretrends.csv, industry_pretrends_es.csv, industry_pretrends_tercile_totals.csv, industry_pretrends_half_totals.csv;
+#         fig71_industry_pretrends, fig72_industry_tercile_totals, fig75_industry_half_totals
 source(here::here("empirics", "scripts", "00_setup.R"))
 set.seed(20261120)
 R <- 1000
@@ -105,8 +105,8 @@ lab <- out %>% mutate(txt = sprintf("%s, %s: leads Wald p = %.2f; pre-slope %.4f
                                     ifelse(treatment == "ban", "per-SD coverage", "top vs bottom tercile"), fe, wald_p, pre_slope, pre_slope_se,
                                     pre_slope_p_ri, placebo2019, placebo2019_p, 100 * bias_share_of_post))
 p <- (pa / pb / pc) + plot_annotation(caption = paste(lab$txt, collapse = "\n"), theme = theme(plot.caption = element_text(hjust = 0, size = 7)))
-ggsave(file.path(FIG_DIR, "fig58_industry_pretrends.pdf"), p, width = 9, height = 12)
-ggsave(file.path(FIG_DIR, "fig58_industry_pretrends.png"), p, width = 9, height = 12, dpi = 150)
+ggsave(file.path(FIG_DIR, "fig71_industry_pretrends.pdf"), p, width = 9, height = 12)
+ggsave(file.path(FIG_DIR, "fig71_industry_pretrends.png"), p, width = 9, height = 12, dpi = 150)
 
 # absolute totals by tercile (sum of patents across the industries in each tercile) ----------------------
 tot <- d0 %>% group_by(terc, year) %>% summarise(n = sum(n), k = n_distinct(nace3), .groups = "drop") %>%
@@ -119,7 +119,30 @@ p2 <- ggplot(tot, aes(year, n, colour = grp)) + geom_vline(xintercept = 2021.5, 
   scale_x_continuous(breaks = 2015:2025) + scale_y_continuous(labels = scales::comma, limits = c(0, NA)) +
   scale_colour_manual(values = c("#0072B2", "grey50", "#D55E00")) +
   labs(x = "Filing year", y = "Domestic invention patents (total)", colour = "Ban-coverage tercile:",
-       caption = "Sum of patents over the NACE 3-digit industries in each tercile of EU ban coverage; same 55-industry sample as fig57.") +
+       caption = sprintf("Sum of patents over the NACE 3-digit industries in each tercile of EU ban coverage; same %d-industry sample as fig57.",
+                         n_distinct(d0$nace3))) +
   theme_paper() + theme(legend.position = "top")
-ggsave(file.path(FIG_DIR, "fig59_industry_tercile_totals.pdf"), p2, width = 9, height = 5.6)
-ggsave(file.path(FIG_DIR, "fig59_industry_tercile_totals.png"), p2, width = 9, height = 5.6, dpi = 150)
+ggsave(file.path(FIG_DIR, "fig72_industry_tercile_totals.pdf"), p2, width = 9, height = 5.6)
+ggsave(file.path(FIG_DIR, "fig72_industry_tercile_totals.png"), p2, width = 9, height = 5.6, dpi = 150)
+# same, all industries split into two groups at the median of ban coverage (bins at industry level)
+hb <- distinct(d0, nace3, coverage) %>% mutate(half = ntile(coverage, 2))
+stopifnot(nrow(hb) == n_distinct(d0$nace3), max(hb$coverage[hb$half == 1]) <= min(hb$coverage[hb$half == 2]))
+cat("median split: low", sum(hb$half == 1), "industries, coverage", round(range(hb$coverage[hb$half == 1]), 3),
+    "| high", sum(hb$half == 2), "industries, coverage", round(range(hb$coverage[hb$half == 2]), 3), "\n")
+toth <- d0 %>% inner_join(hb %>% select(-coverage), by = "nace3") %>% group_by(half, year) %>%
+  summarise(n = sum(n), k = n_distinct(nace3), .groups = "drop") %>%
+  mutate(grp = factor(half, 1:2, sprintf("%s (%d industries)", c("Below-median coverage", "Above-median coverage"),
+                                         c(sum(hb$half == 1), sum(hb$half == 2)))))
+write_csv(toth %>% select(half, year, n, k), file.path(TAB_DIR, "industry_pretrends_half_totals.csv"))
+print(toth %>% select(half, year, n) %>% pivot_wider(names_from = half, values_from = n, names_prefix = "half_") %>%
+        mutate(log_gap = round(log(half_2 / half_1), 3)))
+p3 <- ggplot(toth, aes(year, n, colour = grp)) + geom_vline(xintercept = 2021.5, linetype = "dotted") +
+  geom_line(linewidth = 0.8) + geom_point(size = 1.6) +
+  scale_x_continuous(breaks = 2015:2025) + scale_y_continuous(labels = scales::comma, limits = c(0, NA)) +
+  scale_colour_manual(values = c("#0072B2", "#D55E00")) +
+  labs(x = "Filing year", y = "Domestic invention patents (total)", colour = "EU ban coverage:",
+       caption = sprintf("Sum of patents over the NACE 3-digit industries below and above the median of EU ban coverage (end-2023); %d-industry sample as fig57.",
+                         n_distinct(d0$nace3))) +
+  theme_paper() + theme(legend.position = "top")
+ggsave(file.path(FIG_DIR, "fig75_industry_half_totals.pdf"), p3, width = 9, height = 5.6)
+ggsave(file.path(FIG_DIR, "fig75_industry_half_totals.png"), p3, width = 9, height = 5.6, dpi = 150)

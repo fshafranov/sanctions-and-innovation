@@ -2,7 +2,7 @@
 # Input: data/processed/ban_coverage/field_ban_coverage.csv (manufacturing imports, 2019-21 Western import weights).
 # (a) end-2023 coverage (the main Ban_f, scripts 18/25), both HS -> field maps (text, industry), plus the measure that
 #     drops partial "ex"-code bans (coverage_noex); (b) coverage at each package snapshot 2022-2026 and the 2014 oil list.
-# Output: empirics/results/tables/field_ban_measures.csv; fig60_field_ban_measures
+# Output: empirics/results/tables/field_ban_measures.csv; fig73_field_ban_measures
 source(here::here("empirics", "scripts", "00_setup.R"))
 library(patchwork)
 cov <- read_csv(here("data", "processed", "ban_coverage", "field_ban_coverage.csv"), show_col_types = FALSE) %>%
@@ -41,5 +41,5 @@ pb <- ggplot(hd, aes(col, lab, fill = coverage)) + geom_tile(colour = "white") +
   labs(title = "(b) Coverage by sanctions snapshot (text map)", x = NULL, y = NULL, fill = "Coverage") +
   theme_paper() + theme(axis.text.y = element_blank(), legend.position = "top", panel.grid = element_blank())
 p <- pa + pb + plot_layout(widths = c(1.4, 1))
-ggsave(file.path(FIG_DIR, "fig60_field_ban_measures.pdf"), p, width = 13, height = 9)
-ggsave(file.path(FIG_DIR, "fig60_field_ban_measures.png"), p, width = 13, height = 9, dpi = 150)
+ggsave(file.path(FIG_DIR, "fig73_field_ban_measures.pdf"), p, width = 13, height = 9)
+ggsave(file.path(FIG_DIR, "fig73_field_ban_measures.png"), p, width = 13, height = 9, dpi = 150)
