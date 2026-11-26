@@ -1,0 +1,177 @@
+year,beta,se,units,treatment,fe
+2015,0.036646579021637704,0.04614622175433639,"35 WIPO fields, industry map",coverage,unit + year
+2016,0.024139222767652426,0.037938547149203944,"35 WIPO fields, industry map",coverage,unit + year
+2017,0.021946482205825055,0.03051225903818238,"35 WIPO fields, industry map",coverage,unit + year
+2018,0.026047283678225286,0.019259184900263928,"35 WIPO fields, industry map",coverage,unit + year
+2019,5.696617686812913e-4,0.0157668313541005,"35 WIPO fields, industry map",coverage,unit + year
+2020,-4.037537587300022e-4,0.01169783790906352,"35 WIPO fields, industry map",coverage,unit + year
+2022,-0.04638104006235142,0.008765777764796699,"35 WIPO fields, industry map",coverage,unit + year
+2023,-0.09454440126874626,0.012113689671333814,"35 WIPO fields, industry map",coverage,unit + year
+2024,-0.09014945522044993,0.018283317661827673,"35 WIPO fields, industry map",coverage,unit + year
+2025,-0.08713531053240822,0.024045059420941334,"35 WIPO fields, industry map",coverage,unit + year
+2021,0,0,"35 WIPO fields, industry map",coverage,unit + year
+2015,0.039313176426015416,0.04726683230699766,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2016,0.02772936558113081,0.03842721979068642,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2017,0.02237028164169113,0.03116191512360472,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2018,0.029630754944434165,0.020588694267850188,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2019,9.715144319509608e-4,0.016625691391141815,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2020,0.0024082548201061725,0.01235505951807441,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2022,-0.04774282647405964,0.00964877424166141,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2023,-0.0980258987746021,0.012081646170119628,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2024,-0.09200637708505449,0.01957687046220939,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2025,-0.09110301610949396,0.02584357517567563,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2021,0,0,"35 WIPO fields, industry map",cov_union_broad,unit + year
+2015,0.03738788386666219,0.04607254083892175,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2016,0.02546407862528123,0.03761456113774083,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2017,0.019563084206908873,0.030788353260051634,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2018,0.027043538023242886,0.019460983412961562,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2019,-4.366215093948786e-4,0.01601749572401739,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2020,4.6863588124371885e-4,0.011747724196709032,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2022,-0.04489021162554229,0.009838515023469397,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2023,-0.09337828633787931,0.01224569541039797,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2024,-0.08866846040252004,0.018738155043066893,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2025,-0.08800255811521011,0.02444784036586804,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2021,0,0,"35 WIPO fields, industry map",cov_union_narrow,unit + year
+2015,0.0055449051082931515,0.044926186994215696,"35 WIPO fields, industry map",du_broad,unit + year
+2016,0.016607460927511468,0.0372914714120311,"35 WIPO fields, industry map",du_broad,unit + year
+2017,0.019795757165600406,0.028603018868050733,"35 WIPO fields, industry map",du_broad,unit + year
+2018,0.03195527099085448,0.025303846794876655,"35 WIPO fields, industry map",du_broad,unit + year
+2019,-0.007191889018517715,0.021230877321705057,"35 WIPO fields, industry map",du_broad,unit + year
+2020,0.015251854671082898,0.013320792555498963,"35 WIPO fields, industry map",du_broad,unit + year
+2022,-0.06038121404390706,0.015552866044788399,"35 WIPO fields, industry map",du_broad,unit + year
+2023,-0.10810240929079981,0.02118452983004343,"35 WIPO fields, industry map",du_broad,unit + year
+2024,-0.09318498754648233,0.03183068290910503,"35 WIPO fields, industry map",du_broad,unit + year
+2025,-0.08949175078969276,0.033191238095301424,"35 WIPO fields, industry map",du_broad,unit + year
+2021,0,0,"35 WIPO fields, industry map",du_broad,unit + year
+2015,0.04500213399297938,0.02892433835322041,"35 WIPO fields, industry map",coverage,sector x year
+2016,0.03760041911624736,0.031974155220257004,"35 WIPO fields, industry map",coverage,sector x year
+2017,0.008374356842695111,0.0341303518389796,"35 WIPO fields, industry map",coverage,sector x year
+2018,0.015092842709798422,0.018609052012209547,"35 WIPO fields, industry map",coverage,sector x year
+2019,-0.013363458542104118,0.0130373836031109,"35 WIPO fields, industry map",coverage,sector x year
+2020,0.003714380869046705,0.011885289230188016,"35 WIPO fields, industry map",coverage,sector x year
+2022,-0.04271963179544054,0.01063112499758317,"35 WIPO fields, industry map",coverage,sector x year
+2023,-0.09200180329728574,0.01191017277289578,"35 WIPO fields, industry map",coverage,sector x year
+2024,-0.09404883144874124,0.02172652714980396,"35 WIPO fields, industry map",coverage,sector x year
+2025,-0.09350260144477862,0.0223276440115303,"35 WIPO fields, industry map",coverage,sector x year
+2021,0,0,"35 WIPO fields, industry map",coverage,sector x year
+2015,0.05430467577269718,0.029836091381615148,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2016,0.043805105628158925,0.032574008294520944,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2017,0.0080319378665814,0.035123622437717966,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2018,0.019236874464562497,0.020599620387301613,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2019,-0.012695568961013105,0.014259421720315444,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2020,0.005558114931232109,0.0123500336284346,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2022,-0.04089723227798728,0.011894515585668912,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2023,-0.09341313557838243,0.012559959458455816,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2024,-0.09718907818217429,0.022547565854240753,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2025,-0.09771337476378394,0.02287891438574579,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2021,0,0,"35 WIPO fields, industry map",cov_union_broad,sector x year
+2015,0.035967708973319926,0.044439256948552566,"35 WIPO fields, product-name map",coverage,unit + year
+2016,0.016989228102580103,0.03760267445553138,"35 WIPO fields, product-name map",coverage,unit + year
+2017,0.02743577633797001,0.02860737618118208,"35 WIPO fields, product-name map",coverage,unit + year
+2018,0.032375074701787576,0.017297928888259304,"35 WIPO fields, product-name map",coverage,unit + year
+2019,0.007370543575525145,0.014153698080570643,"35 WIPO fields, product-name map",coverage,unit + year
+2020,0.021064478559461027,0.01662979793575555,"35 WIPO fields, product-name map",coverage,unit + year
+2022,-0.04131884748161129,0.011204723624157111,"35 WIPO fields, product-name map",coverage,unit + year
+2023,-0.08891408257781096,0.015476070233650807,"35 WIPO fields, product-name map",coverage,unit + year
+2024,-0.08827646945613085,0.021244381102473023,"35 WIPO fields, product-name map",coverage,unit + year
+2025,-0.08156381111195798,0.028005327226709988,"35 WIPO fields, product-name map",coverage,unit + year
+2021,0,0,"35 WIPO fields, product-name map",coverage,unit + year
+2015,0.01882604891967607,0.042641129946193373,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2016,0.003922457782849786,0.032860031733786516,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2017,0.012892707172436985,0.027285397035739664,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2018,0.026506346888707902,0.020295544860031257,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2019,0.0027465793225431925,0.015692468641742532,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2020,0.02923014169555986,0.015609792242122075,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2022,-0.038503155895681346,0.011266310733010288,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2023,-0.0877872981408889,0.01452297934656326,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2024,-0.07225277110871174,0.024311570054554896,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2025,-0.06647274166770874,0.027486280358447527,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2021,0,0,"35 WIPO fields, product-name map",cov_union_broad,unit + year
+2015,0.028504600866342527,0.04476451990966525,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2016,0.010445975089900583,0.03545296637295526,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2017,0.016143663000544525,0.026940795420502484,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2018,0.028543114812250883,0.01842569948235752,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2019,0.004016213436761094,0.015070196783791836,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2020,0.021603048951745998,0.016797007765222572,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2022,-0.03487358909536364,0.01112893794574396,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2023,-0.0840755480197872,0.014246823879174166,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2024,-0.07903582094704462,0.02078220451809027,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2025,-0.07972117606925627,0.02842473324487993,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2021,0,0,"35 WIPO fields, product-name map",cov_union_narrow,unit + year
+2015,-0.03572877893181853,0.029347759177656852,"35 WIPO fields, product-name map",du_broad,unit + year
+2016,-0.01628264381482779,0.025054338841886504,"35 WIPO fields, product-name map",du_broad,unit + year
+2017,0.00510611942769571,0.022262035924470777,"35 WIPO fields, product-name map",du_broad,unit + year
+2018,0.016231758285794838,0.018274146750163745,"35 WIPO fields, product-name map",du_broad,unit + year
+2019,-0.007077981131235818,0.015730199074757256,"35 WIPO fields, product-name map",du_broad,unit + year
+2020,0.039756420358473966,0.012558973717276248,"35 WIPO fields, product-name map",du_broad,unit + year
+2022,-0.04014609949684263,0.012914999792698398,"35 WIPO fields, product-name map",du_broad,unit + year
+2023,-0.06447365485607817,0.023570858063736214,"35 WIPO fields, product-name map",du_broad,unit + year
+2024,-0.026705948185471777,0.03626175871047516,"35 WIPO fields, product-name map",du_broad,unit + year
+2025,-0.027854451396793146,0.03065526228742389,"35 WIPO fields, product-name map",du_broad,unit + year
+2021,0,0,"35 WIPO fields, product-name map",du_broad,unit + year
+2015,0.04333196257311548,0.033350165752735896,"35 WIPO fields, product-name map",coverage,sector x year
+2016,0.03305206896645531,0.036149225632638234,"35 WIPO fields, product-name map",coverage,sector x year
+2017,0.01861200845581945,0.03393716356519968,"35 WIPO fields, product-name map",coverage,sector x year
+2018,0.02317235715649724,0.019672132599619828,"35 WIPO fields, product-name map",coverage,sector x year
+2019,-0.009481461249425909,0.01617841622842612,"35 WIPO fields, product-name map",coverage,sector x year
+2020,0.03502921633828627,0.01863570724554265,"35 WIPO fields, product-name map",coverage,sector x year
+2022,-0.034989820846172914,0.013820327065892288,"35 WIPO fields, product-name map",coverage,sector x year
+2023,-0.0838129742334479,0.022339752534808608,"35 WIPO fields, product-name map",coverage,sector x year
+2024,-0.10010564066799933,0.023921689912184057,"35 WIPO fields, product-name map",coverage,sector x year
+2025,-0.094609999732297,0.0269807473831086,"35 WIPO fields, product-name map",coverage,sector x year
+2021,0,0,"35 WIPO fields, product-name map",coverage,sector x year
+2015,0.041581362769296436,0.030880031769174948,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2016,0.022504230947233524,0.029259529497850358,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2017,-3.9004873066715746e-4,0.03096664074295946,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2018,0.02067018746400523,0.021005110643652083,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2019,-0.008982732249941722,0.01683132023157433,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2020,0.038670430573765874,0.01872146533658706,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2022,-0.022690975618845203,0.014103202978303492,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2023,-0.07311193187096333,0.022229468337997747,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2024,-0.0750137932008309,0.025568525096026733,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2025,-0.07408943410482967,0.028026159728816075,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2021,0,0,"35 WIPO fields, product-name map",cov_union_broad,sector x year
+2015,0.017566257723390804,0.02650910943932438,69 NACE industries,coverage,unit + year
+2016,0.012524410218059662,0.018128928055635058,69 NACE industries,coverage,unit + year
+2017,0.0251473879426635,0.013344342003576454,69 NACE industries,coverage,unit + year
+2018,0.027258778365383398,0.013045032056050065,69 NACE industries,coverage,unit + year
+2019,0.01920117920325049,0.00801360483226871,69 NACE industries,coverage,unit + year
+2020,0.012501577169263747,0.00933748755092598,69 NACE industries,coverage,unit + year
+2022,-0.028492675127722446,0.010208191923051444,69 NACE industries,coverage,unit + year
+2023,-0.06868057983062473,0.015790490169975316,69 NACE industries,coverage,unit + year
+2024,-0.06230630362544317,0.020735555522597492,69 NACE industries,coverage,unit + year
+2025,-0.06327875542143073,0.019559012138058673,69 NACE industries,coverage,unit + year
+2021,0,0,69 NACE industries,coverage,unit + year
+2015,0.014053340412144195,0.02825904394720566,69 NACE industries,cov_union_broad,unit + year
+2016,0.015068696189081347,0.019937151225244344,69 NACE industries,cov_union_broad,unit + year
+2017,0.022205094895452613,0.015102129234088945,69 NACE industries,cov_union_broad,unit + year
+2018,0.026295814730872964,0.01574977795960442,69 NACE industries,cov_union_broad,unit + year
+2019,0.017128147436493456,0.008147786133027088,69 NACE industries,cov_union_broad,unit + year
+2020,0.011975601856757643,0.009767138762115806,69 NACE industries,cov_union_broad,unit + year
+2022,-0.028600729140750437,0.010866658930844137,69 NACE industries,cov_union_broad,unit + year
+2023,-0.06582310040336885,0.018567738743864533,69 NACE industries,cov_union_broad,unit + year
+2024,-0.05320974431656752,0.02404401901648595,69 NACE industries,cov_union_broad,unit + year
+2025,-0.05877325096893598,0.02086281441088997,69 NACE industries,cov_union_broad,unit + year
+2021,0,0,69 NACE industries,cov_union_broad,unit + year
+2015,0.016495120174164872,0.02794307467183682,69 NACE industries,cov_union_narrow,unit + year
+2016,0.014035850488514504,0.019505928201389564,69 NACE industries,cov_union_narrow,unit + year
+2017,0.02313893829464308,0.015027217660707977,69 NACE industries,cov_union_narrow,unit + year
+2018,0.027374388829499385,0.015488612886296426,69 NACE industries,cov_union_narrow,unit + year
+2019,0.020034991674644544,0.00876063373211021,69 NACE industries,cov_union_narrow,unit + year
+2020,0.011712441362795468,0.00979948181304166,69 NACE industries,cov_union_narrow,unit + year
+2022,-0.02495150644143849,0.011314086763094228,69 NACE industries,cov_union_narrow,unit + year
+2023,-0.06360042152673903,0.018933016125976514,69 NACE industries,cov_union_narrow,unit + year
+2024,-0.05377100188419536,0.024675697203689156,69 NACE industries,cov_union_narrow,unit + year
+2025,-0.058792316801584685,0.021974957159543507,69 NACE industries,cov_union_narrow,unit + year
+2021,0,0,69 NACE industries,cov_union_narrow,unit + year
+2015,-0.014609985706178392,0.018246504747006648,69 NACE industries,du_broad,unit + year
+2016,0.0032968123130285485,0.014391469276777024,69 NACE industries,du_broad,unit + year
+2017,0.017776466085243983,0.011324259300348208,69 NACE industries,du_broad,unit + year
+2018,0.02188731314761829,0.011966593712934329,69 NACE industries,du_broad,unit + year
+2019,0.00952395137218389,0.007986914738931475,69 NACE industries,du_broad,unit + year
+2020,0.008827925212458515,0.007311098248336477,69 NACE industries,du_broad,unit + year
+2022,-0.022816798205425013,0.008978834212300498,69 NACE industries,du_broad,unit + year
+2023,-0.048131968385853575,0.01350440049886028,69 NACE industries,du_broad,unit + year
+2024,-0.03690854118910288,0.016785764859932023,69 NACE industries,du_broad,unit + year
+2025,-0.04657233849253338,0.016416248892419057,69 NACE industries,du_broad,unit + year
+2021,0,0,69 NACE industries,du_broad,unit + year
