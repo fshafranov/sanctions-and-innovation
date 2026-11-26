@@ -1,16 +1,19 @@
-# 54_robust_estimators.R: the main field test and the industry design (IND1) with three estimators (RB19, user request
+# 54_robust_estimators.R: the main field test (both product -> field maps) and the industry design (IND1) with three
+# estimators (RB19, user request
 # 26 Nov 2026): PPML on counts (main), OLS on the count level, OLS on log(n) (no zeros in either main sample). Same panels as the final panel
 # datasets (data/processed/final_panels/, main_sample == 1), unit + year FE, ban coverage end-2023 z-scored, SE
 # clustered by field / industry; pooled Ban x Post and event study with base 2021.
 # Output: empirics/results/tables/estimators.csv, estimators_es.csv; figures/fig69_estimators_es
 source(here::here("empirics", "scripts", "00_setup.R"))
 D <- here("data", "processed", "final_panels")
+wipo <- read_csv(file.path(D, "wipo_field_panel.csv"), show_col_types = FALSE) %>% filter(main_sample == 1) %>%
+  mutate(unit = field, y = n_frac)
 PANELS <- list(
-  "35 WIPO fields" = read_csv(file.path(D, "wipo_field_panel.csv"), show_col_types = FALSE) %>%
-    filter(main_sample == 1) %>% mutate(unit = field, y = n_frac),
+  "WIPO fields, industry map" = wipo,
+  "WIPO fields, product-name map" = wipo %>% mutate(ban_z = ban_text_z),
   "NACE industries" = read_csv(file.path(D, "industry_panel.csv"), show_col_types = FALSE) %>%
     filter(main_sample == 1) %>% mutate(unit = nace3, y = n))
-names(PANELS)[2] <- paste(n_distinct(PANELS[[2]]$unit), "NACE industries")
+names(PANELS)[3] <- paste(n_distinct(PANELS[[3]]$unit), "NACE industries")   # one map only: coverage measured per industry
 ESTIMATORS <- c("PPML, count (main)", "OLS, count level", "OLS, log(n)")
 
 fit <- function(d, est, rhs) {
@@ -39,15 +42,16 @@ write_csv(es, file.path(TAB_DIR, "estimators_es.csv"))
 print(res %>% mutate(across(where(is.numeric), ~ round(., 4))), width = 200)
 
 lab <- res %>% transmute(panel = factor(panel, levels = names(PANELS)), estimator = factor(estimator, levels = ESTIMATORS),
-                         txt = sprintf("pooled %.3g (SE %.2g), about %+.0f%%", beta, se, pct))
+                         txt = sprintf("%.3g (SE %.2g), %+.0f%%", beta, se, pct))
 p <- ggplot(es, aes(year, beta)) +
   geom_hline(yintercept = 0, colour = "grey40", linewidth = 0.3) + geom_vline(xintercept = 2021.5, linetype = "dotted") +
   geom_pointrange(aes(ymin = beta - 1.96 * se, ymax = beta + 1.96 * se), colour = "#0072B2", size = 0.25) +
   geom_text(data = lab, aes(x = 2014.6, y = Inf, label = txt), hjust = 0, vjust = 1.4, size = 3, colour = "grey25") +
   facet_grid(estimator ~ panel, scales = "free_y") + scale_x_continuous(breaks = seq(2015, 2025, 2)) +
   labs(x = "Filing year", y = "Coefficient on ban coverage (per SD)",
-       caption = paste("Unit + year FE, base 2021, 95% CIs clustered by field / industry.",
+       caption = paste("Unit + year FE, base 2021, 95% CIs clustered by field / industry. Fields: 35, coverage from the industry or the",
+                       "product-name map; industries: one measure (coverage computed per industry from trade data).",
                        "\nOLS level: patents per field or industry, % relative to the 2021 mean. PPML and log OLS: % = exp(beta) - 1.")) +
   theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank(), plot.caption = element_text(hjust = 0), strip.text.y = element_text(angle = 0, hjust = 0))
-ggsave(file.path(FIG_DIR, "fig69_estimators_es.png"), p, width = 10, height = 7.5, dpi = 200)
-ggsave(file.path(FIG_DIR, "fig69_estimators_es.pdf"), p, width = 10, height = 7.5)
+ggsave(file.path(FIG_DIR, "fig69_estimators_es.png"), p, width = 13, height = 7.5, dpi = 200)
+ggsave(file.path(FIG_DIR, "fig69_estimators_es.pdf"), p, width = 13, height = 7.5)
