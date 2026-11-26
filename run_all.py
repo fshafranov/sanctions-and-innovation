@@ -143,6 +143,7 @@ STEPS = [
     ("empirics", "empirics/scripts/49_explore_openalex_movers.py", []),
     ("empirics", "empirics/scripts/52_check_final_panels.R", ["process_final_panels", "25_analyze_patents_official", "41_analyze_industry_design"]),
     ("empirics", "empirics/scripts/53_robust_maps_no_repair.R", ["process_map_variants", "25_analyze_patents_official", "27_robust_subclass_twfe"]),
+    ("empirics", "empirics/scripts/54_robust_estimators.R", ["process_final_panels"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
