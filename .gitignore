@@ -42,3 +42,6 @@ ANALYSIS_PLAN.md
 
 # Generated per-step logs
 empirics/results/logs/
+
+# Personal tools (mapping explorer, private artifact pages): not part of the package, versioned in .git-private
+personal/

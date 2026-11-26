@@ -49,3 +49,54 @@ timestamp,actor,what,command,outcome,details,git_commit
 2026-11-26 14:46:07,run_all,pipeline run,run_all.py --only process_map_variants,success,1 steps,fd44076-dirty
 2026-11-26 14:46:19,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,failure,failed at empirics/scripts/50_robust_industry_pretrends.R,fd44076-dirty
 2026-11-26 14:46:53,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,success,1 steps,fd44076-dirty
+2026-11-26 15:40:59,run_all,pipeline run,run_all.py --only 53_robust_maps_no_repair,success,1 steps,5454a9e-dirty
+2026-11-26 15:41:00,run_all,pipeline run,run_all.py --only 45_analyze_filings_by_origin,success,1 steps,5454a9e-dirty
+2026-11-26 15:41:02,run_all,pipeline run,run_all.py --only 46_analyze_filings_2014,success,1 steps,5454a9e-dirty
+2026-11-26 15:41:19,run_all,pipeline run,run_all.py --only 47_analyze_inventor_exit,success,1 steps,5454a9e-dirty
+2026-11-26 15:44:22,run_all,pipeline run,run_all.py --only process_industry_panel,success,1 steps,5454a9e-dirty
+2026-11-26 15:44:52,run_all,pipeline run,run_all.py --only 57_explore_industry_ban_measures,success,1 steps,5454a9e-dirty
+2026-11-26 15:54:52,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,success,1 steps,5454a9e-dirty
+2026-11-26 15:56:30,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,failure,failed at empirics/scripts/50_robust_industry_pretrends.R,5454a9e-dirty
+2026-11-26 15:57:05,run_all,pipeline run,run_all.py --only 50_robust_industry_pretrends,success,1 steps,5454a9e-dirty
+2026-11-26 15:59:45,run_all,pipeline run,run_all.py --only 58_robust_industry_high_low,failure,failed at empirics/scripts/58_robust_industry_high_low.R,5454a9e-dirty
+2026-11-26 15:59:46,run_all,pipeline run,run_all.py --only 59_explore_industry_high_low_figure,failure,failed at empirics/scripts/59_explore_industry_high_low_figure.R,5454a9e-dirty
+2026-11-26 16:00:50,run_all,pipeline run,run_all.py --only 58_robust_industry_high_low,success,1 steps,5454a9e-dirty
+2026-11-26 16:00:51,run_all,pipeline run,run_all.py --only 59_explore_industry_high_low_figure,success,1 steps,5454a9e-dirty
+2026-11-26 16:00:57,run_all,pipeline run,run_all.py --only 59_explore_industry_high_low_figure,success,1 steps,5454a9e-dirty
+2026-11-26 16:02:57,run_all,pipeline run,run_all.py --only 58_robust_industry_high_low,failure,failed at empirics/scripts/58_robust_industry_high_low.R,5454a9e-dirty
+2026-11-26 16:02:58,run_all,pipeline run,run_all.py --only 59_explore_industry_high_low_figure,failure,failed at empirics/scripts/59_explore_industry_high_low_figure.R,5454a9e-dirty
+2026-11-26 16:04:08,run_all,pipeline run,run_all.py --only 58_robust_industry_high_low,success,1 steps,5454a9e-dirty
+2026-11-26 16:04:09,run_all,pipeline run,run_all.py --only 59_explore_industry_high_low_figure,success,1 steps,5454a9e-dirty
+2026-11-26 16:08:16,run_all,pipeline run,run_all.py --only 58_robust_industry_high_low,failure,failed at empirics/scripts/58_robust_industry_high_low.R,5454a9e-dirty
+2026-11-26 16:09:03,run_all,pipeline run,run_all.py --only 60_explore_estimator_weights,success,1 steps,5454a9e-dirty
+2026-11-26 16:19:04,run_all,pipeline run,run_all.py --only 61_explore_patent_totals,success,1 steps,5454a9e-dirty
+2026-11-26 16:19:11,run_all,pipeline run,run_all.py --only 61_explore_patent_totals,success,1 steps,5454a9e-dirty
+2026-11-26 16:22:39,run_all,pipeline run,run_all.py --only 62_explore_growth_by_unit,success,1 steps,5454a9e-dirty
+2026-11-26 16:22:48,run_all,pipeline run,run_all.py --only 62_explore_growth_by_unit,success,1 steps,5454a9e-dirty
+2026-11-26 16:32:59,run_all,pipeline run,run_all.py --only 63_explore_growth_subclasses,success,1 steps,5454a9e-dirty
+2026-11-26 16:34:54,run_all,pipeline run,run_all.py --only 63_explore_growth_subclasses,success,1 steps,5454a9e-dirty
+2026-11-26 16:34:56,run_all,pipeline run,run_all.py --only 64_explore_growth_subclasses_figure,success,1 steps,5454a9e-dirty
+2026-11-26 16:35:04,run_all,pipeline run,run_all.py --only 64_explore_growth_subclasses_figure,success,1 steps,5454a9e-dirty
+2026-11-26 16:40:14,run_all,pipeline run,run_all.py --only clean_ua_sis,failure,failed at data/scripts/cleaning/clean_ua_sis.py,5454a9e-dirty
+2026-11-26 16:42:17,run_all,pipeline run,run_all.py --only clean_ua_sis,success,1 steps,5454a9e-dirty
+2026-11-26 16:43:04,run_all,pipeline run,run_all.py --only process_ua_panels,failure,failed at data/scripts/processing/process_ua_panels.py,5454a9e-dirty
+2026-11-26 16:43:09,run_all,pipeline run,run_all.py --only process_ua_panels,success,1 steps,5454a9e-dirty
+2026-11-26 16:45:07,run_all,pipeline run,run_all.py --only 67_explore_ua_growth,success,1 steps,5454a9e-dirty
+2026-11-26 16:48:33,run_all,pipeline run,run_all.py --only 65_robust_ukraine_placebo,success,1 steps,5454a9e-dirty
+2026-11-26 16:48:42,run_all,pipeline run,run_all.py --only 66_explore_ukraine_placebo_figure,success,1 steps,5454a9e-dirty
+2026-11-26 16:51:41,run_all,pipeline run,run_all.py --only 68_explore_ua_totals,success,1 steps,5454a9e-dirty
+2026-11-26 17:34:29,run_all,pipeline run,run_all.py --only clean_rospatent_api_um,success,1 steps,5454a9e-dirty
+2026-11-26 17:34:31,run_all,pipeline run,run_all.py --only process_ru_um_panels,success,1 steps,5454a9e-dirty
+2026-11-26 17:34:54,run_all,pipeline run,run_all.py --only process_ru_um_panels,success,1 steps,5454a9e-dirty
+2026-11-26 17:41:23,run_all,pipeline run,run_all.py --only 65_robust_ukraine_placebo,success,1 steps,5454a9e-dirty
+2026-11-26 17:41:25,run_all,pipeline run,run_all.py --only 66_explore_ukraine_placebo_figure,success,1 steps,5454a9e-dirty
+2026-11-26 18:27:51,run_all,pipeline run,run_all.py --only 69_robust_inventions_plus_um,success,1 steps,5454a9e-dirty
+2026-11-26 18:27:53,run_all,pipeline run,run_all.py --only 70_explore_inventions_plus_um_figure,success,1 steps,5454a9e-dirty
+2026-11-26 22:29:59,run_all,pipeline run,run_all.py --only 71_explore_mapping_explorer,failure,failed at empirics/scripts/71_explore_mapping_explorer.py,5454a9e-dirty
+2026-11-26 22:30:07,run_all,pipeline run,run_all.py --only 71_explore_mapping_explorer,success,1 steps,5454a9e-dirty
+2026-11-26 22:30:22,run_all,pipeline run,run_all.py --only 71_explore_mapping_explorer,success,1 steps,5454a9e-dirty
+2026-11-26 22:36:54,run_all,pipeline run,run_all.py --only 71_explore_mapping_explorer,success,1 steps,5454a9e-dirty
+2026-11-26 22:37:13,run_all,pipeline run,run_all.py --only 71_explore_mapping_explorer,success,1 steps,5454a9e-dirty
+2026-11-26 22:42:54,run_all,pipeline run,run_all.py --only process_dualuse_2022,success,1 steps,5454a9e-dirty
+2026-11-26 22:48:09,run_all,pipeline run,run_all.py --only 72_robust_dualuse_2022,success,1 steps,5454a9e-dirty
+2026-11-26 22:48:15,run_all,pipeline run,run_all.py --only 73_explore_dualuse_2022_figure,success,1 steps,5454a9e-dirty
