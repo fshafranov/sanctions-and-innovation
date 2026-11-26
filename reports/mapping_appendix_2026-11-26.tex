@@ -1,0 +1,218 @@
+% Mapping appendix (26 Nov 2026): how patents and banned imports are matched to technology fields and industries.
+% Standalone companion to results_2026-11-20.tex. Numbers: data/processed/map_variants/ (process_map_variants.py) and
+% empirics/results/tables/maps_no_repair.csv (53_robust_maps_no_repair.R, rule MAP1 in ANALYSIS_PLAN.md).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\setstretch{1.08}
+\captionsetup{font=small,labelfont=bf,margin=0.5cm}
+\graphicspath{{../empirics/results/figures/}}
+
+\title{\textbf{Sanctions and Russian Invention}\\[0.3em]
+\large Appendix: matching patents and banned imports to technologies}
+\author{Fyodor Shafranov\thanks{LMU Munich. Work in progress; not for citation. Companion to the results report of
+20 November 2026. Every number comes from the replication package (\texttt{process\_map\_variants.py},
+\texttt{53\_robust\_maps\_no\_repair.R}); the robustness check (rule MAP1) was fixed before estimation.}}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+Every design in the project combines two data sources classified in different systems: patents carry IPC technology
+codes, trade and the EU ban lists carry HS product codes. This note documents how each side is matched to the
+unit of analysis, shows real examples from the data, and tests the one choice in the product-side maps that is open to
+question. Table~\ref{tab:maps_overview} gives the overview.
+
+\begin{table}[ht]
+\centering\small
+\caption{Which mapping is used where}\label{tab:maps_overview}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Design & Patents $\rightarrow$ unit & Banned imports (HS) $\rightarrow$ unit \\
+\midrule
+35 WIPO fields (main) & IPC code $\rightarrow$ field, WIPO concordance \citep{Schmoch2008}; one field per code &
+\textbf{Industry map} (main): HS $\rightarrow$ ISIC4 \citep{LiaoEtAl2020} $\rightarrow$ NACE $\rightarrow$ fields,
+Dorner--Harhoff vertical table. \textbf{Product-name map} (check): classifier on customs product names \\
+IPC subclasses & IPC code $\rightarrow$ its subclass (first four characters) & same two maps, at subclass level \\
+55 NACE industries (IND1) & IPC subclass $\rightarrow$ industries, Dorner--Harhoff horizontal table &
+HS $\rightarrow$ ISIC4 $\rightarrow$ NACE 3-digit; repair links (ISIC 33xx) dropped \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Patents to technology fields}
+
+Each IPC code belongs to exactly one WIPO field. A patent, however, usually carries several codes: the main
+classification, listed first, and further codes for other inventive aspects. Of the 176,935 domestic invention patents
+filed 2015--2025, 45\% have one code, the mean is 2.06 codes, and 75\% fall into a single field (30\% of all patents have
+several codes that all lie in one field); 22\% span two fields and 4\% three or more. Two counting rules follow:
+\texttt{n\_frac} splits each patent equally over its \emph{distinct} fields (WIPO convention, so field counts add up to the
+number of patents), \texttt{n\_first} assigns it whole to the field of its first-listed code. The main estimate is
+$-0.096$ with either rule (standard errors 0.027 and 0.039). Table~\ref{tab:ipc_examples} shows patents from the data.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Patents filed in 2023: listed IPC codes and their WIPO fields}\label{tab:ipc_examples}
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}lXl@{}}
+\toprule
+Patent & Listed IPC code & WIPO field & \texttt{n\_frac} \\
+\midrule
+2811704 Fire-protective plaster mix & C04B41/65, C04B28/00, C04B111/28 & 20 Materials, metallurgy (all three) & 20: 1 \\[2pt]
+2820322 Lung-cancer diagnosis from cell-free DNA & A61B5/00 & 13 Medical technology & 13: $\tfrac12$ \\
+ & G01N33/48 & 11 Analysis of biological materials & 11: $\tfrac12$ \\[2pt]
+2816024 Predicting knee osteoarthritis risk & G01N33/58 & 11 Analysis of biological materials & 11: $\tfrac12$ \\
+ & C12Q1/6806 \ldots\ C12Q1/6883 (5 codes) & 15 Biotechnology & 15: $\tfrac12$ \\[2pt]
+2824771 Selective laser melting machine & B22F3/105, B22F12/00 & 20 Materials, metallurgy & 20: $\tfrac13$ \\
+ & G01N25/02 & 10 Measurement & 10: $\tfrac13$ \\
+ & B33Y40/00, B29C64/20 & 29 Other special machines & 29: $\tfrac13$ \\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+\texttt{n\_first} gives each patent wholly to the field of its first code (13, 11 and 20 for the last three).
+\texttt{n\_frac} splits over distinct fields, not codes: 2816024 splits $\tfrac12$--$\tfrac12$ although five of its six codes are biotechnology.
+\end{minipage}
+\end{table}
+
+\section{Banned imports to technology fields: two maps}
+
+There is no official table from HS products to technology fields, so I use two independent routes. Each gives every HS
+product a set of field weights summing to one; a field's coverage is the banned share of the 2019--21 Western imports
+assigned to it.
+
+\begin{itemize}
+\item \textbf{Industry map (main).} HS $\rightarrow$ ISIC Rev.~4 with the concordance of \citet{LiaoEtAl2020}, split
+  equally over a product's ISIC links (3.3 on average); ISIC $\rightarrow$ NACE 3-digit; NACE $\rightarrow$ fields with
+  the Dorner--Harhoff vertical table, the share of each industry's patents in each field, estimated from German
+  inventors linked to their employers \citep{DornerHarhoff2018}. A product is thereby placed in the technologies its
+  \emph{producing industry} patents in.
+\item \textbf{Product-name map (check).} The project's title classifier (trained on patent titles with known fields) applied to the Russian product
+  names of the customs nomenclature (TN VED), giving field probabilities; HS 2022 $\rightarrow$ HS 2007 by concordance.
+  A product is placed in the technologies its \emph{name} describes.
+\end{itemize}
+
+The two maps measure different things and disagree often at the level of a single product: the industry map spreads a
+product over 29 fields on average (mean top weight 0.27), the product-name map concentrates it (top weight 0.51), and
+the two agree on the top field for only 34\% of products (Table~\ref{tab:hs_examples}). Aggregated to fields they
+agree well: field coverage correlates at 0.73 across the 35 fields, and the main estimate is the same ($-0.096$ under both).
+At the subclass level the correlation is 0.38, and the estimates differ more (Figure~\ref{fig:maps_subclass}).
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Six HS products under the three maps: top three fields and their weights}\label{tab:hs_examples}
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}rrXXX@{}}
+\toprule
+HS product & Imp. & Ban & \makecell{Industry map\\(main)} & \makecell{Without\\repair links} & \makecell{Product-name\\map} \\
+\midrule
+870323 Cars, 1.5--3\,l & 2,430 & 1.00 & Transport .47, Engines .14, Mech.\ elements .11 & unchanged & Engines .56, Transport .18, Measurement .03 \\
+854231 Processors & 216 & 1.00 & Transport .19, Electrical mach.\ .18, Measurement .08 & Electrical mach.\ .25, Semiconductors .10, Transport .10 & Electrical mach.\ .26, Materials .24, Computer tech.\ .08 \\
+847130 Laptops & 52 & 1.00 & Mech.\ elements .12, Electrical mach.\ .10, Computer tech.\ .09 & Mech.\ elements .12, Telecom .11, Electrical mach.\ .10 & Computer tech.\ .73, Audio-visual .10, Textile mach.\ .03 \\
+300490 Medicaments & 5,999 & 0.00 & Medical tech.\ .37, Pharma .15, Organic chem.\ .15 & unchanged & Pharma .55, Medical tech.\ .11, Organic chem.\ .07 \\
+901890 Medical instruments & 759 & 0.00 & Medical tech.\ .17, Transport .14, Mech.\ elements .09 & Medical tech.\ .32, Audio-visual .13, Consumer goods .06 & Medical tech.\ .80, Measurement .11, Optics .02 \\
+940360 Wooden furniture & 125 & 0.00 & Transport .29, Mech.\ elements .12, Furniture .09 & unchanged & Furniture .65, Civil eng.\ .11, Electrical mach.\ .03 \\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Imports: Russia's Western imports, USD million per year, 2019--21. Banned: share of the product on the EU lists at end-2023.
+Furniture keeps ``Transport'' without repair links because German furniture makers patent largely in vehicle
+seating and interiors: the industry map follows what the producing industry patents, by construction.
+\end{minipage}
+\end{table}
+
+\section{Repair and installation links (rule MAP1)}
+
+The HS--ISIC concordance links many products not only to the industry that makes them but also to the one that
+repairs or installs them (ISIC 33xx): 38\% of manufactured HS products have such a link, carrying 20\% of the
+import-weighted mapping weight. Repair industries patent in transport-heavy fields, which is why processors and
+medical instruments receive ``Transport'' weight in Table~\ref{tab:hs_examples}. The industry design (IND1) drops
+these links; the field and subclass maps follow the concordance as published and keep them. I keep the published
+concordance as the main map and, as a robustness check fixed before estimation (MAP1), rebuild both industry maps
+without the 33xx links. Every product keeps at least one non-repair link, so none drops out. The rebuilt main maps
+reproduce the stored maps exactly, and the estimates for the main and product-name maps reproduce the stored results.
+
+\begin{table}[ht]
+\centering\small
+\caption{Main estimates under the three maps}\label{tab:maps_estimates}
+\begin{threeparttable}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \makecell{Industry map\\(main)} & \makecell{Without\\repair links} & \makecell{Product-name\\map} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{35 WIPO fields, PPML, field + year FE}} \\
+Ban coverage $\times$ post (per SD) & $-0.096$ (0.027) & $-0.101$ (0.032) & $-0.096$ (0.028) \\
+\quad randomization $p$ & 0.001 & 0.001 & 0.002 \\
+\quad with sector $\times$ year FE & $-0.096$ (0.030) & $-0.100$ (0.035) & $-0.100$ (0.032) \\
+Corr.\ of coverage with main map & 1 & 0.99 & 0.73 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{IPC subclasses, subclass + year FE}} \\
+PPML, continuous (per SD) & $-0.099$ (0.016) & $-0.092$ (0.017) & $-0.085$ (0.023) \\
+PPML, above median & $-0.197$ (0.036) & $-0.197$ (0.036) & $-0.133$ (0.039) \\
+OLS $\log(1+n)$, above median & $-0.101$ (0.031) & $-0.102$ (0.031) & $-0.035$ (0.033) \\
+Corr.\ of coverage with main map & 1 & 0.98 & 0.38 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item 2015--2025, coverage at end-2023, standardised; standard errors clustered by field / subclass; randomization
+inference with 2,000 permutations of coverage across fields (main map: the stored pre-registered value is 0.0015).
+Subclasses: 282 with at least 10 patents a year in 2015--21 (product-name map: 271 with a coverage value).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Dropping the repair links changes field coverage little (correlation 0.99) and leaves the estimates where they were:
+slightly larger at the field level ($-0.101$), unchanged at the subclass level. The stronger subclass results under the
+industry map, compared with the product-name map, are therefore not produced by the repair links.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{fig67_maps_field_es.pdf}
+\caption{Field event study under the three maps (PPML, field + year FE, base 2021).}\label{fig:maps_field}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig68_maps_subclass_es.pdf}
+\caption{Subclass event studies under the three maps (as fig40 of the results report, with the variant added).}\label{fig:maps_subclass}
+\end{figure}
+
+Two things are common to all three maps and are therefore not mapping artefacts. First, the PPML subclass event
+studies show pre-period coefficients falling from about $+0.05$ (continuous) and $+0.11$ (above median) in 2015 to zero
+in 2021 under every map; part of the post-2022 decline continues that slope (see the pre-trend section of the results report of 20 November). Second, the
+field-level estimate is the same under all three maps, although they assign individual products very differently.
+
+\section{The industry design (IND1)}
+
+The industry design reverses the direction: ban coverage stays with the industry (HS $\rightarrow$ ISIC4 $\rightarrow$
+NACE 3-digit, repair links dropped, equal split), and patents are moved to industries with the Dorner--Harhoff
+\emph{horizontal} table, the share of each IPC subclass's German patents made in each industry, restricted to
+manufacturing and renormalised. For example, G01N (analysing materials) goes to pharmaceutical preparations (NACE 212)
+0.16, instruments for measuring (265) 0.13, motor-vehicle parts (293) 0.08 and medical instruments (325) 0.08;
+H01L (semiconductors) to electronic components (261) 0.35, instruments (265) 0.18; B60R (vehicle fittings) to motor-vehicle
+parts (293) 0.47 and motor vehicles (291) 0.23. The patent side is spread over industries; the ban side is not.
+
+\begin{thebibliography}{9}\small
+\bibitem[Dorner and Harhoff(2018)]{DornerHarhoff2018}
+Dorner, M. and D.~Harhoff (2018). A novel technology-industry concordance table based on linked
+inventor-establishment data. \emph{Research Policy} 47(4), 768--781. Tables from IAB FDZ Methodenreport 07/2017.
+\bibitem[Liao et~al.(2020)]{LiaoEtAl2020}
+Liao, S., I.~S.~Kim, S.~Miyano and H.~Zhang (2020). \texttt{concordance}: Product concordance. R package, CRAN.
+\bibitem[Schmoch(2008)]{Schmoch2008}
+Schmoch, U. (2008). Concept of a technology classification for country comparisons. Final report to the World
+Intellectual Property Organisation (WIPO), Fraunhofer ISI, Karlsruhe.
+\end{thebibliography}
+
+\end{document}
