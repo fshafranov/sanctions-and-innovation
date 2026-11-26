@@ -41,17 +41,31 @@ write_csv(res, file.path(TAB_DIR, "estimators.csv"))
 write_csv(es, file.path(TAB_DIR, "estimators_es.csv"))
 print(res %>% mutate(across(where(is.numeric), ~ round(., 4))), width = 200)
 
-lab <- res %>% transmute(panel = factor(panel, levels = names(PANELS)), estimator = factor(estimator, levels = ESTIMATORS),
-                         txt = sprintf("%.3g (SE %.2g), %+.0f%%", beta, se, pct))
-p <- ggplot(es, aes(year, beta)) +
+# Figure: WIPO fields with both maps in one panel (blue = industry map, orange = product-name map, as fig40/fig67);
+# industries in their own panel (one coverage measure)
+SERIES <- c("WIPO fields, industry map" = "Industry map (main)", "WIPO fields, product-name map" = "Product-name map")
+COLS <- c("Industry map (main)" = "#0072B2", "Product-name map" = "#D55E00", "Industries (direct coverage)" = "grey30")
+col_of <- function(panel) ifelse(panel %in% names(SERIES), SERIES[as.character(panel)], "Industries (direct coverage)")
+fac_of <- function(panel) factor(ifelse(panel %in% names(SERIES), "35 WIPO fields", as.character(panel)),
+                                 levels = c("35 WIPO fields", names(PANELS)[3]))
+pd <- es %>% mutate(series = factor(col_of(panel), levels = names(COLS)), column = fac_of(panel))
+lab <- res %>% mutate(series = factor(col_of(panel), levels = names(COLS)), column = fac_of(panel),
+                      estimator = factor(estimator, levels = ESTIMATORS),
+                      txt = sprintf("%.3g (SE %.2g), %+.0f%%", beta, se, pct),
+                      row = ifelse(series == "Product-name map", 2.8, 1.4))
+p <- ggplot(pd, aes(year, beta, colour = series)) +
   geom_hline(yintercept = 0, colour = "grey40", linewidth = 0.3) + geom_vline(xintercept = 2021.5, linetype = "dotted") +
-  geom_pointrange(aes(ymin = beta - 1.96 * se, ymax = beta + 1.96 * se), colour = "#0072B2", size = 0.25) +
-  geom_text(data = lab, aes(x = 2014.6, y = Inf, label = txt), hjust = 0, vjust = 1.4, size = 3, colour = "grey25") +
-  facet_grid(estimator ~ panel, scales = "free_y") + scale_x_continuous(breaks = seq(2015, 2025, 2)) +
-  labs(x = "Filing year", y = "Coefficient on ban coverage (per SD)",
-       caption = paste("Unit + year FE, base 2021, 95% CIs clustered by field / industry. Fields: 35, coverage from the industry or the",
-                       "product-name map; industries: one measure (coverage computed per industry from trade data).",
-                       "\nOLS level: patents per field or industry, % relative to the 2021 mean. PPML and log OLS: % = exp(beta) - 1.")) +
-  theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank(), plot.caption = element_text(hjust = 0), strip.text.y = element_text(angle = 0, hjust = 0))
-ggsave(file.path(FIG_DIR, "fig69_estimators_es.png"), p, width = 13, height = 7.5, dpi = 200)
-ggsave(file.path(FIG_DIR, "fig69_estimators_es.pdf"), p, width = 13, height = 7.5)
+  geom_pointrange(aes(ymin = beta - 1.96 * se, ymax = beta + 1.96 * se), position = position_dodge(width = 0.5), size = 0.25) +
+  geom_text(data = lab, aes(x = 2014.6, y = Inf, label = txt, vjust = row), hjust = 0, size = 3, show.legend = FALSE) +
+  scale_colour_manual(values = COLS) +
+  facet_grid(estimator ~ column, scales = "free_y") + scale_x_continuous(breaks = seq(2015, 2025, 2)) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.3))) +   # room for the pooled-estimate text
+  labs(x = "Filing year", y = "Coefficient on ban coverage (per SD)", colour = NULL,
+       caption = paste("Unit + year FE, base 2021, 95% CIs clustered by field / industry. Industries: one measure (coverage computed per",
+                       "industry from trade data).\nOLS level: patents per field or industry, % relative to the 2021 mean.",
+                       "PPML and log OLS: % = exp(beta) - 1. Text: pooled Ban x Post.")) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.caption = element_text(hjust = 0),
+        strip.text.y = element_text(angle = 0, hjust = 0))
+ggsave(file.path(FIG_DIR, "fig69_estimators_es.png"), p, width = 11, height = 8, dpi = 200)
+ggsave(file.path(FIG_DIR, "fig69_estimators_es.pdf"), p, width = 11, height = 8)
