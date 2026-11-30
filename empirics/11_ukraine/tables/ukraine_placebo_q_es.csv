@@ -1,0 +1,217 @@
+per,beta,se,label,units,country,outcome
+2019H2,-0.12847765625925023,0.0611729629713548,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2020H1,-0.13092377348308368,0.08194837126081772,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2020H2,-0.027267795746707138,0.03940213297518123,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2021H1,-0.04428064873917964,0.040169804746970544,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2022Q1,-0.06878842499749044,0.09541802002632246,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2022H1,0.031037421724956705,0.10903557156819184,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2022H2,-0.036008061029722295,0.07048390277726517,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2023H1,-0.11435834733804139,0.0628111651888732,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2023H2,-0.09908057125668943,0.06289501948849154,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2024H1,-0.05728552249725063,0.06539519675201295,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2024H2,0.030915455790224575,0.07651005151315825,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2021H2,0,0,Ukraine invention fields (industry map),fields (industry map),Ukraine,invention
+2019H2,-0.4521755758945771,0.05834163817667036,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2020H1,-0.4588581761065416,0.05626728682325217,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2020H2,-0.19921768283101624,0.05898442184800585,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2021H1,0.037310425027003664,0.04785468045725523,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2022Q1,0.05141467868737336,0.08302224797487859,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2022H1,0.09240515991309409,0.09580629435134225,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2022H2,-0.06991404941621643,0.03380573065884195,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2023H1,-0.10660552652661406,0.04332003435964725,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2023H2,-0.04844856262745992,0.05105199750376272,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2024H1,-0.08514531368292966,0.07772094533039935,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2024H2,-0.07669815466529176,0.05891791395131549,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2021H2,0,0,Ukraine utility_model fields (industry map),fields (industry map),Ukraine,utility_model
+2019H2,-0.38180195437563647,0.0443299205573714,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2020H1,-0.38608735455221715,0.04621206011187661,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2020H2,-0.15651875201169108,0.04336871806253675,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2021H1,0.018429083287757705,0.04064027581330844,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2022Q1,0.01854951650481683,0.06766474465218038,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2022H1,0.07531047885019115,0.0943847793711923,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2022H2,-0.06168407643500018,0.03586629209997927,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2023H1,-0.10521959900298614,0.04632724611105951,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2023H2,-0.061529728800122654,0.04638223515589245,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2024H1,-0.075201539167881,0.0625209738523349,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2024H2,-0.04888219498495271,0.05373767603868981,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2021H2,0,0,Ukraine both fields (industry map),fields (industry map),Ukraine,both
+2019H2,0.002732570042348505,0.017868528252376028,Russia invention fields (industry map),fields (industry map),Russia,invention
+2020H1,-0.0240689715917015,0.03126267415983293,Russia invention fields (industry map),fields (industry map),Russia,invention
+2020H2,0.038153625042968715,0.01276481108194367,Russia invention fields (industry map),fields (industry map),Russia,invention
+2021H1,0.02047623873786405,0.019310247816710292,Russia invention fields (industry map),fields (industry map),Russia,invention
+2022Q1,0.005052441720207185,0.029989883570729937,Russia invention fields (industry map),fields (industry map),Russia,invention
+2022H1,-0.005955889650406589,0.025322226354689326,Russia invention fields (industry map),fields (industry map),Russia,invention
+2022H2,-0.06847852577682434,0.018531988239382124,Russia invention fields (industry map),fields (industry map),Russia,invention
+2023H1,-0.08711241650898022,0.022688487862570984,Russia invention fields (industry map),fields (industry map),Russia,invention
+2023H2,-0.08298459638015364,0.02084114456215615,Russia invention fields (industry map),fields (industry map),Russia,invention
+2024H1,-0.04876901578310294,0.016776597272486708,Russia invention fields (industry map),fields (industry map),Russia,invention
+2024H2,-0.10815298406376857,0.02116712201789449,Russia invention fields (industry map),fields (industry map),Russia,invention
+2021H2,0,0,Russia invention fields (industry map),fields (industry map),Russia,invention
+2019H2,0.1404469039204477,0.06559838394234123,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2020H1,0.113899102440093,0.0720123187713163,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2020H2,0.069195107868239,0.03644990389195371,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2021H1,0.06903565768722922,0.048381517196284925,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2022Q1,0.07273664159468905,0.09437980617910123,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2022H1,-0.03082305666884078,0.11935066918071782,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2022H2,-0.02557043991021951,0.0646062782791659,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2023H1,0.022161725508846437,0.06410978286344639,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2023H2,0.01809494137047741,0.05490678854207861,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2024H1,0.006774666640342153,0.0632759230349938,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2024H2,-0.1340214339613392,0.06255401357657794,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2021H2,0,0,"Russia minus Ukraine, inventions fields (industry map)",fields (industry map),Russia minus Ukraine,invention
+2019H2,-0.03967381771114162,0.05384239229170272,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2020H1,-0.18465295963378953,0.07920844148780544,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2020H2,-0.1270257035057729,0.03972932342459376,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2021H1,-0.07054498717040594,0.039216668685294505,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2022Q1,-0.009736738844858345,0.08282558837707209,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2022H1,0.021696146242556988,0.07192338921393168,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2022H2,-0.045708312873433056,0.049780651495897006,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2023H1,-0.06325930201181482,0.09681315519536776,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2023H2,-0.05230670232444826,0.04709548454317599,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2024H1,-0.07064717933221158,0.047951580425177436,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2024H2,-0.07193832873099486,0.05868668357921527,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2021H2,0,0,Russia utility_model fields (industry map),fields (industry map),Russia,utility_model
+2019H2,0.3532985007476244,0.09960920393986657,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2020H1,0.23966470085942262,0.10408315630942355,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2020H2,-0.0075868850194688794,0.050173376117868096,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2021H1,-0.0639088549324513,0.062178145775144904,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2022Q1,-0.1185947490365559,0.0805602135416705,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2022H1,-0.09037941327147068,0.09275775864274707,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2022H2,7.605792318525137e-4,0.057378305903178606,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2023H1,0.07432268166655571,0.07642055427539295,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2023H2,-0.023809574422305996,0.06064035529501833,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2024H1,-0.08810386202061841,0.06312778458500769,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2024H2,-0.03691968746637726,0.060019404986448165,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2021H2,0,0,"Russia minus Ukraine, utility models fields (industry map)",fields (industry map),Russia minus Ukraine,utility_model
+2019H2,-0.1159002798053407,0.0647917411391308,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2020H1,-0.14819260271630952,0.07841083755275544,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2020H2,-0.00728903528053336,0.045192972387314304,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2021H1,-0.07751836668899223,0.041545039171782795,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2022Q1,-0.11772865630016123,0.0797449285370307,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2022H1,-0.06889756625285103,0.1660273643408643,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2022H2,-0.09579432337695727,0.07947037224166684,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2023H1,-0.10538961654719935,0.06734983200475217,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2023H2,-0.09784051701563612,0.06973986916068588,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2024H1,-0.028932712271360652,0.07437308942467102,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2024H2,0.0023399711724251537,0.09025483849268674,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2021H2,0,0,Ukraine invention fields (product-name map),fields (product-name map),Ukraine,invention
+2019H2,-0.34577461195400855,0.07500529299937223,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2020H1,-0.3652141395663964,0.07448795927097786,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2020H2,-0.09611068738716091,0.04328902168159159,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2021H1,-0.003487473552401669,0.027134126819035036,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2022Q1,0.026944352451386766,0.08097857879151263,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2022H1,0.030540063604953697,0.11690699593710785,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2022H2,-0.06619833897044623,0.03498821019030567,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2023H1,-0.07136585853305757,0.046029949040082445,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2023H2,-0.022945689115311113,0.05150005649797842,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2024H1,-0.04474743248620822,0.06107490342973404,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2024H2,0.007499997102169101,0.05371023756708363,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2021H2,0,0,Ukraine both fields (product-name map),fields (product-name map),Ukraine,both
+2019H2,-0.008709120155625645,0.020028390522656675,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2020H1,0.008153438425642492,0.037647160164964395,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2020H2,0.052212718405272,0.017363274465343203,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2021H1,0.02184666160763317,0.01797480545483318,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2022Q1,0.004760907060918695,0.03169032684515466,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2022H1,0.003942228611949539,0.029150386631850614,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2022H2,-0.061650025248212434,0.020657091133580906,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2023H1,-0.07259780792249634,0.02984743550712498,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2023H2,-0.08179658794997574,0.02183159566836947,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2024H1,-0.02991129564338054,0.022744677349087812,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2024H2,-0.11792943601736583,0.022062442620087417,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2021H2,0,0,Russia invention fields (product-name map),fields (product-name map),Russia,invention
+2019H2,0.12070294570516804,0.07193944759360238,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2020H1,0.17461152313913825,0.06382130085320147,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2020H2,0.07137769711983316,0.048902512436130766,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2021H1,0.10335835021804271,0.04939287532277469,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2022Q1,0.12802936971588136,0.08283336657205331,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2022H1,0.07867096866279011,0.18394038093883763,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2022H2,0.04882006044916255,0.08167687139285329,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2023H1,0.03363261461712313,0.07084440786901239,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2023H2,0.02600179173955386,0.05806419881464242,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2024H1,0.005779659634219433,0.07745729012506711,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2024H2,-0.11046463312570312,0.08219394868059651,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2021H2,0,0,"Russia minus Ukraine, inventions fields (product-name map)",fields (product-name map),Russia minus Ukraine,invention
+2019H2,-0.010193352179736437,0.06826703684643722,Ukraine invention industries,industries,Ukraine,invention
+2020H1,0.00814684670512834,0.08198086268394103,Ukraine invention industries,industries,Ukraine,invention
+2020H2,0.10367449101497381,0.06232826138978832,Ukraine invention industries,industries,Ukraine,invention
+2021H1,0.03471399394011661,0.060805937678129016,Ukraine invention industries,industries,Ukraine,invention
+2022Q1,0.04488775222573714,0.06504103279801873,Ukraine invention industries,industries,Ukraine,invention
+2022H1,0.18509296095525257,0.09164911266598187,Ukraine invention industries,industries,Ukraine,invention
+2022H2,-0.040456432013287594,0.031029645933713726,Ukraine invention industries,industries,Ukraine,invention
+2023H1,0.011950866360081792,0.07834628123797882,Ukraine invention industries,industries,Ukraine,invention
+2023H2,-0.02733009589258765,0.07974858134777303,Ukraine invention industries,industries,Ukraine,invention
+2024H1,0.04598971186035321,0.08459375843581719,Ukraine invention industries,industries,Ukraine,invention
+2024H2,0.02503784501478829,0.05323150296592489,Ukraine invention industries,industries,Ukraine,invention
+2021H2,0,0,Ukraine invention industries,industries,Ukraine,invention
+2019H2,-0.26062008177474616,0.08239174315341088,Ukraine utility_model industries,industries,Ukraine,utility_model
+2020H1,-0.2452539956724332,0.0795036365170676,Ukraine utility_model industries,industries,Ukraine,utility_model
+2020H2,-0.08919354658086993,0.023696900174871024,Ukraine utility_model industries,industries,Ukraine,utility_model
+2021H1,-0.007352977153619836,0.020369891564859414,Ukraine utility_model industries,industries,Ukraine,utility_model
+2022Q1,0.037840784217725125,0.04610639122943178,Ukraine utility_model industries,industries,Ukraine,utility_model
+2022H1,0.10153171140916181,0.04277253897594853,Ukraine utility_model industries,industries,Ukraine,utility_model
+2022H2,-0.008787557926556867,0.02557499889207109,Ukraine utility_model industries,industries,Ukraine,utility_model
+2023H1,-0.009838941671585782,0.02832649417432095,Ukraine utility_model industries,industries,Ukraine,utility_model
+2023H2,0.015070437652177159,0.023451644621785922,Ukraine utility_model industries,industries,Ukraine,utility_model
+2024H1,-0.054964222544496615,0.031118510320909155,Ukraine utility_model industries,industries,Ukraine,utility_model
+2024H2,-0.010663749009620332,0.024150516961273925,Ukraine utility_model industries,industries,Ukraine,utility_model
+2021H2,0,0,Ukraine utility_model industries,industries,Ukraine,utility_model
+2019H2,-0.20620098030354614,0.0764352704365545,Ukraine both industries,industries,Ukraine,both
+2020H1,-0.1895063786638332,0.07473645881548804,Ukraine both industries,industries,Ukraine,both
+2020H2,-0.043412089242729934,0.026349332340961516,Ukraine both industries,industries,Ukraine,both
+2021H1,0.004558158292858985,0.022265468304326443,Ukraine both industries,industries,Ukraine,both
+2022Q1,0.04087310184260735,0.03463188713035116,Ukraine both industries,industries,Ukraine,both
+2022H1,0.12245805820005932,0.04434307627828328,Ukraine both industries,industries,Ukraine,both
+2022H2,-0.020261606426767803,0.020907065012122115,Ukraine both industries,industries,Ukraine,both
+2023H1,-0.001459741519328853,0.031756065375263334,Ukraine both industries,industries,Ukraine,both
+2023H2,0.0059348120702587825,0.034201059307122104,Ukraine both industries,industries,Ukraine,both
+2024H1,-0.03066800700223256,0.034067400512967465,Ukraine both industries,industries,Ukraine,both
+2024H2,-8.059484038305809e-4,0.018915380021299763,Ukraine both industries,industries,Ukraine,both
+2021H2,0,0,Ukraine both industries,industries,Ukraine,both
+2019H2,0.005185757175806027,0.007757996294570935,Russia invention industries,industries,Russia,invention
+2020H1,0.001897284722861381,0.01684994621972836,Russia invention industries,industries,Russia,invention
+2020H2,0.032116886731645575,0.016505326957113747,Russia invention industries,industries,Russia,invention
+2021H1,0.012787514948330449,0.01690664144472448,Russia invention industries,industries,Russia,invention
+2022Q1,0.012260787932656564,0.014539931178549346,Russia invention industries,industries,Russia,invention
+2022H1,-0.005228068294807368,0.01766046575508835,Russia invention industries,industries,Russia,invention
+2022H2,-0.045788702327082646,0.016686150206563003,Russia invention industries,industries,Russia,invention
+2023H1,-0.06609641685794093,0.015664363254359357,Russia invention industries,industries,Russia,invention
+2023H2,-0.05927189341274749,0.016949394186794486,Russia invention industries,industries,Russia,invention
+2024H1,-0.022340547572666222,0.012257591935022247,Russia invention industries,industries,Russia,invention
+2024H2,-0.08626887458266795,0.021150714609630413,Russia invention industries,industries,Russia,invention
+2021H2,0,0,Russia invention industries,industries,Russia,invention
+2019H2,0.018787024646477943,0.06688398667384046,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2020H1,0.0026653226712805497,0.08634712249207631,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2020H2,-0.07239400695007042,0.0748544561452093,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2021H1,-0.023131112514759043,0.07940275229040228,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2022Q1,-0.029886240628683135,0.07431190025659484,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2022H1,-0.18331128791897458,0.09865842856817109,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2022H2,0.0018952019473953002,0.027669105791605458,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2023H1,-0.06849571538519379,0.08493817431233339,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2023H2,-0.018075892962286514,0.06835044740875369,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2024H1,-0.059696911164761404,0.08346204057173323,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2024H2,-0.09775319015191947,0.06752624421725367,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2021H2,0,0,"Russia minus Ukraine, inventions, industries",industries,Russia minus Ukraine,invention
+2019H2,0.020714595464440017,0.017359669376460628,Russia utility_model industries,industries,Russia,utility_model
+2020H1,-0.04892837708803026,0.02243947018376292,Russia utility_model industries,industries,Russia,utility_model
+2020H2,0.021486801963042507,0.03490374881923585,Russia utility_model industries,industries,Russia,utility_model
+2021H1,-0.039030020829478734,0.0292791547448022,Russia utility_model industries,industries,Russia,utility_model
+2022Q1,-0.0856739860458487,0.06756659496166334,Russia utility_model industries,industries,Russia,utility_model
+2022H1,-0.03232168595676908,0.03669029131161537,Russia utility_model industries,industries,Russia,utility_model
+2022H2,-0.0021543022955015922,0.03107996622828795,Russia utility_model industries,industries,Russia,utility_model
+2023H1,-0.08248362285196575,0.06062307268691083,Russia utility_model industries,industries,Russia,utility_model
+2023H2,-0.009761011804100023,0.014179834496134754,Russia utility_model industries,industries,Russia,utility_model
+2024H1,-0.007616763140928268,0.023693938728706197,Russia utility_model industries,industries,Russia,utility_model
+2024H2,-0.0013713787885799716,0.02842814637559057,Russia utility_model industries,industries,Russia,utility_model
+2021H2,0,0,Russia utility_model industries,industries,Russia,utility_model
+2019H2,0.21673428362535035,0.08844208638230314,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2020H1,0.12608551302915552,0.0800582156187598,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2020H2,0.07244534872876308,0.03712101816083675,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2021H1,-0.03694824380362789,0.031067020629322727,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2022Q1,-0.0939521220521804,0.043943281228375874,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2022H1,-0.12503796293456038,0.04313384254245308,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2022H2,0.0016986691770722318,0.037218956942499916,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2023H1,-0.04893321564151949,0.05689491143025289,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2023H2,-0.03802941111961232,0.026810648595743253,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2024H1,0.028885349430670053,0.0410845247729076,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2024H2,-0.005200366257203201,0.02475257495790365,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model
+2021H2,0,0,"Russia minus Ukraine, utility models, industries",industries,Russia minus Ukraine,utility_model

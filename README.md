@@ -10,7 +10,7 @@ invention by field.
 > **Status (19 Nov 2026): work in progress.** All patents now carry **official Rospatent IPC codes** (search-platform
 > API, 1994–2026), replacing the title classifier. With official codes the main event study has a **flat pre-period**.
 > Latest results: [`reports/sanctions_innovation_results_2026-11-20.pdf`](reports/sanctions_innovation_results_2026-11-20.pdf).
-> Estimates are in [`empirics/results/tables/`](empirics/results/tables/).
+> Estimates are in the `tables/` folder of each topic under [`empirics/`](empirics/); [`empirics/README.md`](empirics/README.md) lists the topics.
 
 ---
 
@@ -18,7 +18,7 @@ invention by field.
 
 **Main result: Russian domestic patents by technology field vs EU export-ban coverage (event study)**
 
-![Event study: 35 fields, both maps, bootstrap CIs](empirics/results/figures/fig38b_fields_official_es_boot.png)
+![Event study: 35 fields, both maps, bootstrap CIs](empirics/03_main_robustness/figures/fig38b_fields_official_es_boot.png)
 
 *PPML. 35 WIPO technology fields, field and year fixed effects, base year 2021. 95% CIs from a pairs cluster
 bootstrap-t over fields (999 draws), which is reliable with few clusters. Coefficient per SD of ban coverage (the share
@@ -32,7 +32,7 @@ unchanged by pre-war controls × year (university share, Western import dependen
 
 **Within fields: subclasses follow their field's exposure, not their own**
 
-![Own vs rest-of-field exposure, ORIV](empirics/results/figures/fig52_oriv_spillovers_es.png)
+![Own vs rest-of-field exposure, ORIV](empirics/07_spillovers/figures/fig52_oriv_spillovers_es.png)
 
 *268 IPC subclasses, subclass and year fixed effects, OLS log(1 + patents), per 10 pp of coverage. Both the
 subclass's own ban coverage and the coverage of the rest of its WIPO field enter the same model, each corrected for
@@ -43,7 +43,7 @@ explanatory power: the bans act at the level of technology fields.*
 
 **The same result in raw data, with leave-one-out**
 
-![Summary: raw series, event study, leave-one-out](empirics/results/figures/fig48_summary.png)
+![Summary: raw series, event study, leave-one-out](empirics/02_main_design/figures/fig48_summary.png)
 
 *Official IPC codes. (A) Raw patent counts in the most- and least-banned quarter of the 35 WIPO fields, 2019–21 = 100.
 (B) PPML event study, field and year fixed effects, base 2021, per SD of ban coverage (the share of a field's 2019–21
@@ -53,7 +53,7 @@ to −0.107, all below zero. Dropping the five life-science fields together halv
 
 **Cross-country check: synthetic difference-in-differences for Iran 2012, Russia 2014 and Russia 2022**
 
-![Synthetic DiD paths](empirics/results/figures/fig20_sdid_paths.png)
+![Synthetic DiD paths](empirics/01_cross_country/figures/fig20_sdid_paths.png)
 
 *Synthetic DiD (Arkhangelsky et al. 2021). Donors are countries with no Western economic sanction in force. The
 clearest effect is on **non-resident** (foreign) patent filings: about −0.6 log points after Iran 2012 and Russia
@@ -63,8 +63,8 @@ clearest effect is on **non-resident** (foreign) patent filings: about −0.6 lo
 
 <table>
 <tr>
-<td width="50%"><img src="empirics/results/figures/fig14_region_change_ranking_2014.png" alt="Regions ranked by change in domestic patents after 2014"></td>
-<td width="50%"><img src="empirics/results/figures/fig14_region_change_ranking.png" alt="Regions ranked by change in domestic patents after 2022"></td>
+<td width="50%"><img src="empirics/12_regions/figures/fig14_region_change_ranking_2014.png" alt="Regions ranked by change in domestic patents after 2014"></td>
+<td width="50%"><img src="empirics/12_regions/figures/fig14_region_change_ranking.png" alt="Regions ranked by change in domestic patents after 2022"></td>
 </tr>
 <tr>
 <td align="center"><b>2014–16 vs 2011–13</b></td>
@@ -219,8 +219,8 @@ The package follows a four-stage replication layout (collection, cleaning, proce
 | `data/scripts/cleaning/` | `clean_{dataset}.*`: raw → clean |
 | `data/scripts/processing/` | `process_{workfile}.*`: clean → workfiles |
 | `data/scripts/utils/`, `data/scripts/checks/` | shared helpers; baseline comparison |
-| `empirics/scripts/` | `NN_{explore,analyze,robust}_{what}.R`, numbered in run order; `00_setup.R` and helpers |
-| `empirics/results/` | `tables/` (CSV), `figures/` (PNG + PDF), `logs/` |
+| `empirics/<topic>/` | one folder per investigation (e.g. `02_main_design`, `11_ukraine`): `scripts/` (`NN_{explore,analyze,robust}_{what}.R`, globally numbered), `figures/` (PNG + PDF), `tables/` (CSV), `README.md`, `run.py` (runs the topic) |
+| `empirics/common/` | `00_setup.R` and shared helpers; `empirics/logs/` run logs; `empirics/figure_map.csv` old → new paths of every script, table and figure (layout before 28 Nov 2026) |
 | `reports/` | LaTeX reports |
 | `papers/` | index of the literature (PDFs not redistributed) |
 | `archive/` | superseded files; `script_rename_map.csv` maps the old script names (e.g. `18t`, `23b`) to the new ones; `data_file_map.csv` lists every data file and the script that writes it |
@@ -240,10 +240,10 @@ uv run python run_all.py --check      # rerun and compare outputs with archive/b
 
 `--with-collection` also re-downloads the scriptable sources. It needs network access, the environment variable
 `ROSPATENT_TOKEN` (a personal Rospatent search-platform API key), and `GCP_PROJECT` with a cached Google login for
-BigQuery. Each step writes its log to `data/logs/{script}.log` or `empirics/results/logs/{script}.log`.
+BigQuery. Each step writes its log to `data/logs/{script}.log` or `empirics/logs/{script}.log`.
 
 Raw files that cannot be downloaded by script (see each `data/raw/{dataset}/README.md`): GSDB V4 (request form),
 the Rospatent invention register, BACI, the WDI bulk zip, WIPO indicators, BEA and Rosstat input-output tables,
 the EU dual-use correlation tables (CIRCABC), the Dorner-Harhoff concordances, TN VED product names, GADM and
-russia-cities. The optional Python `synthdid` cross-check (`empirics/scripts/10_robust_synthdid_python.py`) needs a
+russia-cities. The optional Python `synthdid` cross-check (`empirics/01_cross_country/scripts/10_robust_synthdid_python.py`) needs a
 separate environment (see its header).
