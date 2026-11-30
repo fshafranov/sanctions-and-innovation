@@ -5,11 +5,13 @@ Usage:      uv run python run_all.py                     # cleaning -> processin
             uv run python run_all.py --with-collection   # also re-acquire raw data first
             uv run python run_all.py --stage empirics    # one stage only
             uv run python run_all.py --only clean_cbp    # one step only (name or substring)
+            uv run python run_all.py --topic 11_ukraine  # the analysis scripts of one topic folder (empirics/<topic>/),
+                                                         # also: uv run python empirics/<topic>/run.py
             uv run python run_all.py --list              # show steps and dependencies, run nothing
             uv run python run_all.py --check             # afterwards, compare outputs with archive/baseline
             uv run python run_all.py --set-baseline      # afterwards, freeze outputs as the new baseline
 Writes:     data/logs/run_all.log, data/logs/session_info.log, one log per step (data/logs/{stem}.log,
-            empirics/results/logs/{stem}.log), one appended row in
+            empirics/logs/{stem}.log), one appended row in
             attempts-log.csv (the only append-only file: it is a register, not an output),
             plus everything the steps write.
 
@@ -37,7 +39,7 @@ CHECK_SCRIPT = "data/scripts/checks/check_baseline.py"
 # (stage, script path, [names of steps it needs]); name = file stem.
 # Collection needs network access and credentials (env ROSPATENT_TOKEN for the Rospatent API, GCP_PROJECT and a
 # cached Google login for BigQuery); it is off by default. Raw files that cannot be scripted are listed in README.md.
-# Not in STEPS: empirics/scripts/10_robust_synthdid_python.py (optional cross-check in a separate Python env with the
+# Not in STEPS: empirics/01_cross_country/scripts/10_robust_synthdid_python.py (optional cross-check in a separate Python env with the
 # synthdid package; see its header).
 STEPS = [
     ("collection", "data/scripts/collection/acquire_wb.py", []),
@@ -48,6 +50,12 @@ STEPS = [
     ("collection", "data/scripts/collection/acquire_openalex_regions.py", []),
     ("collection", "data/scripts/collection/acquire_rospatent_api.py", []),
     ("collection", "data/scripts/collection/acquire_rospatent_api_apps.py", []),
+    ("collection", "data/scripts/collection/acquire_rospatent_api_um.py", []),
+    ("collection", "data/scripts/collection/acquire_rospatent_api_designs.py", []),
+    ("collection", "data/scripts/collection/acquire_rospatent_api_docs.py", []),
+    ("collection", "data/scripts/collection/acquire_rospatent_opendata.py", []),
+    ("collection", "data/scripts/collection/acquire_alp_crosswalk.py", []),
+    ("collection", "data/scripts/collection/acquire_ua_patents.py", []),
     ("collection", "data/scripts/collection/acquire_rfsd.py", []),
     ("collection", "data/scripts/collection/acquire_bigquery_movers.py", []),
     ("collection", "data/scripts/collection/acquire_openalex_authors.py", []),
@@ -62,6 +70,10 @@ STEPS = [
     ("cleaning", "data/scripts/cleaning/clean_isic4_nace2.py", []),
     ("cleaning", "data/scripts/cleaning/clean_ua_sis.py", []),
     ("cleaning", "data/scripts/cleaning/clean_rospatent_api_um.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_rospatent_opendata.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_ua_sis_other.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_rospatent_citations.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_rospatent_api_docs.py", []),
     ("processing", "data/scripts/processing/process_country_panel.py", ["clean_gsdb"]),
     ("processing", "data/scripts/processing/process_field_panel_2014.py", []),
     ("processing", "data/scripts/processing/process_ru_patents_google.py", []),
@@ -73,6 +85,7 @@ STEPS = [
      ["process_ru_imports", "process_hs_field_maps", "process_title_fields"]),
     ("processing", "data/scripts/processing/process_ban_coverage.py",
      ["clean_eu_sanctions", "process_ru_imports", "process_hs_field_maps", "process_title_fields"]),
+    ("processing", "data/scripts/processing/process_alp_map.py", ["process_ban_coverage", "clean_rospatent_api"]),
     ("processing", "data/scripts/processing/process_field_holder_panel.py", ["process_title_fields"]),
     ("processing", "data/scripts/processing/process_title_subclasses.py", ["clean_rospatent"]),
     ("processing", "data/scripts/processing/process_subclass_ban_coverage.py",
@@ -94,85 +107,133 @@ STEPS = [
     ("processing", "data/scripts/processing/process_final_panels.py", ["process_official_ipc_panels", "process_ban_coverage", "process_industry_panel"]),
     ("processing", "data/scripts/processing/process_map_variants.py", ["process_hs_field_maps", "process_subclass_ban_coverage", "clean_isic4_nace2"]),
     ("processing", "data/scripts/processing/process_ua_panels.py", ["clean_ua_sis"]),
+    ("processing", "data/scripts/processing/process_ua_patent_quality.py", ["process_ua_panels", "clean_ua_sis"]),
     ("processing", "data/scripts/processing/process_ru_um_panels.py", ["clean_rospatent_api_um"]),
+    ("processing", "data/scripts/processing/process_ip_type_counts.py",
+     ["clean_rospatent", "clean_rospatent_api_um", "clean_rospatent_opendata", "clean_ua_sis", "clean_ua_sis_other"]),
     ("processing", "data/scripts/processing/process_dualuse_2022.py", ["process_ban_coverage", "process_hs_field_maps", "process_industry_panel"]),
+    ("processing", "data/scripts/processing/process_patent_quality.py",
+     ["clean_rospatent", "clean_rospatent_api", "clean_rospatent_api_um", "clean_rospatent_citations", "process_official_ipc_panels"]),
+    ("processing", "data/scripts/processing/process_ru_quarterly_panels.py", ["process_patent_quality"]),
+    ("processing", "data/scripts/processing/process_ru_ua_monthly.py",
+     ["process_patent_quality", "clean_rospatent_api_um", "process_ru_um_panels", "process_ru_quarterly_panels", "process_ua_panels"]),
+    ("processing", "data/scripts/processing/process_ru_ua_comparable.py",
+     ["process_patent_quality", "clean_rospatent_api_um", "process_ru_um_panels", "process_ru_quarterly_panels", "process_ua_panels"]),
+    ("processing", "data/scripts/processing/process_firm_panels.py", ["process_patent_quality", "clean_rospatent"]),
+    ("processing", "data/scripts/processing/process_claims_text.py", ["clean_rospatent_api_docs", "process_patent_quality"]),
+    ("processing", "data/scripts/processing/process_priority2030_match.py", ["process_patent_quality"]),
     ("processing", "data/scripts/processing/process_inventor_panel.py",
      ["clean_rospatent_api", "clean_rospatent_api_apps"]),
-    ("empirics", "empirics/scripts/01_explore_descriptives.R", ["process_country_panel"]),
-    ("empirics", "empirics/scripts/02_analyze_cross_country_lp.R", ["process_country_panel"]),
-    ("empirics", "empirics/scripts/03_robust_cross_country_leave_one_out.R", ["process_country_panel"]),
-    ("empirics", "empirics/scripts/04_explore_cross_country_figures.R", ["02_analyze_cross_country_lp"]),
-    ("empirics", "empirics/scripts/05_robust_lp_diagnostics.R", ["process_country_panel"]),
-    ("empirics", "empirics/scripts/06_analyze_field_triple_diff_2014.R", ["process_field_panel_2014"]),
-    ("empirics", "empirics/scripts/07_analyze_staggered_did.R", ["process_country_panel"]),
-    ("empirics", "empirics/scripts/08_analyze_synthetic_did.R", ["process_country_panel"]),
-    ("empirics", "empirics/scripts/09_robust_sdid_simulation.R", []),
-    ("empirics", "empirics/scripts/11_robust_sdid_covariates.R", ["08_analyze_synthetic_did", "clean_wb_covariates"]),
-    ("empirics", "empirics/scripts/12_explore_regions_openalex.R", []),
-    ("empirics", "empirics/scripts/13_explore_ru_patents_types.R", ["process_ru_patents_google", "process_field_panel_2014"]),
-    ("empirics", "empirics/scripts/14_explore_region_maps.R", ["process_region_panel"]),
-    ("empirics", "empirics/scripts/15_explore_title_classifier_check.R", ["process_title_fields"]),
-    ("empirics", "empirics/scripts/16_analyze_import_exposure_first_stage.R", ["process_field_exposure"]),
-    ("empirics", "empirics/scripts/17_analyze_ban_first_stage.R", ["process_ban_coverage", "process_field_exposure"]),
-    ("empirics", "empirics/scripts/18_analyze_patents_ban_test.R", ["process_ban_coverage", "process_field_holder_panel"]),
-    ("empirics", "empirics/scripts/19_robust_patents_ban_trends.R", ["process_ban_coverage"]),
-    ("empirics", "empirics/scripts/20_analyze_patents_2014.R", ["process_ban_coverage"]),
-    ("empirics", "empirics/scripts/21_robust_patents_staggered.R", ["process_ban_coverage"]),
-    ("empirics", "empirics/scripts/22_robust_patents_sector_fe.R", ["process_ban_coverage"]),
-    ("empirics", "empirics/scripts/23_analyze_patents_holder_region.R", ["process_ban_coverage"]),
-    ("empirics", "empirics/scripts/24_analyze_patents_subclass.R", ["process_subclass_ban_coverage"]),
-    ("empirics", "empirics/scripts/25_analyze_patents_official.R", ["process_official_ipc_panels", "process_ban_coverage"]),
-    ("empirics", "empirics/scripts/26_explore_official_raw_series.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/27_robust_subclass_twfe.R", ["process_official_ipc_panels", "process_subclass_ban_coverage"]),
-    ("empirics", "empirics/scripts/28_explore_pitch_figures.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/29_robust_pretrend_tests.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/30_explore_raw_lines.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/31_robust_leave_one_out.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/32_explore_summary_figure.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/33_robust_oriv.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/34_analyze_spillovers.R", ["process_tech_proximity"]),
-    ("empirics", "empirics/scripts/35_robust_oriv_spillovers.R", ["process_tech_proximity"]),
-    ("empirics", "empirics/scripts/36_robust_honestdid.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/37_robust_prewar_controls.R", ["process_prewar_characteristics"]),
-    ("empirics", "empirics/scripts/38_robust_bootstrap_es.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/39_analyze_2014_official.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/40_analyze_dualuse_2014.R", ["process_dualuse_2014"]),
-    ("empirics", "empirics/scripts/41_analyze_industry_design.R", ["process_industry_panel"]),
-    ("empirics", "empirics/scripts/42_analyze_input_exposure.R", ["process_input_exposure"]),
-    ("empirics", "empirics/scripts/43_analyze_rosstat_input_exposure.R", ["process_input_exposure_ru"]),
-    ("empirics", "empirics/scripts/44_robust_unbanned_western_inputs.R", ["process_input_exposure_ru"]),
-    ("empirics", "empirics/scripts/45_analyze_filings_by_origin.R", ["process_filings_panel"]),
-    ("empirics", "empirics/scripts/46_analyze_filings_2014.R", ["process_filings_panel"]),
-    ("empirics", "empirics/scripts/47_analyze_inventor_exit.R", ["process_inventor_panel"]),
-    ("empirics", "empirics/scripts/48_explore_movers_bigquery.R", []),
-    ("empirics", "empirics/scripts/49_explore_openalex_movers.py", []),
-    ("empirics", "empirics/scripts/50_robust_industry_pretrends.R", ["process_industry_panel"]),
-    ("empirics", "empirics/scripts/51_explore_field_ban_measures.R", ["process_ban_coverage"]),
-    ("empirics", "empirics/scripts/52_check_final_panels.R", ["process_final_panels", "25_analyze_patents_official", "41_analyze_industry_design"]),
-    ("empirics", "empirics/scripts/53_robust_maps_no_repair.R", ["process_map_variants", "25_analyze_patents_official", "27_robust_subclass_twfe"]),
-    ("empirics", "empirics/scripts/54_robust_estimators.R", ["process_final_panels"]),
-    ("empirics", "empirics/scripts/55_robust_estimators_fine.R", ["process_official_ipc_panels", "process_map_variants", "process_final_panels"]),
-    ("empirics", "empirics/scripts/56_explore_estimators_fine_figure.R", ["55_robust_estimators_fine"]),
-    ("empirics", "empirics/scripts/57_explore_industry_ban_measures.R", ["process_industry_panel", "process_final_panels"]),
-    ("empirics", "empirics/scripts/58_robust_industry_high_low.R", ["process_industry_panel"]),
-    ("empirics", "empirics/scripts/59_explore_industry_high_low_figure.R", ["58_robust_industry_high_low"]),
-    ("empirics", "empirics/scripts/60_explore_estimator_weights.R", ["58_robust_industry_high_low", "54_robust_estimators"]),
-    ("empirics", "empirics/scripts/61_explore_patent_totals.R", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/62_explore_growth_by_unit.R", ["process_official_ipc_panels", "process_ban_coverage", "process_industry_panel"]),
-    ("empirics", "empirics/scripts/63_explore_growth_subclasses.py", ["process_official_ipc_panels"]),
-    ("empirics", "empirics/scripts/64_explore_growth_subclasses_figure.R", ["63_explore_growth_subclasses", "process_ban_coverage"]),
-    ("empirics", "empirics/scripts/65_robust_ukraine_placebo.R", ["process_ua_panels", "process_filings_panel", "process_ban_coverage", "process_industry_panel", "process_ru_um_panels"]),
-    ("empirics", "empirics/scripts/66_explore_ukraine_placebo_figure.R", ["65_robust_ukraine_placebo"]),
-    ("empirics", "empirics/scripts/67_explore_ua_growth.R", ["process_ua_panels", "process_ban_coverage", "process_industry_panel", "63_explore_growth_subclasses"]),
-    ("empirics", "empirics/scripts/68_explore_ua_totals.R", ["process_ua_panels", "process_ban_coverage"]),
-    ("empirics", "empirics/scripts/69_robust_inventions_plus_um.R", ["process_official_ipc_panels", "process_ru_um_panels", "process_ban_coverage", "process_industry_panel"]),
-    ("empirics", "empirics/scripts/70_explore_inventions_plus_um_figure.R", ["69_robust_inventions_plus_um"]),
-    ("empirics", "empirics/scripts/71_robust_dualuse_2022.R", ["process_dualuse_2022", "process_official_ipc_panels", "process_industry_panel"]),
-    ("empirics", "empirics/scripts/72_explore_dualuse_2022_figure.R", ["71_robust_dualuse_2022"]),
+    ("empirics", "empirics/01_cross_country/scripts/01_explore_descriptives.R", ["process_country_panel"]),
+    ("empirics", "empirics/01_cross_country/scripts/02_analyze_cross_country_lp.R", ["process_country_panel"]),
+    ("empirics", "empirics/01_cross_country/scripts/03_robust_cross_country_leave_one_out.R", ["process_country_panel"]),
+    ("empirics", "empirics/01_cross_country/scripts/04_explore_cross_country_figures.R", ["02_analyze_cross_country_lp"]),
+    ("empirics", "empirics/01_cross_country/scripts/05_robust_lp_diagnostics.R", ["process_country_panel"]),
+    ("empirics", "empirics/05_episode_2014/scripts/06_analyze_field_triple_diff_2014.R", ["process_field_panel_2014"]),
+    ("empirics", "empirics/01_cross_country/scripts/07_analyze_staggered_did.R", ["process_country_panel"]),
+    ("empirics", "empirics/01_cross_country/scripts/08_analyze_synthetic_did.R", ["process_country_panel"]),
+    ("empirics", "empirics/01_cross_country/scripts/09_robust_sdid_simulation.R", []),
+    ("empirics", "empirics/01_cross_country/scripts/11_robust_sdid_covariates.R", ["08_analyze_synthetic_did", "clean_wb_covariates"]),
+    ("empirics", "empirics/12_regions/scripts/12_explore_regions_openalex.R", []),
+    ("empirics", "empirics/05_episode_2014/scripts/13_explore_ru_patents_types.R", ["process_ru_patents_google", "process_field_panel_2014"]),
+    ("empirics", "empirics/12_regions/scripts/14_explore_region_maps.R", ["process_region_panel"]),
+    ("empirics", "empirics/03_main_robustness/scripts/15_explore_title_classifier_check.R", ["process_title_fields"]),
+    ("empirics", "empirics/02_main_design/scripts/16_analyze_import_exposure_first_stage.R", ["process_field_exposure"]),
+    ("empirics", "empirics/02_main_design/scripts/17_analyze_ban_first_stage.R", ["process_ban_coverage", "process_field_exposure"]),
+    ("empirics", "empirics/02_main_design/scripts/18_analyze_patents_ban_test.R", ["process_ban_coverage", "process_field_holder_panel"]),
+    ("empirics", "empirics/03_main_robustness/scripts/19_robust_patents_ban_trends.R", ["process_ban_coverage"]),
+    ("empirics", "empirics/05_episode_2014/scripts/20_analyze_patents_2014.R", ["process_ban_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/21_robust_patents_staggered.R", ["process_ban_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/22_robust_patents_sector_fe.R", ["process_ban_coverage"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/23_analyze_patents_holder_region.R", ["process_ban_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/24_analyze_patents_subclass.R", ["process_subclass_ban_coverage"]),
+    ("empirics", "empirics/02_main_design/scripts/25_analyze_patents_official.R", ["process_official_ipc_panels", "process_ban_coverage"]),
+    ("empirics", "empirics/02_main_design/scripts/26_explore_official_raw_series.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/27_robust_subclass_twfe.R", ["process_official_ipc_panels", "process_subclass_ban_coverage"]),
+    ("empirics", "empirics/02_main_design/scripts/28_explore_pitch_figures.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/29_robust_pretrend_tests.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/02_main_design/scripts/30_explore_raw_lines.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/31_robust_leave_one_out.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/02_main_design/scripts/32_explore_summary_figure.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/33_robust_oriv.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/07_spillovers/scripts/34_analyze_spillovers.R", ["process_tech_proximity"]),
+    ("empirics", "empirics/07_spillovers/scripts/35_robust_oriv_spillovers.R", ["process_tech_proximity"]),
+    ("empirics", "empirics/03_main_robustness/scripts/36_robust_honestdid.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/37_robust_prewar_controls.R", ["process_prewar_characteristics"]),
+    ("empirics", "empirics/03_main_robustness/scripts/38_robust_bootstrap_es.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/05_episode_2014/scripts/39_analyze_2014_official.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/05_episode_2014/scripts/40_analyze_dualuse_2014.R", ["process_dualuse_2014"]),
+    ("empirics", "empirics/04_industry_inputs/scripts/41_analyze_industry_design.R", ["process_industry_panel"]),
+    ("empirics", "empirics/04_industry_inputs/scripts/42_analyze_input_exposure.R", ["process_input_exposure"]),
+    ("empirics", "empirics/04_industry_inputs/scripts/43_analyze_rosstat_input_exposure.R", ["process_input_exposure_ru"]),
+    ("empirics", "empirics/04_industry_inputs/scripts/44_robust_unbanned_western_inputs.R", ["process_input_exposure_ru"]),
+    ("empirics", "empirics/06_filings_and_types/scripts/45_analyze_filings_by_origin.R", ["process_filings_panel"]),
+    ("empirics", "empirics/05_episode_2014/scripts/46_analyze_filings_2014.R", ["process_filings_panel"]),
+    ("empirics", "empirics/09_inventors_mobility/scripts/47_analyze_inventor_exit.R", ["process_inventor_panel"]),
+    ("empirics", "empirics/09_inventors_mobility/scripts/48_explore_movers_bigquery.R", []),
+    ("empirics", "empirics/09_inventors_mobility/scripts/49_explore_openalex_movers.py", []),
+    ("empirics", "empirics/04_industry_inputs/scripts/50_robust_industry_pretrends.R", ["process_industry_panel"]),
+    ("empirics", "empirics/02_main_design/scripts/51_explore_field_ban_measures.R", ["process_ban_coverage"]),
+    ("empirics", "empirics/02_main_design/scripts/52_check_final_panels.R", ["process_final_panels", "25_analyze_patents_official", "41_analyze_industry_design"]),
+    ("empirics", "empirics/03_main_robustness/scripts/53_robust_maps_no_repair.R", ["process_map_variants", "25_analyze_patents_official", "27_robust_subclass_twfe"]),
+    ("empirics", "empirics/03_main_robustness/scripts/54_robust_estimators.R", ["process_final_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/55_robust_estimators_fine.R", ["process_official_ipc_panels", "process_map_variants", "process_final_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/56_explore_estimators_fine_figure.R", ["55_robust_estimators_fine"]),
+    ("empirics", "empirics/04_industry_inputs/scripts/57_explore_industry_ban_measures.R", ["process_industry_panel", "process_final_panels"]),
+    ("empirics", "empirics/04_industry_inputs/scripts/58_robust_industry_high_low.R", ["process_industry_panel"]),
+    ("empirics", "empirics/04_industry_inputs/scripts/59_explore_industry_high_low_figure.R", ["58_robust_industry_high_low"]),
+    ("empirics", "empirics/03_main_robustness/scripts/60_explore_estimator_weights.R", ["58_robust_industry_high_low", "54_robust_estimators"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/61_explore_patent_totals.R", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/62_explore_growth_by_unit.R", ["process_official_ipc_panels", "process_ban_coverage", "process_industry_panel"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/63_explore_growth_subclasses.py", ["process_official_ipc_panels"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/64_explore_growth_subclasses_figure.R", ["63_explore_growth_subclasses", "process_ban_coverage"]),
+    ("empirics", "empirics/11_ukraine/scripts/65_robust_ukraine_placebo.R", ["process_ua_panels", "process_filings_panel", "process_ban_coverage", "process_industry_panel", "process_ru_um_panels"]),
+    ("empirics", "empirics/11_ukraine/scripts/66_explore_ukraine_placebo_figure.R", ["65_robust_ukraine_placebo"]),
+    ("empirics", "empirics/11_ukraine/scripts/67_explore_ua_growth.R", ["process_ua_panels", "process_ban_coverage", "process_industry_panel", "63_explore_growth_subclasses"]),
+    ("empirics", "empirics/11_ukraine/scripts/68_explore_ua_totals.R", ["process_ua_panels", "process_ban_coverage"]),
+    ("empirics", "empirics/06_filings_and_types/scripts/69_robust_inventions_plus_um.R", ["process_official_ipc_panels", "process_ru_um_panels", "process_ban_coverage", "process_industry_panel"]),
+    ("empirics", "empirics/06_filings_and_types/scripts/70_explore_inventions_plus_um_figure.R", ["69_robust_inventions_plus_um"]),
+    ("empirics", "empirics/03_main_robustness/scripts/71_robust_dualuse_2022.R", ["process_dualuse_2022", "process_official_ipc_panels", "process_industry_panel"]),
+    ("empirics", "empirics/03_main_robustness/scripts/72_explore_dualuse_2022_figure.R", ["71_robust_dualuse_2022"]),
+    ("empirics", "empirics/10_patent_quality/scripts/73_explore_patent_quality.R", ["process_patent_quality"]),
+    ("empirics", "empirics/10_patent_quality/scripts/74_explore_quality_artefacts.R", ["process_patent_quality"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/75_explore_health_growth_sources.py", ["process_patent_quality", "process_inventor_panel"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/76_explore_health_growth_figure.R", ["75_explore_health_growth_sources"]),
+    ("empirics", "empirics/10_patent_quality/scripts/77_explore_citation_concentration.py", ["process_patent_quality", "clean_rospatent_citations"]),
+    ("empirics", "empirics/11_ukraine/scripts/78_explore_ua_fee_break.py", ["clean_ua_sis"]),
+    ("empirics", "empirics/11_ukraine/scripts/79_explore_ua_fee_break_figure.R", ["78_explore_ua_fee_break"]),
+    ("empirics", "empirics/11_ukraine/scripts/80_explore_ua_war_changes.py", ["process_ua_patent_quality", "process_official_ipc_panels"]),
+    ("empirics", "empirics/11_ukraine/scripts/81_explore_ua_war_figures.R", ["80_explore_ua_war_changes", "process_ua_panels", "process_ua_patent_quality"]),
+    ("empirics", "empirics/11_ukraine/scripts/82_robust_ukraine_placebo_quarterly.R", ["process_ua_panels", "process_ru_quarterly_panels", "process_ru_um_panels", "process_ban_coverage", "process_industry_panel"]),
+    ("empirics", "empirics/11_ukraine/scripts/83_explore_ukraine_placebo_q_figure.R", ["82_robust_ukraine_placebo_quarterly"]),
+    ("empirics", "empirics/11_ukraine/scripts/84_robust_ru_ua_total_patents.R", ["process_ua_panels", "process_ru_quarterly_panels", "process_ru_um_panels", "process_ban_coverage", "process_industry_panel"]),
+    ("empirics", "empirics/11_ukraine/scripts/85_explore_ru_ua_total_figure.R", ["84_robust_ru_ua_total_patents"]),
+    ("empirics", "empirics/10_patent_quality/scripts/86_explore_claims_text.R", ["process_claims_text", "process_ban_coverage"]),
+    ("empirics", "empirics/10_patent_quality/scripts/87_explore_claims_text_figure.R", ["86_explore_claims_text"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/88_explore_method_patents.py", ["process_claims_text", "process_patent_quality", "process_ban_coverage"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/89_explore_method_patents_figure.R", ["88_explore_method_patents"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/90_explore_method_health_figure.R", ["88_explore_method_patents"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/91_explore_priority2030.R", ["process_priority2030_match", "process_ban_coverage"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/92_explore_priority2030_figure.R", ["91_explore_priority2030"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/93_explore_inventor_moves.py", ["process_inventor_panel", "process_ban_coverage"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/94_explore_inventor_moves_figure.R", ["93_explore_inventor_moves"]),
+    ("empirics", "empirics/11_ukraine/scripts/95_explore_ip_type_composition.py", ["process_ip_type_counts"]),
+    ("empirics", "empirics/11_ukraine/scripts/96_explore_ukraine_figures_mpl.py", ["process_ru_ua_monthly"]),
+    ("empirics", "empirics/11_ukraine/scripts/97_robust_ru_ua_comparable.R", ["process_ru_ua_comparable", "process_ban_coverage", "process_industry_panel"]),
+    ("empirics", "empirics/11_ukraine/scripts/98_explore_ru_ua_comparable_figure.R", ["97_robust_ru_ua_comparable"]),
+    ("empirics", "empirics/03_main_robustness/scripts/99_robust_dose_bins.R", ["process_official_ipc_panels", "process_ban_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/100_explore_dose_bins_figure.R", ["99_robust_dose_bins"]),
+    ("empirics", "empirics/03_main_robustness/scripts/101_explore_dose_raw_weights.py", ["99_robust_dose_bins"]),
+    ("empirics", "empirics/03_main_robustness/scripts/102_robust_firm_channel.R", ["process_firm_panels", "process_ban_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/103_explore_firm_channel_figure.R", ["102_robust_firm_channel"]),
+    ("empirics", "empirics/03_main_robustness/scripts/104_robust_three_maps.R", ["process_alp_map", "process_firm_panels", "process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/105_explore_three_maps_figure.R", ["104_robust_three_maps"]),
+    ("empirics", "empirics/03_main_robustness/scripts/106_robust_three_maps_es.R", ["process_alp_map", "process_firm_panels", "process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/107_explore_three_maps_es_figures.R", ["106_robust_three_maps_es"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
-DATA_DIRS = ["data/logs", "empirics/results/logs", "empirics/results/tables", "empirics/results/figures",
+DATA_DIRS = ["data/logs", "empirics/logs",
              *(f"data/clean/{d}" for d in ("gsdb", "rospatent", "rospatent_api", "wb", "concordances", "eu_sanctions",
                                            "bea")),
              *(f"data/processed/{d}" for d in (
@@ -244,7 +305,7 @@ def stata_failed(script: str) -> bool:
     if not batch_log.exists():
         return False
     text = batch_log.read_text(errors="replace")
-    batch_log.unlink()  # the do-file keeps its own log under data/logs or empirics/results/logs
+    batch_log.unlink()  # the do-file keeps its own log under data/logs or empirics/logs
     return bool(re.search(r"^r\(\d+\);", text, re.M))
 
 
@@ -254,7 +315,7 @@ def validate_steps() -> None:
         assert stage in STAGES, f"{script}: unknown stage {stage}"
         for n in needs:
             assert n in names[:i], f"{script} needs {n}, which is not an earlier step"
-    nums = [int(Path(s).name[:2]) for st, s, _ in STEPS if st == "empirics" and Path(s).name[:2].isdigit()]
+    nums = [int(m.group(1)) for st, s, _ in STEPS if st == "empirics" and (m := re.match(r"(\d+)_", Path(s).name))]
     assert nums == sorted(nums), f"empirics scripts are not numbered in run order: {nums}"
 
 
@@ -263,6 +324,7 @@ def main():
     ap.add_argument("--with-collection", action="store_true")
     ap.add_argument("--stage", choices=STAGES)
     ap.add_argument("--only")
+    ap.add_argument("--topic", help="empirics topic folder, e.g. 11_ukraine (or a unique prefix, e.g. 11)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--set-baseline", action="store_true")
@@ -272,6 +334,12 @@ def main():
     steps = [s for s in STEPS if s[0] != "collection" or args.with_collection or args.stage == "collection"]
     if args.stage:
         steps = [s for s in steps if s[0] == args.stage]
+    if args.topic:
+        topics = sorted({Path(s[1]).parts[1] for s in STEPS if s[0] == "empirics"})
+        hit = [t for t in topics if t == args.topic or t.startswith(args.topic)]
+        if len(hit) != 1:
+            sys.exit(f"--topic {args.topic!r} matches {hit or 'no topic'}; topics: {', '.join(topics)}")
+        steps = [s for s in steps if s[0] == "empirics" and Path(s[1]).parts[1] == hit[0]]
     if args.only:
         steps = [s for s in steps if args.only in Path(s[1]).stem]
         if not steps:
@@ -294,7 +362,7 @@ def main():
     for stage, script, _ in steps:
         cmd = command_for(script)
         log.info("RUN [%s] %s", stage, " ".join(cmd))
-        step_log = ROOT / ("empirics/results/logs" if stage == "empirics" else "data/logs") / (Path(script).stem + ".log")
+        step_log = ROOT / ("empirics/logs" if stage == "empirics" else "data/logs") / (Path(script).stem + ".log")
         with step_log.open("w", encoding="utf-8") as fh:  # one log per script, overwritten each run (G5)
             rc = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT).returncode
         if rc != 0 or (script.endswith(".do") and stata_failed(script)):

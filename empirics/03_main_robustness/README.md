@@ -1,0 +1,74 @@
+# 03_main_robustness
+
+How robust is the main field result? Pre-trends (sector x year FE, pre-war controls, HonestDiD, small-cluster bootstrap), estimators (PPML, OLS, logs; weights), product-to-technology maps and their measurement error (ORIV), leave-one-out, IPC subclasses, a staggered dose over 2014 and 2022, the 2022 dual-use bans, and the title-classifier check.
+
+Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the steps and what they need).
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `100_explore_dose_bins_figure.R` | fig111, event studies by coverage quartile relative to the least-covered quartile (CD1, 30 Nov 2026), from the tables of 99_robust_dose_bins.R. |
+| `101_explore_dose_raw_weights.py` | what drives the main coefficient (CD1, 30 Nov 2026), from the tables of 99_robust_dose_bins.R; descriptive, shared matplotlib style. |
+| `102_robust_firm_channel.R` | the main field-level test by holder group (FC1, 30 Nov 2026; user request: the firm channel). |
+| `103_explore_firm_channel_figure.R` | fig114, event studies of the main design by holder group (FC1, 30 Nov 2026), from the tables of 102_robust_firm_channel.R. |
+| `104_robust_three_maps.R` | the key field-level estimates with a third, published product-to-field map (MAP3, 30 Nov 2026; user request after the industry and product-name maps diverged among heavily banned fields). |
+| `105_explore_three_maps_figure.R` | fig115, the main estimates on three product-to-field maps (MAP3, 30 Nov 2026), from the tables of 104_robust_three_maps.R. |
+| `106_robust_three_maps_es.R` | event studies of the main field-level designs on three product-to-field maps (MAP3, 1 Dec 2026; user request). |
+| `107_explore_three_maps_es_figures.R` | event-study figures on three product-to-field maps (MAP3, 1 Dec 2026), from the tables of 106_robust_three_maps_es.R. |
+| `15_explore_title_classifier_check.R` | does the title-based field imputation (data/scripts/processing/process_title_fields.py) reproduce IPC-based field counts? |
+| `19_robust_patents_ban_trends.R` | EXPLORATORY trend checks for the main test (not pre-registered; notes/11 §Exploratory). |
+| `21_robust_patents_staggered.R` | EXPLORATORY (notes/11 §Staggered). Domestic invention patents (n_top) by field x year. |
+| `22_robust_patents_sector_fe.R` | EXPLORATORY (not pre-registered; next step 1 in AI_CONTEXT, session 5). |
+| `24_analyze_patents_subclass.R` | EXPLORATORY (session 5; note 13). The main test at the IPC subclass level. |
+| `27_robust_subclass_twfe.R` | simple TWFE variants at the IPC subclass level with OFFICIAL IPC (session 5; note 14). |
+| `29_robust_pretrend_tests.R` | pre-trend checks for the continuous-treatment design (session 5). |
+| `31_robust_leave_one_out.R` | influence of single fields on the main estimate (session 5). |
+| `33_robust_oriv.R` | obviously related instrumental variables (ORIV; Gillen, Snowberg & Yariv 2019, JPE) for the two noisy measures of ban coverage (industry map, product-name map), session 5. |
+| `36_robust_honestdid.R` | sensitivity of the main event study to pre-trend violations (Rambachan & Roth 2023, REStud; R package HonestDiD 0.2.8, CRAN). |
+| `37_robust_prewar_controls.R` | pre-war field characteristics x year as controls, and small-cluster-robust joint pre-tests (session 5; note 14). |
+| `38_robust_bootstrap_es.R` | the main field event study (fig38a) with small-cluster-robust inference (session 5; note 14). |
+| `53_robust_maps_no_repair.R` | rule MAP1 (ANALYSIS_PLAN.md, fixed 26 Nov 2026 before estimation), RB18. |
+| `54_robust_estimators.R` | the main field test (both product -> field maps) and the industry design (IND1) with three estimators (RB19, user request 26 Nov 2026): PPML on counts (main), OLS on the count level, OLS on log(n) (no zeros in either main sample). |
+| `55_robust_estimators_fine.R` | the estimator comparison of 54 (RB19) at finer levels (RB20, user request 26 Nov 2026): IPC subclasses (>= 10 patents/yr on average in 2015-21, as script 27), coverage from the industry map (blue) and the product-name map (orange), subclass + year FE; and the |
+| `56_explore_estimators_fine_figure.R` | fig70 from the tables of 55_robust_estimators_fine.R (RB20). |
+| `60_explore_estimator_weights.R` | how PPML, OLS on counts and OLS on log(n) weight industries (appendix reports/estimator_weights_2026-11-26.tex). |
+| `71_robust_dualuse_2022.R` | the main tests with the 2022 dual-use ban added to ban coverage (rule DU2, RB21; not pre-specified). |
+| `72_explore_dualuse_2022_figure.R` | fig87 from the tables of 71_robust_dualuse_2022.R (kept separate so that figure edits do not re-run the bootstrap). |
+| `99_robust_dose_bins.R` | the main field-level test read through Callaway, Goodman-Bacon and Sant'Anna (CGS, "Difference- in-Differences with a Continuous Treatment", arXiv 2107.02637v8, Dec 2025) (CD1, 30 Nov 2026; user request). |
+
+## Figures
+
+| Figure | Made by |
+|---|---|
+| [`fig25_title_classifier_fields`](figures/fig25_title_classifier_fields.png) | `15_explore_title_classifier_check.R` |
+| [`fig33_patents_staggered`](figures/fig33_patents_staggered.png) | `21_robust_patents_staggered.R` |
+| [`fig34_patents_sector_fe_es`](figures/fig34_patents_sector_fe_es.png) | `22_robust_patents_sector_fe.R` |
+| [`fig37_patents_subclass_es`](figures/fig37_patents_subclass_es.png) | `24_analyze_patents_subclass.R` |
+| [`fig38b_fields_official_es_boot`](figures/fig38b_fields_official_es_boot.png) | `38_robust_bootstrap_es.R` |
+| [`fig40_subclass_twfe_es`](figures/fig40_subclass_twfe_es.png) | `27_robust_subclass_twfe.R` |
+| [`fig43_placebo_scatter`](figures/fig43_placebo_scatter.png) | `29_robust_pretrend_tests.R` |
+| [`fig44_dose_bins_es`](figures/fig44_dose_bins_es.png) | `29_robust_pretrend_tests.R` |
+| [`fig47_leave_one_out`](figures/fig47_leave_one_out.png) | `31_robust_leave_one_out.R` |
+| [`fig49_oriv_es`](figures/fig49_oriv_es.png) | `33_robust_oriv.R` |
+| [`fig53_honestdid`](figures/fig53_honestdid.png) | `36_robust_honestdid.R` |
+| [`fig54_prewar_controls_es`](figures/fig54_prewar_controls_es.png) | `37_robust_prewar_controls.R` |
+| [`fig67_maps_field_es`](figures/fig67_maps_field_es.png) | `53_robust_maps_no_repair.R` |
+| [`fig68_maps_subclass_es`](figures/fig68_maps_subclass_es.png) | `53_robust_maps_no_repair.R` |
+| [`fig69_estimators_es`](figures/fig69_estimators_es.png) | `54_robust_estimators.R` |
+| [`fig70_estimators_fine_es`](figures/fig70_estimators_fine_es.png) | `56_explore_estimators_fine_figure.R` |
+| [`fig87_dualuse_2022`](figures/fig87_dualuse_2022.png) | `72_explore_dualuse_2022_figure.R` |
+| [`fig111_dose_bins_es`](figures/fig111_dose_bins_es.png) | `100_explore_dose_bins_figure.R` |
+| [`fig112_dose_bins_raw`](figures/fig112_dose_bins_raw.png) | `101_explore_dose_raw_weights.py` |
+| [`fig113_twfe_weights`](figures/fig113_twfe_weights.png) | `101_explore_dose_raw_weights.py` |
+| [`fig114_firm_channel_es`](figures/fig114_firm_channel_es.png) | `103_explore_firm_channel_figure.R` |
+| [`fig115_three_maps`](figures/fig115_three_maps.png) | `105_explore_three_maps_figure.R` |
+| [`fig116_three_maps_main`](figures/fig116_three_maps_main.png) | `107_explore_three_maps_es_figures.R` |
+| [`fig117_three_maps_quartiles`](figures/fig117_three_maps_quartiles.png) | `107_explore_three_maps_es_figures.R` |
+| [`fig118_three_maps_holders`](figures/fig118_three_maps_holders.png) | `107_explore_three_maps_es_figures.R` |
+| [`fig119_three_maps_firms`](figures/fig119_three_maps_firms.png) | `107_explore_three_maps_es_figures.R` |
+
+## Reads from other topics
+
+- `patents_official.csv` from `02_main_design/tables/`
+- `industry_high_low.csv` from `04_industry_inputs/tables/`

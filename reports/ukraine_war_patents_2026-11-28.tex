@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\setstretch{1.08}
+\captionsetup{font=small,labelfont=bf,margin=0.5cm}
+\graphicspath{{../empirics/results/figures/}}
+
+\title{\textbf{Ukrainian Patenting and the War}\\[0.3em]
+\large The Russian analyses replicated for Ukraine: war without sanctions}
+\author{Fyodor Shafranov\thanks{LMU Munich. Work in progress. Every number comes from the replication package
+(\texttt{run\_all.py}): \texttt{clean\_ua\_sis.py}, \texttt{process\_ua\_panels.py},
+\texttt{process\_ua\_patent\_quality.py}, \texttt{78}--\texttt{81\_explore\_ua\_*}; decisions UA2--UA4 and UQ1 in
+\texttt{ANALYSIS\_PLAN.md}. Descriptive; no estimates.}}
+\date{28 November 2026 --- data note}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Ukraine went through the same war as Russia but without sanctions on its imports, so its patents show what the war
+alone did to domestic invention. The Ukrainian record has a pre-war break of its own: the official fee increase of
+19~July 2019 halved domestic filings overnight. Measured from after that date (2019Q4--2021Q4) to 2022Q2--2024Q4,
+domestic invention applications fell 39\% and utility models 40\%, against +5\% and +2\% in a pre-war benchmark.
+Firms and individuals lost most (about $-55\%$), universities and research institutes least ($-23$ to $-35\%$). The
+fall is steepest in the occupied and front-line oblasts ($-66\%$; Donetsk and Kherson almost to zero) and smallest
+in the centre and west ($-24\%$, $-26\%$). Health fields collapsed ($-50\%$; pharmaceuticals $-65\%$), the opposite
+of Russia, where the same fields grew. The fall comes from inventors who stopped: 56\% of pre-period inventors did
+not file again, against 44\% before the war; the share of newcomers among inventors did not change. Quality measures
+show trends that began before the war (larger teams, longer first claims, fewer Russian and more Chinese documents
+in search reports) and no clear break in 2022.
+\end{abstract}
+
+\section{Data and windows}
+
+\paragraph{Source.} UKRNOI open data (\texttt{sis.nipo.gov.ua}), all invention and utility-model records with
+application dates 2000--2025 (308{,}491 records after setting aside 35 duplicate versions; 380 Soviet-era
+applications recorded after 2000 are flagged). Domestic: any applicant with country UA. The cleaning now also keeps
+inventor names, the correspondence address and postcode, the search-report references, the claims, and the fee
+history.
+
+\paragraph{The 2019 fee break (UA2).} The ``2020--21 level break'' of the earlier Ukrainian comparison is the
+official fee increase of 19~July 2019, the first since 2004 (the utility-model filing fee rose from 800 to 2{,}400
+UAH). Domestic filings per 30 days fell from 884 to 377 (utility models) and from 213 to 98 (inventions) between
+1~January--18~July and 19~July--31~December 2019, after a filing rush; foreign invention filings did not move
+(fig.~93 in the package). Every Ukrainian before/after comparison must start after July 2019.
+
+\paragraph{Windows.} Pre: 2019Q4--2021Q4 (9 quarters). Post: 2022Q2--2024Q4 (11 quarters); 2022Q1 is a transition
+quarter. Benchmark without the war and the fee change: 2015Q1--2017Q1 against 2017Q2--2019Q1. Rates are per quarter.
+Utility models are registered within months; inventions are published after 18 months, so 2024 inventions are about
+88\% complete and their fall is slightly overstated.
+
+\paragraph{Regions.} Oblast from the first two digits of the correspondence postcode. When an attorney files, the
+address is the attorney's (23\% of domestic records), so regional results use records without an attorney (81\%).
+
+\section{How much and who}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig94_ua_war_totals.pdf}
+\caption{Ukrainian domestic filings by quarter and holder type, index (2019Q4--2021Q4 = 100, log scale).}\label{fig:totals}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\begin{threeparttable}
+\caption{Domestic filings per quarter, before and after the invasion}\label{tab:totals}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Inventions} & \multicolumn{3}{c}{Utility models} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Pre & Post & Change & Pre & Post & Change \\
+\midrule
+All domestic & 302 & 184 & $-39\%$ & 1{,}070 & 643 & $-40\%$ \\
+\quad Universities & 106 & 82 & $-23\%$ & 505 & 338 & $-33\%$ \\
+\quad Research institutes & 53 & 35 & $-35\%$ & 119 & 77 & $-35\%$ \\
+\quad Firms & 19 & 8 & $-56\%$ & 66 & 29 & $-57\%$ \\
+\quad Individuals & 124 & 59 & $-52\%$ & 379 & 198 & $-48\%$ \\[0.3em]
+Benchmark (2015--17 vs 2017--19) & 475 & 501 & $+5\%$ & 2{,}133 & 2{,}169 & $+2\%$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Pre 2019Q4--2021Q4, post 2022Q2--2024Q4. Source: \texttt{ua\_war\_totals.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Ukrainian domestic patenting lost about two fifths after the invasion, in both inventions and utility models
+(Table~\ref{tab:totals}, Figure~\ref{fig:totals}). The loss is concentrated among firms and individual inventors;
+universities and research institutes, publicly funded and partly relocated, lost least, and university utility models
+were back near the pre-war level in 2024. This is the reverse of Russia, where the decline linked to the bans was
+concentrated in research institutes and universities.
+
+\section{Technologies}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.92\textwidth]{fig95_ua_ru_fields.pdf}
+\caption{Change by WIPO field: Ukraine (inventions + utility models) against Russia (domestic inventions).}\label{fig:fields}
+\end{figure}
+
+Every WIPO field lost filings in Ukraine (Figure~\ref{fig:fields}). The smallest losses are in civil engineering
+($-19\%$), transport ($-25\%$), food chemistry ($-25\%$) and thermal processes ($-24\%$); the largest in
+nanotechnology ($-70\%$), pharmaceuticals ($-65\%$), telecommunications ($-64\%$), semiconductors ($-63\%$) and
+medical technology ($-58\%$). The five health fields together fell by half (298 to 149 per quarter), the rest by 37\%.
+In Russia the same health fields grew by 0.19--0.40 log points over the same years: across fields, the Ukrainian
+and Russian changes are barely related (correlation 0.27 unweighted, $-0.12$ weighted by Ukrainian size). So the
+Russian health surge is not something the war did to patenting everywhere; it is specific to Russia.
+
+\paragraph{Defence.} Weapons and drones do not show a patenting boom. Firearms (F41A) rose from 2.1 to 5.4 filings a
+quarter and unmanned aerial vehicles (B64U, a class created in 2023) from 0.1 to 0.9, but the defence-related
+subclasses together fell from 50 to 35 a quarter ($-30\%$, less than the total). Inventions that are state secrets
+are not published, and military innovation in Ukraine runs largely outside patents, so this is a lower bound.
+
+\section{Regions}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.85\textwidth]{fig96_ua_war_oblasts.pdf}
+\caption{Change in domestic filings by oblast (correspondence address, records without an attorney).}\label{fig:oblasts}
+\end{figure}
+
+The regional pattern follows the front line (Figure~\ref{fig:oblasts}). Filings from the occupied and front-line
+oblasts of the east and south fell by two thirds: Kherson and Donetsk almost to zero, Zaporizhzhia $-84\%$, Luhansk
+$-82\%$, Kharkiv, the largest patenting region after Kyiv, $-51\%$. Kyiv city lost 46\%, the north occupied in early
+2022 44\%, the centre 24\% and the west 26\%. A few western and central oblasts gained (Volyn, Cherkasy, Lviv), which
+is consistent with relocated universities and firms, but these regions are small and the address is a
+correspondence address, so relocation cannot be traced here.
+
+\section{Inventors: who stopped}
+
+\begin{table}[!htbp]\centering\small
+\begin{threeparttable}
+\caption{Inventors before and after (inventions and utility models, inventor-records per quarter)}\label{tab:inv}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & War (2019Q4--21Q4 $\to$ 2022Q2--24Q4) & Benchmark (2015Q1--17Q1 $\to$ 2017Q2--19Q1) \\
+\midrule
+Before, total & 4{,}747 & 8{,}207 \\
+\quad of whom file again after & 2{,}111 (44\%) & 4{,}629 (56\%) \\
+\quad of whom do not & 2{,}636 (56\%) & 3{,}578 (44\%) \\
+After, total & 3{,}184 & 8{,}656 \\
+\quad newcomers (no record since 2005) & 24.5\% & 25.2\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Inventor = full name with patronymic as printed (Ukrainian spelling); each inventor gets each record. Source: \texttt{ua\_war\_inventors.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The fall comes from inventors who stopped (Table~\ref{tab:inv}): 56\% of the inventors active before the invasion did
+not file again, against 44\% in the benchmark. The share of newcomers among inventors after the invasion is the same
+as before the war (about a quarter), so entry fell in proportion to the total, not more. This fits mobilisation,
+displacement and emigration of inventors rather than a change in who enters patenting.
+
+\section{Quality measures}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig97_ua_quality.pdf}
+\caption{Quality measures by filing half-year.}\label{fig:quality}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\begin{threeparttable}
+\caption{Quality measures before and after, raw and holder-adjusted}\label{tab:q}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+ & Measure & Pre & Post & Post, holder-adjusted \\
+\midrule
+Inventions & Cites scientific literature & 0.53 & 0.62 & 0.59 \\
+ & Patent references & 6.9 & 6.7 & 6.8 \\
+ & Russian share of patent references & 0.15 & 0.10 & 0.10 \\
+ & Chinese share & 0.11 & 0.15 & 0.15 \\
+ & Western share & 0.32 & 0.32 & 0.33 \\
+ & Inventors & 3.48 & 3.73 & 3.55 \\
+Utility models & Inventors & 3.53 & 3.98 & 3.91 \\
+ & Words in the first claim & 97 & 107 & 108 \\
+ & IPC subclasses & 1.48 & 1.44 & 1.43 \\
+ & New combination (pre-2010 classes) & 0.029 & 0.030 & 0.031 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Search reports exist for examined inventions only. Holder-adjusted: measure minus its pre-period mean in the
+holder type, plus the pre-period mean. Source: \texttt{ua\_war\_quality.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The Ukrainian quality measures follow trends that began before the war (Figure~\ref{fig:quality},
+Table~\ref{tab:q}). Teams grew from 2019 on and jumped in 2022, partly composition (holder-adjusted, inventions
+3.48 to 3.55). First claims became longer, i.e.\ narrower, from 2021 on. In search reports the Russian share of
+patent references fell from about 19\% (2015--19) to 12\% in 2021 and 8\% in 2023, and the Chinese share rose from
+4\% to 15\%: as in Russia, the shift began before the war and reflects how examiners search, so it is not evidence of
+Ukrainian inventors drawing less on Russian knowledge. Science linkage rose after 2022, partly because universities
+lost less than firms. Forward citations are not measured: examination takes years, so citations to wartime filings
+are not yet observable; claims for inventions exist only once granted and are too truncated to compare.
+
+\section{What this adds and next steps}
+
+Set side by side, the two countries differ in ways the war alone does not explain: Ukraine lost across all fields,
+most in health and least in construction and transport, with firms and individuals hit hardest and losses following
+the front line; Russia lost in the technologies whose Western imports were banned and grew in health, led by state
+universities and medical institutes. Natural next steps: (1) re-estimate the Ukrainian placebo with Russia's ban
+coverage on the quarterly panels and the clean pre-period (the earlier version was distorted by the fee break);
+(2) the Russia-minus-Ukraine triple difference on the same windows; (3) a regional design for Ukraine (front-line
+exposure by oblast), separating destruction from the general war shock; (4) lapse of Ukrainian patents during the
+war from the fee history (protection ending for non-payment), a direct measure of firms abandoning patents.
+
+\end{document}

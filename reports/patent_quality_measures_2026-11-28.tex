@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\setstretch{1.08}
+\captionsetup{font=small,labelfont=bf,margin=0.5cm}
+\graphicspath{{../empirics/results/figures/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Quality-Adjusted Measures of Russian Invention}\\[0.3em]
+\large Citations, science linkage, scope, novelty and teams from Rospatent search reports}
+\author{Fyodor Shafranov\thanks{LMU Munich. Work in progress. Every number comes from the replication package
+(\texttt{run\_all.py}): \texttt{clean\_rospatent\_citations.py}, \texttt{process\_patent\_quality.py},
+\texttt{73\_explore\_patent\_quality.R}; decision Q1 in \texttt{ANALYSIS\_PLAN.md}. All references were checked
+against OpenAlex on 28 November 2026.}}
+\date{28 November 2026 --- data note (measures only; no estimates yet)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Patent counts mix trivial and important inventions. This note builds the quality measures the literature uses, as
+far as Russian data allow, for the 402{,}456 domestic Russian invention patents filed 2000--2025. The source is the
+prior-art list in every Rospatent search report: 4.1 million cited items from 785{,}000 inventions and 200{,}000
+utility models. From it I build forward citations within Russia (with and without self-citations, 3- and 5-year
+windows), a top-decile indicator, science linkage, the foreign and Western shares of prior art, prior-art age, and
+originality. From the IPC codes I build scope and new technology combinations, and from the register, team size.
+The measures behave as expected: patents with Western co-inventors score higher on citations, originality, scope and
+the composite index, and research institutes and universities cite science more often. Family size and claims, two
+standard measures, are not in the data; family size can be added from Google Patents. A descriptive finding is that
+Russian prior art is turning from US to Chinese patents: China's share of cited patents rose from 3\% (2015) to
+11\% (2025), the US share fell from 24\% to 17\%.
+\end{abstract}
+
+\section{What the literature uses}
+
+Table~\ref{tab:lit} lists the standard measures. The common thread is that a raw count treats every patent as
+equal, while the value distribution of patents is extremely skewed \citep{schankerman1986,pakes1986}. Researchers
+therefore weight or filter counts with indicators that correlate with value.
+
+\begin{table}[!htbp]\centering\small
+\caption{Patent quality measures in the literature and their availability here}\label{tab:lit}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Yp{3.6cm}p{2.3cm}@{}}
+\toprule
+Measure & What it captures & Key references & Here \\
+\midrule
+Forward citations & Later use of the invention; correlates with private and social value & \citet{trajtenberg1990}; \citet{harhoff1999}; \citet{hjt2001,hjt2005} & yes, within Russia \\
+Breakthrough (top-cited) & Right tail of the value distribution & \citet{ahuja2001}; \citet{squicciarini2013} & yes \\
+Family size & Willingness to pay for protection abroad & \citet{harhoff2003}; \citet{lanjouw2004} & not yet (Sec.~\ref{sec:missing}) \\
+Claims & Breadth of legal protection & \citet{lanjouw2004}; \citet{squicciarini2013} & no \\
+Scope (classes) & Technological breadth & \citet{lerner1994} & yes \\
+Backward citations & Size and kind of prior art built on & \citet{harhoff2003}; \citet{lanjouw2004} & yes \\
+Science linkage & Reliance on scientific knowledge & \citet{narin1997} & yes \\
+Originality / generality & Breadth of knowledge drawn on / of later use & \citet{thj1997}; \citet{hall2005note} & originality \\
+Novel combinations & Recombination of technologies never combined before & \citet{fleming2001}; \citet{verhoeven2016} & yes \\
+Renewal & Holder's private value, revealed by paying fees & \citet{pakes1986}; \citet{schankerman1986} & in force only \\
+Team size & Scale of the research effort & \citet{wuchty2007} & yes \\
+Composite index & Common factor of several indicators & \citet{lanjouw2004}; \citet{squicciarini2013} & yes \\
+Market value & Stock-market reaction to grants & \citet{kogan2017} & no (few listed firms) \\
+Text novelty & Distance of the text from earlier and later patents & \citet{kelly2021} & no (titles only) \\
+Priority filings & Counting inventions, not national filings & \citet{derassenfosse2013} & n.a. (domestic only) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Data}
+
+\paragraph{Search reports.} Every Russian granted invention and utility model in the Rospatent API extract lists
+the documents the examiner cited. The platform parses this list into items; an item with a document identity is a
+patent reference. The parser leaves about 15\% of items without an identity: WO and US numbers with slashes, missing
+commas, or several references run together. I re-parse these items with a pattern for office, number and kind; an
+item counts as non-patent literature only if at least 20 letters remain after removing patent numbers and dates.
+Without this step the non-patent share jumps to 0.95 for 2013 filings, an artefact of a change in the parser; with it
+the share is smooth at 4--7\% of items in every year. Non-patent items are often lumped into one item, so I use the
+indicator ``cites any scientific literature'', not a count.
+
+\paragraph{Population.} As in the main panels: domestic invention patents, mass filers dropped, filed 2000--2025,
+with official IPC codes (402{,}456 patents; 312 have no API record).
+
+\paragraph{Caveat: examiner citations.} Russian search reports are written by examiners, not applicants. Examiner
+citations measure technological relatedness and prior-art overlap more than knowledge flows
+\citep{alcacer2006,jaffe2017}. For quality measures this matters less: forward citations by examiners still show
+that later inventions build on the patent. Citations are only from Russian documents; citations from patents abroad
+are not observed \citep[on Russian patents abroad, see][]{duong2025}.
+
+\section{Definitions}
+
+All measures are per patent; panels by field, IPC subclass and NACE industry use the same fractional weights as the
+main count panels and the Dorner--Harhoff table for industries \citep{dornerharhoff2018}.
+
+\begin{description}\small
+\item[Forward citations (fwd3, fwd5).] Citations from Russian inventions and utility models published within 3 (5)
+years of the patent's filing date. A cited document matches when its office is RU, its kind is A, C1 or C2
+(applications and grants share numbers) and its number equals the patent's. Anchoring the window at the filing date
+keeps it complete for filings to 2023 (3 years) and 2021 (5 years); later filings are set to missing, never to zero.
+\item[Without self-citations (fwd3\_x).] Drops citations where the citing and cited documents share a holder name.
+Self-citations are 35\% of 3-year citations.
+\item[Top decile (top10).] $\text{fwd3}>0$ and at or above the 90th percentile of fwd3 within filing year $\times$
+first WIPO field. With many zeros and ties, the share is above 10\% (17\% in 2015--21).
+\item[Backward references.] Number of patent references; any non-patent (science) reference; share of patent
+references to offices other than RU, SU and EA (foreign) and to 2022-coalition offices plus EP (Western); median age
+of the cited patents.
+\item[Originality (orig).] $\frac{N}{N-1}\big(1-\sum_k s_k^2\big)$ over the IPC subclasses of the $N$ cited Russian
+inventions \citep{thj1997}, with the small-sample correction of \citet{hall2005note}; defined for $N\ge2$ (57\% of
+patents). With the correction, values above 1 occur for small $N$.
+\item[Scope and team.] Number of distinct IPC subclasses \citep{lerner1994}; number of inventors.
+\item[New combination (newcomb).] The patent contains a pair of IPC subclasses that no Russian invention (any
+applicant, filed from 1994) combined in an earlier filing year \citep{fleming2001,verhoeven2016}. Rare: 1.5\%.
+\item[Composite index (qindex).] Equal-weight mean of within-year z-scores of $\log(1+\text{fwd3})$, science
+linkage, $\log(\text{scope})$ and newcomb, in the spirit of the OECD composite \citep{squicciarini2013};
+\texttt{qindex\_nofwd} drops citations and is defined for all years. A first principal component, the
+\citet{lanjouw2004} route, was tried and dropped: the components are nearly uncorrelated and the component only
+picked up the substitution between patent and non-patent references (loadings $-0.63$ and $0.66$).
+\item[In force.] Register flag ``actual''; mixes renewal decisions with patent age, so descriptive only.
+\end{description}
+
+\section{Descriptives and validation}
+
+Figure~\ref{fig:trends} shows yearly means. Forward citations rise strongly across cohorts. This mostly reflects faster
+publication and citation, not rising quality: for 2010 filings the fastest-cited tenth of citations came 3.8 years
+after filing, for 2021 filings 1.8 years. Comparisons across cohorts are therefore not meaningful; year fixed effects
+absorb this in the panel regressions. Within a cohort the measures are informative.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig88_patent_quality_trends.pdf}
+\caption{Quality measures of Russian domestic invention patents by filing year. Dotted line: 2022.}\label{fig:trends}
+\end{figure}
+
+\paragraph{Validation.} Table~\ref{tab:val} compares groups the literature expects to differ (filing years
+2010--2019). Patents with Western co-inventors score higher on citations, the top-decile share, originality, scope,
+team size and the composite. Research institutes and universities cite science far more often than firms (39\% and
+32\% against 18\%), as in \citet{thj1997}. Firms keep 61\% of their patents in force, universities 10\%. Spearman
+correlations across measures are low; citations correlate most with scope (0.29) and new combinations (0.27).
+
+\begin{table}[!htbp]\centering\small
+\begin{threeparttable}
+\caption{Mean measures by group, filing years 2010--2019}\label{tab:val}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & fwd3 & top10 & science & foreign & orig & scope & team & qindex & in force \\
+\midrule
+Firm & 0.136 & 0.100 & 0.18 & 0.39 & 0.53 & 1.41 & 3.9 & $-0.06$ & 0.61 \\
+Individual & 0.128 & 0.090 & 0.23 & 0.38 & 0.57 & 1.39 & 2.3 & $-0.03$ & 0.43 \\
+Research institute & 0.130 & 0.099 & 0.39 & 0.36 & 0.57 & 1.47 & 4.3 & 0.07 & 0.38 \\
+University & 0.126 & 0.093 & 0.32 & 0.34 & 0.54 & 1.40 & 3.8 & 0.01 & 0.10 \\[0.3em]
+No Western co-inventor & 0.130 & 0.095 & 0.29 & 0.36 & 0.55 & 1.42 & 3.6 & 0.00 & 0.35 \\
+Western co-inventor & 0.140 & 0.113 & 0.35 & 0.46 & 0.64 & 1.61 & 5.2 & 0.10 & 0.47 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Science: cites any non-patent literature. Foreign: share of patent references to non-RU/SU/EA offices.
+Source: \texttt{data/processed/patent\_quality/validation.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Where Russian prior art comes from.} Table~\ref{tab:office} shows the offices of cited patents. Chinese
+prior art rose from 3\% to 11\% between 2015 and 2025 filings, US prior art fell from 24\% to 17\% and WO from 8\%
+to 4\%. The shift began before 2022 and continued after it. It is a candidate outcome for a knowledge-sourcing
+channel: did banned technologies switch from Western to Chinese prior art faster?
+
+\begin{table}[!htbp]\centering\small
+\caption{Office of cited patents, share of patent references by filing year of the citing invention}\label{tab:office}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & RU & SU & US & CN & EP & WO & JP & KR & DE \\
+\midrule
+2015 & 0.406 & 0.087 & 0.235 & 0.032 & 0.041 & 0.080 & 0.030 & 0.007 & 0.022 \\
+2019 & 0.440 & 0.066 & 0.207 & 0.056 & 0.034 & 0.085 & 0.028 & 0.012 & 0.021 \\
+2021 & 0.465 & 0.060 & 0.180 & 0.083 & 0.031 & 0.069 & 0.025 & 0.015 & 0.018 \\
+2023 & 0.498 & 0.062 & 0.160 & 0.100 & 0.025 & 0.050 & 0.022 & 0.014 & 0.015 \\
+2025 & 0.508 & 0.056 & 0.166 & 0.110 & 0.024 & 0.040 & 0.017 & 0.013 & 0.014 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What is missing and how to get it}\label{sec:missing}
+
+\begin{itemize}\small
+\item \textbf{Family size.} The strongest single value indicator \citep{harhoff2003}. PCT filings are too rare among
+domestic Russian patents (0.2\%) to use. Google Patents (BigQuery) lists foreign publications that claim a Russian
+priority; counting them per Russian application gives family size abroad, also after 2022 (subject to the 18-month
+publication lag). This needs one query from the user's Google Cloud project.
+\item \textbf{Claims.} Not in the API extract; the full texts on FIPS are blocked to scripts.
+\item \textbf{Text novelty} \citep{kelly2021} would need full texts; titles alone are too short.
+\item \textbf{Market value} \citep{kogan2017}: few Russian patent holders are listed, and Western investors left the
+Moscow exchange in 2022.
+\end{itemize}
+
+\section{Next step}
+
+The panels in \texttt{data/processed/patent\_quality/} hold, for each field, subclass and industry and year,
+quality-weighted counts (citation-weighted, cited, top-decile, science-linked, new-combination patents) and means.
+The natural test re-estimates the main PPML design with these outcomes: does the ban effect hold for cited and
+top-decile patents, or only for marginal ones? Forward-citation outcomes cover filings to 2023, so the post-period
+has two years.
+
+\begin{thebibliography}{99}\small
+\bibitem[Ahuja and Lampert(2001)]{ahuja2001} Ahuja, G. and C.~M. Lampert (2001). Entrepreneurship in the large corporation: a longitudinal study of how established firms create breakthrough inventions. \emph{Strategic Management Journal} 22(6--7), 521--543.
+\bibitem[Alc\'acer and Gittelman(2006)]{alcacer2006} Alc\'acer, J. and M. Gittelman (2006). Patent citations as a measure of knowledge flows: the influence of examiner citations. \emph{Review of Economics and Statistics} 88(4), 774--779.
+\bibitem[de~Rassenfosse et~al.(2013)]{derassenfosse2013} de Rassenfosse, G., H. Dernis, D. Guellec, L. Picci and B. van Pottelsberghe de la Potterie (2013). The worldwide count of priority patents: a new indicator of inventive activity. \emph{Research Policy} 42(3), 720--737.
+\bibitem[Dorner and Harhoff(2018)]{dornerharhoff2018} Dorner, M. and D. Harhoff (2018). A novel technology-industry concordance table based on linked inventor-establishment data. \emph{Research Policy} 47(4), 768--781.
+\bibitem[Duong et~al.(2025)]{duong2025} Duong, H.~N., S. Ongena, L. Vu and L. Huynh (2025). Sanctions and knowledge spillovers. Swiss Finance Institute Research Paper 25-01.
+\bibitem[Fleming(2001)]{fleming2001} Fleming, L. (2001). Recombinant uncertainty in technological search. \emph{Management Science} 47(1), 117--132.
+\bibitem[Hall(2005)]{hall2005note} Hall, B.~H. (2005). A note on the bias in Herfindahl-type measures based on count data. \emph{Revue d'\'Economie Industrielle} 110, 149--156.
+\bibitem[Hall et~al.(2001)]{hjt2001} Hall, B.~H., A.~B. Jaffe and M. Trajtenberg (2001). The NBER patent citation data file: lessons, insights and methodological tools. NBER Working Paper 8498.
+\bibitem[Hall et~al.(2005)]{hjt2005} Hall, B.~H., A. Jaffe and M. Trajtenberg (2005). Market value and patent citations. \emph{RAND Journal of Economics} 36(1), 16--38.
+\bibitem[Harhoff et~al.(1999)]{harhoff1999} Harhoff, D., F. Narin, F.~M. Scherer and K. Vopel (1999). Citation frequency and the value of patented inventions. \emph{Review of Economics and Statistics} 81(3), 511--515.
+\bibitem[Harhoff et~al.(2003)]{harhoff2003} Harhoff, D., F.~M. Scherer and K. Vopel (2003). Citations, family size, opposition and the value of patent rights. \emph{Research Policy} 32(8), 1343--1363.
+\bibitem[Jaffe and de~Rassenfosse(2017)]{jaffe2017} Jaffe, A.~B. and G. de Rassenfosse (2017). Patent citation data in social science research: overview and best practices. \emph{Journal of the Association for Information Science and Technology} 68(6), 1360--1374.
+\bibitem[Kelly et~al.(2021)]{kelly2021} Kelly, B., D. Papanikolaou, A. Seru and M. Taddy (2021). Measuring technological innovation over the long run. \emph{American Economic Review: Insights} 3(3), 303--320.
+\bibitem[Kogan et~al.(2017)]{kogan2017} Kogan, L., D. Papanikolaou, A. Seru and N. Stoffman (2017). Technological innovation, resource allocation, and growth. \emph{Quarterly Journal of Economics} 132(2), 665--712.
+\bibitem[Lanjouw and Schankerman(2004)]{lanjouw2004} Lanjouw, J.~O. and M. Schankerman (2004). Patent quality and research productivity: measuring innovation with multiple indicators. \emph{Economic Journal} 114(495), 441--465.
+\bibitem[Lerner(1994)]{lerner1994} Lerner, J. (1994). The importance of patent scope: an empirical analysis. \emph{RAND Journal of Economics} 25(2), 319--333.
+\bibitem[Narin et~al.(1997)]{narin1997} Narin, F., K.~S. Hamilton and D. Olivastro (1997). The increasing linkage between U.S. technology and public science. \emph{Research Policy} 26(3), 317--330.
+\bibitem[Pakes(1986)]{pakes1986} Pakes, A. (1986). Patents as options: some estimates of the value of holding European patent stocks. \emph{Econometrica} 54(4), 755--784.
+\bibitem[Schankerman and Pakes(1986)]{schankerman1986} Schankerman, M. and A. Pakes (1986). Estimates of the value of patent rights in European countries during the post-1950 period. \emph{Economic Journal} 96(384), 1052--1076.
+\bibitem[Squicciarini et~al.(2013)]{squicciarini2013} Squicciarini, M., H. Dernis and C. Criscuolo (2013). Measuring patent quality: indicators of technological and economic value. OECD Science, Technology and Industry Working Papers 2013/03.
+\bibitem[Trajtenberg(1990)]{trajtenberg1990} Trajtenberg, M. (1990). A penny for your quotes: patent citations and the value of innovations. \emph{RAND Journal of Economics} 21(1), 172--187.
+\bibitem[Trajtenberg et~al.(1997)]{thj1997} Trajtenberg, M., R. Henderson and A. Jaffe (1997). University versus corporate patents: a window on the basicness of invention. \emph{Economics of Innovation and New Technology} 5(1), 19--50.
+\bibitem[Verhoeven et~al.(2016)]{verhoeven2016} Verhoeven, D., J. Bakker and R. Veugelers (2016). Measuring technological novelty with patent-based indicators. \emph{Research Policy} 45(3), 707--723.
+\bibitem[Wuchty et~al.(2007)]{wuchty2007} Wuchty, S., B.~F. Jones and B. Uzzi (2007). The increasing dominance of teams in production of knowledge. \emph{Science} 316(5827), 1036--1039.
+\end{thebibliography}
+\end{document}
