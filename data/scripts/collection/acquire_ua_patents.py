@@ -8,9 +8,17 @@ IPC codes, applicant and inventor names with country codes (I_71, I_72), the app
 Source: https://sis.nipo.gov.ua/api/v1/open-data/ (documented at /uk/services/api-description/). Public, no login.
 Limit: 1 request per second, 10 records per page. Queried in monthly filing-date windows so a run can resume.
 
+Object types (obj_type), probed 27 Nov 2026 over all app dates: 1 inventions (from 1970; 9,741 dated before 1990),
+2 utility models (from 1992), 6 industrial designs (from 1970s), 3 IC topographies (22 records), 10 copyright in a
+work (126,954; the kind of work, e.g. computer program, is in data.CopyrightObjectKindDetails), 13 copyright in a
+work made for hire (18,998). Not collected: 4 trademarks, 5 geographical indications, 11-12 copyright contracts.
+Extended 27 Nov 2026 (user request: designs and software, and earlier years; the user then set the start to 2000):
+all six types from 2000 to 2025.
+
 Usage:
   uv run python data/scripts/collection/acquire_ua_patents.py --types 1 --from-year 2012 --to-year 2025
   uv run python data/scripts/collection/acquire_ua_patents.py --types 1 2   # inventions + utility models
+  uv run python data/scripts/collection/acquire_ua_patents.py   # full set (default): types 1 2 6 3 13 10, 2000-2025
 Output: data/raw/ua_sis/obj{type}_{YYYY}_{MM}.jsonl.gz (one full API record per line, unmodified), manifest.json
 A month's file is written only once every page of that month has been fetched, so reruns skip finished months.
 """
@@ -65,8 +73,9 @@ def fetch_month(session, obj_type, y, m):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--types", type=int, nargs="+", default=[1], help="1 = inventions, 2 = utility models")
-    ap.add_argument("--from-year", type=int, default=2012)
+    ap.add_argument("--types", type=int, nargs="+", default=[1, 2, 6, 3, 13, 10], help="1 inventions, 2 utility models, 3 IC topographies, 6 industrial designs, "
+                    "10 copyright in a work, 13 copyright in a work made for hire")
+    ap.add_argument("--from-year", type=int, default=2000)
     ap.add_argument("--to-year", type=int, default=2025)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)

@@ -7,6 +7,8 @@ Output: data/processed/ru_um_panels/ru_um_field_year.csv     field, year, holder
         data/processed/ru_um_panels/ru_um_subclass_year.csv  subclass, year, holder_type, n_frac
         data/processed/ru_um_panels/ru_um_industry_year.csv  nace3, year, n
         data/processed/ru_um_panels/ru_um_dropped.csv        attrition by step
+        data/processed/ru_um_panels/ru_um_field_quarter.csv, ru_um_industry_quarter.csv  (UA5, 28 Nov 2026) the same
+            population by filing quarter 2015Q1-2025Q2: field / nace3, quarter, n
 Rules (decision UM1):
   - filing years 2005-2025 (2026 partial); utility models are granted after a formal check and a search, so
     recent filing years are less truncated than inventions;
@@ -107,6 +109,20 @@ def main():
     pi = s.merge(t[["ipc4", "nace3", "w"]], left_on="subclass", right_on="ipc4")
     pi["n"] = pi.n_frac * pi.w
     pi.groupby(["nace3", "year"]).n.sum().reset_index().sort_values(["nace3", "year"]).to_csv(OUT / "ru_um_industry_year.csv", index=False)
+    # UA5 (28 Nov 2026): the same panels by filing quarter, 2015Q1-2025Q2, for the quarterly Ukraine comparison
+    d["quarter"] = pd.to_datetime(d.filing_date.str.replace(".", "-"), errors="coerce").dt.to_period("Q").astype(str)
+    check(d.quarter.ne("NaT").mean() > 0.99, "filing dates missing")
+    q = d[(d.quarter >= "2015Q1") & (d.quarter <= "2025Q2")]
+    x = q[["quarter", "fields"]].explode("fields").dropna(subset=["fields"])
+    x["w"] = 1 / q.fields.str.len().reindex(x.index)
+    x.groupby(["fields", "quarter"]).w.sum().rename("n").reset_index().rename(columns={"fields": "field"}) \
+        .to_csv(OUT / "ru_um_field_quarter.csv", index=False)
+    y = q[["quarter", "subs"]].explode("subs").dropna(subset=["subs"])
+    y["w"] = 1 / q.subs.str.len().reindex(y.index)
+    y = y.groupby(["subs", "quarter"]).w.sum().reset_index().merge(t[["ipc4", "nace3", "w"]].rename(columns={"w": "dh"}),
+                                                                      left_on="subs", right_on="ipc4")
+    y["n"] = y.w * y.dh
+    y.groupby(["nace3", "quarter"]).n.sum().reset_index().to_csv(OUT / "ru_um_industry_quarter.csv", index=False)
     print("\ndomestic utility models by year and holder type:\n",
           d.groupby(["year", "holder_type"]).size().unstack(fill_value=0).loc[2012:].to_string())
 

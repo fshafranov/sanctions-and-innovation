@@ -9,7 +9,7 @@ so the main results can be re-estimated without the pipeline.
 
 Nothing is re-coded here: values are copied from the processed workfiles; the only additions are zero-filled missing
 cells (as the R scripts do with complete()), z-scores on the estimation sample and sample flags.
-Checked by empirics/scripts/52_check_final_panels.R (re-estimates the stored main results from these files only).
+Checked by empirics/02_main_design/scripts/52_check_final_panels.R (re-estimates the stored main results from these files only).
 
 Input : data/processed/official_ipc_panels/ru_domestic_field_year_official.csv
         data/processed/ban_coverage/field_ban_coverage.csv
@@ -83,7 +83,7 @@ def industry_panel():
 CODEBOOK = """# Final panel datasets: codebook
 
 Built by `data/scripts/processing/process_final_panels.py` ({date}); checked by
-`empirics/scripts/52_check_final_panels.R`, which re-estimates the stored main results from these two files only.
+`empirics/02_main_design/scripts/52_check_final_panels.R`, which re-estimates the stored main results from these two files only.
 Patents are Russian **domestic invention patents** (Rospatent, official IPC codes from the Rospatent API, mass filers
 dropped), counted by **filing year**. Ban coverage is the share of Russia's 2019-21 Western imports of manufactured
 goods (HS 28-97) that were on the EU export-ban lists by end-2023.
@@ -147,7 +147,7 @@ fepois(n ~ ban_z:post | nace3 + division^year, data = i, cluster = ~nace3)
 
 Stata: `ppmlhdfe n_frac c.ban_z#c.post if main_sample, absorb(field year) vce(cluster field)`.
 Coefficients are per SD of coverage (a coefficient of -0.1 means about 10 % fewer patents after 2022 per SD more
-coverage). Current estimates: empirics/results/tables/patents_official.csv and industry_design.csv.
+coverage). Current estimates: empirics/02_main_design/tables/patents_official.csv and industry_design.csv.
 """
 
 

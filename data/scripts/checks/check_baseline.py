@@ -2,7 +2,7 @@
 check_baseline.py
 Stage:      checks (G4, regression detection)
 Purpose:    Compare pipeline outputs with a frozen baseline cell by cell, or freeze a new one.
-Reads:      data/clean/, data/processed/, empirics/results/ (CSV files), archive/baseline/
+Reads:      data/clean/, data/processed/, empirics/<topic>/tables/ (CSV files), archive/baseline/
 Writes:     archive/baseline/ (with --set-baseline), data/logs/check_baseline.log
 Usage:      uv run python data/scripts/checks/check_baseline.py [--set-baseline]
 Exit code:  0 = identical (up to relative tolerance 1e-12), 1 = differences.
@@ -18,7 +18,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
 from pipeline import get_logger, project_root  # noqa: E402
 
-TRACKED = ["data/clean", "data/processed", "empirics/results"]
+TRACKED = ["data/clean", "data/processed", "empirics"]  # empirics/<topic>/tables (logs skipped)
 BASELINE = Path("archive/baseline")
 RTOL = 1e-12
 

@@ -14,7 +14,7 @@ Import from any pipeline script with:
     from pipeline import ...
 
 where N is the number of levels from the script up to the project root
-(data/scripts/<stage>/x.py -> 3, empirics/scripts/x.py -> 2).
+(data/scripts/<stage>/x.py -> 3, empirics/<topic>/scripts/x.py -> 3).
 """
 import json
 import logging
@@ -333,7 +333,7 @@ def tidy_model(res, spec: str, sample: str = "main", fe: str = "") -> pd.DataFra
 
 def check_sample_consistency(log, results: pd.DataFrame, script: str, warnings_text=()) -> list:
     """D4: compare N across specs sharing a sample label; write differences and captured
-    estimation warnings to empirics/results/warnings/{script}.md (generated, overwritten)."""
+    estimation warnings to empirics/logs/warnings/{script}.md (generated, overwritten)."""
     out = []
     ns = results[["spec", "sample", "nobs"]].drop_duplicates()
     for s, sub in ns.groupby("sample", sort=True):
@@ -343,7 +343,7 @@ def check_sample_consistency(log, results: pd.DataFrame, script: str, warnings_t
             log.warning("sample_inconsistency", sample=s, detail=msg)
             out.append("- " + msg)
     out += ["- estimation warning: " + w for w in dict.fromkeys(warnings_text)]
-    path = project_root() / "empirics" / "results" / "warnings" / f"{script}.md"
+    path = project_root() / "empirics" / "logs" / "warnings" / f"{script}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"# Estimation warnings: {script}\n\n" + ("\n".join(out) if out else "- none") + "\n",
                     encoding="utf-8")

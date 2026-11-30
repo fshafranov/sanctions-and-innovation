@@ -171,7 +171,7 @@ write_results <- function(results, rel_path) {
 }
 
 # D4: compare N across specs sharing a sample label; write the differences and any
-# captured estimation warnings to empirics/results/warnings/{script}.md (generated).
+# captured estimation warnings to empirics/logs/warnings/{script}.md (generated).
 check_sample_consistency <- function(results, script, warnings_text = character()) {
   out <- character()
   ns <- unique(results[, c("spec", "sample", "nobs")])
@@ -184,7 +184,7 @@ check_sample_consistency <- function(results, script, warnings_text = character(
     }
   }
   if (length(warnings_text)) out <- c(out, paste0("- estimation warning: ", unique(warnings_text)))
-  path <- file.path(project_root(), "empirics", "results", "warnings", paste0(script, ".md"))
+  path <- file.path(project_root(), "empirics", "logs", "warnings", paste0(script, ".md"))
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   writeLines(c(paste0("# Estimation warnings: ", script), "", if (length(out)) out else "- none"), path)
   invisible(out)
