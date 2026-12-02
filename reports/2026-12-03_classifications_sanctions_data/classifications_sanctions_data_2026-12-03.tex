@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlist{itemsep=0.2em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Classifications, Concordances and Sanctions Data}\\[0.3em]
+\large What the ban measure is built from, what is wrong with it, and what we now have}
+\author{Fyodor Shafranov\thanks{LMU Munich. Working note on the session of 2--3 December 2026. Numbers
+come from the project's data unless a source is given. Literature summaries come from abstracts and the
+sections read, not always the full texts. Nothing described here has been changed in the pipeline yet.}}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Why this note.} The session started from a question about the Lybbert--Zolas (ALP) readme
+and turned into a walk through every classification and concordance behind the ban measure. Along the way it
+found four measurement problems, reviewed the literature on measuring sanctions, and downloaded the sanctions
+lists of all major Western countries. This note records what was explained, what was found, which papers
+came up and which data are now on disk. The analysis is unchanged so far.
+
+\tableofcontents
+
+\section{The classification systems}
+
+\paragraph{Harmonized System (HS).} The World Customs Organization's product nomenclature for traded
+goods. It has 21 sections, 97 chapters (2 digits), about 1,200 headings (4 digits) and about 5,000--5,600
+subheadings (6 digits; HS 2022 has 5,613). The 6-digit level is the world standard; countries extend it:
+the EU's Combined Nomenclature (CN) to 8 digits and the Eurasian Economic Union's TN VED to 10 digits. Beyond
+6 digits the national codes do not correspond to each other. Revisions: 2002, 2007, 2012, 2017, 2022 (next
+2027). ``Manufactured goods'' in the project means chapters 28--97.
+
+\paragraph{ISIC.} International Standard Industrial Classification of All Economic Activities, maintained by
+the UN Statistics Division and adopted by the UN Statistical Commission. It classifies activities (what a firm
+or plant does), not goods. Revisions: 1948, Rev.~1 (1958), Rev.~2 (1968), Rev.~3 (1989), Rev.~3.1 (2002),
+\textbf{Rev.~4 (2008, used here)}, Rev.~5 (2023, being introduced). Rev.~4 has 21 sections (A--U), 88
+divisions (2 digits), 238 groups (3 digits) and 419 classes (4 digits). Manufacturing is section C, divisions
+10--33; division 33 is repair and installation of machinery.
+
+\paragraph{NACE.} The EU's industry classification, maintained by Eurostat and legally binding by regulation.
+NACE Rev.~2 (used here; in force from 2008) is identical to ISIC Rev.~4 at section and division level and
+splits some groups and classes further (272 groups and 615 classes). Rev.~2.1 (from 2025) matches ISIC Rev.~5.
+National versions add digits (Germany's WZ 2008; Russia's OKVED~2 is built on NACE Rev.~2). \textbf{CPA} is the
+EU's product classification by activity: each CPA product belongs to one NACE activity, and Eurostat publishes
+an official CN--CPA correspondence.
+
+\paragraph{IPC and the 35 WIPO fields.} The International Patent Classification (WIPO, Strasbourg Agreement
+1971) has sections, classes (H01), subclasses (H01L) and groups (H01L~21/). It has been revised every year
+since 2006, so new subclasses keep appearing (drones B64U, image recognition G06V, the semiconductor subclasses
+H10 from 2023). The 35 technology fields of Schmoch (2008) group IPC codes into 35 fields in 5 sectors; most
+fields are whole subclasses, a few subclasses are split by group.
+
+\section{How the ban measure is built}
+
+\paragraph{From the EU annexes to products.} The annexes of Regulation 833/2014 (37 consolidated versions,
+2014 to July 2026) list CN codes of 2, 4, 6 or 8 digits, often marked ``ex''. An ``ex'' code bans only the
+goods described next to it; the legal scope is set by the description, not by the code. A code bans every
+6-digit product that starts with its first (up to six) digits. Short codes lose nothing; an 8-digit or ``ex''
+code is counted as banning the whole 6-digit product. Codes are read in the HS revision in force on the
+version's date (HS 2012 before 2017, HS 2017 for 2017--21, HS 2022 from 2022) and converted to HS 2007 with
+the UN conversion tables in the R package \texttt{concordance}.
+
+\paragraph{Imports.} CEPII's BACI (release 202601, HS 2007, 2007--2024): bilateral trade by exporter, importer
+and 6-digit product, reconciling both sides' reports to UN Comtrade (Gaulier and Zignago 2010). The weight
+$W(hs)$ is Russia's average imports from the 2022 sanctions coalition in 2019--21. HS 2007 is used because it is
+the only revision covered by BACI over the whole period (2007 on), by ALP, and by back-conversion tables from
+every later revision. Since 2022 Russian imports in BACI come from partners' reports only.
+
+\paragraph{Coverage.} For a technology field $f$, with map weights $w(hs,f)$ summing to one per product,
+\[
+\text{coverage}_f=\frac{\sum_{hs} w(hs,f)\,W(hs)\,\text{banned}(hs)}{\sum_{hs} w(hs,f)\,W(hs)} ,
+\]
+the banned share of the field's pre-war Western imports. The map covers all traded products; unbanned products
+form the denominator. Two versions: \texttt{coverage} counts partial (``ex''/8-digit only) products as banned
+(an upper bound) and \texttt{coverage\_noex} counts them as unbanned (a lower bound).
+
+\paragraph{The three maps from products to fields.}
+\begin{itemize}
+\item \textbf{Industry map (main).} HS 2007 $\to$ ISIC Rev.~4 classes (Liao et al.\ table in
+\texttt{concordance}, equal split over all linked classes) $\to$ NACE Rev.~2 groups (official UN
+correspondence) $\to$ fields with the Dorner and Harhoff (2018) ``vertical'' table: each industry's share of
+patents in each field, from about 236,000 EPO patents by German inventors (1999--2011) linked to their
+employers' industry. The readme of Dorner and Harhoff confirms the direction: vertical tables convert
+quantities measured by industry into technologies. \emph{Repair links:} 2,073 of 6,788 products link to an
+ISIC division 33 (repair and installation) class, but none links only there. The field and subclass maps keep
+these links as published (the mapping appendix of 26 November shows coverage without them); the industry-level
+panels (\texttt{process\_industry\_panel.py}, \texttt{process\_isic4\_panel.py}) drop them, so that banned
+machinery imports are not assigned to repair industries.
+\item \textbf{Product-name map (check).} The project's patent-title classifier (TF-IDF features, multinomial
+logit; trained on Russian patent titles labelled with fields via the WIPO table) applied to the Russian TN VED
+product names, then HS 2022 $\to$ HS 2007. This step is the project's own construction with no published method
+behind it.
+\item \textbf{ALP map.} The Lybbert and Zolas (2014) crosswalk \texttt{hs2007\_6\_to\_ipc4} links each HS 2007
+product directly to IPC subclasses with probability weights (keywords from product descriptions searched in
+patent texts; links under 2\% dropped, except the largest link of a class that would otherwise disappear),
+then subclasses $\to$ fields with the WIPO table.
+\end{itemize}
+\noindent Subclass coverage uses the same chain with the Dorner--Harhoff IPC-subclass table (fractional
+version) or a subclass classifier. The ISIC 4-digit panel maps patents to industries with ALP
+\texttt{ipc4\_to\_isic\_rev4\_4}.
+
+\paragraph{Against the ALP readme.} Checked on 2 December: the version without services (recommended), the
+right direction in both uses (products $\to$ IPC for imports; IPC $\to$ industry for patents), no layering of
+another product concordance (BACI is already HS 2007), and weights that sum to one. Restricting the ISIC panel
+to manufacturing and rescaling moves about 14\% of the weight (patent-weighted) away from other sectors.
+
+\section{Problems found (none fixed yet)}
+
+\begin{enumerate}[label=P\arabic*.]
+\item \textbf{The WIPO table lacks the new semiconductor subclasses.} The WIPO file
+(\texttt{ipc\_technology.xlsx} in \texttt{data/raw/wipo}) assigns most post-2006 subclasses (B64U, G06V, G16x, B33Y, F24S/T/V)
+but not H10B, H10D, H10F, H10H, H10K, H10N, H10P and H10W, split off from H01L from 2023. Those patents drop out of the main field panel. Share
+of all domestic patents lost: 0.07\% (2022) rising to 0.6\% (2025), all in field 8 (semiconductors), where the
+loss is 10\% (2022), 17\% (2023), 41\% (2024) and 79\% (2025); field 8 falls from about 133 patents a year to 25.
+That is a reclassification artefact in a likely heavily banned field.
+\item \textbf{ALP uses IPC version 8 (2006).} Subclasses created later are missing from ALP, so the ISIC 4-digit
+panel loses 0.1\% of patents before 2020, rising to 1.1\% (2023) and 1.9\% (2025), mostly drones (B64U, which
+belongs to aircraft manufacturing), health IT (G16H), image recognition (G06V) and H10. The main field panel
+does not use ALP for patents and is not affected by this.
+\item \textbf{Annex VII Part B has CN codes since October 2022.} Rule B1 assumed Annex VII (advanced technology)
+has no codes; since October 2022 its Part B lists CN codes for semiconductors, integrated circuits,
+chip-making machines and electronic components. Our parser skips it and uses Annex XL (December 2023) as a
+proxy. Missed Western imports: 0.4\% (October 2022), 0.8\% (December 2022), 1.3\% (February 2023), 2.0\%
+(mid-2023), 1.0\% after XL arrives, 0.1\% from mid-2024. Small overall, but the chip fields' ban starts about a
+year too late.
+\item \textbf{Partial bans.} In the end-2023 list 239 of 1,813 banned HS 2007 products are banned only through
+8-digit or ``ex'' codes; they carry 22\% of banned Western manufactured imports. The legal scope cannot be
+measured more precisely from trade data (BACI stops at 6 digits; even 8-digit data would not show which part
+of a code matches a description). The two coverage versions bound the true value; over-compliance by Western
+firms suggests partial bans acted closer to full bans.
+\item \textbf{HS revisions.} The UN conversion tables give each newer code exactly one HS 2007 code. HS 2007 codes
+that no newer code reaches carry 0.1\% of Western manufactured imports for HS 2022 (27 codes) and 1.9\% for
+HS 2017 (one code, 300210, blood fractions and vaccines, relevant only for 2017--21 lists). Codes reached only in
+part were not measured. Full many-to-many tables are now downloaded (Section~\ref{sec:data}).
+\end{enumerate}
+
+\section{Who supplied Russia and who sanctioned it}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Supplier & All Western & EU-banned & Telecom & Chips & Machine tools\\
+ & manuf.\ imports & imports & (8517/25/29) & (8541/42) & \\\midrule
+EU 27 & 69.1 & 68.5 & 65.3 & 39.7 & 65.0\\
+USA & 8.3 & 9.6 & 7.9 & 11.6 & 3.5\\
+South Korea & 6.9 & 6.2 & 7.8 & 12.8 & 7.3\\
+Japan & 6.8 & 7.7 & 4.6 & 4.7 & 5.2\\
+UK & 2.9 & 3.2 & 1.3 & 0.6 & 1.1\\
+Switzerland & 2.5 & 1.0 & 0.4 & 1.3 & 5.4\\
+Taiwan & 1.7 & 2.2 & 10.4 & 25.0 & 11.7\\
+Other coalition & 1.8 & 1.5 & 2.3 & 4.3 & 0.8\\\bottomrule
+\end{tabular}
+\caption{Shares (\%) of Russia's 2019--21 imports from the sanctions coalition, BACI. ``Other coalition'':
+Canada, Australia, Singapore, Norway, New Zealand, Iceland. Of all Russia's manufactured imports, the EU
+supplied 37\% and China 27\%.}
+\end{table}
+
+\noindent The coalition (EU, US, UK, Canada, Australia, New Zealand, Japan, South Korea, Taiwan, Singapore,
+Switzerland, Norway, Iceland, Liechtenstein) is the project's ``West''. China, India, Turkey, the UAE and the
+Central Asian and Caucasian neighbours imposed no sanctions; China became the main supplier and the neighbours
+channels for re-exports. US secondary sanctions (December 2023) made Chinese banks reluctant to process Russian
+payments from 2024. Korea and above all Taiwan matter far more for chips, telecom and machine tools than their
+overall shares suggest, and their lists differ from the EU's (Section~\ref{sec:egorov}).
+
+\section{Literature discussed}
+
+\subsection{Mapping products to technologies}
+\begin{itemize}
+\item \textbf{Lybbert and Zolas (2014)}, \emph{Research Policy} 43(3): 530--542. The ALP crosswalks; HS
+$\leftrightarrow$ IPC directly, with probabilities. The citable product--technology map. Readme (September 2022)
+reviewed above.
+\item \textbf{Goldschlag, Lybbert and Zolas (2020)}, \emph{Economics of Innovation and New Technology} 29(6):
+582--602. ALP for USPC and CPC.
+\item \textbf{Branstetter, Chen, Glennon and Zolas}, ``Does Offshoring Production Reduce Innovation: Firm-Level
+Evidence from Taiwan'', NBER WP 29117 (2021), later \emph{Management Science}. Uses ALP HS--IPC with customs data:
+the closest published use of ALP for a trade shock.
+\item \textbf{Dorner and Harhoff (2018)}, \emph{Research Policy}; tables in IAB FDZ Methodenreport 07/2017.
+Industry--technology tables from linked inventor--employer data.
+\item \textbf{Van Looy et al.\ (2014)}, Eurostat/KU Leuven ``Concordance IPC V8 -- NACE Rev.~2'' (manufacturing
+only); included in PATSTAT (table TLS902\_IPC\_NACE2).
+\item \textbf{Schmoch (2008)}, the 35 WIPO technology fields. \textbf{Liao et al.\ (2020)}, R package
+\texttt{concordance}. \textbf{Pierce and Schott (2012)}, \emph{Journal of Official Statistics} 28(1): 53--68,
+harmonising HS codes over time.
+\item \textbf{Argente, Baslandze, Hanley and Moreira}, ``Patents to Products'': text matching of patents to
+product descriptions (from memory; reference to be checked).
+\end{itemize}
+
+\subsection{Sanctions, export controls and innovation}
+\begin{itemize}
+\item \textbf{Liu, Liu, Makarin and Wen}, ``Export Controls and Innovation in Sanctioned Countries'', HBS WP
+25-004 / CEPR DP 20690. The 2007 US controls on China raised Chinese innovation. Export-control numbers mapped to
+HS via the EU dual-use correspondence; their own IPC--HS map from PatentBERT embeddings (similarity $\geq$ 6/10),
+every match checked by hand. Shows that a text-based map can be defended when it is built and checked this way.
+\item \textbf{Miromanova and Hovhannisyan (2025, SSRN)}: sanctions reduced Russian patenting, more so US
+sanctions.
+\end{itemize}
+
+\subsection{Measuring sanctions and re-routing}\label{sec:egorov}
+\begin{itemize}
+\item \textbf{Egorov, Korovkin, Makarin and Nigmatulina}, ``Trade Sanctions'' (working paper: CESifo 12341, BOFIT
+11/2025, BSE 1516, CEPR DP 20601) and ``Trade Sanctions against Russia: Stylized Facts'', \emph{AEA Papers and
+Proceedings} 115 (2025): 578--582. Bans by sanctioning country $\times$ product $\times$ date for nine countries
+(AU, CA, CH, EU, GB, JP, KR, TW, US), from alta.ru and official acts; Russian customs transactions at 10 digits,
+firm balance sheets, railway shipments and procurement. Sanctioned country--product flows fell about 60\%, total
+imports of sanctioned products about 31\%; exposed firms lost about 14\% of output. Lists differ by country
+(correlation of 6-digit lists: EU--UK 0.92, EU--US 0.52, EU--Korea 0.41, EU--Taiwan 0.19). Their unit is the
+trade flow; they do not aggregate bans into a share for an industry or field, and they do not use entity
+listings. ``Import sanctions'' in the paper means bans on Russia's imports, i.e.\ Western export bans.
+\item \textbf{Chupilkin, Javorcik and Plekhanov}, ``The Eurasian Roundabout'' (EBRD WP 2023; CEPR DP 20097; later
+``Lost in transit''). Re-routing through Armenia, Kazakhstan and Kyrgyzstan and trade that never arrives;
+together under 10\% of the sanctions' impact, over half for many products; prices rose.
+\item \textbf{Hausmann, Schetter and Yildirim (2024)}, ``On the Design of Effective Sanctions: The Case of Bans
+on Exports to Russia'', \emph{Economic Policy} 39(117): 109--153. The cost of a ban rises steeply with the
+coalition's share of world supply.
+\item \textbf{Korhonen and Simola (BOFIT DP 3/2024)} (prices of sanctioned goods rose), \textbf{wiiw Russia
+Monitor 6 (2024)} (40\% of sanctioned imports still missing in 2023), \textbf{ifo/EconPol monitoring} and
+\textbf{CEPII policy brief 2025-50} (costly switch to other suppliers).
+\end{itemize}
+
+\subsection{Lessons for the ban measure}
+\begin{enumerate}[label=L\arabic*.]
+\item Measure the ban by supplier: a product's ban is the import-weighted ban of the countries that supplied
+it. This is the Egorov et al.\ idea carried up to the field.
+\item Bans differ by country, most in exactly the chip and telecom products.
+\item The legal ban overstates the real supply cut; the actual fall in imports (including re-routing) is the
+first stage, and the effect can be scaled per unit of supply lost.
+\item A ban bites harder where the coalition dominates world supply (Hausmann et al.); a weight from BACI is
+possible.
+\item ALP is the citable product--technology map; a text map needs a published method and match-by-match
+checks; the industry chain can be made official with CN $\to$ CPA $\to$ NACE.
+\end{enumerate}
+
+\section{The Egorov et al.\ data compared with ours}
+
+The openICPSR deposit (\texttt{data\_sa\_20241230.dta}, 10,517 rows) gives country, code (cut to at most 6
+digits, original length kept) and the date the ban took effect, February 2022 to May 2024, export bans only,
+with no partial-ban flag. A product is banned if a country's code is a prefix of it.
+
+For the EU (version of 24 February 2024) their list covers 2,658 HS 2007 products and 67\% of 2019--21 Western
+imports, ours 1,820 products and 48\%; 47\% is in both, 20\% only in theirs and 1\% only in ours. Checked code
+by code:
+\begin{itemize}
+\item \textbf{13.2\%} are whole chapters (25--29, 73--81, 86, 89) and machinery headings dated 23/24 February
+2022. They match Annex II of Regulation 2022/263, the EU's ban on trade with the non-government-controlled areas
+of Donetsk and Luhansk, word for word. That is not a ban on Russia.
+\item \textbf{4.7\%} are 300490 (medicines) and some chemicals dated October 2022; 3004~90 and 2933~53 never appear
+as CN codes in any version of 833/2014. Probably a best-fit code given to a description.
+\item \textbf{About 6\%} are codes dated 2022 that appear in 833/2014 only in 2024--25 or never (e.g.\ 8481~80,
+3926~90, 8414~80, 8902), consistent with their method of giving text-only items a best-fit code.
+\end{itemize}
+\noindent So for the EU our parse is the better source; theirs is the source for the other eight countries,
+with the same caveat about best-fit coding. Their 10-digit level refers to the Russian customs data, not the
+bans: most bans are 6-digit or coarser, and national codes beyond 6 digits do not correspond.
+
+\section{Data downloaded}\label{sec:data}
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{lL}\toprule
+Folder (\texttt{data/raw/}) & Content\\\midrule
+\texttt{hs\_correlation} & UN HS correlation tables 2012$\to$2007, 2017$\to$2012, 2022$\to$2017 (full many-to-many) and WCO tables (PDF)\\
+\texttt{cn\_correspondence} & Eurostat CN 8-digit predecessor--successor table, 1989--2027\\
+\texttt{eu\_sanctions\_other} & Reg.\ 269/2014 (82 versions, listing dates), dual-use Reg.\ 2021/821 (and 428/2009), Crimea 692/2014, occupied areas 2022/263, Belarus 765/2006 (22 versions), current Common High Priority List\\
+\texttt{us\_sanctions} & 15 CFR part 746 (32 dated versions, HS codes in supplements), OFAC lists, Consolidated Screening List (Entity List dates), import-ban executive orders and determinations\\
+\texttt{uk\_sanctions} & UK Sanctions List (designation dates), SI 2019/855 (47 versions; export and import bans with commodity codes)\\
+\texttt{opensanctions} & EU, US, UK Russia programmes and all sanctions (CC BY-NC); about 10,100 Russian organisations, 95\% with OGRN/INN\\
+\texttt{jp\_sanctions} & METI Russia ordinance (11 versions, HS 4/6-digit), export control order, current import notice\\
+\texttt{kr\_sanctions} & Korean list of banned non-strategic items, all versions (57 items in 2022 to 1,402 in 2024; HS codes from 2024)\\
+\texttt{tw\_sanctions} & Taiwanese high-tech ban lists 2024 (119 and 124 HS codes), 2022 English lists, amendment dates (Wayback copies)\\
+\texttt{alta\_forbidden\_codes} & alta.ru list (10,874 rows, 8 countries, export/import/transit/re-export) and 35 Wayback snapshots 2022--2026\\
+\texttt{egorov\_et\_al\_repl\_files} & Egorov et al.\ sanctions data and AEA P\&P replication package\\
+\texttt{parallel\_import} & Decree 506, Minpromtorg Orders 1532 and 2701 with all amendments, consolidated lists per version (2022--2025)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Each folder has a README with sources, sizes and checksums. None is in \texttt{MANIFEST.sha256} or the
+pipeline yet. Castellum.AI (commercial sanctions database, no academic tier) was noted as a reference only.
+
+\section{Options discussed (not decided)}
+
+\begin{enumerate}[label=O\arabic*.]
+\item Re-estimate with \textbf{supplier-weighted coverage}: our EU parse plus the other countries' official
+lists (and Egorov et al.\ as a cross-check).
+\item \textbf{First stage} on BACI in the Egorov et al.\ design (supplier $\times$ HS6 $\times$ year), and the
+patent effect per unit of supply lost.
+\item \textbf{Substitutability weight}: the coalition's share of world exports per product.
+\item \textbf{Import bans} (EU Annexes XVII, XXI, XXII, XXV--XXVII and the other countries') as a separate
+channel: lost markets for Russian exporters rather than lost inputs.
+\item \textbf{Citable maps}: ALP; the industry chain via the official CN $\to$ CPA $\to$ NACE correspondence;
+the product-name map only as a check or rebuilt with checked matches.
+\item \textbf{Firm level}: exposure through the firm's pre-war technology mix, its industry, or its own
+imports (needs customs data); and \textbf{entity listings} as a separate treatment (OGRN/INN link to RFSD; patent
+holders need name matching; strong selection).
+\item \textbf{Parallel imports} as a moderator: products where Russia legalised grey imports had less pressure
+to substitute at home.
+\end{enumerate}
+
+\end{document}
