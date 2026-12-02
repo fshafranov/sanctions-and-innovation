@@ -118,6 +118,8 @@ STEPS = [
     ("processing", "data/scripts/processing/process_ban_timing_panels.py",
      ["clean_eu_sanctions", "process_ru_imports", "process_hs_field_maps", "process_ban_coverage", "process_alp_map",
       "process_patent_quality", "process_ru_quarterly_panels"]),
+    ("processing", "data/scripts/processing/process_isic4_panel.py",
+     ["clean_concordances", "clean_eu_sanctions", "process_ru_imports", "process_official_ipc_panels"]),
     ("processing", "data/scripts/processing/process_ru_ua_monthly.py",
      ["process_patent_quality", "clean_rospatent_api_um", "process_ru_um_panels", "process_ru_quarterly_panels", "process_ua_panels"]),
     ("processing", "data/scripts/processing/process_ru_ua_comparable.py",
@@ -238,6 +240,7 @@ STEPS = [
      ["process_ban_timing_panels", "process_alp_map", "process_official_ipc_panels", "25_analyze_patents_official"]),
     ("empirics", "empirics/03_main_robustness/scripts/110_explore_time_varying_ban_figure.R", ["109_robust_time_varying_ban"]),
     ("empirics", "empirics/02_main_design/scripts/111_explore_patents_by_field_figure.py", ["process_final_panels"]),
+    ("empirics", "empirics/07_spillovers/scripts/112_robust_isic4_spillovers.R", ["process_isic4_panel"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
@@ -248,7 +251,7 @@ DATA_DIRS = ["data/logs", "empirics/logs",
                  "country_panel", "field_panel_2014", "ru_patents_google", "region_panel", "title_fields",
                  "title_subclasses", "ru_imports", "hs_field_maps", "field_exposure", "ban_coverage",
                  "subclass_ban_coverage", "field_holder_panel", "official_ipc_panels", "filings_panel", "tech_proximity",
-                 "prewar_characteristics", "dualuse_2014", "industry_panel", "input_exposure", "input_exposure_ru",
+                 "prewar_characteristics", "dualuse_2014", "industry_panel", "isic4_panel", "input_exposure", "input_exposure_ru",
                  "inventor_panel", "sdid_cases", "final_panels", "map_variants"))]
 
 

@@ -10,6 +10,7 @@ Run: `uv run python empirics/07_spillovers/run.py` (add `--list` to see the step
 |---|---|
 | `34_analyze_spillovers.R` | technology spillovers of the export bans (session 5; note 13). |
 | `35_robust_oriv_spillovers.R` | own vs neighbour exposure with BOTH terms corrected for map noise by ORIV (session 5; note 13). |
+| `112_robust_isic4_spillovers.R` | industry counterpart of the subclass "own vs rest of field" check: ISIC Rev. 4 four-digit manufacturing classes (patents via the ALP crosswalk, process_isic4_panel.py), own coverage vs coverage of the other classes in the same 3-digit group or division (SP4, 2 Dec 2026; user request). |
 
 ## Figures
 

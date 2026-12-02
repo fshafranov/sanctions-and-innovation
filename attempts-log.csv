@@ -114,3 +114,5 @@ timestamp,actor,what,command,outcome,details,git_commit
 2026-12-02 20:34:34,run_all,pipeline run,run_all.py --only 110_explore_time_varying,failure,failed at empirics/03_main_robustness/scripts/110_explore_time_varying_ban_figure.R,a39a68e-dirty
 2026-12-02 20:35:03,run_all,pipeline run,run_all.py --only 109_robust_time_varying_ban,success,1 steps,a39a68e-dirty
 2026-12-02 20:35:04,run_all,pipeline run,run_all.py --only 110_explore_time_varying,success,1 steps,a39a68e-dirty
+2026-12-02 20:43:56,run_all,pipeline run,run_all.py --only process_isic4_panel,success,1 steps,9f4a480-dirty
+2026-12-02 20:43:57,run_all,pipeline run,run_all.py --only 112_robust_isic4,success,1 steps,9f4a480-dirty

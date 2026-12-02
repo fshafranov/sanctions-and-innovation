@@ -559,3 +559,5 @@ empirics/scripts/specifications.R,empirics/common/specifications.R,helper,common
 ,empirics/03_main_robustness/tables/time_varying_ban_had.csv,tables,03_main_robustness,109_robust_time_varying_ban.R
 ,empirics/02_main_design/figures/fig122_patents_by_field.pdf,figures,02_main_design,111_explore_patents_by_field_figure.py
 ,empirics/02_main_design/figures/fig122_patents_by_field.png,figures,02_main_design,111_explore_patents_by_field_figure.py
+,empirics/07_spillovers/scripts/112_robust_isic4_spillovers.R,script,07_spillovers,
+,empirics/07_spillovers/tables/isic4_spillovers.csv,tables,07_spillovers,112_robust_isic4_spillovers.R
