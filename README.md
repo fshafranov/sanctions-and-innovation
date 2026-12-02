@@ -229,7 +229,7 @@ The package follows a four-stage replication layout (collection, cleaning, proce
 ## How to reproduce
 
 Requirements: Python ≥ 3.13 with [uv](https://docs.astral.sh/uv/), R with `fixest`, `did`, `quadprog`, `sf`,
-`tidyverse`, `patchwork`, `here`, `concordance`, `HonestDiD`.
+`tidyverse`, `patchwork`, `here`, `concordance`, `HonestDiD`, `DIDHAD`.
 
 ```bash
 uv sync

@@ -1,0 +1,25 @@
+term,estimate,std.error,statistic,p.value,test,scheme,map
+dose_lead1,0.240776039934791,0.1639417822483473,1.4686679419530237,0.14192287676032178,leads: later added dose on pre-war outcomes,quarter,industry
+dose_lead2,-0.311143076474233,0.27095211709936323,-1.1483323319453194,0.2508313966927345,leads: later added dose on pre-war outcomes,quarter,industry
+"Wald p, leads = 0",0.2714603675825875,NA,NA,NA,leads: later added dose on pre-war outcomes,quarter,industry
+cov2014:yr,-1.1312300154411918,1.185153019484629,-0.9545012305103978,0.33982998673422815,"2014 dose x linear trend, 2015-2021",quarter,industry
+dose_lead1,0.16041187231068965,0.0966510973284828,1.659700476710643,0.09697472343478185,leads: later added dose on pre-war outcomes,quarter,text
+dose_lead2,-0.1459220016451585,0.1498388466242056,-0.973859616065582,0.3301262475711814,leads: later added dose on pre-war outcomes,quarter,text
+"Wald p, leads = 0",0.15696916744096773,NA,NA,NA,leads: later added dose on pre-war outcomes,quarter,text
+cov2014:yr,-1.345413065931923,0.6742226171696725,-1.995502719235153,0.04598807787368272,"2014 dose x linear trend, 2015-2021",quarter,text
+dose_lead1,0.14392429219043001,0.10192925962935145,1.412001742323906,0.15794944816462375,leads: later added dose on pre-war outcomes,quarter,alp
+dose_lead2,-0.1678699961799562,0.1239745935125561,-1.3540677281023261,0.17571477096148544,leads: later added dose on pre-war outcomes,quarter,alp
+"Wald p, leads = 0",0.20582020336110574,NA,NA,NA,leads: later added dose on pre-war outcomes,quarter,alp
+cov2014:yr,-0.5080277651517041,0.25275525320742415,-2.0099592736645913,0.04443549944772694,"2014 dose x linear trend, 2015-2021",quarter,alp
+dose_lead1,0.2919711756616413,0.28157732691576337,1.0369129462933901,0.29977642982144914,leads: later added dose on pre-war outcomes,year,industry
+dose_lead2,-0.3394185240254852,0.3388821842693838,-1.001582673215052,0.3165451927950744,leads: later added dose on pre-war outcomes,year,industry
+"Wald p, leads = 0",0.517575457840338,NA,NA,NA,leads: later added dose on pre-war outcomes,year,industry
+cov2014:yr,-1.1245001214056682,1.1800927292022647,-0.9528913225029556,0.340645137155172,"2014 dose x linear trend, 2015-2021",year,industry
+dose_lead1,0.1459827445786554,0.11076878001519808,1.3179051404071236,0.18753540471516683,leads: later added dose on pre-war outcomes,year,text
+dose_lead2,-0.11998418902987716,0.18337779445173202,-0.6543005350708312,0.5129182012313378,leads: later added dose on pre-war outcomes,year,text
+"Wald p, leads = 0",0.4136987884612633,NA,NA,NA,leads: later added dose on pre-war outcomes,year,text
+cov2014:yr,-1.326673369461431,0.6717316252812058,-1.9750050757340003,0.04826757200374799,"2014 dose x linear trend, 2015-2021",year,text
+dose_lead1,0.12553323184616882,0.15490089497572904,0.8104099841762583,0.41770458146985556,leads: later added dose on pre-war outcomes,year,alp
+dose_lead2,-0.15129527805682758,0.1596412514493153,-0.9477204462084946,0.3432717892634263,leads: later added dose on pre-war outcomes,year,alp
+"Wald p, leads = 0",0.5824559836149031,NA,NA,NA,leads: later added dose on pre-war outcomes,year,alp
+cov2014:yr,-0.503331583231149,0.25262366949214915,-1.9924165627195563,0.04632537156991588,"2014 dose x linear trend, 2015-2021",year,alp

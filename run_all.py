@@ -115,6 +115,9 @@ STEPS = [
     ("processing", "data/scripts/processing/process_patent_quality.py",
      ["clean_rospatent", "clean_rospatent_api", "clean_rospatent_api_um", "clean_rospatent_citations", "process_official_ipc_panels"]),
     ("processing", "data/scripts/processing/process_ru_quarterly_panels.py", ["process_patent_quality"]),
+    ("processing", "data/scripts/processing/process_ban_timing_panels.py",
+     ["clean_eu_sanctions", "process_ru_imports", "process_hs_field_maps", "process_ban_coverage", "process_alp_map",
+      "process_patent_quality", "process_ru_quarterly_panels"]),
     ("processing", "data/scripts/processing/process_ru_ua_monthly.py",
      ["process_patent_quality", "clean_rospatent_api_um", "process_ru_um_panels", "process_ru_quarterly_panels", "process_ua_panels"]),
     ("processing", "data/scripts/processing/process_ru_ua_comparable.py",
@@ -230,6 +233,11 @@ STEPS = [
     ("empirics", "empirics/03_main_robustness/scripts/105_explore_three_maps_figure.R", ["104_robust_three_maps"]),
     ("empirics", "empirics/03_main_robustness/scripts/106_robust_three_maps_es.R", ["process_alp_map", "process_firm_panels", "process_official_ipc_panels"]),
     ("empirics", "empirics/03_main_robustness/scripts/107_explore_three_maps_es_figures.R", ["106_robust_three_maps_es"]),
+    ("empirics", "empirics/03_main_robustness/scripts/108_explore_map_comparison_figure.py", ["process_alp_map", "process_ban_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/109_robust_time_varying_ban.R",
+     ["process_ban_timing_panels", "process_alp_map", "process_official_ipc_panels", "25_analyze_patents_official"]),
+    ("empirics", "empirics/03_main_robustness/scripts/110_explore_time_varying_ban_figure.R", ["109_robust_time_varying_ban"]),
+    ("empirics", "empirics/02_main_design/scripts/111_explore_patents_by_field_figure.py", ["process_final_panels"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
@@ -379,6 +387,7 @@ def main():
             log_attempt("pipeline run + baseline check", invocation, "failure",
                         "outputs differ from baseline")
             sys.exit(1)
+    subprocess.run([sys.executable, "empirics/common/collect_all_figures.py"], cwd=ROOT)  # browse folder empirics/all_figures/
     log.info("END run_all")
     log_attempt("pipeline run", invocation, "success", f"{len(steps)} steps")
 

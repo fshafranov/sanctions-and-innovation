@@ -16,6 +16,9 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | `105_explore_three_maps_figure.R` | fig115, the main estimates on three product-to-field maps (MAP3, 30 Nov 2026), from the tables of 104_robust_three_maps.R. |
 | `106_robust_three_maps_es.R` | event studies of the main field-level designs on three product-to-field maps (MAP3, 1 Dec 2026; user request). |
 | `107_explore_three_maps_es_figures.R` | event-study figures on three product-to-field maps (MAP3, 1 Dec 2026), from the tables of 106_robust_three_maps_es.R. |
+| `108_explore_map_comparison_figure.py` | ban coverage of each field on the three maps and their rank correlations (MAP3, 1 Dec 2026). |
+| `109_robust_time_varying_ban.R` | the main field-level test with ban coverage that changes with the sanctions packages (quarters, years, package intervals; TWFE, pre-war lead tests, DIDHAD) instead of the fixed end-2023 value (TV1, 2 Dec 2026; user request). |
+| `110_explore_time_varying_ban_figure.R` | fig121, DIDHAD effects by year and pooled TWFE estimates for the time-varying ban coverage (TV1, 2 Dec 2026), from the tables of 109_robust_time_varying_ban.R. |
 | `15_explore_title_classifier_check.R` | does the title-based field imputation (data/scripts/processing/process_title_fields.py) reproduce IPC-based field counts? |
 | `19_robust_patents_ban_trends.R` | EXPLORATORY trend checks for the main test (not pre-registered; notes/11 §Exploratory). |
 | `21_robust_patents_staggered.R` | EXPLORATORY (notes/11 §Staggered). Domestic invention patents (n_top) by field x year. |
@@ -67,6 +70,8 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | [`fig117_three_maps_quartiles`](figures/fig117_three_maps_quartiles.png) | `107_explore_three_maps_es_figures.R` |
 | [`fig118_three_maps_holders`](figures/fig118_three_maps_holders.png) | `107_explore_three_maps_es_figures.R` |
 | [`fig119_three_maps_firms`](figures/fig119_three_maps_firms.png) | `107_explore_three_maps_es_figures.R` |
+| [`fig120_map_comparison`](figures/fig120_map_comparison.png) | `108_explore_map_comparison_figure.py` |
+| [`fig121_time_varying_ban`](figures/fig121_time_varying_ban.png) | `110_explore_time_varying_ban_figure.R` |
 
 ## Reads from other topics
 

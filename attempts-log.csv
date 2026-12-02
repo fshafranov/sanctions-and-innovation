@@ -100,3 +100,17 @@ timestamp,actor,what,command,outcome,details,git_commit
 2026-11-26 22:42:54,run_all,pipeline run,run_all.py --only process_dualuse_2022,success,1 steps,5454a9e-dirty
 2026-11-26 22:48:09,run_all,pipeline run,run_all.py --only 72_robust_dualuse_2022,success,1 steps,5454a9e-dirty
 2026-11-26 22:48:15,run_all,pipeline run,run_all.py --only 73_explore_dualuse_2022_figure,success,1 steps,5454a9e-dirty
+2026-12-02 17:32:51,run_all,pipeline run,run_all.py --only clean_ua_sis,success,2 steps,a39a68e-dirty
+2026-12-02 17:32:52,run_all,pipeline run,run_all.py --only process_ban_timing_panels,success,1 steps,a39a68e-dirty
+2026-12-02 17:33:15,run_all,pipeline run,run_all.py --only 109_robust_time_varying_ban,success,1 steps,a39a68e-dirty
+2026-12-02 17:36:00,run_all,pipeline run,run_all.py --only 110_explore,success,1 steps,a39a68e-dirty
+2026-12-02 20:05:32,run_all,pipeline run,run_all.py --only 111_explore,success,1 steps,a39a68e-dirty
+2026-12-02 20:30:32,run_all,pipeline run,run_all.py --only process_ban_timing_panels,success,1 steps,a39a68e-dirty
+2026-12-02 20:31:26,run_all,pipeline run,run_all.py --only 109_robust_time_varying_ban,success,1 steps,a39a68e-dirty
+2026-12-02 20:31:27,run_all,pipeline run,run_all.py --only 110_explore_time_varying,success,1 steps,a39a68e-dirty
+2026-12-02 20:33:31,run_all,pipeline run,run_all.py --only process_ban_timing_panels,failure,failed at data/scripts/processing/process_ban_timing_panels.py,a39a68e-dirty
+2026-12-02 20:33:56,run_all,pipeline run,run_all.py --only process_ban_timing_panels,success,1 steps,a39a68e-dirty
+2026-12-02 20:34:33,run_all,pipeline run,run_all.py --only 109_robust_time_varying_ban,failure,failed at empirics/03_main_robustness/scripts/109_robust_time_varying_ban.R,a39a68e-dirty
+2026-12-02 20:34:34,run_all,pipeline run,run_all.py --only 110_explore_time_varying,failure,failed at empirics/03_main_robustness/scripts/110_explore_time_varying_ban_figure.R,a39a68e-dirty
+2026-12-02 20:35:03,run_all,pipeline run,run_all.py --only 109_robust_time_varying_ban,success,1 steps,a39a68e-dirty
+2026-12-02 20:35:04,run_all,pipeline run,run_all.py --only 110_explore_time_varying,success,1 steps,a39a68e-dirty

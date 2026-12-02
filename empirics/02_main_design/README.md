@@ -18,6 +18,7 @@ Run: `uv run python empirics/02_main_design/run.py` (add `--list` to see the ste
 | `32_explore_summary_figure.R` | one-page summary of the main result for the advisor meeting (session 5). |
 | `51_explore_field_ban_measures.R` | the 35 WIPO technology fields and their EU ban-coverage measures. |
 | `52_check_final_panels.R` | do the final panel datasets (data/processed/final_panels/, process_final_panels.py) reproduce the stored main results? |
+| `111_explore_patents_by_field_figure.py` | fig122, domestic invention patents per WIPO field and filing year in levels, 2010-2025, fields ordered by EU ban coverage (FD1, 2 Dec 2026; user request); descriptive, shared matplotlib style. |
 
 ## Figures
 
@@ -36,6 +37,7 @@ Run: `uv run python empirics/02_main_design/run.py` (add `--list` to see the ste
 | [`fig42_top_vs_bottom_third_es`](figures/fig42_top_vs_bottom_third_es.png) | `28_explore_pitch_figures.R` |
 | [`fig45_raw_lines_quarters`](figures/fig45_raw_lines_quarters.png) | `30_explore_raw_lines.R` |
 | [`fig46_raw_lines_fields`](figures/fig46_raw_lines_fields.png) | `30_explore_raw_lines.R` |
+| [`fig122_patents_by_field`](figures/fig122_patents_by_field.png) | `111_explore_patents_by_field_figure.py` |
 | [`fig48_summary`](figures/fig48_summary.png) | `32_explore_summary_figure.R` |
 | [`fig66_final_panels_es`](figures/fig66_final_panels_es.png) | `52_check_final_panels.R` |
 | [`fig73_field_ban_measures`](figures/fig73_field_ban_measures.png) | `51_explore_field_ban_measures.R` |
