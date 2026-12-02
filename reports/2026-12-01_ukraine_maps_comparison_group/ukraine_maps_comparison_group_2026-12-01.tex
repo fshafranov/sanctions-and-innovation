@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\setstretch{1.08}
+\captionsetup{font=small,labelfont=bf,margin=0.5cm}
+\graphicspath{{../../empirics/11_ukraine/figures/}{../../empirics/03_main_robustness/figures/}}
+
+\title{\textbf{Ukraine, a Third Map, and What Drives the Main Coefficient}\\[0.3em]
+\large Findings since the reports of 28 November 2026}
+\author{Fyodor Shafranov\thanks{LMU Munich. Work in progress. Every number comes from the replication package
+(\texttt{run\_all.py}): topic \texttt{11\_ukraine} (scripts 95--98), topic \texttt{03\_main\_robustness} (scripts
+99--108); decisions IP1, UA7, UA8, UM2, CD1, FC1 and MAP3 in \texttt{ANALYSIS\_PLAN.md}.}}
+\date{1 December 2026 --- progress note}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Three things happened since the last reports. (1)~Russia and Ukraine were compared on the same footing. Ukrainian
+domestic patenting fell by about two fifths after the invasion while Russian patenting was flat, and Russia's ban
+coverage does not predict Ukrainian invention patents (placebo $+0.01$, SE 0.04), whereas in Russia it does ($-0.09$).
+But Ukraine is not a clean control: it had its own break in 2019 (a fee increase), a very different mix of
+protection types, few inventions per field, and a war that hit health fields hardest. On Ukrainian utility models
+the coverage slope even has the opposite sign ($+0.16$). (2)~A third product-to-field map, the Lybbert--Zolas ALP
+crosswalk, gives the same main coefficient ($-0.104$ against $-0.096$). The three maps agree on which fields are least
+covered and disagree, often sharply, among the heavily banned ones. (3)~Read as a continuous-treatment
+difference-in-differences, the $-10\%$ coefficient is mostly a contrast with the least-covered quartile
+(pharmaceuticals, biotechnology, medical technology, chemistry), which grew by about 22 log points in 2023--24 while
+the other three quartiles stayed roughly flat. Without that quartile the estimates are small and depend on the map.
+Why the health fields grew is still open.
+\end{abstract}
+
+\section{Russia and Ukraine}
+
+\subsection{What domestic IP protection consists of}
+
+Before deciding what to compare, all domestic protection documents were counted by year of registration
+(Figure~\ref{fig:types}). The two systems look very different. In Russia, inventions were 42\% of domestic documents in
+2015 and 23\% in 2025, because software registrations grew from about 13{,}600 to 38{,}100 a year; invention grants
+themselves were roughly stable (19{,}100 in 2015, 17{,}100 in 2025), and utility models stayed between 6{,}300 and
+9{,}400. In Ukraine, utility models dominate (about two thirds of all documents), and inventions were only 6--17\%.
+Ukrainian volumes are an order of magnitude smaller and fell from 12{,}400 documents in 2015 to 5{,}900 in 2025:
+utility models from 8{,}300 (2019) to 2{,}000 (2022) and 3{,}600 (2025), inventions from 1{,}250 (2019) to 380 (2025).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig106_ip_type_composition.pdf}
+\caption{Share of each protection type in domestic documents, by year of registration.}\label{fig:types}
+\end{figure}
+
+\subsection{Totals over time}
+
+By filing month, inventions and utility models together (Figure~\ref{fig:monthly}), Russia was flat through the
+war: $+3\%$ in April 2022--December 2024 against July 2020--December 2021. Ukraine fell by 38\% over the same windows.
+Most of the Ukrainian decline, however, came before the war: the fee increase of 19~July 2019 (the first since 2004)
+roughly halved domestic filings within months. The invasion added a second, smaller step down.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig107_ru_ua_total_monthly.pdf}
+\caption{Domestic inventions and utility models by filing month, Russia and Ukraine.}\label{fig:monthly}
+\end{figure}
+
+\subsection{Comparable estimates}
+
+To use Ukraine as a placebo (a country at war without sanctions on its imports), Russia's field-level ban coverage
+was put into Ukrainian field panels, with four approaches (Figure~\ref{fig:comparable}, Table~\ref{tab:ua}): (A)~the
+same PPML design in each country separately; (B)~a Russia-minus-Ukraine triple difference; (C)~Russia with Ukraine's
+own field change as a control for war-driven demand; (D)~equal-weighted within-country field shares. All start after
+the fee increase (pre-period from 2019Q4, 2020Q3 or 2021Q1), use holder-type $\times$ quarter fixed effects, and drop
+Ukrainian utility models that protect methods or substances (see below).
+
+\begin{table}[!htbp]\centering\small
+\begin{threeparttable}
+\caption{Inventions, 35 fields, industry map, pre-period from 2019Q4 (per SD of coverage)}\label{tab:ua}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Approach & Country & Estimate & SE & Lead Wald $p$ \\
+\midrule
+A parallel & Russia & $-0.087$ & 0.012 & $<$0.001 \\
+A parallel & Ukraine & $+0.009$ & 0.036 & 0.21 \\
+B triple difference & Russia $-$ Ukraine & $-0.094$ & 0.029 & 0.05 \\
+C war-demand control & Russia & $-0.089$ & 0.010 & $<$0.001 \\
+D field shares & Russia & $-0.094$ & 0.020 & 0.18 \\
+D field shares & Ukraine & $-0.052$ & 0.067 & 0.15 \\
+D field shares & Russia $-$ Ukraine & $-0.042$ & 0.059 & 0.003 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Quarterly panels to 2024Q4; post 2022Q2--2024Q4. In C, Ukraine's own field change enters with $+0.039$ (0.016);
+its correlation with Russia's coverage is $-0.15$. Source: \texttt{ru\_ua\_comparable.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+For inventions, Russia's estimate is $-0.08$ to $-0.10$ in every approach and on both older maps, and holding fixed
+how the war changed each field in Ukraine leaves it unchanged. Ukraine's placebo is close to zero ($-0.04$ to $+0.01$,
+never significant). Device-type utility models show no effect in either country. So far this supports reading the
+Russian coefficient as more than a generic war effect. The share-based comparison (D), however, is too noisy in
+Ukraine to separate the two countries, and several Russian lead tests reject (35 clusters, no bootstrap yet).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig110_ru_ua_comparable.pdf}
+\caption{Russia vs Ukraine: four comparable designs, three samples, three pre-period starts.}\label{fig:comparable}
+\end{figure}
+
+\subsection{Why Ukraine is not a perfect comparison}
+
+\begin{itemize}
+\item \textbf{Its own pre-war break.} The July 2019 fee increase halved Ukrainian filings; any pre-period must start
+after it, which leaves only 9 pre-war quarters.
+\item \textbf{A different war shock.} Ukraine lost through occupation, destruction, mobilisation and emigration:
+firms and individuals lost about 55\%, universities 23--33\%, front-line oblasts two thirds, and 56\% of pre-war
+inventors did not file again (28~November note). This is a different and much larger shock than Russia's.
+\item \textbf{Different patent structure.} Russian utility models protect devices only (Civil Code art.~1351); 46\% of
+Ukrainian utility models are methods, and substance-type utility models (chemistry, pharma, food) fell from about 6\%
+to 1\% of utility models in 2020--21, a structural break inside the pre-period. Utility-model and total-patent
+comparisons therefore mix a type-composition difference into the coverage gradient.
+\item \textbf{Small counts.} Ukraine has about 9 domestic invention filings per field and quarter against about 114 in
+Russia, so Ukrainian confidence intervals are three times wider.
+\item \textbf{Different records.} Ukrainian inventions are published applications; Russian ones are grants by filing
+date. Late Ukrainian years are incomplete.
+\item \textbf{Health went the other way.} In Ukraine the health fields lost most (pharmaceuticals $-65\%$); in Russia
+they grew. Since health fields are the least covered, this alone tilts the Ukrainian slope.
+\end{itemize}
+
+\paragraph{Ban coverage in Ukraine has a slightly opposite slope.} On Ukrainian utility models and on all patents, the
+placebo coefficient is positive: $+0.157$ (0.043) for utility models and $+0.122$ (0.038) for inventions plus utility
+models (industry map; product-name map $+0.117$), against $+0.006$ for inventions. Across fields, the size-weighted
+slope of Ukraine's log change in all filings on Russia's coverage is positive on all three maps ($+0.84$, $+0.66$,
+$+0.51$ per unit of coverage; about $+0.1$ per SD), while the same slope for Russia is negative ($-0.62$, $-0.50$,
+$-0.40$). The positive Ukrainian slope largely disappears once method and substance utility models are dropped (device
+utility models: $+0.004$, SE 0.057), so it seems to come from the collapse of Ukrainian chemistry and pharma utility
+models in low-coverage fields rather than from anything about the bans. It is a warning that the Ukrainian ``zero''
+depends on which protection types are counted.
+
+\section{A third product-to-field map}
+
+\subsection{The three maps}
+
+Ban coverage of a field is the share of its 2019--21 Western imports that the EU export bans covered by end-2023.
+It needs a map from traded products (HS 2007, 6-digit) to the 35 WIPO technology fields. There are now three:
+
+\begin{description}
+\item[Industry map (main).] HS $\to$ ISIC Rev.~4 $\to$ NACE Rev.~2 group $\to$ fields through the Dorner--Harhoff
+industry--technology concordance. A product inherits the technology profile of the industry that makes it.
+\item[Product-name map.] The patent-title classifier applied to the Russian names of customs tariff lines (TN~VED).
+A product is assigned to the fields whose patent titles its name resembles.
+\item[ALP map (new).] The Lybbert--Zolas (2014) ``algorithmic links with probabilities'' crosswalk (version 2209,
+without services): HS 2007 products linked to IPC subclasses by text mining of patent abstracts against product
+descriptions; IPC subclasses go to fields through the WIPO concordance, and subclasses that WIPO splits across fields
+are divided by their shares in Russian patents of 2015--21. It is published and independent of both other maps.
+\end{description}
+
+\subsection{How they agree and where they diverge}
+
+\begin{table}[!htbp]\centering\small
+\begin{threeparttable}
+\caption{Rank correlations of field coverage across maps}\label{tab:corr}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Industry--name & Industry--ALP & Name--ALP \\
+\midrule
+All 35 fields & 0.52 & 0.67 & 0.72 \\
+Heavily banned (industry quartiles 2--4, 26 fields) & 0.16 & 0.48 & 0.68 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Spearman. Pearson correlations over all fields: 0.75, 0.74, 0.79. Source: \texttt{map\_correlations.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+All three maps agree on the bottom: pharmaceuticals, biotechnology, medical technology and organic chemistry are the
+least covered on every map (Figure~\ref{fig:maps}; 5 of the industry map's 9 least-covered fields are also in the
+bottom quartile of both other maps). Among the heavily banned fields they disagree. The industry and product-name
+rankings there are almost unrelated (0.16); ALP sits in between and is closer to the product-name map (0.68), which is
+natural since both are text-based. The largest gaps are in nanotechnology (industry 0.62, ALP 0.15), IT methods for
+management and control (product-name map much lower), semiconductors, computer technology, digital communication and
+civil engineering (industry map much lower), and analysis of biological materials (ALP 0.59 against 0.20--0.27). The
+industry map compresses the heavily banned fields into a narrow range (0.48--0.66), while the text-based maps spread
+them out.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.82\textwidth]{fig120_map_comparison.pdf}
+\caption{Ban coverage of each field on the three maps; shaded: the industry map's least-covered quartile.}\label{fig:maps}
+\end{figure}
+
+\subsection{Estimates on the three maps}
+
+The main coefficient barely moves: industry $-0.096$ (0.027), product-name $-0.096$ (0.028), ALP $-0.104$ (0.022),
+the mean of the three z-scores $-0.101$ (0.024), and the event studies are nearly identical (Figure~\ref{fig:three}).
+This is expected given the agreement at the bottom: the coefficient is identified mostly by the contrast between the
+least-covered fields and the rest (next section). Designs that use only the variation among heavily banned fields,
+where the maps disagree, are small and differ by map: $-0.005$ to $-0.039$ for all holders, $-0.009$ to $-0.065$ for
+firms, none significant at 5\%. Either the bans had no differential effect among heavily banned fields, or coverage
+there is measured with so much map-specific error that it cannot be detected; the current evidence cannot tell
+the two apart.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig115_three_maps.pdf}
+\caption{Main design and pooled estimates on the three maps.}\label{fig:three}
+\end{figure}
+
+\section{Where the $-10\%$ comes from}
+
+There is no untreated field: every field had some of its Western imports banned. Following Callaway,
+Goodman-Bacon and Sant'Anna on difference-in-differences with a continuous treatment, the TWFE coefficient is then a
+weighted comparison of more- against less-covered fields, and only under a strong parallel-trends assumption a
+dose-response. The weights show which fields serve as the comparison: on the PPML approximation, medical technology and
+pharmaceuticals alone carry about two thirds of the weight on the comparison side (OLS: pharma, biotech, medical and
+organic chemistry 69\%).
+
+Splitting fields into coverage quartiles makes this visible (Figure~\ref{fig:raw}). Relative to 2021, the
+least-covered quartile grew by 4 log points in 2022, 22 in 2023 and 24 in 2024 (13 in 2025). Quartiles 2--4 moved
+between $-6$ and $+8$ until 2024 and fell 6--10 points in 2025. In the event study, quartiles 2, 3 and 4 against
+quartile 1 are $-0.17$, $-0.25$ and $-0.23$: almost all of the step is between Q1 and Q2, with no clear gradient
+above it. The continuous summary (ACRT$^{\text{glob}}$, $-0.086$ per SD, SE 0.032) is close to the TWFE coefficient.
+The same holds on all three maps (quartiles against Q1 between $-0.14$ and $-0.25$).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig112_dose_bins_raw.pdf}
+\caption{Domestic invention patents by quartile of ban coverage, log change relative to 2021.}\label{fig:raw}
+\end{figure}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Fields in each coverage quartile}\label{tab:quartiles}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
+\toprule
+ & Industry map (main) & Product-name map \\
+\midrule
+Q1 & \textbf{0.07--0.46} pharma, biotech, medical tech., organic chem., bio-analysis, basic materials chem., consumer
+goods, food chem., audio-visual
+ & \textbf{0.10--0.43} pharma, biotech, bio-analysis, medical tech., food chem., organic chem., IT methods, control,
+nanotech \\
+Q2 & \textbf{0.48--0.54} chemical eng., textile/paper machines, special machines, furniture/games, civil eng.,
+optics, polymers, surface/coating, environmental
+ & \textbf{0.43--0.50} handling, special machines, consumer goods, basic materials chem., furniture/games,
+surface/coating, textile/paper machines, metallurgy, optics \\
+Q3 & \textbf{0.55--0.60} metallurgy, electrical machinery, mechanical elements, semiconductors, measurement, thermal
+processes, handling, computers, engines
+ & \textbf{0.55--0.67} polymers, measurement, engines, mechanical elements, basic comm., electrical machinery,
+machine tools, environmental, transport \\
+Q4 & \textbf{0.60--0.66} control, transport, basic comm., nanotech, machine tools, IT methods, digital comm.,
+telecom
+ & \textbf{0.68--0.83} civil eng., chemical eng., thermal processes, computers, semiconductors, audio-visual,
+digital comm., telecom \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The core of Q1 is the same on both maps: the five health fields and organic and food chemistry. The rest differs:
+on the product-name map, IT methods for management, control and nanotechnology move from the industry map's Q4 into
+Q1, and audio-visual technology moves from Q1 to Q4. Q1 nonetheless grows the same way on both maps, which points to
+the health fields as the source of the growth.
+
+So the main result says mainly that \emph{health and chemistry grew relative to everything else after 2022}. Whether
+that is a sanctions effect is not clear. What is known about that growth:
+\begin{itemize}
+\item It is driven by universities, research institutes and medical institutes, not firms. By holder group, firms
+show $-0.04$ (n.s.) on all maps, universities $-0.11$ to $-0.12$, research institutes $-0.13$ to $-0.15$, individuals
+$-0.11$ to $-0.12$.
+\item It comes from continuing holders and newcomers, not from inventors moving out of banned fields: in health,
+from 2019--21 to 2023--24 continuing holders added about 1{,}100 patents a year and newcomers 1{,}260 (holders
+that stopped lost 1{,}450), while holders switching in from other fields added fewer than 90.
+\item It is not faster examination, and it does not appear in Ukraine, where health fell most.
+\end{itemize}
+Possible explanations that are not yet tested: import substitution in medicine as a policy priority (and medical
+universities patenting to meet targets, e.g.\ under Priority~2030 or ministry reporting), the timing of
+pharmaceutical exemptions in the sanctions (humanitarian goods were largely exempt, so health may be ``less treated''
+by design rather than by chance), or a demand shock from the war (military medicine). The first and last are not
+consequences of export bans and would make the comparison group's growth a violation of parallel trends rather than
+part of the effect.
+
+\section{Where this leaves the project}
+
+The headline coefficient is stable across maps and survives a Ukrainian placebo, but its interpretation has shifted:
+it is a contrast with a comparison group that boomed for reasons not yet understood, and the variation among heavily
+banned fields, which would carry a cleaner dose-response, is weak and measured with large map-specific error. I am
+not yet sure how to continue. The plan fixed on 1~December is to stop adding result variants and (1)~work on the maps
+and the ban measure (what each measures, external validation, a principled choice or a combination such as ORIV);
+(2)~estimate the continuous-treatment design with conditional parallel trends (Callaway--Goodman-Bacon--Sant'Anna;
+Caetano--Callaway) and pre-tests that do not over-reject; and only then (3)~return to why the health fields grew.
+Questions for discussion: is the comparison with Q1 acceptable as the main contrast if its growth can be tied to
+policy, and is Ukraine worth keeping as a placebo given the structural differences above?
+
+\end{document}
