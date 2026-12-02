@@ -6,6 +6,7 @@
 \usepackage{microtype}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{threeparttable}
 \usepackage{xcolor}
 \usepackage{graphicx}
@@ -373,24 +374,38 @@ whose imported medicines were not banned, and whose patenting rose after 2022. T
 imply for the design:
 
 \begin{center}\small
-\begin{tabular}{@{}p{0.32\linewidth}p{0.22\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
 \toprule
-Explanation & Type of problem & Consequence for the DiD \\
+Explanation & Confounder when & Spillover when & Consequence for the DiD \\
 \midrule
-Global growth of bio/pharma patenting after 2022 & Confounder & Biased: the effect is too negative \\
-State push to show results (patent targets, fast-tracking) or new funding, independent of sanctions & Confounder &
-Biased, if it started around 2022 \\
-The same, as a response \emph{to} sanctions; inventors moving from banned to unbanned fields & Spillover & Valid, but
-the effect is relative (partly reallocation), not a net loss \\
-Low exposure stimulates, high exposure harms (U-shape) & Shape of the effect & Valid as high vs low; levels not
-identified \\
+Global growth of bio/pharma patenting after 2022 & the growth is a worldwide trend that would have reached Russia
+anyway & the growth is specific to Russia and driven by the sanctions regime (e.g.\ Western firms withdrawing, import
+substitution of medicines) & Confounder: biased, the effect is too negative; it can be treated by using field trends
+in countries without sanctions as a control (as approach C does with Ukraine). Spillover: valid, but the effect is
+relative \\
+\addlinespace
+State push to show results (patent targets for universities, fast-tracking) & it was planned independently of the
+sanctions and took effect around 2022 & it was a response to the sanctions & Confounder: biased. Spillover: valid,
+part of the sanctions effect through policy; the effect is relative \\
+\addlinespace
+New funding for health, bio and genetics research & it was independent of the sanctions and started around 2022
+(earlier programmes would show in the pre-trends) & it was a response to the sanctions & Confounder: biased.
+Spillover: valid, the effect is relative \\
+\addlinespace
+Inventors moving from banned to unbanned fields & -- & always (the move is caused by the bans) & Valid, but the effect
+is partly reallocation, not a net loss \\
+\addlinespace
+Low exposure stimulates, high exposure harms (U-shape) & -- & -- & Shape of the effect: valid as high vs low; levels
+not identified \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent The dose pattern looks like a step rather than a U ($Q_2$, $Q_3$ and $Q_4$ are similar relative to $Q_1$).
-Planned tests: health/bio/pharma patenting by field in countries without sanctions; the quality and holders of the
-post-2022 growth in $Q_1$; the timing of funding programmes; inventor moves between fields.
+Planned tests: health/bio/pharma patenting by field in countries without sanctions (separates a global trend from a
+Russia-specific one); the quality and holders of the post-2022 growth in $Q_1$ (an artificial push should show up as
+low-quality patents from targeted holders); the timing of funding programmes relative to the sanctions; inventor moves
+between fields.
 \item \textbf{Without $Q_1$ the result depends on the map.} Using only the 26 more heavily banned fields and the
 timing of the packages, (T) gives $-0.077$ (0.036, $p=0.03$) on the industry map and about zero on the
 product-name map. The two maps correlate at only 0.16 among these fields.
