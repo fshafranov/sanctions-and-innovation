@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=0.5cm}
+\graphicspath{{../../../../empirics/03_main_robustness/figures/}}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage[authoryear,round]{natbib}
+\setstretch{1.08}
+\newcommand{\Ban}{\mathrm{Ban}}
+\newcommand{\Post}{\mathrm{Post}}
+
+\title{\textbf{The Estimated Models and the Identifying Variation}\\[0.3em]
+\large Note to the report of 1 December 2026}
+\author{Fyodor Shafranov\thanks{LMU Munich. Work in progress. Equations are transcribed from the estimation scripts
+(\texttt{25\_analyze\_patents\_official.R}, \texttt{82\_robust\_ukraine\_placebo\_quarterly.R},
+\texttt{97\_robust\_ru\_ua\_comparable.R}, \texttt{99\_robust\_dose\_bins.R}, \texttt{54\_robust\_estimators.R},
+\texttt{109\_robust\_time\_varying\_ban.R}, the weight decomposition in Section~\ref{sec:cgs} from the fitted PPML model); the decomposition of the ban measure in Section~\ref{sec:var} is computed from
+\texttt{process\_ban\_coverage.py}'s inputs. Figures: \texttt{fig69}, \texttt{fig111}, \texttt{fig112}, \texttt{fig121}.}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This note answers two questions on the last report: what exactly is estimated in each contrast (in
+particular the Ukrainian placebo), and where the variation that identifies the coefficient comes from. It then
+reports a first step towards the continuous-treatment design (coverage that follows the sanctions packages, and an
+estimator built for designs in which no unit stays untreated) and lists the issues that are open.
+
+\section{Notation and the treatment}
+
+Units are the 35 WIPO technology fields $f$. The treatment is the field's EU ban coverage,
+\begin{equation}
+  C_f \;=\; \sum_{p} s_{fp}\, b_p, \qquad
+  s_{fp} = \frac{w_{pf}\,W_p}{\sum_{p'} w_{p'f}\,W_{p'}},
+  \label{eq:cov}
+\end{equation}
+where $p$ is an HS6 product (manufactured goods, HS chapters 28--97), $W_p$ Russia's mean 2019--21 imports of $p$
+from the West, $w_{pf}$ the weight of $p$ in field $f$ from the product-to-field map (industry map in the main
+specification), and $b_p\in[0,1]$ the share of $p$ under EU export bans in the last consolidated version dated
+on or before 31 December 2023. $\Ban_f$ is $C_f$ standardised across the 35 fields (mean 0, SD 1; one SD $=0.149$).
+$\Ban_f$ is fixed: it does not change over time. All coefficients below are per SD of coverage.
+
+\section{The estimated models}
+
+\paragraph{(M) Main test (pre-registered).} Domestic invention grants by filing year, fractional counts over the
+patent's fields (official IPC codes), $t=2015,\dots,2025$:
+\begin{equation}
+  E[P_{ft}] = \exp\big(\beta\,\Ban_f\times\Post_t + \alpha_f + \gamma_t\big),\qquad \Post_t=\mathbf 1\{t\ge2022\}.
+\end{equation}
+PPML, SEs clustered by field, randomisation inference permuting $\Ban_f$ across fields (2{,}000 draws).
+$\hat\beta=-0.096$ (0.027), RI $p=0.002$. The event study replaces $\Post_t$ with year dummies,
+$\sum_{k\neq2021}\beta_k\,\Ban_f\,\mathbf 1\{t=k\}$. A variant with WIPO sector $\times$ year effects
+($\alpha_f+\gamma_{s(f)t}$, five sectors) gives $-0.096$ (0.029).
+
+\paragraph{(P) Ukrainian placebo, quarterly.} Ukraine's own patents are assigned to the same 35 fields, and
+\emph{Russia's} coverage is used as the treatment. For each country $c\in\{\mathrm{RU},\mathrm{UA}\}$ separately,
+quarters $q=$ 2019Q4--2024Q4 (Ukraine's pre-period must start after its July 2019 fee increase):
+\begin{equation}
+  E[P^c_{fq}] = \exp\big(\beta^c\,\Ban_f\times\Post_q + \alpha^c_f + \gamma^c_q\big),\qquad
+  \Post_q=\mathbf 1\{q\ge\text{2022Q2}\},
+\end{equation}
+with 2022Q1 dropped. The placebo coefficient is $\beta^{\mathrm{UA}}$: Russia's bans cannot act on Ukrainian
+inventors, so if the Russian coefficient reflected something about the technologies or about being at war, it should
+also show up in Ukraine. Inventions: $\hat\beta^{\mathrm{UA}}=+0.006$ (0.044), $\hat\beta^{\mathrm{RU}}=-0.083$ (0.012).
+The stacked triple difference
+\begin{equation}
+  E[P_{cfq}] = \exp\big(\delta\,\Ban_f\times\Post_q\times\mathrm{RU}_c + \alpha_{cf} + \gamma_{cq} + \lambda_{fq}\big)
+\end{equation}
+absorbs every field-by-quarter shock common to both countries in $\lambda_{fq}$ (so $\Ban_f\times\Post_q$ itself
+is not separately identified); $\delta$ is the Russian gradient net of the Ukrainian one: $-0.091$ (0.034).
+
+\paragraph{(A--D) Comparable estimates (Table 1 of the report).} Same countries, fields and window; holder type
+$h$ (firm, university, research institute, individual) is added because the holder mix differs across countries.
+Ukrainian utility models protecting methods or substances are dropped. Estimates for inventions, window from 2019Q4.
+\begin{align}
+  \text{(A)}\;& E[P^c_{hfq}] = \exp\big(\beta^c\,\Ban_f\Post_q + \alpha^c_{fh} + \gamma^c_{hq}\big)\\
+  \text{(B)}\;& E[P_{chfq}] = \exp\big(\delta\,\Ban_f\Post_q\mathrm{RU}_c + \alpha_{cfh} + \gamma_{chq} + \lambda_{fq}\big)\\
+  \text{(C)}\;& E[P^{\mathrm{RU}}_{hfq}] = \exp\big(\beta\,\Ban_f\Post_q + \theta\,\mathrm{War}_f\Post_q
+    + \alpha_{fh} + \gamma_{hq}\big)\\
+  \text{(D)}\;& y_{cfk} = \beta^c\,\Ban_f\Post_k + \alpha^c_f + \gamma^c_k + \varepsilon_{cfk}
+\end{align}
+Estimates: (A) Russia $-0.087$ (0.012), Ukraine $+0.009$ (0.036); (B) $-0.094$ (0.029); (C) $-0.089$ (0.010);
+(D) Russia $-0.094$ (0.020), Ukraine $-0.052$ (0.067).
+In (C), $\mathrm{War}_f$ is the standardised log change in field $f$'s quarterly filing rate \emph{in Ukraine}
+between 2019Q4--21Q4 and 2022Q2--24Q4, $\log\big((r^{\mathrm{UA}}_{f,\text{post}}+0.5)/(r^{\mathrm{UA}}_{f,\text{pre}}+0.5)\big)$:
+a field-level measure of what a war without sanctions did ($\hat\theta=+0.039$, correlation with $\Ban_f$ $-0.15$).
+In (D), $k$ are half-years, $y_{cfk}=s_{cfk}/\bar s_{cf,\text{pre}}-1$ with $s_{cfk}$ field $f$'s share of country
+$c$'s patents, estimated by OLS with equal weight per field; the stacked version adds
+$\Ban_f\Post_k\mathrm{RU}_c$ with $\alpha_{cf}+\gamma_{ck}+\lambda_{fk}$ ($-0.042$, 0.059). (D) removes
+country-wide shocks (war, fee changes, mobilisation) and the weight PPML puts on large fields.
+All event-study versions use half-year bins with base 2021H2.
+
+\paragraph{(Q) Dose groups.} The continuous-treatment reading of (M), with the least-covered quartile as the
+comparison group, is set out in Section~\ref{sec:cgs}.
+
+\paragraph{(E) Estimators.} Model (M) is also estimated by OLS on the count level and by OLS on $\log P_{ft}$ (no zeros
+in the sample), and on 69 NACE manufacturing industries with coverage computed directly per industry
+(Figure~\ref{fig:est}). ``Count'' means the outcome in levels, not a raw integer count: for fields, $P_{ft}$ is the
+fractional count (a patent with $k$ distinct fields adds $1/k$ to each, so field counts add up to the number of
+patents); for industries, each IPC subclass's patents are split over industries with the Dorner--Harhoff table. Counting
+each patent once by its first-listed IPC code instead gives the same main estimate, $-0.096$ (0.039). Pooled effects (SE): PPML $-0.096$ (0.027) on the industry map and $-0.096$ (0.028) on the
+product-name map; OLS on $\log P$ $-0.109$ (0.035) and $-0.069$ (0.040); OLS on counts $-12\%$ and $-10\%$ of the 2021
+mean. Industries: PPML $-0.072$ (0.022), OLS on $\log P$ $-0.032$ (0.012). The pre-trend tests by pairs cluster
+bootstrap do not reject in any panel ($p\ge0.09$); the plain clustered Wald test rejects in several, as it tends to
+with 35--69 clusters.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig69_estimators_es.pdf}
+\caption{Model (M) by estimator (rows) on 35 WIPO fields (both maps) and 69 NACE industries. ``Count'': fractional
+patent counts in levels (see text).}\label{fig:est}
+\end{figure}
+
+\paragraph{Why PPML is the main estimator.} Not because of zeros: no field has a year without patents, so $\log P$ is
+defined everywhere. The reasons are what each estimator measures and how it weights the fields.
+\begin{itemize}
+\item \emph{Target.} The question is by how much the bans changed Russian patenting. PPML estimates the proportional
+change in \emph{expected} patents, $E[P_{ft}]$. OLS on $\log P$ estimates the change in $E[\log P_{ft}]$, which
+differs from the change in $\log E[P_{ft}]$ whenever the dispersion of patent counts changes with the treatment
+(Jensen's inequality). \citet{SantosSilvaTenreyro2006} show that OLS on log-linearised models is then inconsistent,
+while PPML is consistent as long as the conditional mean is correctly specified, whatever the form of
+heteroskedasticity. \citet{ChenRoth2024} likewise recommend targeting the percentage change in the mean, which Poisson
+regression estimates, rather than an average of log changes.
+\item \emph{Weighting.} In PPML's first-order conditions each field is weighted by its expected count, so the
+coefficient is a percentage effect on patenting as a whole, with large fields counting more. OLS on $\log P$ weights
+every field equally: a field with 20 patents a year moves the estimate as much as one with 4{,}000, so the estimate is
+an average of field-level percentage changes and is driven partly by small, noisy fields. OLS on counts weights by
+size but measures an additive effect, which is hard to compare across fields whose sizes differ by two orders of
+magnitude.
+\item \emph{Parallel trends.} With field and year effects, PPML assumes parallel trends in ratios (proportional
+growth), the natural assumption for counts of very different sizes; \citet{Wooldridge2023} shows that DiD with an
+exponential mean and Poisson quasi-likelihood identifies the effects under this index version of parallel trends.
+\end{itemize}
+The cost of PPML's weighting is that large fields dominate: medical technology and pharmaceuticals carry about two
+thirds of the weight on the comparison side of the PPML estimate (fields below the count-weighted mean coverage;
+script 99), which makes the question in
+Section~\ref{sec:open} (item 1) more pressing under PPML than under OLS on logs.
+
+\section{The continuous-treatment exercise}\label{sec:cgs}
+
+\paragraph{What \citet{CGS} say.} With a continuous treatment, the TWFE coefficient in (M) is a weighted average of
+comparisons between fields with different doses. When no field is untreated, every comparison is against fields with
+a lower dose. Under parallel trends, such a comparison identifies how much more the high-dose fields were affected
+than the low-dose fields, $\mathrm{ATT}(d_h|d_h)-\mathrm{ATT}(d_l|d_l)$. This difference contains the effect of the
+higher dose plus a ``selection'' term: the two groups of fields may react differently to the \emph{same} dose. Reading
+it as a dose--response (the effect of more coverage) needs their stronger assumption that the low-dose fields would
+have reacted to a high dose as the high-dose fields did; pre-trends cannot test it. Their recommendations: estimate
+effects by dose against the lowest dose, aggregate them with weights one chooses explicitly, and inspect the weights
+that TWFE uses implicitly. The exercise below follows these steps; it departs from the paper in using PPML (their
+results are for linear models) and coverage quartiles instead of a nonparametric dose function.
+
+\paragraph{Step 1: effects by dose group.} The fields are split into quartiles of coverage, and
+\begin{equation}
+  E[P_{ft}] = \exp\Big(\textstyle\sum_{j=2}^{4}\beta_j\,\mathbf 1\{f\in Q_j\}\times\Post_t + \alpha_f + \gamma_t\Big),
+\end{equation}
+with $Q_1$ (coverage 0.07--0.46) as the omitted group. Pooled over 2022--25: $\hat\beta_2=-0.171$ (0.058),
+$\hat\beta_3=-0.246$ (0.064), $\hat\beta_4=-0.232$ (0.064). The event study (Figure~\ref{fig:bins}) shows flat
+pre-periods for $Q_2$ ($p=0.32$) and borderline ones for $Q_3$ and $Q_4$ ($p=0.02$, $0.09$; plain Wald tests with
+35 clusters, which over-reject). The pattern is a step from $Q_1$ to $Q_2$ with little gradient beyond: fields in
+$Q_2$--$Q_4$ fared alike, and all fared worse than $Q_1$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig111_dose_bins_es.pdf}
+\caption{Patents by coverage quartile relative to the least-covered quartile; PPML (top) and OLS on log patents
+(bottom), both maps.}\label{fig:bins}
+\end{figure}
+
+\paragraph{Step 2: the raw picture.} Summing patents by quartile (Figure~\ref{fig:raw}) shows where the gap comes from:
+relative to 2021, $Q_1$ rose by about 22 log points in 2023--24, while $Q_2$--$Q_4$ stayed between $-6$ and $+7$ until
+2025. Most of the gap opens because the least-covered fields grew, not because the covered fields fell.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig112_dose_bins_raw.pdf}
+\caption{Domestic invention patents summed by coverage quartile, log change relative to 2021.}\label{fig:raw}
+\end{figure}
+
+\paragraph{Step 3: an explicit summary slope.} Steps between adjacent quartiles, divided by the difference in their
+mean coverage and averaged with each quartile's share of fields (our adaptation of their
+$\mathrm{ACRT}^{\mathrm{glob}}$ to quartiles), give $-0.086$ (0.032) per SD of coverage, against $-0.096$ for (M).
+The explicit and the implicit weighting give similar slopes.
+
+\paragraph{Step 4: who drives the TWFE coefficient.} At its solution, PPML is a weighted regression of (linearised)
+log patents $z_{ft}$ on the dose:
+\begin{equation}
+  \hat\beta=\frac{\sum_{f,t}\mu_{ft}\,\tilde x_{ft}\,\tilde z_{ft}}{\sum_{f,t}\mu_{ft}\,\tilde x_{ft}^2},
+\end{equation}
+where $\tilde x_{ft}$ is $\Ban_f\times\Post_t$ net of field and year effects (how far the field's dose is from the
+average, after 2022), $\tilde z_{ft}$ the same for $z_{ft}=\log\mu_{ft}+(y_{ft}-\mu_{ft})/\mu_{ft}$, and $\mu_{ft}$ the
+field's expected number of patents. OLS on $\log P$ is the same formula with all $\mu_{ft}=1$. A field's weight is
+therefore its size times its squared distance from the average dose, and its contribution to $\hat\beta$ is its share
+of the numerator; the contributions add up to $\hat\beta$ exactly. A low-coverage field that grows after 2022 has
+$\tilde x<0$ and $\tilde z>0$, so it pushes $\hat\beta$ down.
+
+\begin{center}\small
+\begin{tabular}{@{}lccrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{PPML} & \multicolumn{2}{c}{OLS on $\log P$} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Field & Coverage & Patents/yr & Weight & Contribution & Weight & Contribution \\
+\midrule
+Medical technology & 0.19 & 1{,}713 & 28\% & $-0.039$ & 12\% & $-0.017$ \\
+Pharmaceuticals & 0.07 & 624 & 24\% & $-0.005$ & 23\% & $-0.009$ \\
+Biotechnology & 0.18 & 391 & 7\% & $-0.018$ & 13\% & $-0.031$ \\
+Organic fine chemistry & 0.20 & 262 & 5\% & $-0.005$ & 12\% & $-0.013$ \\
+Measurement & 0.57 & 1{,}543 & 5\% & $-0.005$ & 1\% & $-0.001$ \\
+Engines, pumps, turbines & 0.60 & 586 & 3\% & $-0.008$ & 1\% & $-0.005$ \\
+\midrule
+$Q_1$ (9 fields) & & & 69\% & $-0.064$ & 72\% & $-0.074$ \\
+All 35 fields & & & 100\% & $-0.096$ & 100\% & $-0.109$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Medical technology and measurement are about the same size, but medical technology is 2~SD below the
+average coverage and measurement 0.5~SD above it, so medical technology carries 28\% of the PPML weight and measurement
+5\%. Under both estimators the nine $Q_1$ fields carry about 70\% of the weight and two thirds of the coefficient. The
+leave-one-out estimates agree: dropping medical technology moves $\hat\beta$ from $-0.096$ to $-0.073$, dropping the
+five life-science fields to $-0.044$ (0.023), dropping measurement leaves it at $-0.096$.
+
+\paragraph{What the exercise says.} Heavily banned fields lost ground relative to the least-covered fields, by 17 to
+25 log points (pooled over 2022--25), with no gradient among the heavily banned. Read with \citet{CGS}, this is a comparison against
+$Q_1$, and two thirds of it is $Q_1$'s growth. The comparison group is acceptable in principle, but the result rests
+on what the health, bio and pharma fields would have done without the sanctions (Section~\ref{sec:open}, item 1).
+
+\section{Where the variation comes from}\label{sec:var}
+
+\paragraph{Over time.} None within a field. $\Ban_f$ is fixed at end-2023, so the only time variation is the single
+break in 2022. Actual coverage did change: across fields, mean coverage was 0.27 at end-2022, 0.49 at end-2023 and
+0.65 at end-2025, and the end-2022 and end-2023 values correlate at only 0.65 (the field ranking is stable
+afterwards: end-2023 vs end-2026, Spearman 0.92). The sanction packages of 2022--23 are therefore a source of
+variation that (M) does not use; Section~\ref{sec:tv} uses it.
+
+\paragraph{Across fields.} All of it, across 35 fields (clusters). The distribution is skewed: $Q_1$ spans
+0.07--0.46, while $Q_2$--$Q_4$ together span only 0.48--0.67. The dose-group estimates show a step from $Q_1$ to
+$Q_2$ and little gradient beyond ($Q_3$ and $Q_4$ are equal), so in practice the slope is identified mainly by
+$Q_1$ against the rest. Sector $\times$ year effects leave $\hat\beta$ unchanged, so the variation is not only
+between broad sectors (electrical, instruments, chemistry, mechanical, other).
+
+\paragraph{Across products.} Equation~\eqref{eq:cov} is a shift-share measure (Borusyak, Hull and Jaravel): product
+bans $b_p$ (the shocks) weighted by each field's pre-war import composition $s_{fp}$ (the shares). The ingredients:
+4{,}023 manufactured HS6 products, of which 1{,}723 are at least partly banned, together 49\% of Russia's 2019--21
+manufactured Western imports. Fields draw on many products (median effective number $1/\sum_p s_{fp}^2=124$,
+minimum 5); the five largest products account for a median 18\% of a field's coverage (maximum 40\%). Pooled over
+fields, the effective number of product shocks is about 160, and no product carries more than 6\% of the weight.
+
+The variation is nevertheless coarse. Replacing each product's ban share $b_p$ by the average of its HS chapter
+leaves coverage almost unchanged (correlation 0.97 across fields; 0.999 with 4-digit averages). Coverage therefore
+differs across fields because they import from \emph{different broad product groups}, not because the EU banned
+different narrow products within a group. The composition of the two extreme quartiles:
+
+\begin{center}\small
+\begin{threeparttable}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Largest HS chapters by import weight & Banned share of chapter \\
+\midrule
+$Q_1$ & 30 Pharmaceutical products (35\%) & 0\% \\
+      & 84 Machinery (8\%), 33 Cosmetics (8\%), 39 Plastics (6\%) & 72\%, 16\%, 52\% \\
+$Q_4$ & 84 Machinery (30\%), 87 Vehicles (29\%) & 68\%, 61\% \\
+      & 85 Electrical equipment (11\%), 88 Aircraft (5\%) & 75\%, 100\% \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{center}
+
+\noindent The low end is defined by one fact: the medicines imported by the health and bio fields were not banned.
+In the language of the shift-share literature, identification comes from the shares, i.e.\ from fields' pre-war
+import composition, which must be unrelated to other post-2022 shocks to the fields. The obvious candidate for a
+violation is the health/bio/pharma group, whose patenting rose after 2022 and which is the bulk of $Q_1$.
+
+\section{Coverage that follows the sanctions packages}\label{sec:tv}
+
+\paragraph{Treatment.} Coverage is computed for each of the 30 consolidated versions of the EU regulation and
+averaged over the days of each period, so it rises in steps with the packages (Feb--Apr 2022, Dec 2022, Feb, Jun and
+Dec 2023, Jun 2024, Jul 2025). The treatment $C_{ft}$ is the coverage by the 2022 bans in force: zero for every field
+before 28 February 2022 (the first consolidated version with 2022 bans; Regulation 2022/328 was adopted on 25
+February) and equal to (M)'s coverage at end-2023.
+
+\emph{Pre-war sanctions.} I also tried counting products sanctioned before the war. The only product list in force
+before 2022 is the 2014 list of oil-industry goods (Annex II), which required an export \emph{authorisation} rather
+than banning exports. It covers on average 1.2\% of a field's imports (at most 3.6\%) and did not change between 2014
+and 2022. Counting it as a pre-war dose leaves the estimates unchanged (table below), and it correlates with end-2023
+coverage (0.48), so it also enters as a control. Since it is small, constant and not a ban, the main dose leaves it
+out. Treating it properly would require an estimator for designs in which fields start from \emph{different}
+non-zero doses and every dose changes in every period (``no stayers''); \citet{NoStayers} develop one, but I found no
+software for this general case (their packages cover either designs with stayers or, as \texttt{DIDHAD}, designs
+where every unit starts at zero), and with so little pre-war exposure it would change little. Three time units: quarters (main), years, and intervals between packages
+(within which the dose is constant; outcome a filing rate, PPML with $\log$ days as offset).
+
+\paragraph{(T) TWFE with the time-varying dose.}
+\begin{equation}
+  E[P_{ft}] = \exp\big(\beta\,C_{ft} + \alpha_f + \gamma_t\big),
+\end{equation}
+PPML, SEs clustered by field; per SD of end-2023 coverage, to compare with (M):
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Quarters & Years & Package intervals \\
+\midrule
+2022 bans (main) & $-0.103$ (0.027) & $-0.099$ (0.029) & $-0.103$ (0.027) \\
++ period-specific slopes on the 2014 dose & $-0.091$ (0.030) & $-0.085$ (0.033) & $-0.091$ (0.030) \\
+Incl.\ the 2014 list (dose added from 2022) & $-0.105$ (0.028) & $-0.100$ (0.030) & $-0.105$ (0.028) \\
+Lagged one year & $-0.106$ (0.037) & $-0.093$ (0.037) & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Randomisation inference (whole dose paths permuted across fields) gives $p=0.001$ for the quarterly
+estimate. On the product-name map the main estimates are $-0.093$ to $-0.096$; on the third map (Lybbert--Zolas ALP)
+$-0.107$ to $-0.108$ (SE 0.025), and $-0.102$ to $-0.103$ with the 2014 control. Pre-war leads (do a field's 2022--23
+doses predict its 2020--21 outcomes?) are jointly insignificant: $p=0.27$ (quarters), $0.52$ (years).
+
+\paragraph{(H) An estimator for designs with no untreated unit.} The setting matches the heterogeneous adoption
+design of \citet{DIDHAD}, implemented in their R package \texttt{DIDHAD}: no field is under a ban before 2022, all
+are hit at once in 2022 with different doses, and none stays untreated. The paper's results require every unit to
+start from the same dose (zero here), which is a further reason for leaving the 2014 list out; applying the estimator
+to the dose added on top of it gives the same estimates. A variant with field-specific linear trends
+(\texttt{trends\_lin}, quarterly data) is also reported. The estimator uses the fields with doses
+close to zero as quasi-untreated (a local-linear estimate at dose zero), reports placebos for the pre-war years, and
+tests whether the dose--response is linear (which is what TWFE assumes). Their better-known estimator for treatments
+that change over time (\texttt{DIDmultiplegtDYN}) cannot be used: it compares fields whose dose changes with fields
+whose dose stays the same (``stayers''), and every field's dose rises at every package. \texttt{DIDHAD} needs no
+stayers: it uses the single adoption date and extrapolates the outcome changes of the lowest-dose fields to a dose of
+zero, at the price of assuming that fields with near-zero doses behave like untreated ones.
+
+On years (outcome $\log P_{ft}$), the effects for 2022--2025 are $-0.21$, $-0.14$, $-0.08$ and $-0.07$ per SD
+(only 2023's robust confidence interval excludes zero), the placebos for 2017--2020 are all close to zero, and
+linearity is mostly not rejected (Figure~\ref{fig:tv}). The product-name map gives $-0.22$, $-0.19$, $-0.11$, $-0.10$,
+and the ALP map $-0.22$, $-0.17$, $-0.11$, $-0.10$, where all four confidence intervals exclude zero and the
+placebos are again close to zero. (On quarters the ALP version cannot be computed: one field has no 2022 ban in force
+in 2022Q1, so not all fields are first treated in the same period, as the design requires.) The decline over time is a matter of scaling: the estimator
+reports the effect per unit of the dose in force, and the average dose rises from 0.17 (2022) to 0.60 (2025).
+Multiplied by the average dose, the gap in log patents is $-0.24$, $-0.35$, $-0.28$, $-0.28$, the same path as the
+event study of (M): it opens in 2022, is deepest in 2023 and then stays. On quarters the estimates are too noisy to
+read (the dose in 2022Q1 is close to zero for every field).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig121_time_varying_ban.pdf}
+\caption{Coverage that follows the sanctions packages, three product-to-field maps: (a) \texttt{DIDHAD} by year, (b)
+pooled TWFE estimates.}\label{fig:tv}
+\end{figure}
+
+\section{Open issues}\label{sec:open}
+
+Besides the usual caveats on pre-trends (several plain Wald tests reject; the bootstrap versions do not), the
+following are open.
+
+\begin{enumerate}
+\item \textbf{Would the least-covered fields have grown anyway?} $Q_1$ is mostly the health, bio and pharma fields,
+whose imported medicines were not banned, and whose patenting rose after 2022. The explanations differ in what they
+imply for the design:
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.32\linewidth}p{0.22\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Explanation & Type of problem & Consequence for the DiD \\
+\midrule
+Global growth of bio/pharma patenting after 2022 & Confounder & Biased: the effect is too negative \\
+State push to show results (patent targets, fast-tracking) or new funding, independent of sanctions & Confounder &
+Biased, if it started around 2022 \\
+The same, as a response \emph{to} sanctions; inventors moving from banned to unbanned fields & Spillover & Valid, but
+the effect is relative (partly reallocation), not a net loss \\
+Low exposure stimulates, high exposure harms (U-shape) & Shape of the effect & Valid as high vs low; levels not
+identified \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The dose pattern looks like a step rather than a U ($Q_2$, $Q_3$ and $Q_4$ are similar relative to $Q_1$).
+Planned tests: health/bio/pharma patenting by field in countries without sanctions; the quality and holders of the
+post-2022 growth in $Q_1$; the timing of funding programmes; inventor moves between fields.
+\item \textbf{Without $Q_1$ the result depends on the map.} Using only the 26 more heavily banned fields and the
+timing of the packages, (T) gives $-0.077$ (0.036, $p=0.03$) on the industry map and about zero on the
+product-name map. The two maps correlate at only 0.16 among these fields.
+\item \textbf{The maps are noisy and not interchangeable.} Per unit of coverage, OLS on the product-name and ALP maps
+gives about half the industry-map estimate, the pattern expected from measurement error. Instrumenting each map with
+another (ORIV, Gillen, Snowberg and Yariv 2019) gives $-0.36$ to $-0.82$ per unit, always negative, but the
+over-identification tests reject (not yet with cluster-robust versions): the maps measure partly different things,
+so a single corrected number is not available. The sign is robust; the size is uncertain within this range.
+\item \textbf{2022 is too large for the dose in force.} Per unit of coverage, the largest effect is in 2022, when bans
+were only being phased in. This suggests anticipation, or that the 2022 decline relates to which fields would be
+sanctioned rather than to the bans already in force.
+\item \textbf{Later packages add nothing visible.} The 2024--25 packages raised coverage by about 0.15 without a
+further decline: the effect may saturate, or later bans may hit products that matter less for research.
+\item \textbf{Inference.} 35 clusters; the \texttt{DIDHAD} paper is a recent working paper.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem[de Chaisemartin et~al.(2024b)]{NoStayers} de Chaisemartin, C., X.~D'Haultf\oe uille and G.~Vazquez-Bare
+(2024). ``Difference-in-Difference Estimators with Continuous Treatments and No Stayers.'' \emph{AEA Papers and
+Proceedings} 114: 610--613.
+\bibitem[de Chaisemartin et~al.(2024a)]{DIDHAD} de Chaisemartin, C., D.~Ciccia, X.~D'Haultf\oe uille and F.~Knau
+(2024). ``Difference-in-Differences Estimators When No Unit Remains Untreated.'' arXiv 2405.04465 (earlier title:
+``Two-way Fixed Effects and Differences-in-Differences Estimators in Heterogeneous Adoption Designs'').
+\bibitem[Callaway et~al.(2026)]{CGS} Callaway, B., A.~Goodman-Bacon and P.~H.~C.~Sant'Anna (2026).
+``Difference-in-Differences with a Continuous Treatment.'' \emph{American Economic Review}; arXiv
+2107.02637.
+\bibitem[Chen and Roth(2024)]{ChenRoth2024} Chen, J. and J.~Roth (2024). ``Logs with Zeros? Some Problems and
+Solutions.'' \emph{Quarterly Journal of Economics} 139(2): 891--936.
+\bibitem[Santos Silva and Tenreyro(2006)]{SantosSilvaTenreyro2006} Santos Silva, J.~M.~C. and S.~Tenreyro (2006).
+``The Log of Gravity.'' \emph{Review of Economics and Statistics} 88(4): 641--658.
+\bibitem[Wooldridge(2023)]{Wooldridge2023} Wooldridge, J.~M. (2023). ``Simple Approaches to Nonlinear
+Difference-in-Differences with Panel Data.'' \emph{Econometrics Journal} 26(3): C31--C66.
+\end{thebibliography}
+
+\end{document}

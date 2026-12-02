@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlist{itemsep=0.2em}
+
+\title{\textbf{Literature: Continuous DiD with a Noisy, Mapped Dose}\\[0.3em]
+\large Reading list}
+\author{Fyodor Shafranov\thanks{LMU Munich. Working note. Bibliographic details were checked against arXiv, RePEc
+or the publisher's page on 2 December 2026; the one-line summaries come from the abstracts and have not yet been
+checked against the full texts.}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{The question.} The ban coverage of a technology field is built by mapping banned trade products into
+patent fields. Three maps (industry, product-name, ALP) give different coverage, and the disagreement is largest among
+the heavily banned fields. Every field is treated from 2022 and every field's dose rises with each sanctions package.
+Is there a method for continuous-treatment DiD when the dose is measured with error, and when there are several
+imperfect measures of it?
+
+\medskip\noindent\textbf{Short answer.} No single paper covers this case. The pieces are: continuous DiD (what the
+coefficient means, and estimators without untreated or unchanged units), mismeasured treatment in DiD (so far for a
+binary treatment), several noisy measures of one variable (ORIV), and shift-share designs (the coverage is a
+shift-share measure, so map error is error in the shares).
+
+\section{Continuous-treatment DiD}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Callaway, B., A.~Goodman-Bacon and P.~H.~C.~Sant'Anna. ``Difference-in-Differences with a Continuous
+Treatment.'' arXiv 2107.02637 (v8, December 2025); version for the \emph{American Economic Review} (2026) on
+\href{https://psantanna.com/files/CGS_AER_2026.pdf}{Sant'Anna's website}.\\
+What the TWFE coefficient on a continuous dose measures; parallel vs strong parallel trends; comparisons against the
+lowest dose when no unit is untreated. Assumes the dose is measured correctly.
+
+\item de Chaisemartin, C., X.~D'Haultf\oe uille, F.~Pasquier, D.~Sow and G.~Vazquez-Bare. ``Difference-in-Differences
+for Continuous Treatments and Instruments with Stayers.'' arXiv 2201.06898 (earlier title: ``Difference-in-Differences
+Estimators for Treatments Continuously Distributed at Every Period'').\\
+Compares units whose dose changes with units whose dose stays the same; also covers a continuous \emph{instrument}.
+The instrument case is the closest formal analogue to instrumenting one map with another inside DiD, but it needs
+units whose dose does not change, which this project does not have.
+
+\item de Chaisemartin, C., X.~D'Haultf\oe uille and G.~Vazquez-Bare (2024). ``Difference-in-Difference Estimators
+with Continuous Treatments and No Stayers.'' \emph{AEA Papers and Proceedings} 114: 610--613. arXiv 2402.05432.\\
+The case where every unit's treatment changes between consecutive periods, which is this project's case. Not yet
+read; the first paper to read next.
+
+\item de Chaisemartin, C., D.~Ciccia, X.~D'Haultf\oe uille and F.~Knau. ``Difference-in-Differences Estimators
+When No Unit Remains Untreated.'' arXiv 2405.04465 (latest version; earlier titled ``Two-way Fixed Effects and
+Differences-in-Differences Estimators in Heterogeneous Adoption Designs'', with de Chaisemartin and D'Haultf\oe uille
+only). R package \texttt{DIDHAD}.\\
+All units untreated, then all treated at once with different doses; units with doses near zero serve as
+quasi-untreated. Used in script 109 (decision TV1).
+\end{enumerate}
+
+\section{Mismeasured treatment in DiD (binary treatment)}
+
+\begin{enumerate}[label={[\arabic*]},resume]
+\item Denteh, A. and D.~K\'edagni. ``Misclassification in Difference-in-differences Models.'' arXiv 2207.11890.\\
+With a misclassified treatment the DiD bias need not be attenuation: it can also be an expansion or a change of sign,
+depending on the error. Bounds on the ATT when several data sources are available. Conceptually close to having three
+maps, but for a 0/1 treatment.
+
+\item Botosaru, I. and F.~H.~Gutierrez (2018). ``Difference-in-Differences when the Treatment Status is Observed in
+Only One Period.'' \emph{Journal of Applied Econometrics} 33(1): 73--90.\\
+Identifies the ATT with a proxy for the unobserved treatment; GMM, with an overidentification test of the key
+assumptions. Binary treatment.
+\end{enumerate}
+
+\section{Several noisy measures of the same variable}
+
+\begin{enumerate}[label={[\arabic*]},resume]
+\item Gillen, B., E.~Snowberg and L.~Yariv (2019). ``Experimenting with Measurement Error: Techniques with
+Applications to the Caltech Cohort Study.'' \emph{Journal of Political Economy} 127(4): 1826--1863.\\
+Obviously related instrumental variables (ORIV): each measure is instrumented with the others to undo attenuation.
+Requires errors that are independent across measures and of the outcome. In this project, the
+over-identification test with three maps rejects that assumption (scratch check, 2 December), and ORIV at field level
+changes the industry-map estimate little (script 33).
+\end{enumerate}
+
+\section{Shift-share designs (the coverage is a shift-share measure)}
+
+\begin{enumerate}[label={[\arabic*]},resume]
+\item Borusyak, K., P.~Hull and X.~Jaravel (2025). ``A Practical Guide to Shift-Share Instruments.'' \emph{Journal of
+Economic Perspectives} 39(1): 181--204.\\
+Two routes to identification (many exogenous shifts, or exogenous shares) with checklists for each. In this project,
+the bans are the shifts and the product-to-field weights are the shares, so map error is error in the shares.
+
+\item Ad\~ao, R., M.~Koles\'ar and E.~Morales (2019). ``Shift-Share Designs: Theory and Inference.'' \emph{Quarterly
+Journal of Economics} 134(4): 1949--2010.\\
+Standard errors for shift-share regressions are too small when regions (here: fields) with similar shares share
+unobserved shocks; corrected inference.
+\end{enumerate}
+
+\section{The product-to-patent maps}
+
+\begin{enumerate}[label={[\arabic*]},resume]
+\item Lybbert, T.~J. and N.~J.~Zolas (2014). ``Getting Patents and Economic Data to Speak to Each Other: An
+`Algorithmic Links with Probabilities' Approach for Joint Analyses of Patenting and Economic Activity.''
+\emph{Research Policy} 43(3): 530--542.\\
+The ALP concordance (the third map). Text mining of patents with keywords from product and industry descriptions,
+validated against existing concordances.
+
+\item Goldschlag, N., T.~J.~Lybbert and N.~J.~Zolas (2020). ``Tracking the Technological Composition of Industries
+with Algorithmic Patent Concordances.'' \emph{Economics of Innovation and New Technology} 29(6): 582--602.\\
+ALP concordances for US classifications. The method matches tradable-goods classes better than non-tradable ones, so
+map error is likely to differ by sector, not to be pure independent noise.
+\end{enumerate}
+
+\section{Closest applied analogue}
+
+\begin{enumerate}[label={[\arabic*]},resume]
+\item Autor, D., D.~Dorn, G.~H.~Hanson, G.~Pisano and P.~Shu (2020). ``Foreign Competition and Domestic Innovation:
+Evidence from US Patents.'' \emph{American Economic Review: Insights} 2(3): 357--374.\\
+Trade exposure by industry and patenting: US patent output falls in sectors facing more Chinese import competition.
+Same kind of setting (trade shock to patenting); map disagreement is not treated as measurement error.
+\end{enumerate}
+
+\section{Export controls and innovation: a design comparison}
+
+\begin{enumerate}[label={[\arabic*]},resume]
+\item Zhang, J., C.~Liu and R.~Liu (2026). ``The Dual Effects of Technology Decoupling: U.S. Export Controls and
+Innovation in China.'' SSRN working paper 6210408 (posted 10 February 2026, revised 7 April 2026; Guangzhou
+University, UIBE, University of Alberta).\\
+Chinese patents 2010--2022 by technology field, staggered DiD, with exposure from the US Entity List: a field is
+exposed because listed \emph{firms} patent in it. There is no product-to-field mapping as in this project (product
+bans weighted by imports), so the measures are not comparable. Their sign is the opposite of ours (more patents in
+exposed fields, driven by incumbent innovators), with lower quality, generality and originality, and negative
+spillovers to downstream fields. \textbf{Use later:} our patent-quality measures (topic \texttt{10\_patent\_quality})
+were inconclusive so far; this paper is a reference for how quality, generality and originality can be measured in an
+export-control setting. Unpublished; read the full text before relying on it.
+\end{enumerate}
+
+\section*{What is missing}
+
+No paper found combines (i) a continuous dose, (ii) built through a product-to-technology concordance, (iii) several
+disagreeing concordances, (iv) in a DiD where no unit is untreated and every dose changes. A defensible combination:
+[1] for what the coefficient means, [3]--[4] for estimators without stayers or untreated units, [8] for why map error is
+share error and what it must satisfy, and [7] for the correction, with the over-identification test reported.
+
+\end{document}
