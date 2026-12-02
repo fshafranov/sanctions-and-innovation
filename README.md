@@ -9,7 +9,7 @@ invention by field.
 
 > **Status (19 Nov 2026): work in progress.** All patents now carry **official Rospatent IPC codes** (search-platform
 > API, 1994–2026), replacing the title classifier. With official codes the main event study has a **flat pre-period**.
-> Latest results: [`reports/sanctions_innovation_results_2026-11-20.pdf`](reports/sanctions_innovation_results_2026-11-20.pdf).
+> Latest results: [`reports/2026-11-20_results/sanctions_innovation_results_2026-11-20.pdf`](reports/2026-11-20_results/sanctions_innovation_results_2026-11-20.pdf).
 > Estimates are in the `tables/` folder of each topic under [`empirics/`](empirics/); [`empirics/README.md`](empirics/README.md) lists the topics.
 
 ---
@@ -221,7 +221,7 @@ The package follows a four-stage replication layout (collection, cleaning, proce
 | `data/scripts/utils/`, `data/scripts/checks/` | shared helpers; baseline comparison |
 | `empirics/<topic>/` | one folder per investigation (e.g. `02_main_design`, `11_ukraine`): `scripts/` (`NN_{explore,analyze,robust}_{what}.R`, globally numbered), `figures/` (PNG + PDF), `tables/` (CSV), `README.md`, `run.py` (runs the topic) |
 | `empirics/common/` | `00_setup.R` and shared helpers; `empirics/logs/` run logs; `empirics/figure_map.csv` old → new paths of every script, table and figure (layout before 28 Nov 2026) |
-| `reports/` | LaTeX reports |
+| `reports/` | LaTeX reports, one folder per main report (`<date>_<name>/`: .tex and .pdf); side notes written after a report sit in its `notes/` |
 | `papers/` | index of the literature (PDFs not redistributed) |
 | `archive/` | superseded files; `script_rename_map.csv` maps the old script names (e.g. `18t`, `23b`) to the new ones; `data_file_map.csv` lists every data file and the script that writes it |
 | `attempts-log.csv`, `mismatch-register.csv` | run register (appended by `run_all.py`); replication mismatches (none: this is not a replication of a published paper) |

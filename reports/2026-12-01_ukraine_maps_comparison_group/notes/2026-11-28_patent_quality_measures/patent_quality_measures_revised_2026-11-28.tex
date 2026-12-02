@@ -17,16 +17,17 @@
 \usepackage[section]{placeins}
 \setstretch{1.08}
 \captionsetup{font=small,labelfont=bf,margin=0.5cm}
-\graphicspath{{../empirics/results/figures/}}
+\graphicspath{{../../../../empirics/results/figures/}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \title{\textbf{Quality-Adjusted Measures of Russian Invention}\\[0.3em]
-\large Citations, science linkage, scope, novelty and teams from Rospatent search reports}
+\large Citations, science linkage, scope, novelty and teams from Rospatent search reports\\[0.2em]
+\normalsize Revised: artefact checks and corrections}
 \author{Fyodor Shafranov\thanks{LMU Munich. Work in progress. Every number comes from the replication package
 (\texttt{run\_all.py}): \texttt{clean\_rospatent\_citations.py}, \texttt{process\_patent\_quality.py},
-\texttt{73\_explore\_patent\_quality.R}; decision Q1 in \texttt{ANALYSIS\_PLAN.md}. All references were checked
+\texttt{73\_explore\_patent\_quality.R}, \texttt{74\_explore\_quality\_artefacts.R}; decisions Q1, Q1j$'$, Q1l, Q1m in \texttt{ANALYSIS\_PLAN.md}. All references were checked
 against OpenAlex on 28 November 2026.}}
-\date{28 November 2026 --- data note (measures only; no estimates yet)}
+\date{28 November 2026 --- revised data note (supersedes \texttt{patent\_quality\_measures\_2026-11-28}; measures only, no estimates)}
 
 \begin{document}
 \maketitle
@@ -41,10 +42,21 @@ windows), a top-decile indicator, science linkage, the foreign and Western share
 originality. From the IPC codes I build scope and new technology combinations, and from the register, team size.
 The measures behave as expected: patents with Western co-inventors score higher on citations, originality, scope and
 the composite index, and research institutes and universities cite science more often. Family size and claims, two
-standard measures, are not in the data; family size can be added from Google Patents. A descriptive finding is that
-Russian prior art is turning from US to Chinese patents: China's share of cited patents rose from 3\% (2015) to
-11\% (2025), the US share fell from 24\% to 17\%.
+standard measures, are not in the data; family size can be added from Google Patents.
+
+Most of the rises after 2022 in the yearly means are not quality gains. Team size and part of the rise in science
+linkage come from composition (more university and medical patents); the number of references and the shift of prior
+art from US to Chinese patents are examiner practice, visible as strongly in foreign applicants' patents; the rise in
+new technology combinations came from classes added to the IPC in 2021--22. The revision redefines new combinations,
+adds composition-adjusted versions of the means, and withdraws the earlier reading of the Chinese prior-art share as
+a knowledge-sourcing channel.
 \end{abstract}
+
+\paragraph{What changed against the first version of this note.} (1) New combinations now count only IPC subclasses
+already used before 2010 (Section~\ref{sec:defs}). (2) Holder-adjusted means are added. (3) A new
+Section~\ref{sec:artefacts} tests whether the post-2022 rises are real. (4) The office mix of prior art
+(Table~\ref{tab:office}) is now read as examiner practice, not as where Russian inventors draw knowledge from.
+(5) Health fields are split from the rest (Figure~\ref{fig:health}).
 
 \section{What the literature uses}
 
@@ -97,7 +109,7 @@ citations measure technological relatedness and prior-art overlap more than know
 that later inventions build on the patent. Citations are only from Russian documents; citations from patents abroad
 are not observed \citep[on Russian patents abroad, see][]{duong2025}.
 
-\section{Definitions}
+\section{Definitions}\label{sec:defs}
 
 All measures are per patent; panels by field, IPC subclass and NACE industry use the same fractional weights as the
 main count panels and the Dorner--Harhoff table for industries \citep{dornerharhoff2018}.
@@ -119,7 +131,14 @@ inventions \citep{thj1997}, with the small-sample correction of \citet{hall2005n
 patents). With the correction, values above 1 occur for small $N$.
 \item[Scope and team.] Number of distinct IPC subclasses \citep{lerner1994}; number of inventors.
 \item[New combination (newcomb).] The patent contains a pair of IPC subclasses that no Russian invention (any
-applicant, filed from 1994) combined in an earlier filing year \citep{fleming2001,verhoeven2016}. Rare: 1.5\%.
+applicant, filed from 1994) combined in an earlier filing year \citep{fleming2001,verhoeven2016}, counting only
+subclasses already used in Russian inventions filed before 2010. The first version counted all subclasses; then every
+pair with a subclass created by a later IPC version is ``new'' by construction, e.g.\ B64U (unmanned aerial
+vehicles, first used 2021) and H10B, H10D, H10F, H10H (semiconductor devices, 2021--22). Rare: about 1.5\%.
+\item[Holder-adjusted means ($x$\_adj).] $x - \bar{x}_{h}^{2015\text{--}19} + \bar{x}^{2015\text{--}19}$, where $h$ is
+the patent's holder type (university, research institute, firm, individual). A unit-year mean of $x$\_adj does not
+move when the mix of holder types changes; for science linkage, originality, scope, team, references, new
+combinations and the index without citations.
 \item[Composite index (qindex).] Equal-weight mean of within-year z-scores of $\log(1+\text{fwd3})$, science
 linkage, $\log(\text{scope})$ and newcomb, in the spirit of the OECD composite \citep{squicciarini2013};
 \texttt{qindex\_nofwd} drops citations and is defined for all years. A first principal component, the
@@ -144,7 +163,7 @@ absorb this in the panel regressions. Within a cohort the measures are informati
 2010--2019). Patents with Western co-inventors score higher on citations, the top-decile share, originality, scope,
 team size and the composite. Research institutes and universities cite science far more often than firms (39\% and
 32\% against 18\%), as in \citet{thj1997}. Firms keep 61\% of their patents in force, universities 10\%. Spearman
-correlations across measures are low; citations correlate most with scope (0.29) and new combinations (0.27).
+correlations across measures are low; citations correlate most with scope (0.29) and new combinations (0.22).
 
 \begin{table}[!htbp]\centering\small
 \begin{threeparttable}
@@ -168,10 +187,13 @@ Source: \texttt{data/processed/patent\_quality/validation.csv}.
 \end{threeparttable}
 \end{table}
 
-\paragraph{Where Russian prior art comes from.} Table~\ref{tab:office} shows the offices of cited patents. Chinese
+\paragraph{Office mix of the prior art.} Table~\ref{tab:office} shows the offices of cited patents. Chinese
 prior art rose from 3\% to 11\% between 2015 and 2025 filings, US prior art fell from 24\% to 17\% and WO from 8\%
-to 4\%. The shift began before 2022 and continued after it. It is a candidate outcome for a knowledge-sourcing
-channel: did banned technologies switch from Western to Chinese prior art faster?
+to 4\%. \emph{Correction:} the first version proposed this as a knowledge-sourcing channel. The examiner, not the
+inventor, chooses the prior art, and the Chinese share rose even faster in patents of foreign applicants examined by
+the same office (from 4\% for 2016 filings to 21\% for 2024; Section~\ref{sec:artefacts}). The shift reflects how
+Rospatent searches, presumably growing coverage of Chinese documents in its search tools, not where Russian inventors
+draw knowledge from.
 
 \begin{table}[!htbp]\centering\small
 \caption{Office of cited patents, share of patent references by filing year of the citing invention}\label{tab:office}
@@ -187,6 +209,89 @@ channel: did banned technologies switch from Western to Chinese prior art faster
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Are the post-2022 rises real?}\label{sec:artefacts}
+
+Figure~\ref{fig:trends} shows rises after 2022 in science linkage, originality, scope, team size, references and new
+combinations. Four mechanisms could produce such rises without any change in the quality of invention. Each can be
+tested (Figure~\ref{fig:artefacts}, Table~\ref{tab:artefacts}).
+
+\begin{enumerate}\small
+\item \textbf{Selection on fast grants.} Only granted patents are observed, so recent cohorts contain the patents
+granted quickly. Not important here: more than 90\% of patents are granted within 1.5 years of filing, and the
+measures are the same when every cohort is restricted to patents granted within 1.5 years.
+\item \textbf{Composition.} Universities went from 29\% of domestic patents (2019) to 36\% (2023), and medicine and
+biotechnology grew most. Within the same first IPC subclass and holder type, team size is flat (3.63 in 2019 and
+2021, 3.65 in 2022, 3.71 in 2023) and the rise in science linkage is about half as large (0.28 to 0.34, against 0.28
+to 0.37), as is the rise in originality. Holder type alone explains the team-size rise only partly; most of the
+composition effect works through technology.
+\item \textbf{Examiner practice.} Patents of foreign holders go through the same office. Their number of references
+and Chinese share rise even faster than domestic ones, so these two are office-wide. Their science linkage and scope
+fall after 2021, so those rises are specific to domestic patents. Recent foreign cohorts are small and selected (the
+PCT national phase enters about 31 months after priority; 862 patents for 2024 filings), so this comparison is
+informative mainly to 2022.
+\item \textbf{IPC revisions.} With all subclasses, new combinations rise from 1.7\% (2021) to 2.2\% (2023). With
+pre-2010 subclasses only, they stay at 1.5--1.7\% throughout: the rise came from the new classes.
+\end{enumerate}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig89_quality_artefacts.pdf}
+\caption{Artefact checks. Yearly means in five versions; see the figure notes.}\label{fig:artefacts}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\begin{threeparttable}
+\caption{Measures for 2019, 2021 and 2023 filings under the artefact checks}\label{tab:artefacts}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Science linkage} & \multicolumn{3}{c}{Team} & \multicolumn{3}{c}{Scope} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & 2019 & 2021 & 2023 & 2019 & 2021 & 2023 & 2019 & 2021 & 2023 \\
+\midrule
+Domestic, all & 0.280 & 0.322 & 0.372 & 3.62 & 3.68 & 3.83 & 1.47 & 1.52 & 1.61 \\
+Holder-adjusted & 0.281 & 0.320 & 0.368 & 3.60 & 3.60 & 3.73 & 1.47 & 1.52 & 1.60 \\
+Within subclass $\times$ holder & 0.281 & 0.312 & 0.335 & 3.63 & 3.63 & 3.71 & 1.47 & 1.52 & 1.57 \\
+Granted within 1.5 years & 0.282 & 0.318 & 0.370 & 3.64 & 3.68 & 3.84 & 1.47 & 1.50 & 1.60 \\
+Foreign holders & 0.212 & 0.235 & 0.137 & 2.89 & 2.79 & 2.31 & 1.68 & 1.76 & 1.64 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Source: \texttt{data/processed/patent\_quality/diagnostics\_by\_year.csv}. New combinations: all subclasses
+1.7\%, 1.7\%, 2.2\%; pre-2010 subclasses 1.7\%, 1.5\%, 1.7\% (2019, 2021, 2023).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{The health surge.} The 2022--23 bump is mostly one compositional shift. Patents in the health fields
+(WIPO 13 medical technology, 14 organic fine chemistry, 15 biotechnology, 16 pharmaceuticals, 18 food chemistry; a
+patent counts if any of its fields is one of these) rose from 26\% of domestic filings in 2021 to 30\% in 2023 and
+stayed there; their share was already rising, from 21\% in 2012. Health patents score far higher on most measures:
+in 2021, 71\% cite scientific literature (other fields 19\%), they carry 1.76 subclasses (1.43) and have 4.5
+inventors (3.4). A drug patent nearly always carries two subclasses, A61K for the preparation and A61P for its
+therapeutic effect, and drug patents (A61K) peaked at 7.7\% of filings in 2023 (5.9\% in 2021). A rise in the health
+share therefore raises every overall mean at once (Figure~\ref{fig:health}).
+
+Within each group a smaller peak in 2023 remains and has reverted by 2025: in the other fields scope goes 1.43, 1.50,
+1.45 (2021, 2023, 2025), science linkage 0.19, 0.21, 0.19 and team size 3.40, 3.48, 3.35; in the health fields scope
+goes 1.76, 1.85, 1.76. This residual is not explained by fast grants (it is the same with a constant grant lag). A
+programme-driven cohort of university filings (university patents peak in 2023) or classification practice around
+the large 2023 IPC revision are possible causes; neither is tested here. The reversal speaks against a lasting rise
+in quality.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig90_quality_health_split.pdf}
+\caption{Health fields against the rest: share of patents and measures by filing year.}\label{fig:health}
+\end{figure}
+
+\paragraph{Reading.} No measure shows a clear quality gain after 2022 once composition, practice and classification
+are accounted for. What remains, a modest rise in science linkage and scope within subclass and holder type, began
+in 2020--21 and is not office-wide. For the field difference-in-differences the common artefacts are absorbed by year
+effects; they bias the ban estimate only if they differ between more and less sanctioned fields. Composition is the
+real risk, since universities grew most in the fields that drive the main result, and the health fields grew most of
+all. If they had low ban coverage, their surge can look like ``less sanctioned fields improved''. The main result
+should therefore also be checked with the health fields left out. Mean outcomes should therefore be
+used in their holder-adjusted form, or with holder-type composition controlled, and the old definition of new
+combinations should not be used.
 
 \section{What is missing and how to get it}\label{sec:missing}
 
@@ -204,7 +309,8 @@ Moscow exchange in 2022.
 \section{Next step}
 
 The panels in \texttt{data/processed/patent\_quality/} hold, for each field, subclass and industry and year,
-quality-weighted counts (citation-weighted, cited, top-decile, science-linked, new-combination patents) and means.
+quality-weighted counts (citation-weighted, cited, top-decile, science-linked, new-combination patents), means,
+and holder-adjusted means (\texttt{m\_*\_adj}).
 The natural test re-estimates the main PPML design with these outcomes: does the ban effect hold for cited and
 top-decile patents, or only for marginal ones? Forward-citation outcomes cover filings to 2023, so the post-period
 has two years.

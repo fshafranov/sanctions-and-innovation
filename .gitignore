@@ -12,14 +12,14 @@ __pycache__/
 .DS_Store
 *.Rproj.user
 # LaTeX build files
-reports/*.aux
-reports/*.log
-reports/*.out
-reports/*.fls
-reports/*.fdb_latexmk
-reports/*.synctex.gz
-reports/*.bbl
-reports/*.blg
+reports/**/*.aux
+reports/**/*.log
+reports/**/*.out
+reports/**/*.fls
+reports/**/*.fdb_latexmk
+reports/**/*.synctex.gz
+reports/**/*.bbl
+reports/**/*.blg
 
 # Literature PDFs: copyrighted, not redistributed (index in papers/README.md)
 papers/downloads/
@@ -31,7 +31,7 @@ papers/downloads/
 .git-private/
 
 # Private research notes (versioned in the local repo .git-private, not public)
-notes/
+/notes/
 
 # Frozen outputs for regression checks (run_all.py --check)
 archive/baseline/
@@ -45,3 +45,5 @@ empirics/logs/
 
 # Personal tools (mapping explorer, private artifact pages): not part of the package, versioned in .git-private
 personal/
+# browse folder with a copy of every figure (empirics/common/collect_all_figures.py)
+empirics/all_figures/
