@@ -155,8 +155,19 @@ higher dose plus a ``selection'' term: the two groups of fields may react differ
 it as a dose--response (the effect of more coverage) needs their stronger assumption that the low-dose fields would
 have reacted to a high dose as the high-dose fields did; pre-trends cannot test it. Their recommendations: estimate
 effects by dose against the lowest dose, aggregate them with weights one chooses explicitly, and inspect the weights
-that TWFE uses implicitly. The exercise below follows these steps; it departs from the paper in using PPML (their
-results are for linear models) and coverage quartiles instead of a nonparametric dose function.
+that TWFE uses implicitly. The exercise below follows these steps. Their results assume parallel trends in the outcome on a chosen scale; the
+versions on log patents (OLS) below are their case exactly. The PPML versions assume parallel trends in ratios
+instead, under which the comparisons are identified as well \citep{Wooldridge2023}; for PPML, the weights in Step~4
+are computed directly rather than taken from their decomposition, which is derived for OLS. Which scale is right is
+itself an assumption: parallel trends cannot hold in logs and in ratios at the same time except under strong
+conditions \citep{RothSantAnna2023}, which is why both versions are shown. Coverage quartiles replace a nonparametric
+dose function.
+
+\emph{Why this paper.} Difference-in-differences with a continuous treatment is a young and fast-moving literature,
+with few established practices; I am not aware of a version for count outcomes and continuous doses. I therefore took
+the most established reference, \citet{CGS}, as the framework for this exercise. Later I used the estimator of
+\citet{DIDHAD} (Section~\ref{sec:tv}), which is designed for the situation here, where every field is treated at once
+with a different dose and none stays untreated.
 
 \paragraph{Step 1: effects by dose group.} The fields are split into quartiles of coverage, and
 \begin{equation}
@@ -396,6 +407,8 @@ further decline: the effect may saturate, or later bans may hit products that ma
 \end{enumerate}
 
 \begin{thebibliography}{9}
+\bibitem[Roth and Sant'Anna(2023)]{RothSantAnna2023} Roth, J. and P.~H.~C.~Sant'Anna (2023). ``When Is Parallel Trends
+Sensitive to Functional Form?'' \emph{Econometrica} 91(2): 737--747.
 \bibitem[de Chaisemartin et~al.(2024b)]{NoStayers} de Chaisemartin, C., X.~D'Haultf\oe uille and G.~Vazquez-Bare
 (2024). ``Difference-in-Difference Estimators with Continuous Treatments and No Stayers.'' \emph{AEA Papers and
 Proceedings} 114: 610--613.
