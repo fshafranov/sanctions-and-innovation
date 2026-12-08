@@ -7,7 +7,8 @@
 #     2023/2024/2025; never by 2025 = control). Plain TWFE PPML, Sun-Abraham (fixest sunab, PPML), and
 #     Callaway-Sant'Anna (did; log(1 + n), never-treated and not-yet-treated controls). Window 2015-2025.
 #     Robustness: threshold 60%.
-# Caveat: Annex VII electronics bans enter only via Annex XL (Dec 2023), so electronics cohorts are dated too late.
+# Annex VII electronics bans: dated from Annex VII Part B since rule B6 (7 Dec 2026); before, they entered only via
+# Annex XL (Dec 2023), so electronics cohorts were dated too late. Rerun needed for B6 to take effect.
 # Output: empirics/03_main_robustness/tables/patents_staggered.csv, patents_staggered_es.csv; fig33_patents_staggered
 source(here::here("empirics", "common", "00_setup.R"))
 suppressPackageStartupMessages(library(did))

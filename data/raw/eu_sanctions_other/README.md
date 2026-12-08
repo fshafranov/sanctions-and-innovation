@@ -113,7 +113,7 @@ dates of persons still listed; earlier versions are needed to see delistings and
 
 All consolidated versions CELLAR lists except the first (02021R0821-20210611), which returns 404 in every format; the original
 act as published in the OJ (CELEX 32021R0821, in force 9 Sep 2021) is saved instead. Annex I defines the dual-use items that
-Annex VII of 833/2014 and Art. 2 of 833/2014 refer to (control numbers, no HS codes).
+Art. 2 of 833/2014 and Part A of its Annex VII refer to (control numbers, no HS codes; Annex VII Part B, since Oct 2022, lists CN codes and is parsed by clean_eu_sanctions.py, rule B6).
 
 - `02021R0821-20220107.xhtml`: https://publications.europa.eu/resource/celex/02021R0821-20220107 (2,720,542 bytes, sha256 `bcd979129be38e58da7c2f5c5327b1e834881582b6b58673ff801085a6d9bd14`)
 - `02021R0821-20220505.xhtml`: https://publications.europa.eu/resource/celex/02021R0821-20220505 (2,722,339 bytes, sha256 `fe926f79c22cc16975af0e3d7b7e3a12a2f2e04fc09e86ae5b0b40722241aa14`)

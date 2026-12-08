@@ -195,7 +195,7 @@ shock. The classifier adds measurement error to the outcome (checks with IPC-mat
    **China replacement** (smaller effect where China replaced the lost Western imports).
 2. **Inference for shift-share exposure:** permute product-level bans and rebuild exposure (Adão–Kolesár–Morales);
    wild-cluster bootstrap and HonestDiD bounds.
-3. **Exposure measure:** all-origin import denominator (as in Egorov et al.), 8-digit ban lines weighted, Annex VII dating.
+3. **Exposure measure:** all-origin import denominator (as in Egorov et al.), 8-digit ban lines weighted (Annex VII dating fixed in code, rule B6, 7 Dec 2026).
 4. **Firm-level design:** patent holders → RFSD firm accounts (2011–2025, downloaded) via a name → INN table.
 5. **Regional trade exposure** (Rosstat regional trade data, author data requests, or an industry-mix shift-share)
    and a defence-industry control.

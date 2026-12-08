@@ -14,7 +14,7 @@ Rules (B1-B4 in notes/data_decisions.md)
   B1 export-ban annexes, identified by the article their title refers to: Art. 3 (Annex II, oil-industry goods;
      an authorisation requirement since 2014), 3b (X, oil refining/LNG), 3c (XI aviation/space; XX jet fuel),
      3h (XVIII luxury), 3k (XXIII and its lettered parts, industrial capacity), 2aa (XXXV firearms), Articles 2/2a
-     (XL, the G7 Common High Priority List). Annex VII (advanced technology) has no CN codes and cannot be mapped.
+     (XL, the G7 Common High Priority List), and Annex VII Part B (Articles 2a/2b, rule B6).
      Import bans, entity lists, port access and anti-circumvention annexes are excluded.
   B2 a code is the first cell of a table row in the annex (or "ex" + the second cell, Annexes X and XVIII): 2-, 4-, 6- or 8-digit CN codes, optionally "ex" (only part
      of the code is banned). It covers every 6-digit code starting with its first min(length, 6) digits.
@@ -22,8 +22,15 @@ Rules (B1-B4 in notes/data_decisions.md)
      HS07 with the R package `concordance`; share = banned source codes / all source codes of the HS07 code.
   B4 lists: "oil2014" = Annex II in versions before 2022; "eu2022" = all B1 annexes from 2022 on.
   B5 Annex XL (G7 Common High Priority List) counted from its first appearance (Dec 2023, then "referred to in
-     Article 12g"): its items were mostly export-banned already via Annex VII, which has no CN codes, so XL is the
-     best available CN-coded proxy for Annex VII electronics; their ban date is therefore too late (Dec 2023).
+     Article 12g"). Most of its items were export-banned earlier through Annex VII; those listed with CN codes in
+     Annex VII Part B are now dated from Part B (B6); for the rest XL remains the first CN-coded date.
+  B6 Annex VII (advanced technology, Articles 2a(1) and 2b(1)): Part A lists technical control numbers (X.A.X.001
+     ...) and has no CN codes; Part B, added in Oct 2022 (semiconductors, then electronics, telecom equipment,
+     machinery), is a table "CN Code | Description". Only rows of Part B are read, and only codes of 4 or more
+     digits (so that item numbers like "1." or "10" in Part A or in Part B headings are never read as HS chapters).
+     Decision of 7 Dec 2026 (problem P3 of the 3 Dec report): before, Annex VII was skipped entirely, so e.g.
+     HS 851762/851769 (data transmission equipment), moved in June 2023 from the luxury list (XVIII) to Annex VII
+     Part B, showed as unbanned from June to December 2023, and Part B semiconductors were dated from Dec 2023.
 """
 import html
 import re
@@ -35,6 +42,7 @@ ROOT = Path(__file__).resolve().parents[3]
 RAW, CLEAN = ROOT / "data" / "raw" / "eu_sanctions", ROOT / "data" / "clean"
 
 ART = re.compile(r"referred to in (?:[Aa]rticles? )(2aa|3b|3c|3h|3k|2, 2a|3)\b(?![a-z])")
+PART_B = re.compile(r">\s*Part B\s*<")  # B6: heading of Annex VII Part B (CN-coded list)
 CODE = re.compile(r"^(ex\s*)?(\d{2}(?:\s?\d{2}){0,3})$", re.I)
 
 
@@ -53,7 +61,14 @@ def parse(path):
         seg = t[pos:end]
         sub = clean(seg[:4000])[:300]
         m = ART.search(sub)
-        if m:
+        min_len = 2
+        if annex == "VII" and "Articles 2a" in sub:
+            # B6: only Part B has CN codes; read its table rows only, codes of 4+ digits
+            pb = PART_B.search(seg)
+            if not pb:
+                continue  # versions before Oct 2022: no Part B
+            seg, art, min_len = seg[pb.start():], "2a", 4
+        elif m:
             art = m.group(1)
         elif annex == "XL" and "Article 12g" in sub:
             art = "12g"  # B5: Common High Priority List before it was tied to Articles 2/2a (Dec 2023 - mid 2025)
@@ -67,7 +82,7 @@ def parse(path):
             if cell.lower() in ("", "ex") and len(tds) > 1:  # Annexes X, XVIII: "ex" in its own cell, code next
                 cell = (cell + " " + clean(tds[1])).strip()
             cm = CODE.match(cell.replace("\u00a0", " ").replace(".", ""))  # "8542.31" in the Dec 2023 Annex XL
-            if cm:
+            if cm and len(cm.group(2).replace(" ", "")) >= min_len:
                 rows.append({"annex": annex, "article": art, "subtitle": sub[:160],
                              "code": cm.group(2).replace(" ", ""), "ex": bool(cm.group(1))})
         if annex == "XL":  # Dec 2023 layout: list items "8542.31 Electronic integrated circuits ..."
