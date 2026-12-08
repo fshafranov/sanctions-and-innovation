@@ -90,6 +90,8 @@ STEPS = [
     ("processing", "data/scripts/processing/process_title_subclasses.py", ["clean_rospatent"]),
     ("processing", "data/scripts/processing/process_subclass_ban_coverage.py",
      ["process_title_subclasses", "clean_eu_sanctions", "process_ru_imports"]),
+    ("processing", "data/scripts/processing/process_subclass_coverage_points.py",
+     ["process_subclass_ban_coverage", "clean_eu_sanctions", "process_ru_imports"]),
     ("processing", "data/scripts/processing/process_official_ipc_panels.py", ["clean_rospatent", "clean_rospatent_api"]),
     ("processing", "data/scripts/processing/process_filings_panel.py",
      ["clean_rospatent_api_apps", "process_official_ipc_panels"]),
@@ -239,6 +241,9 @@ STEPS = [
     ("empirics", "empirics/03_main_robustness/scripts/109_robust_time_varying_ban.R",
      ["process_ban_timing_panels", "process_alp_map", "process_official_ipc_panels", "25_analyze_patents_official"]),
     ("empirics", "empirics/03_main_robustness/scripts/110_explore_time_varying_ban_figure.R", ["109_robust_time_varying_ban"]),
+    ("empirics", "empirics/03_main_robustness/scripts/113_robust_contdid.R",
+     ["process_subclass_coverage_points", "process_ban_timing_panels", "process_alp_map", "process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/114_explore_contdid_figure.R", ["113_robust_contdid"]),
     ("empirics", "empirics/02_main_design/scripts/111_explore_patents_by_field_figure.py", ["process_final_panels"]),
     ("empirics", "empirics/07_spillovers/scripts/112_robust_isic4_spillovers.R", ["process_isic4_panel"]),
 ]

@@ -19,6 +19,8 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | `108_explore_map_comparison_figure.py` | ban coverage of each field on the three maps and their rank correlations (MAP3, 1 Dec 2026). |
 | `109_robust_time_varying_ban.R` | the main field-level test with ban coverage that changes with the sanctions packages (quarters, years, package intervals; TWFE, pre-war lead tests, DIDHAD) instead of the fixed end-2023 value (TV1, 2 Dec 2026; user request). |
 | `110_explore_time_varying_ban_figure.R` | fig121, DIDHAD effects by year and pooled TWFE estimates for the time-varying ban coverage (TV1, 2 Dec 2026), from the tables of 109_robust_time_varying_ban.R. |
+| `113_robust_contdid.R` | continuous-treatment DiD (Callaway, Goodman-Bacon and Sant'Anna; R package contdid): ATT(d) relative to the least-covered units and ACRT(d) curves for fields and subclasses on the ALP map, end-2023 and 2023Q1 coverage, parametric and CCK, event studies, TWFE weights (CD1, 8 Dec 2026; user request). |
+| `114_explore_contdid_figure.R` | fig123-fig126, dose-response curves in the style of the CGS paper, TWFE weights, event studies and the package's own plots (CD1, 8 Dec 2026), from the tables of 113_robust_contdid.R. |
 | `15_explore_title_classifier_check.R` | does the title-based field imputation (data/scripts/processing/process_title_fields.py) reproduce IPC-based field counts? |
 | `19_robust_patents_ban_trends.R` | EXPLORATORY trend checks for the main test (not pre-registered; notes/11 §Exploratory). |
 | `21_robust_patents_staggered.R` | EXPLORATORY (notes/11 §Staggered). Domestic invention patents (n_top) by field x year. |
@@ -72,6 +74,10 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | [`fig119_three_maps_firms`](figures/fig119_three_maps_firms.png) | `107_explore_three_maps_es_figures.R` |
 | [`fig120_map_comparison`](figures/fig120_map_comparison.png) | `108_explore_map_comparison_figure.py` |
 | [`fig121_time_varying_ban`](figures/fig121_time_varying_ban.png) | `110_explore_time_varying_ban_figure.R` |
+| [`fig123_contdid_curves_end2023`](figures/fig123_contdid_curves_end2023.png), [`fig123_contdid_curves_2023Q1`](figures/fig123_contdid_curves_2023Q1.png) | `114_explore_contdid_figure.R` |
+| [`fig124_contdid_weights`](figures/fig124_contdid_weights.png) | `114_explore_contdid_figure.R` |
+| [`fig125_contdid_event_study`](figures/fig125_contdid_event_study.png) | `114_explore_contdid_figure.R` |
+| [`fig126_contdid_package_end2023`](figures/fig126_contdid_package_end2023.png), [`fig126_contdid_package_2023Q1`](figures/fig126_contdid_package_2023Q1.png) | `114_explore_contdid_figure.R` |
 
 ## Reads from other topics
 
