@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlist{itemsep=0.2em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\graphicspath{{../../empirics/02_main_design/figures/}}
+
+\title{\textbf{Ban Coverage by Sanctioner and Direction}\\[0.3em]
+\large US, EU, other and total coalition; export bans, import bans and both}
+\author{Fyodor Shafranov\thanks{LMU Munich. Working note on the session of 8 December 2026. All numbers come
+from the project's data. No regression has been run with the new measures yet.}}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{What was asked.} So far the treatment was one measure: the share of a technology field's
+pre-war imports from the West that the \emph{EU} bans on \emph{exports} to Russia cover. The request was to use the
+sanctions data gathered on 2--3 December and build twelve measures: US, EU, other and total coalition, each for
+export bans, import bans and both together, with a pipeline of our own that does not use the Egorov et al.\ data.
+
+\noindent\textbf{What now exists.} Parsers of the official legal texts of six sanctioners (EU, US, UK, Japan,
+South Korea, Taiwan), a table of Russia's trade with every coalition member in both directions, and the twelve
+measures by field and quarter, in two weightings, on three maps and two product samples. Egorov et al.\ is used
+only as an outside check (Section~\ref{sec:egorov}). The scripts are registered in \texttt{run\_all.py}.
+
+\tableofcontents
+
+\section{Definitions}
+
+\textbf{Export ban}: a coalition member may not sell the product to Russia (what the project measured so far).
+\textbf{Import ban}: it may not buy the product from Russia (oil, coal, steel, gold, wood, seafood, \dots). Export bans
+cut Russia's access to inputs and technology; import bans cut Russian producers' markets.
+\textbf{Coalition}: the 2022 sanctioning countries (EU27, US, UK, Canada, Japan, South Korea, Taiwan, Singapore,
+Australia, New Zealand, Switzerland, Norway, Iceland, Liechtenstein), the project's ``West''.
+\textbf{Coverage}: a share of pre-war (2019--21 average) trade, between 0 and 1.
+
+For coalition member $c$, HS~2007 product $h$, field $f$, quarter end $t$ and direction $X$:
+\begin{itemize}
+\item $b^X_c(h,t)$: share of product $h$ that $c$'s list in force at $t$ bans (latest version on or before $t$);
+\item $M_c(h)$: Russia's imports from $c$; $E_c(h)$: Russia's exports to $c$ (BACI, mean 2019--21);
+\item $V^{\text{export}} = M$, $V^{\text{import}} = E$; $V_{\text{West}} = \sum_c V_c$ over all coalition members;
+\item $w(h,f)$: the product-to-field map weight (industry, product-name or ALP map, as before).
+\end{itemize}
+Groups: $G \in \{\text{US}, \text{EU}, \text{Other}, \text{Total}\}$, with Other = UK, Japan, Korea, Taiwan and
+Total = all six.
+
+\paragraph{Supplier weighting (additive).} Each country's ban counts only on its own trade with Russia:
+\begin{equation*}
+\text{cov}^X_G(f,t) = \frac{\sum_h w(h,f) \sum_{c \in G} V^X_c(h)\, b^X_c(h,t)}{\sum_h w(h,f)\, V^X_{\text{West}}(h)}.
+\end{equation*}
+It is the share of the field's pre-war trade with the whole coalition that was cut by the partner's own ban, so
+US + EU + Other = Total exactly. This is the ``supplier-weighted coverage'' of option O1 (3 December).
+
+\paragraph{List weighting.} A group's list is applied to all coalition trade:
+\begin{equation*}
+\text{cov}^X_G(f,t) = \frac{\sum_h w(h,f)\, V^X_{\text{West}}(h)\, \max_{c \in G} b^X_c(h,t)}{\sum_h w(h,f)\, V^X_{\text{West}}(h)}.
+\end{equation*}
+This is the logic of the current main measure (rule C1): for $G$ = EU and $X$ = export it reproduces it (correlation
+0.99 across fields with the existing ALP measure for 2023; mean 0.53 vs 0.52, the difference being the Annex VII
+Part B fix of 7 December). It is not additive.
+
+\paragraph{Both directions.} $\text{cov}^{\text{both}}_G = (\text{num}^{\text{export}} + \text{num}^{\text{import}}) /
+(\text{den}^{\text{export}} + \text{den}^{\text{import}})$: coverage of the field's total pre-war trade (imports plus
+exports) with the coalition.
+
+\noindent Each measure also comes without partial (``ex'') bans (\texttt{coverage\_noex}), for the manufacturing
+sample (HS 28--97) and all products, on the three maps, at every quarter end from 2021Q4 to 2026Q3.
+
+\section{Sources and rules by sanctioner}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{lLL}\toprule
+ & Export bans & Import bans\\\midrule
+EU & Reg.\ 833/2014, 35 consolidated versions, existing parser (incl.\ Annex VII Part B) & Annexes XVII (steel),
+XXI (revenue goods), XXII (coal), XXV (oil), XXVI--XXVII (gold), XXXVIIIA (diamonds)\\
+US & 15 CFR 746 Supplements 2, 4, 5, 7 (HTS-6), 32 eCFR versions & EOs 14066/14068/14114 and OFAC
+determinations; product names hand-coded to HS (energy, seafood, alcohol, diamonds, gold, Al/Cu/Ni)\\
+UK & SI 2019/855 Schedules 2A--2E, 3, 3A, 3C, 3E, 3I; 47 versions & Schedules 3B, 3BA, 3D, 3DA, 3F, 3G, 3GA,
+3H, 3HA\\
+Japan & METI Ordinance 15/2022, 11 versions, kanji tariff references & Current import notice; dates from
+press releases (alcohol, wood, machinery Apr 2022; oil Dec 2022/Feb 2023; diamonds Jan 2024)\\
+Korea & Annex 2-2 PDFs; HS codes only from Feb 2024 (914, then 1,157 codes) & none\\
+Taiwan & High-tech list Parts 2--3 (2024): 47 electronics, 77 machine tools, nitrocellulose; 130 codes by Dec 2024
+& none\\\bottomrule
+\end{tabularx}
+\caption{What each list is built from. Scripts: \texttt{clean\_eu\_import\_bans.py}, \texttt{clean\_us\_sanctions.py},
+\texttt{clean\_uk\_sanctions.py}, \texttt{clean\_jp\_sanctions.py}, \texttt{clean\_kr\_tw\_sanctions.py}; then
+\texttt{process\_sanction\_lists\_hs07.py} (HS~2007 shares) and \texttt{process\_sanctioner\_coverage.py}.}
+\end{table}
+
+\noindent Common rules for every country: only items written with HS/CN codes count (items defined by technical
+specification or export-control number, like EU Annex VII Part A, have no code); a code covers every product
+starting with its first six digits; HS vintage by date (HS2017 before 2022, HS2022 after); the date is the date of
+the consolidated version (phase-ins written into articles are not modelled); pre-2022 lists (the 2014 oil
+regimes) are left out, as for the EU so far. Russia's trade by partner is a new table
+(\texttt{process\_ru\_trade\_partners.py}, BACI, both directions, each coalition member separately).
+
+\section{Check against Egorov et al.}\label{sec:egorov}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+ & Ours & Theirs & Both & Only ours & Only theirs\\\midrule
+EU & 50.6 & 67.6 & 50.6 & 0.0 & 17.0\\
+US & 65.3 & 65.3 & 65.3 & 0.0 & 0.0\\
+UK & 61.1 & 56.0 & 55.8 & 5.3 & 0.2\\
+Japan & 51.7 & 62.4 & 50.3 & 1.4 & 12.1\\
+Korea & 39.6 & 45.0 & 39.5 & 0.1 & 5.5\\
+Taiwan & 4.5 & 15.3 & 4.5 & 0.0 & 10.8\\\bottomrule
+\end{tabular}
+\caption{Share (\%) of Russia's 2019--21 manufactured imports from the coalition in products each country's
+export-ban list covers, 30 May 2024 (their last date). \texttt{data/scripts/checks/check\_sanction\_lists\_egorov.py}.}
+\end{table}
+
+\noindent The US lists are identical. The EU gap is the one found on 3 December (their list includes the
+Donetsk/Luhansk regulation and best-fit codes). For Japan, Korea and Taiwan theirs is broader because they give
+HS codes to items the law defines only by description or export-control number (Korea's 2022--23 lists,
+Taiwan's 2022--23 ECCN lists, Japan's luxury circular); they also date Korea and Taiwan from 2022. Ours counts only
+codes written in the law, so Korea starts in 2024 and Taiwan stays small. This is a choice (Section~\ref{sec:choices}).
+
+\section{National coverage over time}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig127_sanctioner_coverage_national.pdf}
+\caption{Coverage of Russia's pre-war manufactured trade with the coalition (no field map).}
+\end{figure}
+
+\noindent At the end of 2023, supplier-weighted, the coalition's own bans cut 45\% of its manufactured sales to
+Russia (EU 35, US 5, other 6 points) and 48\% of its manufactured purchases from Russia (EU 27, other 20, US 0.3).
+On all products import bans dominate (oil): 45\% of coalition purchases, against 43\% of sales. The US share is
+small because the US supplied only 8\% of coalition manufactured exports to Russia: by list it bans the most
+(62\% of coalition manufactured sales are in US-banned products, against 51\% for the EU), but most of that trade was
+not American. ``Other'' import bans jump in mid-2022 because of gold: HS 7108 was 20\% of the coalition's
+manufactured purchases from Russia in 2019--21, 91\% of it by the UK.
+
+\section{Field measures}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig128_sanctioner_coverage_field_corr.pdf}
+\caption{Correlation of the 12 supplier-weighted field measures across the 35 fields, end-2023.}
+\end{figure}
+
+\noindent On the industry map the export measures agree with each other (0.6--1.0) and with ``both''; EU and Total
+export coverage are almost the same ranking (1.0), because the EU is most of the trade. Import measures are a
+different ranking: the US import measure is close to noise (few products), and ``Other'' imports (gold) are
+negatively correlated with everything else. On the ALP map agreement is weaker throughout; the ALP map sends gold
+to semiconductors (field 8: 83\% ``Other'' import coverage), which is an artefact of the text-matched map, not a
+sanction on chips.
+
+\noindent The health and life-science fields stay at the bottom of every export and both-direction measure
+(Total export, ALP: pharmaceuticals 2\%, biotechnology 2\%, medical technology 11\%; Total both: 5, 2, 12\%), so the
+step between Q1 and the rest found with contdid is not an artefact of using the EU list alone. Correlation with the
+current main measure (EU list, export, ALP): 0.97 with Total supplier export, 0.90 with Total supplier both, 0.84
+with Total list export. The full field table (ALP map, end-2023, supplier) is in
+\texttt{empirics/02\_main\_design/tables/tab\_sanctioner\_coverage\_fields.tex}.
+
+\section{Choices made in this session (to confirm)}\label{sec:choices}
+
+\begin{enumerate}[label=C\arabic*.]
+\item \textbf{Two weightings.} Supplier (additive, matches ``US + EU + Other = Total'') and list (current logic).
+Which one is the main specification is open; both are in the output.
+\item \textbf{Denominator} = Russia's trade with the whole coalition (as the current measure), not with the world.
+\item \textbf{Unparsed members} (Canada, Australia, New Zealand, Singapore, Switzerland, Norway, Iceland: 4.7\% of
+coalition sales to Russia, 4.0\% of purchases) ban nothing in the main version. Variant groups
+\texttt{Other\_efta}/\texttt{Total\_efta} give Switzerland, Norway and Iceland the EU list (+0.7 to +1.5 points).
+\item \textbf{Only codes written in the law.} Lowers Korea and Taiwan relative to Egorov et al.\ (above).
+\item \textbf{Hand-coded import lists.} US import bans name products, not codes (coding in
+\texttt{clean\_us\_sanctions.py}, rule U3; Al/Cu/Ni coded as unwrought metal only); Japan's import list exists only in
+its current version, dated from press releases; the diamond date (1 Jan 2024) is assumed and needs checking.
+\item \textbf{Gold.} Gold dominates ``Other'' import coverage in manufacturing and maps oddly in ALP. A version
+without HS 71 (precious metals and stones) may be worth having.
+\end{enumerate}
+
+\section{Not done}
+\begin{itemize}
+\item No estimation with the new measures. The obvious next step is the main field $\times$ year PPML and the
+quarterly TWFE with each of the 12 measures (and the export/import pair together).
+\item Only the EU export cleaning step was rerun after the Annex VII fix; the rest of the existing pipeline is still
+stale (Next step 0 in research-state).
+\item Price thresholds in luxury lists, phase-in dates inside articles and the LNG ban are not modelled.
+\end{itemize}
+
+\end{document}
