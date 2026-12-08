@@ -1,0 +1,1472 @@
+---
+title: 'From patents and sanctions to regressions: the subclass × month base panel'
+subtitle: Every mapping step, every aggregation, the main regressions, tables and
+  figures
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: show
+    df_print: paged
+  pdf_document:
+    toc: true
+    latex_engine: xelatex
+---
+
+<!--
+How to run: in RStudio, open this file and press "Knit". From a terminal:
+  Rscript -e 'Sys.setenv(RSTUDIO_PANDOC="/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64");
+              rmarkdown::render("exploratory_notebooks/base_panel/base_panel_walkthrough.Rmd")'
+Runtime: about 2-4 minutes (reading 1.2M Google records and building the panel).
+Packages: tidyverse, arrow, fixest, Matrix, readxl, here, knitr.
+-->
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 9, fig.height = 5.5,
+                      dpi = 110, cache = FALSE)
+```
+
+# What this notebook does
+
+The paper's regressions run on **35 WIPO technology fields × years**. Both sides of those regressions, the patents and
+the ban coverage, are built from much finer pieces. This notebook starts from those pieces and builds a single
+**base panel** at the finest level both sides share:
+
+> **one row = IPC subclass × WIPO field × filing month** (2015-01 to 2025-12),
+> with the number of patents (also split by holder type) and, for each of the three product-to-patent maps,
+> the Western imports mapped to the cell (`W`) and the part of them under EU bans in force that month (`B`).
+
+Everything else (field × year, field × quarter, subclass × year, coverage fixed at end-2023 or changing with each
+package) is an aggregation of this table. The notebook then checks that the aggregates reproduce the existing
+field-level files, and runs the main regressions.
+
+The chain, in one picture:
+
+```
+ PATENTS                                              SANCTIONS
+ Rospatent register (filing date, domestic, holder)   EU Regulation 833/2014, 30 consolidated versions
+   -> official IPC codes (API, else Google)             -> share of each HS6 product banned in each version  b[p,v]
+   -> each code -> (subclass, field)  [WIPO table]    Russian imports from the West, 2019-21  W[p]
+   -> patent split over its cells                     Product -> subclass maps (industry / product-name / ALP)  w[p,s]
+                                                        -> subclass -> (subclass, field) cells  [WIPO table + splits]
+                 \                                      /
+                  \___ BASE PANEL: cell × month _______/
+                         n (patents), W_map, B_map  (coverage = B / W)
+                                     |
+             aggregate: sum n; coverage = sum B / sum W
+                                     |
+        field × year  |  field × quarter  |  subclass × year  |  fixed end-2023 dose
+                                     |
+                 regressions (PPML / OLS), tables, figures
+```
+
+```{r packages}
+suppressPackageStartupMessages({
+  library(tidyverse)   # data handling and ggplot2
+  library(arrow)       # reading Parquet files (incl. list columns of IPC codes)
+  library(fixest)      # fepois() = PPML with fixed effects, feols() = OLS with fixed effects
+  library(Matrix)      # sparse matrices for the product -> cell maps
+  library(here)        # paths relative to the project root
+  library(knitr)       # kable() tables
+})
+
+RAW   <- here("data", "raw")
+CLEAN <- here("data", "clean")
+PROC  <- here("data", "processed")
+OUT   <- here("data", "processed", "base_panel")          # the base panel is written here
+FIG   <- here("exploratory_notebooks", "base_panel", "figures")     # figures are also saved here (PDF)
+dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
+
+M0  <- as.Date("2015-01-01")   # first month of the panel
+M1  <- as.Date("2025-12-01")   # last month of the panel
+D1  <- as.Date("2025-12-31")   # last day covered by the ban calendar
+FIRST_BAN <- as.Date("2022-02-28")   # first consolidated version with the 2022 bans
+MAPS <- c("industry", "text", "alp") # the three product -> patent maps ("text" = product-name map)
+
+theme_set(theme_minimal(base_size = 12) + theme(panel.grid.minor = element_blank(), legend.position = "bottom"))
+MAP_COL <- c(industry = "#1f77b4", text = "#ff7f0e", alp = "#2ca02c")
+MAP_LAB <- c(industry = "Industry map", text = "Product-name map", alp = "ALP map")
+```
+
+# Patents: from IPC codes to cells
+
+## The WIPO table: IPC codes → 35 technology fields
+
+The WIPO IPC–technology concordance (Schmoch 2008, updated by WIPO) assigns IPC codes to 35 fields. Most entries are a
+whole **subclass** (e.g. `A61B` → field 13, medical technology). A few subclasses are split by **main group**
+(e.g. `G01N 33/` → field 11, analysis of biological materials, while the rest of `G01N` is field 10, measurement).
+A code therefore maps to a field by its group if the group is listed, else by its subclass.
+
+```{r wipo}
+wipo <- readxl::read_excel(file.path(RAW, "wipo", "ipc_technology.xlsx"), skip = 6) %>%
+  filter(!is.na(Field_number)) %>%
+  transmute(field    = as.integer(Field_number),
+            field_en = Field_en,
+            sector   = Sector_en,
+            code     = str_remove(IPC_code, "%$"))          # 'A61B%' -> 'A61B'; 'G01N  33/%' -> 'G01N  33/'
+
+by_sub   <- wipo %>% filter(!str_detect(code, "/")) %>%    # whole subclasses
+  transmute(subclass = substr(code, 1, 4), field)
+by_group <- wipo %>% filter(str_detect(code, "/")) %>%     # subclass + main group
+  transmute(subclass = substr(code, 1, 4),
+            group    = str_replace_all(substr(code, 5, nchar(code)), "[ /]", ""),   # 'G01N  33/' -> '33'
+            field)
+
+fields <- wipo %>% distinct(field, field_en, sector) %>% arrange(field)
+stopifnot(nrow(fields) == 35, !anyDuplicated(by_sub$subclass))
+
+cat("WIPO table:", nrow(by_sub), "whole subclasses and", nrow(by_group), "subclass/group entries.\n")
+by_group %>% count(subclass, name = "groups listed") %>%
+  left_join(by_group %>% group_by(subclass) %>% summarise(fields = paste(sort(unique(field)), collapse = ", ")),
+            by = "subclass") %>%
+  mutate(`also a whole-subclass entry` = subclass %in% by_sub$subclass) %>% kable()
+```
+
+`code_to_cell()` applies the rule to any vector of IPC codes. A code like `G01N33/53` becomes subclass `G01N`,
+group `33`, field 11.
+
+```{r code-to-cell}
+code_to_cell <- function(code) {
+  m <- str_match(code, "^([A-H][0-9]{2}[A-Z])\\s*([0-9]+)/")        # subclass and main group
+  tibble(code = code, subclass = m[, 2], group = m[, 3]) %>%
+    left_join(by_group %>% rename(field_g = field), by = c("subclass", "group")) %>%
+    left_join(by_sub   %>% rename(field_s = field), by = "subclass") %>%
+    mutate(field = coalesce(field_g, field_s)) %>%                  # group entry first, else subclass entry
+    select(code, subclass, field)
+}
+code_to_cell(c("G01N33/53", "G01N21/00", "A61B5/00", "A61K8/02", "A61K31/00", "H10K50/00"))
+```
+
+The last example shows a known gap: the WIPO table predates subclass `H10K` (IPC 2023), so such codes get no field
+(problem P1 in the 3 December report).
+
+## Which patents
+
+The sample is the same as in the main panel (`process_official_ipc_panels.py`, rules O1–O2): Russian **domestic**
+invention patents from the Rospatent register, **mass filers dropped**, dated by **filing date** (application date).
+IPC codes are the official ones from the Rospatent API; where a patent is not in the API extract, Google Patents
+codes are used.
+
+```{r patents-read}
+reg <- read_parquet(file.path(CLEAN, "rospatent", "rospatent_inventions.parquet"),
+                    col_select = c(reg_no, app_date, app_year, domestic, mass_filer, holder_type)) %>%
+  mutate(reg_no = as.character(reg_no)) %>%
+  filter(domestic, !mass_filer, app_year >= 2015, app_year <= 2025) %>%
+  mutate(month = floor_date(as.Date(app_date), "month"))
+
+api <- read_parquet(file.path(CLEAN, "rospatent_api", "rospatent_api_biblio.parquet"),
+                    col_select = c(reg_no, ipc)) %>%
+  mutate(reg_no = as.character(reg_no), ipc = map(ipc, as.character))   # arrow list -> plain R list
+stopifnot(!anyDuplicated(api$reg_no))
+
+goo <- read_parquet(file.path(RAW, "bigquery", "ru_publications.parquet"),
+                    col_select = c(publication_number, ipc)) %>%
+  filter(str_detect(publication_number, "^RU-[0-9]+-C")) %>%            # granted inventions only
+  mutate(reg_no = as.character(as.integer(str_split_i(publication_number, "-", 2))),
+         ipc    = map(ipc, ~ str_remove_all(as.character(.x), " "))) %>%
+  filter(lengths(ipc) > 0) %>% distinct(reg_no, .keep_all = TRUE) %>% select(reg_no, ipc)
+
+codes <- bind_rows(api %>% mutate(src = "api"),
+                   goo %>% filter(!reg_no %in% api$reg_no) %>% mutate(src = "google"))
+pat <- reg %>% inner_join(codes, by = "reg_no")      # patents without any official codes are dropped (rule O1)
+
+tibble(`register, 2015-25`   = nrow(reg),
+       `with official codes` = nrow(pat),
+       `codes from API`      = mean(pat$src == "api")) %>% kable(digits = 3)
+```
+
+## Splitting each patent over its cells
+
+A patent lists several IPC codes, which can fall in several fields and several subclasses. The main panel counts
+patents **fractionally over distinct fields**: a patent in 2 fields adds ½ to each (the WIPO convention), so field
+counts add up to the number of patents. In the base panel each field's share is then split equally over the patent's
+subclasses *within that field*:
+
+$$
+n_{p,(s,f)} = \frac{1}{|F_p|}\cdot\frac{1}{|S_{p,f}|},
+$$
+
+where $F_p$ is the set of fields of patent $p$ and $S_{p,f}$ the set of its subclasses that fall in field $f$.
+Summing over a field's cells gives exactly $1/|F_p|$, so **field totals equal the main panel**. A second weight,
+`n_sub`, does the same with subclasses first ($1/|S_p|$, split over the fields within a subclass), so that
+**subclass totals** follow the subclass convention instead.
+
+```{r patents-cells}
+pc <- pat %>% select(reg_no, month, holder_type, ipc) %>%
+  unnest_longer(ipc, values_to = "code") %>%
+  filter(!is.na(code))
+cell_of_code <- code_to_cell(unique(pc$code))
+pc <- pc %>% left_join(cell_of_code, by = "code")
+
+# per patent: distinct cells with a field (codes without a WIPO field are dropped, as in the main panel)
+pcell <- pc %>% filter(!is.na(field)) %>% distinct(reg_no, month, holder_type, subclass, field) %>%
+  group_by(reg_no) %>%
+  mutate(n_fields = n_distinct(field), n_subs = n_distinct(subclass)) %>%
+  group_by(reg_no, field) %>% mutate(subs_in_field = n()) %>%
+  group_by(reg_no, subclass) %>% mutate(fields_in_sub = n()) %>% ungroup() %>%
+  mutate(w_field = 1 / n_fields / subs_in_field,      # field-consistent weight
+         w_sub   = 1 / n_subs   / fields_in_sub)      # subclass-consistent weight
+
+stopifnot(abs(sum(pcell$w_field) - n_distinct(pcell$reg_no)) < 1e-6)   # each patent counts exactly once
+cat("Patents with at least one field:", n_distinct(pcell$reg_no),
+    "| distinct cells used:", nrow(distinct(pcell, subclass, field)), "\n")
+
+# worked example: one patent with codes in two fields
+ex <- pcell %>% filter(n_fields == 2, n_subs == 3) %>% slice_head(n = 1) %>% pull(reg_no)
+pc %>% filter(reg_no == ex) %>% select(reg_no, code, subclass, field) %>% kable(caption = "Codes of one patent")
+pcell %>% filter(reg_no == ex) %>% select(reg_no, subclass, field, w_field, w_sub) %>%
+  kable(digits = 3, caption = "Its cells and weights")
+```
+
+The patent half of the base panel: patents per cell and month, in total and by holder type.
+
+```{r patents-panel}
+pat_cm <- pcell %>%
+  mutate(holder_type = if_else(holder_type %in% c("firm", "university", "research", "individual"),
+                               holder_type, "other")) %>%
+  group_by(subclass, field, month, holder_type) %>%
+  summarise(n = sum(w_field), n_sub = sum(w_sub), .groups = "drop") %>%
+  pivot_wider(names_from = holder_type, values_from = c(n, n_sub), values_fill = 0) %>%
+  mutate(n     = rowSums(across(starts_with("n_") & !starts_with("n_sub"))),
+         n_sub = rowSums(across(starts_with("n_sub_"))))
+glimpse(pat_cm)
+```
+
+# Sanctions: from products to cells
+
+## Coverage formula
+
+For a unit $u$ (a cell, a subclass or a field), the ban coverage in force on day $d$ is the share of Russia's
+pre-war Western imports mapped to $u$ that is banned (rule C1):
+
+$$
+\text{cov}_{u,d} = \frac{B_{u,d}}{W_u}
+ = \frac{\sum_p w_{p,u}\,W_p\,b_{p,v(d)}}{\sum_p w_{p,u}\,W_p},
+$$
+
+- $W_p$: Russia's average imports of HS6 product $p$ from Western countries, 2019–2021, manufactured goods only
+  (HS chapters 28–97);
+- $w_{p,u}$: the weight of product $p$ in unit $u$ from a product-to-patent map ($\sum_u w_{p,u}=1$);
+- $b_{p,v}$: the share of product $p$ under the 2022 EU export bans in version $v$ of the regulation (between 0 and 1:
+  some HS6 codes are banned only for some 8-digit lines); $v(d)$ is the version in force on day $d$.
+
+Because $W$ and $B$ are sums over products, **they add up across units**: the coverage of a field is
+$\sum_{u\in f} B_u / \sum_{u\in f} W_u$. That is why the base panel stores $B$ and $W$, not only the ratio.
+
+## Western imports $W_p$
+
+```{r imports}
+imp <- read_parquet(file.path(PROC, "ru_imports", "ru_imports_hs6.parquet")) %>%
+  filter(group == "west", year %in% 2019:2021) %>%
+  group_by(hs07 = hs6) %>% summarise(W = mean(v), .groups = "drop") %>%
+  filter(between(as.integer(substr(hs07, 1, 2)), 28, 97))
+cat(nrow(imp), "HS6 products; Western imports 2019-21:", round(sum(imp$W) / 1e9, 1), "bn USD a year\n")
+```
+
+## The ban calendar $b_{p,v}$
+
+`eu_ban_hs07.csv` holds, for each of the 30 consolidated versions of Regulation 833/2014 since 28 February 2022, the
+share of each HS6 product under the 2022 bans (list `eu2022`). The 2014 oil-equipment list (an authorisation regime,
+not a ban) is left out of the main dose, as in the paper.
+
+```{r bans}
+ban <- read_csv(file.path(CLEAN, "eu_sanctions", "eu_ban_hs07.csv"),
+                col_types = cols(version = "c", hs07 = "c")) %>%
+  filter(list == "eu2022") %>% mutate(vdate = as.Date(version, "%Y%m%d"))
+versions <- ban %>% distinct(version, vdate) %>% arrange(vdate)
+stopifnot(min(versions$vdate) == FIRST_BAN)
+
+tot_west <- sum(imp$W)
+ban %>% left_join(imp, by = "hs07") %>% group_by(vdate) %>%
+  summarise(`products with some ban` = sum(share > 0),
+            `share of Western imports banned` = sum(share * W, na.rm = TRUE) / tot_west) %>%
+  kable(digits = 3, caption = "The bans grow with each package")
+```
+
+Days → version in force → monthly average. For each month, the day-weighted share of each version gives a
+months × versions matrix `D`; a month's $B$ is then $D \times B_{\text{version}}$. Days before 28 February 2022 have
+no version (no ban).
+
+```{r calendar}
+days  <- tibble(day = seq(M0, D1, by = "day")) %>%
+  mutate(month = floor_date(day, "month"),
+         v     = findInterval(day, versions$vdate))           # 0 = before the first version
+months <- sort(unique(days$month))
+D <- days %>% filter(v > 0) %>% count(month, v) %>%
+  left_join(days %>% count(month, name = "ndays"), by = "month") %>%
+  mutate(frac = n / ndays)
+D <- sparseMatrix(i = match(D$month, months), j = D$v, x = D$frac,
+                  dims = c(length(months), nrow(versions)))
+# version in force at the end of each year (for the fixed doses: end-2022, end-2023, ...)
+END <- sapply(2022:2025, function(y) findInterval(as.Date(paste0(y, "-12-31")), versions$vdate))
+names(END) <- paste0("end", 2022:2025)
+END
+```
+
+## Product → patent maps
+
+Three maps send products to IPC subclasses (and on to fields):
+
+| Map | Chain | Built by |
+|---|---|---|
+| **Industry** (main) | HS6 → ISIC Rev.4 (UN table, equal weights) → NACE Rev.2 (UN table, rule M4) → IPC subclass, with the Dorner–Harhoff (2018) table of each industry's patents across subclasses | `process_subclass_ban_coverage.py` (`hs07_subclass_industry.csv`) |
+| **Product-name** ("text") | Russian TN VED product names → IPC subclass, by a title classifier trained on Russian patent titles | same script (`hs07_subclass_text.csv`) |
+| **ALP** | HS2007 6-digit → IPC subclass, Lybbert & Zolas (2014) probabilities from text mining patent abstracts | read here from the raw file |
+
+The industry and product-name maps are read as built (the industry chain needs the ISIC/NACE concordances and the
+Dorner–Harhoff Stata files; the product-name map needs the trained Python classifier). ALP is built here from the
+raw file. Note: the **field-level** industry and product-name coverages used in the paper so far were built with
+separate field-level versions of these maps; summing the subclass versions to fields gives close but not identical
+numbers (checked in Section 5). ALP is the same map at both levels, so it aggregates exactly.
+
+```{r maps-read}
+alp_raw <- read_csv(unz(file.path(RAW, "alp_crosswalk", "ALP_IPC_Patent_v2209_Excl_Service.zip"),
+                        "ALP_IPC_excl_service/HS2007/hs2007_6_to_ipc4.txt"),
+                    col_types = cols(.default = "c")) %>%
+  setNames(c("hs07", "subclass", "w")) %>%
+  mutate(hs07 = str_pad(hs07, 6, pad = "0"), w = as.numeric(w))
+
+maps_sub <- list(
+  industry = read_csv(file.path(PROC, "subclass_ban_coverage", "hs07_subclass_industry.csv"), col_types = "ccd"),
+  text     = read_csv(file.path(PROC, "subclass_ban_coverage", "hs07_subclass_text.csv"),     col_types = "ccd"),
+  alp      = alp_raw)
+map_dfr(maps_sub, ~ tibble(links = nrow(.x), products = n_distinct(.x$hs07), subclasses = n_distinct(.x$subclass)),
+        .id = "map") %>% kable(caption = "Product -> subclass maps")
+
+# one product through the three maps: HS 847130 (portable computers)
+map_dfr(maps_sub, ~ .x %>% filter(hs07 == "847130") %>% slice_max(w, n = 4), .id = "map") %>%
+  kable(digits = 3, caption = "Where HS 847130 (laptops) goes, top 4 subclasses per map")
+```
+
+## Subclass → cell: splitting the subclasses WIPO divides by group
+
+A map sends a product to a **subclass**, but six subclasses belong to several fields (Section 2.1). Their weight is
+split across fields by the share of their IPC codes, in Russian patents filed 2015–2021, that fall in each field (as
+in `process_alp_map.py`). All other subclasses go to their single field with share 1.
+
+```{r sub-to-field}
+split_subs <- setdiff(unique(by_group$subclass), by_sub$subclass)
+default_f  <- by_group %>% filter(subclass %in% split_subs) %>% count(subclass, field) %>%
+  group_by(subclass) %>% slice_max(n, n = 1, with_ties = FALSE) %>% ungroup() %>% select(subclass, default = field)
+
+api_pre <- read_parquet(file.path(CLEAN, "rospatent_api", "rospatent_api_biblio.parquet"),
+                        col_select = c(app_year, ipc)) %>%
+  filter(between(app_year, 2015, 2021)) %>% unnest_longer(ipc, values_to = "code") %>%
+  mutate(m = str_match(code, "^([A-H][0-9]{2}[A-Z])\\s*([0-9]+)/"), subclass = m[, 2], group = m[, 3]) %>%
+  filter(subclass %in% split_subs) %>% select(subclass, group)
+
+split_share <- api_pre %>% left_join(by_group, by = c("subclass", "group")) %>%
+  left_join(default_f, by = "subclass") %>% mutate(field = coalesce(field, default)) %>%
+  count(subclass, field) %>% group_by(subclass) %>% mutate(share = n / sum(n)) %>% ungroup()
+
+sub_to_cell <- bind_rows(by_sub %>% mutate(share = 1),
+                         split_share %>% select(subclass, field, share))
+split_share %>% kable(digits = 3, caption = "Subclasses split across fields (share of Russian codes 2015-21)")
+```
+
+Product → cell weights: $w_{p,(s,f)} = w_{p,s}\cdot \text{share}_{s,f}$, renormalised to sum to one per product
+(subclasses without a WIPO field drop out).
+
+```{r maps-cells}
+cells <- full_join(sub_to_cell %>% distinct(subclass, field), distinct(pat_cm, subclass, field),
+                   by = c("subclass", "field")) %>% arrange(field, subclass) %>% mutate(cell = row_number())
+
+map_cells <- map(maps_sub, function(m) {
+  m %>% inner_join(sub_to_cell, by = "subclass", relationship = "many-to-many") %>%
+    mutate(w = w * share) %>% group_by(hs07) %>% mutate(w = w / sum(w)) %>% ungroup() %>%
+    inner_join(cells, by = c("subclass", "field")) %>% select(hs07, cell, w)
+})
+```
+
+## Building $W$ and $B$ for every cell, month and map
+
+With products in rows, the computation is three matrix products:
+
+- `L` (products × cells): $w_{p,u}$; `Wp` (products): $W_p$; `Bv` (products × versions): $b_{p,v}$.
+- $W_u = L^\top W_p$; $B_{u,v} = L^\top(W_p \circ B_v)$ for every version; $B_{u,m} = B_{u,v}\,D^\top$ for every month.
+
+```{r coverage-matrices}
+prods <- imp$hs07
+Bv <- ban %>% filter(hs07 %in% prods) %>%
+  mutate(i = match(hs07, prods), j = match(version, versions$version))
+Bv <- sparseMatrix(i = Bv$i, j = Bv$j, x = Bv$share, dims = c(length(prods), nrow(versions)))
+WB <- Diagonal(x = imp$W) %*% Bv                                  # W_p * b_pv
+
+cov_cells <- map_dfr(MAPS, function(mp) {
+  mc <- map_cells[[mp]] %>% filter(hs07 %in% prods)
+  L  <- sparseMatrix(i = match(mc$hs07, prods), j = mc$cell, x = mc$w, dims = c(length(prods), nrow(cells)))
+  Wu <- as.vector(crossprod(L, imp$W))                           # W per cell
+  Bu <- crossprod(L, WB)                                        # cells x versions
+  Bm <- as.matrix(Bu %*% t(D))                                  # cells x months
+  Be <- as.matrix(Bu[, END])                                    # cells x end-of-year versions
+  tibble(cell = rep(cells$cell, times = length(months)),
+         month = rep(months, each = nrow(cells)),
+         map = mp, W = rep(Wu, times = length(months)), B = as.vector(Bm)) %>%
+    left_join(tibble(cell = cells$cell, map = mp, W_end = Wu) %>%
+                bind_cols(as_tibble(Be, .name_repair = ~ paste0("B_", names(END)))), by = c("cell", "map")) %>%
+    select(-W_end)
+})
+```
+
+# The base panel
+
+One row per cell × month; patents from Section 2, and for each map the columns `W_<map>` (constant over time),
+`B_<map>` (banned part, monthly average of the versions in force) and the fixed end-of-year doses
+`B_<map>_end2022` … `B_<map>_end2025` (version in force on 31 December of that year).
+
+```{r base-panel}
+cov_wide <- cov_cells %>%
+  pivot_wider(id_cols = c(cell, month), names_from = map,
+              values_from = c(W, B, B_end2022, B_end2023, B_end2024, B_end2025), names_glue = "{.value}_{map}") %>%
+  rename_with(~ str_replace(.x, "^(B)_end(\\d{4})_(\\w+)$", "\\1_\\3_end\\2"))
+
+base <- cells %>%
+  crossing(month = months) %>%
+  left_join(pat_cm, by = c("subclass", "field", "month")) %>%
+  mutate(across(starts_with("n"), ~ replace_na(.x, 0))) %>%
+  left_join(cov_wide, by = c("cell", "month")) %>%
+  left_join(fields, by = "field") %>%
+  select(subclass, field, field_en, sector, month, starts_with("n"), starts_with("W_"), starts_with("B_"))
+
+stopifnot(!anyDuplicated(base[c("subclass", "field", "month")]))
+write_parquet(base, file.path(OUT, "ru_base_cell_month.parquet"))
+
+cat(nrow(base), "rows =", nrow(cells), "cells x", length(months), "months; written to",
+    "data/processed/base_panel/ru_base_cell_month.parquet\n")
+base %>% filter(subclass == "A61B", month %in% as.Date(c("2021-12-01", "2022-03-01", "2023-12-01"))) %>%
+  mutate(cov_industry = B_industry / W_industry, cov_alp = B_alp / W_alp) %>%
+  select(subclass, field, month, n, n_university, cov_industry, cov_alp) %>%
+  kable(digits = 3, caption = "Three rows of the base panel (medical technology, A61B)")
+```
+
+# Aggregation, and checks against the existing files
+
+## The aggregation rules
+
+- **Patents**: sum `n` (field totals) or `n_sub` (subclass totals).
+- **Coverage**: $\sum B / \sum W$ over the cells (and months) of the unit. Over months this is the day-weighted mean
+  coverage of the period, because $W$ is constant.
+- **Fixed dose** (the main test): $\sum B_{\text{end2023}} / \sum W$ over the field's cells.
+
+```{r agg-functions}
+# field x period panel; period_fun turns a month into a period label
+agg_field <- function(b, period_fun) {
+  b %>% mutate(period = period_fun(month)) %>%
+    group_by(field, field_en, sector, period) %>%
+    summarise(n = sum(n), across(starts_with("n_") & !starts_with("n_sub"), sum),
+              across(c(starts_with("W_"), starts_with("B_")), sum), .groups = "drop") %>%
+    mutate(cov_industry = B_industry / W_industry, cov_text = B_text / W_text, cov_alp = B_alp / W_alp)
+}
+# fixed doses per field (from the cells, one month is enough: W and B_end do not vary over months)
+dose_field <- base %>% filter(month == M0) %>% group_by(field) %>%
+  summarise(across(c(starts_with("W_"), matches("_end\\d{4}$")), sum), .groups = "drop") %>%
+  pivot_longer(matches("_end\\d{4}$"), names_to = c("map", "end"), names_pattern = "B_(\\w+)_end(\\d{4})",
+               values_to = "B") %>%
+  mutate(W = case_when(map == "industry" ~ W_industry, map == "text" ~ W_text, TRUE ~ W_alp),
+         cov = B / W, end = as.integer(end)) %>% select(field, map, end, cov)
+
+fy <- agg_field(base, year)                                     # field x year
+fq <- agg_field(base, function(m) paste0(year(m), "Q", quarter(m)))   # field x quarter
+```
+
+## Check 1: patents per field and year equal the main panel
+
+```{r check-patents}
+off_pat <- read_csv(file.path(PROC, "official_ipc_panels", "ru_domestic_field_year_official.csv"),
+                    show_col_types = FALSE) %>% filter(year %in% 2015:2025)
+chk <- fy %>% select(field, year = period, n) %>% inner_join(off_pat, by = c("field", "year"))
+tibble(`field-years` = nrow(chk), `max abs difference` = max(abs(chk$n - chk$n_frac)),
+       `total base` = sum(chk$n), `total main panel` = sum(chk$n_frac)) %>% kable(digits = 3)
+```
+
+## Check 2: fixed end-2023 coverage per field equals the paper's
+
+```{r check-coverage}
+off_cov <- bind_rows(read_csv(file.path(PROC, "ban_coverage", "field_ban_coverage.csv"), show_col_types = FALSE),
+                     read_csv(file.path(PROC, "ban_coverage", "field_ban_coverage_alp.csv"), show_col_types = FALSE)) %>%
+  filter(sample == "manuf", event == "eu2022", year %in% 2022:2025) %>%
+  select(map, end = year, field, cov_official = coverage)
+cmp <- dose_field %>% inner_join(off_cov, by = c("map", "end", "field"))
+cmp %>% filter(end == 2023) %>% group_by(map) %>%
+  summarise(correlation = cor(cov, cov_official), `mean abs diff` = mean(abs(cov - cov_official)),
+            `max abs diff` = max(abs(cov - cov_official))) %>% kable(digits = 3)
+```
+
+```{r fig-map-check, fig.height = 4.2}
+p <- cmp %>% filter(end == 2023) %>%
+  ggplot(aes(cov_official, cov, colour = map)) +
+  geom_abline(linetype = 2, colour = "grey50") + geom_point(size = 2) +
+  facet_wrap(~ map, labeller = as_labeller(MAP_LAB)) + scale_colour_manual(values = MAP_COL, guide = "none") +
+  labs(x = "End-2023 coverage used in the paper (field-level map)", y = "Summed up from subclass cells")
+p; ggsave(file.path(FIG, "base_check_field_coverage.pdf"), p, width = 9, height = 4.2)
+```
+
+## Check 3: coverage that follows the packages, by quarter
+
+```{r check-tv}
+off_tv <- read_csv(file.path(PROC, "ban_coverage", "field_ban_coverage_periods.csv"), show_col_types = FALSE) %>%
+  filter(scheme == "quarter") %>% select(map, period, field, cov22)
+fq %>% select(field, period, cov_industry, cov_text, cov_alp) %>%
+  pivot_longer(starts_with("cov_"), names_to = "map", names_prefix = "cov_", values_to = "cov") %>%
+  inner_join(off_tv, by = c("map", "period", "field")) %>% group_by(map) %>%
+  summarise(`field-quarters` = n(), correlation = cor(cov, cov22), `max abs diff` = max(abs(cov - cov22))) %>%
+  kable(digits = 3)
+```
+
+The small ALP difference is the averaging: the existing file averages coverage over the *days* of a quarter, the
+base panel over its three *months* with equal weight. The industry and product-name differences are the map
+difference of Check 2.
+
+```{r fig-ladder, fig.height = 5}
+p <- fq %>% filter(period >= "2021Q1") %>% mutate(q = as.Date(paste0(substr(period, 1, 4), "-",
+                                                     3 * as.integer(substr(period, 6, 6)) - 2, "-01"))) %>%
+  ggplot(aes(q, cov_alp, group = field)) + geom_line(colour = "grey70") +
+  stat_summary(aes(group = 1), fun = mean, geom = "line", colour = MAP_COL["alp"], linewidth = 1.2) +
+  labs(x = NULL, y = "Coverage by 2022 bans in force (ALP map)",
+       title = "Each field's coverage, quarterly; coloured line = mean over fields")
+p; ggsave(file.path(FIG, "base_coverage_ladder.pdf"), p, width = 9, height = 5)
+```
+
+# The estimation panel (field × year)
+
+Choose the dose here. `DOSE_MAP` picks the map; `DOSE_SOURCE = "official"` uses the field-level coverage behind the
+paper's −0.096, `"base"` uses the coverage summed up from the cells (identical for ALP).
+
+```{r estimation-panel}
+DOSE_MAP    <- "industry"
+DOSE_SOURCE <- "official"
+
+dose <- if (DOSE_SOURCE == "official") {
+  off_cov %>% filter(map == DOSE_MAP) %>% select(field, end, cov = cov_official)
+} else {
+  dose_field %>% filter(map == DOSE_MAP) %>% select(field, end, cov)
+}
+dw <- dose %>% pivot_wider(names_from = end, values_from = cov, names_prefix = "c")
+sd23 <- sd(dw$c2023)
+dw <- dw %>% mutate(
+  ban    = (c2023 - mean(c2023)) / sd23,     # main dose: end-2023 coverage, centred, per SD (one SD = 15 pp)
+  c22    = c2022 / sd23,                     # coverage in force at end-2022 (first packages), SD units
+  dc23   = (c2023 - c2022) / sd23,           # added during 2023 (Feb, Jun, Dec 2023 packages)
+  dc24   = (c2024 - c2023) / sd23,           # added during 2024 (Jun 2024 package)
+  dc25   = (c2025 - c2024) / sd23,           # added during 2025 (Jul 2025 package); one post year only
+  terc   = ntile(c2023, 3))                  # tercile: 1 = least covered third, 3 = most covered
+
+d <- fy %>% rename(year = period) %>% select(field, field_en, sector, year, n, starts_with("n_")) %>%
+  left_join(dw, by = "field") %>%
+  mutate(post  = as.integer(year >= 2022),   # after the invasion
+         t     = year - 2015,                # linear time index for trends
+         tpost = (year - 2022) * post,       # years since 2022, zero before
+         sector = factor(sector))
+cat("Estimation panel:", nrow(d), "field-years;", n_distinct(d$field), "fields; SD of coverage =",
+    round(sd23, 3), "\n")
+```
+
+# Regressions
+
+All count models are PPML (`fepois`, Poisson pseudo-maximum likelihood). The model is written for the conditional
+mean of the patent count, which is the exponential of a linear index:
+$$E[P_{ft}\mid \text{Ban}_f,\alpha_f,\gamma_t,\dots] = \exp\big(\alpha_f + \gamma_t + \beta\,\text{Ban}_f\,\text{Post}_t + \dots\big).$$
+Only this mean has to be right; the counts need not be Poisson distributed (Santos Silva & Tenreyro 2006). Zeros
+are kept, and nothing is logged on the left. A coefficient $\beta$ means that one more unit of the regressor
+multiplies expected patents by $e^{\beta}$, a change of $100(e^\beta-1)$ percent ($\approx 100\beta$ when $\beta$ is
+small). Standard errors are clustered by field (35 clusters).
+
+Notation used below: $P_{ft}$ patents of field $f$ filed in year $t$; $\text{Post}_t = \mathbf 1\{t \ge 2022\}$;
+$\text{Ban}_f$ field $f$'s end-2023 coverage, centred and divided by its SD (1 SD = 15 percentage points);
+$\alpha_f$ field fixed effects; $\gamma_t$ year fixed effects; $t$ in the trend terms counts years since 2015.
+
+## Table 1: the main result and how robust it is
+
+The coefficient of interest is always $\beta$, on $\text{Ban}_f\,\text{Post}_t$.
+
+**(1) Main test.**
+$$E[P_{ft}] = \exp\big(\alpha_f + \gamma_t + \beta\,\text{Ban}_f\,\text{Post}_t\big)$$
+$\alpha_f$ field fixed effects (each field's own level), $\gamma_t$ year effects (shocks common to all fields),
+$\beta$ = how much more (in log points) a field with 1 SD more coverage fell after 2022 than other fields.
+
+**(2) Sector × year effects.**
+$$E[P_{ft}] = \exp\big(\alpha_f + \gamma_{s(f)t} + \beta\,\text{Ban}_f\,\text{Post}_t\big)$$
+$\gamma_t$ replaced by $\gamma_{s(f)t}$, one effect per WIPO sector and year: fields are compared only within their
+sector (electrical, instruments, chemistry, mechanical, other).
+
+**(3) Field-specific linear trends** ("unit-specific trends", Angrist & Pischke 2009, §5.2):
+$$E[P_{ft}] = \exp\big(\alpha_f + \tau_f\,t + \gamma_t + \beta\,\text{Ban}_f\,\text{Post}_t\big)$$
+each field gets its own growth rate $\tau_f$ (a field fixed effect interacted with $t$, `field[t]` in `fixest`);
+$\beta$ is the deviation from each field's own line. Caveat (Wolfers 2006): trends fitted on all years can absorb a
+gradual effect.
+
+**(4) Trends fitted on 2015–2021 only.**
+Step 1 (years $t \le 2021$, where $\text{Post}_t = 0$) estimates $\tau_f$ before the war:
+$$E[P_{ft}] = \exp\big(a_f + \tau_f\,t + g_t\big), \qquad t \le 2021$$
+Step 2 (all years) enters $\hat\tau_f\,t$ as an offset, i.e. with its coefficient fixed at 1:
+$$E[P_{ft}] = \exp\big(\alpha_f + \gamma_t + \beta\,\text{Ban}_f\,\text{Post}_t + \hat\tau_f\,t\big)$$
+The effect cannot leak into the trend (SEs ignore step 1; bootstrap for the final version).
+
+**(5) Trends + coverage-specific break.**
+$$E[P_{ft}] = \exp\big(\alpha_f + \tau_f\,t + \gamma_t + \beta\,\text{Ban}_f\,\text{Post}_t + \delta\,\text{Ban}_f\,(t-2022)\,\text{Post}_t\big)$$
+A jump $\beta$ and a widening gap $\delta$ per year per SD, while fields keep their own pre-war growth.
+
+**(6) Trends with a free break per field** (the advisor's suggestion):
+$$E[P_{ft}] = \exp\big(\alpha_f + \tau_f\,t + \pi_f\,(t-2022)\,\text{Post}_t + \gamma_t + \beta\,\text{Ban}_f\,\text{Post}_t\big)$$
+Only the 2022 jump is left to identify $\beta$. The field-specific post-2022 slope $\pi_f$ absorbs any
+gradual coverage-related change, so $\delta$ is dropped. (A field-specific *level* break, $\alpha_f\,\text{Post}_t$,
+cannot be added: it would absorb $\text{Ban}_f\,\text{Post}_t$ completely.)
+
+```{r table1}
+m1 <- fepois(n ~ ban:post | field + year,                     data = d, cluster = ~field)
+m2 <- fepois(n ~ ban:post | field + sector^year,              data = d, cluster = ~field)
+m3 <- fepois(n ~ ban:post | field[t] + year,                  data = d, cluster = ~field)
+s1 <- fepois(n ~ 1 | field[t] + year, data = filter(d, year <= 2021))      # step 1: pre-war trends
+tau <- fixef(s1)[["field[[t]]"]]
+d  <- d %>% mutate(off = tau[as.character(field)] * t)
+m4 <- fepois(n ~ ban:post | field + year, offset = ~off,     data = d, cluster = ~field)
+m5 <- fepois(n ~ ban:post + ban:tpost | field[t] + year,      data = d, cluster = ~field)
+m6 <- fepois(n ~ ban:post | field[t] + field[[tpost]] + year, data = d, cluster = ~field)
+
+# column (4) has field trends too, but as a fixed offset: fixest would print "No" in its t(field) row, so the
+# fixed-effect rows are replaced by explicit rows
+etable(list(`(1)` = m1, `(2)` = m2, `(3)` = m3, `(4)` = m4, `(5)` = m5, `(6)` = m6),
+       dict = c("ban:post" = "Ban x Post", "ban:tpost" = "Ban x years since 2022"),
+       extralines = list("Field effects"                       = c("Yes", "Yes", "Yes", "Yes", "Yes", "Yes"),
+                         "Year effects"                        = c("Yes", "",    "Yes", "Yes", "Yes", "Yes"),
+                         "Sector x year effects"               = c("",    "Yes", "",    "",    "",    ""),
+                         "Field trends (all years)"            = c("",    "",    "Yes", "",    "Yes", "Yes"),
+                         "Field trends (2015-21, offset)"      = c("",    "",    "",    "Yes", "",    ""),
+                         "Field slope change after 2022"       = c("",    "",    "",    "",    "",    "Yes")),
+       drop.section = c("fixef", "slopes"), fitstat = ~ n, se.below = TRUE, digits = 3, tex = FALSE) %>% kable()
+```
+
+**(7) Equal weights: relative field shares (spec D).** Same field × year panel and same years as columns (1)–(6),
+but the outcome is no longer the count $P_{ft}$. It is the field's share of all Russian patents in year $t$,
+measured relative to the field's own average share before the war:
+$$\text{RelShare}_{ft} = \frac{P_{ft}\,/\,\sum_g P_{gt}}{\frac{1}{7}\sum_{\tau=2015}^{2021} P_{f\tau}\,/\,\sum_g P_{g\tau}} - 1,$$
+$$\text{RelShare}_{ft} = \alpha_f + \gamma_t + \beta\,\text{Ban}_f\,\text{Post}_t + \varepsilon_{ft},$$
+estimated by OLS with every field weighted equally. $\text{RelShare}_{ft} = -0.25$ means the field's share is 25%
+below its own pre-war share; $\beta = -0.10$ means a field with 1 SD more coverage lost 10% of its share. Shares
+remove everything that moves all Russian patenting together, and dividing by the field's own pre-war share puts
+small and large fields on the same footing (in PPML large fields carry most of the weight).
+
+The quarterly version, column (7q), uses the same definition with quarters $q$ instead of years: shares within each
+quarter, the pre-war share averaged over 2015Q1–2021Q4, quarter effects $\gamma_q$, $\text{Post}_q =
+\mathbf 1\{q \ge \text{2022Q2}\}$, and 2022Q1 left out because it mixes weeks before and after the invasion.
+Seasonality cancels in the shares as long as all fields share it. The cost is noise: the smallest fields have only
+a handful of patents in a quarter, so their shares jump around (the table below reports the smallest pre-war mean).
+
+```{r spec-d}
+dshare <- d %>%
+  group_by(year) %>% mutate(share = n / sum(n)) %>% ungroup() %>%          # field's share of the year's patents
+  group_by(field) %>% mutate(share_pre = mean(share[year <= 2021])) %>% ungroup() %>%   # own pre-war share
+  mutate(relshare = share / share_pre - 1)
+m7 <- feols(relshare ~ ban:post | field + year, data = dshare, cluster = ~field)
+
+# quarterly: same steps on field x quarter (fq from Section 5), 2015Q1-2025Q4, 2022Q1 dropped
+dshare_q <- fq %>% select(field, quarter = period, n) %>%
+  filter(quarter != "2022Q1") %>%
+  group_by(quarter) %>% mutate(share = n / sum(n)) %>% ungroup() %>%
+  group_by(field) %>% mutate(share_pre = mean(share[quarter <= "2021Q4"]),
+                             n_pre     = mean(n[quarter <= "2021Q4"])) %>% ungroup() %>%
+  mutate(relshare = share / share_pre - 1, post = as.integer(quarter >= "2022Q2")) %>%
+  left_join(select(dw, field, ban), by = "field")
+m7q <- feols(relshare ~ ban:post | field + quarter, data = dshare_q, cluster = ~field)
+
+etable(list(`(7) years` = m7, `(7q) quarters` = m7q), dict = c("ban:post" = "Ban x Post", "relshare" = "RelShare"),
+       fitstat = ~ n, se.below = TRUE, tex = FALSE) %>% kable()
+cat("Smallest field, mean patents per quarter 2015-21:", round(min(dshare_q$n_pre), 1),
+    "| per year:", round(4 * min(dshare_q$n_pre), 1), "\n")
+```
+
+## Table 2: package by package
+
+$$E[P_{ft}] = \exp\big(\alpha_f+\gamma_t+\beta_{22}C^{22}_f\mathbf 1\{t\ge2022\}+\beta_{23}\Delta C^{23}_f\mathbf 1\{t\ge2023\}
++\beta_{24}\Delta C^{24}_f\mathbf 1\{t\ge2024\}+\beta_{25}\Delta C^{25}_f\mathbf 1\{t\ge2025\}\big)$$
+
+$C^{22}_f$ is the coverage in force at the end of 2022; $\Delta C^{23}_f = C^{23}_f - C^{22}_f$ the coverage added by the
+packages of 2023, and so on (all in SD units of end-2023 coverage, not centred). Each $\beta_j$ is the effect per SD of one package's coverage **on top of** the earlier ones; a field's total effect
+in 2025 is the sum $\beta_{22}C^{22}_f+\beta_{23}\Delta C^{23}_f+\dots$.
+
+```{r table2}
+d2 <- d %>% mutate(p22 = as.integer(year >= 2022), p23 = as.integer(year >= 2023),
+                   p24 = as.integer(year >= 2024), p25 = as.integer(year >= 2025))
+m8 <- fepois(n ~ c22:p22 + dc23:p23 + dc24:p24 + dc25:p25 | field + year, data = d2, cluster = ~field)
+etable(m8, dict = c("c22:p22" = "Coverage end-2022 x (t>=2022)", "dc23:p23" = "Added in 2023 x (t>=2023)",
+                    "dc24:p24" = "Added in 2024 x (t>=2024)", "dc25:p25" = "Added in 2025 x (t>=2025)"),
+       fitstat = ~ n, se.below = TRUE, tex = FALSE) %>% kable()
+
+# total effect in 2025 for the average field = sum of beta_j x mean increment
+L   <- colMeans(dw[, c("c22", "dc23", "dc24", "dc25")])
+tot <- sum(L * coef(m8)); se_tot <- sqrt(drop(t(L) %*% vcov(m8) %*% L))
+cat(sprintf("Total effect by 2025 for the average field: %.3f (SE %.3f)\n", tot, se_tot))
+```
+
+## Table 3: the extremes of coverage
+
+Least- vs most-covered third of fields, middle third dropped:
+$$E[P_{ft}] = \exp\big(\alpha_f + \gamma_t + \beta\,\mathbf 1\{f\in T_3\}\,\text{Post}_t\big), \qquad f \in T_1 \cup T_3,$$
+where $T_1$ and $T_3$ are the least and most covered thirds by end-2023 coverage. $\beta$ is the post-2022 change of
+the top third relative to the bottom third, a binary version of the main test.
+
+```{r table3}
+m9 <- fepois(n ~ high:post | field + year, data = d %>% filter(terc != 2) %>% mutate(high = as.integer(terc == 3)),
+             cluster = ~field)
+etable(m9, dict = c("high:post" = "Top tercile x Post (vs bottom)"), fitstat = ~ n, se.below = TRUE, tex = FALSE) %>%
+  kable()
+```
+
+## The three maps side by side
+
+The main test, model (1), with each map's dose $\text{Ban}^{m}_f$ (standardised within the map):
+$$E[P_{ft}] = \exp\big(\alpha_f + \gamma_t + \beta^{m}\,\text{Ban}^{m}_f\,\text{Post}_t\big).$$
+Columns: (1) industry map, the paper's field-level coverage; (2) industry map, coverage
+summed up from the cells; (3)–(4) the same for the product-name map; (5) ALP (the two are identical).
+
+```{r maps-table}
+run_map <- function(mp, src) {
+  dd <- if (src == "official") filter(off_cov, map == mp, end == 2023) %>% select(field, cov = cov_official)
+        else filter(dose_field, map == mp, end == 2023) %>% select(field, cov)
+  dd <- dd %>% mutate(ban = (cov - mean(cov)) / sd(cov))
+  fepois(n ~ ban:post | field + year, data = d %>% select(-ban) %>% left_join(dd, by = "field"), cluster = ~field)
+}
+# (1) industry, paper's field coverage; (2) industry, summed from cells; (3) product-name, paper; (4) product-name,
+# summed from cells; (5) ALP (identical either way)
+mm <- list(`(1)` = run_map("industry", "official"), `(2)` = run_map("industry", "base"),
+           `(3)` = run_map("text", "official"), `(4)` = run_map("text", "base"), `(5)` = run_map("alp", "base"))
+etable(mm, dict = c("ban:post" = "Ban x Post"), fitstat = ~ n, se.below = TRUE, tex = FALSE) %>% kable()
+```
+
+## Subclass level
+
+The same design one level down: subclass × year (subclass counts `n_sub`), the subclass's own end-2023 coverage per
+SD, subclass and year effects; then within fields (field × year effects), which compares subclasses of the same field.
+For subclass $s$ in field $f(s)$:
+$$\text{(1), (3)}:\quad E[P_{st}] = \exp\big(\alpha_s + \gamma_t + \beta\,\text{Ban}_s\,\text{Post}_t\big)$$
+$$\text{(2), (4)}:\quad E[P_{st}] = \exp\big(\alpha_s + \gamma_{f(s)t} + \beta\,\text{Ban}_s\,\text{Post}_t\big)$$
+$\gamma_{f(s)t}$ absorbs everything that happens to the whole field in a year, so in (2) and (4) $\beta$ comes only
+from differences in coverage between subclasses of the same field. Subclasses with fewer than 10 patents in 2015–21
+are dropped; SEs clustered by subclass.
+
+```{r subclass}
+sy <- base %>% mutate(year = year(month)) %>% group_by(subclass, year) %>%
+  summarise(n = sum(n_sub), field = first(field), across(c(W_industry, B_industry_end2023, W_alp, B_alp_end2023), sum),
+            .groups = "drop") %>%
+  group_by(subclass) %>% filter(sum(n[year <= 2021]) >= 10) %>% ungroup() %>%   # drop near-empty subclasses
+  mutate(cov_ind = B_industry_end2023 / W_industry, cov_alp = B_alp_end2023 / W_alp, post = as.integer(year >= 2022)) %>%
+  filter(!is.na(cov_ind), !is.na(cov_alp)) %>%
+  mutate(ban_ind = (cov_ind - mean(cov_ind)) / sd(cov_ind), ban_alp = (cov_alp - mean(cov_alp)) / sd(cov_alp))
+# (1) industry; (2) industry, within field; (3) ALP; (4) ALP, within field
+ms <- list(`(1)` = fepois(n ~ ban_ind:post | subclass + year, data = sy, cluster = ~subclass),
+           `(2)` = fepois(n ~ ban_ind:post | subclass + field^year, data = sy, cluster = ~subclass),
+           `(3)` = fepois(n ~ ban_alp:post | subclass + year, data = sy, cluster = ~subclass),
+           `(4)` = fepois(n ~ ban_alp:post | subclass + field^year, data = sy, cluster = ~subclass))
+etable(ms, dict = c("ban_ind:post" = "Ban (industry) x Post", "ban_alp:post" = "Ban (ALP) x Post"),
+       fitstat = ~ n, se.below = TRUE, tex = FALSE) %>% kable()
+cat(n_distinct(sy$subclass), "subclasses with at least 10 patents in 2015-21 and coverage on both maps\n")
+```
+
+## Time-varying total coverage: heterogeneous adoption (DIDHAD)
+
+Tables 1–3 fix each field's dose at its end-2023 value. Here the dose follows the packages: $D_{ft}$ is field $f$'s
+**total** coverage by all EU bans of 2022 and later that were in force during year $t$ (the cumulative level, every
+package so far, averaged over the days of the year; not the increment of one package). It is 0 for every field
+before 2022. The 2014 oil-equipment list (an authorisation regime, about 1% of a field's imports) is left out, as in
+the main dose. Coverage comes from `field_ban_coverage_periods.csv` (scheme "year", column `cov22`), on the map
+chosen by `DOSE_MAP`.
+
+**Why this design.** Every field gets *some* coverage from 2022, so there is no untreated comparison group. The
+heterogeneous-adoption estimator of de Chaisemartin, Ciccia, D'Haultfœuille and Knau (R package `DIDHAD`) uses the
+fields with doses **close to zero** as quasi-untreated: it estimates, by a local-linear regression, what fields with
+dose zero would have done, and compares everyone else with that. It is linear, so the outcome is $\log P_{ft}$
+(every field has patents in every year).
+
+**What it estimates.** For each year $\ell = 1, \dots, 4$ after adoption (2022, …, 2025):
+$$\hat\beta_\ell = \frac{E\big[\log P_{f,2021+\ell} - \log P_{f,2021}\big] - \big(\text{same change for fields at dose } 0\big)}{E[D_{f,2021+\ell}]},$$
+the change in log patents since 2021 relative to quasi-untreated fields, **divided by the average dose in force in
+that year**. So $\hat\beta_\ell$ is an effect *per unit of coverage* (from 0 to 1); multiplied by the SD of
+end-2023 coverage it is comparable to the main −0.096. Placebos repeat the computation for the years before 2022.
+
+```{r didhad}
+suppressPackageStartupMessages(library(DIDHAD))
+tv <- read_csv(file.path(PROC, "ban_coverage", "field_ban_coverage_periods.csv"), show_col_types = FALSE) %>%
+  filter(scheme == "year", map == DOSE_MAP) %>%
+  transmute(field, year = as.integer(period), dose = cov22)          # total 2022-bans coverage in force, year average
+hd <- d %>% select(field, year, n) %>% inner_join(tv, by = c("field", "year")) %>%
+  mutate(ly = log(n), t = year - 2014) %>% arrange(field, year)
+stopifnot(all(hd$n > 0), all(hd$dose[hd$year < 2022] == 0), nrow(hd) == 35 * 11)
+
+had_fit <- did_had(as.data.frame(hd), "ly", "field", "t", "dose", effects = 4, placebo = 4,
+                   yatchew = TRUE, graph_off = TRUE)$results
+had_tab <- as_tibble(had_fit$resmat, rownames = "term") %>%
+  transmute(term, estimate = Estimate, se = SE, ci_lo = `LB.CI`, ci_hi = `UB.CI`) %>%
+  mutate(k = as.integer(str_extract(term, "\\d+")),
+         year = if_else(str_detect(term, "Effect"), 2021L + k, 2021L - k)) %>%
+  left_join(hd %>% group_by(year) %>% summarise(mean_dose = mean(dose)), by = "year") %>%
+  mutate(per_sd = estimate * sd23, ci_lo_sd = ci_lo * sd23, ci_hi_sd = ci_hi * sd23)
+had_tab %>% select(term, year, mean_dose, estimate, ci_lo, ci_hi, per_sd, ci_lo_sd, ci_hi_sd) %>%
+  kable(digits = 3, caption = "DIDHAD: effect per unit of total coverage (estimate) and per SD of end-2023 coverage (per_sd); placebos = years before 2022")
+```
+
+## Why do the later coefficients shrink although coverage keeps rising?
+
+Three numbers per year separate the possible reasons:
+
+1. **The average dose** $E[D_{ft}]$ in force: it rises from about 0.17 (2022) to about 0.6 (2025).
+2. **The implied total effect for the average field**, $\hat\beta_\ell \times E[D_{ft}]$: the log-point change in
+   patents that DIDHAD attributes to the bans in force that year (the numerator of $\hat\beta_\ell$). If the
+   per-unit coefficient falls only because the denominator grows, this number stays flat.
+3. **The fixed-dose event study** (as in the Figures section, $\beta_k$ on end-2023 coverage per SD): how far a field
+   1 SD more covered had fallen behind by year $k$, without any division by the dose.
+
+```{r didhad-diagnose}
+es_dose <- fepois(n ~ i(year, ban, ref = 2021) | field + year, data = d, cluster = ~field)
+es_k <- broom::tidy(es_dose) %>% transmute(year = as.integer(str_extract(term, "\\d{4}")), es_per_sd = estimate,
+                                           es_se = std.error)
+diag <- had_tab %>% filter(str_detect(term, "Effect")) %>%
+  transmute(year, mean_dose, per_unit = estimate, per_sd, total_effect = estimate * mean_dose) %>%
+  left_join(es_k, by = "year") %>%
+  left_join(hd %>% filter(year >= 2022) %>% group_by(year) %>% summarise(sd_dose = sd(dose)), by = "year")
+diag %>% select(year, mean_dose, sd_dose, per_unit, per_sd, total_effect, es_per_sd, es_se) %>%
+  kable(digits = 3, caption = "Per-unit effect, implied total effect and the fixed-dose event study, by year")
+
+# does later coverage go to fields that were already heavily covered?
+inc_cor <- cor(dw$c22, dw$c2025 - dw$c2022)
+cat(sprintf("Correlation across fields between end-2022 coverage and coverage added 2023-25: %.2f\n", inc_cor))
+cat("Package-by-package (Table 2):", paste(sprintf("%s %.3f (%.3f)", names(coef(m8)), coef(m8), se(m8)), collapse = "; "), "\n")
+```
+
+```{r fig-didhad, fig.height = 4.2}
+p <- diag %>%
+  transmute(year, `Average total coverage in force` = mean_dose,
+            `DIDHAD per SD of coverage` = per_sd,
+            `Implied effect for the average field (log points)` = total_effect,
+            `Fixed-dose event study, per SD` = es_per_sd) %>%
+  pivot_longer(-year) %>%
+  mutate(panel = if_else(name == "Average total coverage in force", "Dose", "Effects")) %>%
+  ggplot(aes(year, value, colour = name)) + geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(linewidth = 1) + geom_point() + facet_wrap(~ panel, scales = "free_y") +
+  scale_colour_manual(values = c("grey30", "#1f77b4", "#ff7f0e", "#2ca02c"), name = NULL) +
+  guides(colour = guide_legend(nrow = 2)) + labs(x = NULL, y = NULL)
+p; ggsave(file.path(FIG, "base_didhad_diagnosis.pdf"), p, width = 9, height = 4.2)
+```
+
+**Reading.** The per-unit coefficient falls from `r round(diag$per_unit[1], 2)` (2022) to
+`r round(diag$per_unit[4], 2)` (2025), but the implied effect for the average field does not shrink: it goes from
+`r round(diag$total_effect[1], 2)` in 2022 to `r round(diag$total_effect[2], 2)` in 2023 and then stays around
+`r round(mean(diag$total_effect[3:4]), 2)`. The fixed-dose event study shows the same shape without any division by
+the dose: the gap opens in 2022–23 (`r round(diag$es_per_sd[1], 3)`, `r round(diag$es_per_sd[2], 3)`) and then stays
+flat (`r round(diag$es_per_sd[3], 3)`, `r round(diag$es_per_sd[4], 3)`). So:
+
+1. **Mostly arithmetic.** DIDHAD divides each year's change by the dose in force that year. Average coverage keeps
+   rising (`r round(diag$mean_dose[2], 2)` in 2023, `r round(diag$mean_dose[4], 2)` in 2025), while the patent gap
+   stopped widening after 2023. Same numerator, bigger denominator: a smaller effect *per unit of coverage*.
+2. **The real question is why the gap stopped widening while bans kept coming.** Candidate reasons, not yet tested:
+   - *Later packages bite less.* Coverage is measured on 2019–21 Western imports. By 2024 Russia had adapted:
+     parallel imports were legalised in 2022, and goods were rerouted through third countries or replaced by
+     Chinese suppliers, so a product banned in 2024 cost less than one banned in 2022. Table 2 points the same way
+     only weakly: the 2023 additions have a clear effect, the 2024–25 additions have similar point estimates but
+     standard errors three to four times as large.
+   - *Diminishing returns in the dose.* The first bans hit the most important inputs; later ones extend lists to
+     marginal products. That is a concave dose-response, which a per-unit (linear) scaling turns into falling
+     coefficients.
+   - *The shock was front-loaded.* The exit of Western firms, the end of joint research and the loss of Western
+     patenting partners all happened in 2022, independently of later lists.
+   - *Later packages went partly to fields already covered* (correlation `r round(inc_cor, 2)` between end-2022
+     coverage and coverage added in 2023–25): extra coverage on top of high coverage may add little.
+3. **Precision and data in 2024–25.** Fewer fields have doses near zero once coverage spreads (the least covered
+   field is above 0.1 by 2025), so DIDHAD's comparison at dose zero becomes an extrapolation; and 2024–25 filings are
+   not all granted yet. Both make the late estimates noisier, but neither explains a flat gap.
+
+Note: this uses the ban data from before rule B6 (Annex VII Part B, 7 Dec 2026), which understate coverage in
+2022–23 by 1–2.5 percentage points of Western imports; the rerun of the pipeline will update these numbers.
+
+## DIDHAD event study, three maps (as in the 2 December note)
+
+Effects for 2022–2025 and placebos for 2017–2020, each relative to 2021, per SD of end-2023 coverage, with the
+estimator's robust 95% confidence intervals. Same design as above, run on each map's total coverage in force.
+
+```{r fig-didhad-es, fig.height = 4.8}
+run_had <- function(mp) {
+  tvm <- read_csv(file.path(PROC, "ban_coverage", "field_ban_coverage_periods.csv"), show_col_types = FALSE) %>%
+    filter(scheme == "year", map == mp) %>% transmute(field, year = as.integer(period), dose = cov22)
+  sd_m <- sd(off_cov %>% filter(map == mp, end == 2023) %>% pull(cov_official))   # SD of end-2023 coverage, this map
+  hm <- d %>% select(field, year, n) %>% inner_join(tvm, by = c("field", "year")) %>%
+    mutate(ly = log(n), t = year - 2014) %>% arrange(field, year)
+  r <- did_had(as.data.frame(hm), "ly", "field", "t", "dose", effects = 4, placebo = 4, graph_off = TRUE)$results$resmat
+  as_tibble(r, rownames = "term") %>%
+    transmute(term, k = as.integer(str_extract(term, "\\d+")),
+              year = if_else(str_detect(term, "Effect"), 2021L + k, 2021L - k),
+              est = Estimate * sd_m, lo = `LB.CI` * sd_m, hi = `UB.CI` * sd_m, map = mp) %>%
+    bind_rows(tibble(year = 2021L, est = 0, lo = 0, hi = 0, map = mp))
+}
+had3 <- map_dfr(MAPS, run_had)
+p <- ggplot(had3 %>% mutate(x = year + (match(map, MAPS) - 2) * 0.22), aes(x, est, colour = map)) +
+  geom_hline(yintercept = 0, colour = "grey50") + geom_vline(xintercept = 2021.5, linetype = 2, colour = "grey50") +
+  geom_errorbar(aes(ymin = lo, ymax = hi), width = 0) + geom_point(size = 1.6) +
+  scale_colour_manual(values = MAP_COL, labels = MAP_LAB, name = NULL) + scale_x_continuous(breaks = 2017:2025) +
+  coord_cartesian(ylim = c(-0.45, 0.35)) +
+  labs(x = NULL, y = "Effect per SD of coverage, base 2021")
+p; ggsave(file.path(FIG, "base_didhad_event_study.pdf"), p, width = 9, height = 4.8)
+```
+
+## Why DIDHAD seems to move in the opposite direction from the main event study
+
+The two event studies answer different questions, because they divide by different doses.
+
+- **Main event study** (fixed dose): $E[P_{ft}] = \exp\big(\alpha_f + \gamma_t + \sum_k \beta_k\,\text{Ban}_f\,\mathbf
+  1\{t=k\}\big)$ with $\text{Ban}_f$ the **end-2023** coverage, the same number in every year. $\beta_k$ = how far a
+  field 1 SD more covered (at end-2023) had fallen behind by year $k$. In 2022 only part of that coverage was in force
+  yet, so $\beta_{2022}$ is small; it grows as the bans arrive and then stays.
+- **DIDHAD** divides each year's change by the dose **in force that year**. In 2022 the dose was small, so a modest
+  gap per unit of a small dose is a large number; by 2025 the dose is large, and the same gap per unit is small.
+
+To check that this is the only difference, the chunk below runs the **main PPML design with the dose in force**,
+year by year:
+$$E[P_{ft}] = \exp\Big(\alpha_f + \gamma_t + \sum_{k=2022}^{2025} \theta_k\, D_{ft}\,\mathbf 1\{t=k\}\Big),$$
+$D_{ft}$ the total coverage in force in year $t$ (0 before 2022). $\theta_k$ is an effect per unit of the coverage in
+force in year $k$, like DIDHAD's, but estimated with the main PPML design (all fields, field and year effects, no
+local-linear step). Both are multiplied by the SD of end-2023 coverage.
+
+```{r fig-didhad-compare, fig.height = 4.5}
+tv_es <- fepois(n ~ i(year, dose, keep = 2022:2025) | field + year,
+                data = d %>% select(field, year, n) %>% inner_join(tv, by = c("field", "year")), cluster = ~field)
+cmp_es <- bind_rows(
+  es_k %>% transmute(year, est = es_per_sd, lo = es_per_sd - 1.96 * es_se, hi = es_per_sd + 1.96 * es_se,
+                     what = "Main event study: fixed end-2023 dose"),
+  broom::tidy(tv_es) %>% transmute(year = as.integer(str_extract(term, "\\d{4}")), est = estimate * sd23,
+                                   lo = (estimate - 1.96 * std.error) * sd23, hi = (estimate + 1.96 * std.error) * sd23,
+                                   what = "Main PPML design: dose in force that year"),
+  had_tab %>% filter(str_detect(term, "Effect")) %>%
+    transmute(year, est = per_sd, lo = ci_lo_sd, hi = ci_hi_sd, what = "DIDHAD: dose in force that year")) %>%
+  filter(year >= 2022)
+cmp_es %>% select(what, year, est) %>% pivot_wider(names_from = year, values_from = est) %>%
+  kable(digits = 3, caption = "Effects per SD, by year: fixed dose vs dose in force")
+p <- ggplot(cmp_es %>% mutate(x = year + (match(what, unique(what)) - 2) * 0.18), aes(x, est, colour = what)) +
+  geom_hline(yintercept = 0, colour = "grey50") +
+  geom_errorbar(aes(ymin = lo, ymax = hi), width = 0) + geom_point(size = 1.8) + geom_line(alpha = 0.5) +
+  scale_colour_manual(values = c("#ff7f0e", "#1f77b4", "#9467bd"), name = NULL) +
+  guides(colour = guide_legend(nrow = 3)) + labs(x = NULL, y = "Effect per SD of coverage")
+p; ggsave(file.path(FIG, "base_didhad_vs_main.pdf"), p, width = 9, height = 4.5)
+```
+
+
+## Continuous-treatment DiD: ATT(d) and ACRT(d) curves (`contdid`, ALP map)
+
+The estimator of Callaway, Goodman-Bacon and Sant'Anna, with Callaway's R package `contdid` (alpha version 0.1.3).
+The same estimates are part of the pipeline: `empirics/03_main_robustness/scripts/113_robust_contdid.R` (tables) and
+`114_explore_contdid_figure.R` (figures fig123–fig126), with subclass coverage at end-2023 and in 2023Q1 from
+`data/scripts/processing/process_subclass_coverage_points.py` and field coverage in 2023Q1 from
+`field_ban_coverage_periods.csv`. The pipeline version reads the pipeline's patent panels instead of this notebook's
+base panel; the counts are the same.
+For each unit (field or IPC subclass) the dose $D$ is its **end-2023 coverage on the ALP map**, fixed over time; all
+treated units start in 2022.
+
+**No unit is fully untreated, so level effects are not identified.** As the paper allows for this case, the
+**least-covered units serve as the comparison group**: they are coded as never-treated (dose 0). Then:
+
+- **The "ATT" curve is not a level effect.** It estimates $ATT(d\mid d) - ATT(d_{\text{low}}\mid d_{\text{low}})$:
+  how much more units with dose $d$ changed after 2022 than the low-dose group, i.e. the effect of dose $d$ **minus
+  whatever the low group itself experienced**. It would be a level effect only if the low group was unaffected by
+  the bans, which cannot be checked. It needs ordinary parallel trends with the low group. Below it is labelled
+  "relative to the low group".
+- **ACRT(d), the slope, is the identified object:** how much the effect changes for a small increase in coverage
+  around $d$. It does not depend on which units are the reference, but it needs **strong** parallel trends (units at
+  different doses would have responded alike to the same dose).
+
+**Outcome**: patents relative to the unit's own 2015–21 average, $y_{it} = P_{it}/\bar P_{i,\text{pre}}$, linear as
+the estimator requires; zero years are allowed. An ATT of −0.10 means patents fell by 10% of the pre-war level more
+than in the low-dose group. **Years 2015–2024**: 2025 is left out because only about 85% of its eventual grants are
+in the register yet. Effects are averaged over 2022–2024, each relative to 2021.
+
+**Shape of the curve.** *Parametric*: a B-spline in the dose, assumed correct (a global polynomial without knots; a
+straight line or quadratic for 35 fields, a cubic for subclasses). *Nonparametric (CCK)*: Chen, Christensen and
+Kankanala's data-driven choice of the spline, with confidence bands that account for that choice. In this version of
+the package CCK works only with two periods, so it compares the 2015–21 average with the 2022–24 average. It needs
+many units; it is used only at subclass level.
+
+```{r contdid-data}
+suppressPackageStartupMessages(library(contdid))
+set.seed(20261208)
+yr <- base %>% mutate(year = year(month)) %>% filter(year <= 2024)
+
+# fields: patents relative to own pre-war mean; ALP end-2023 coverage
+cd_f <- yr %>% group_by(field, field_en, year) %>% summarise(n = sum(n), .groups = "drop") %>%
+  left_join(dose_field %>% filter(map == "alp", end == 2023) %>% select(field, cov), by = "field") %>%
+  group_by(field) %>% mutate(y = n / mean(n[year <= 2021])) %>% ungroup()
+
+# subclasses: subclass counts (n_sub), at least 2 patents a year before the war, some imports mapped
+cd_s <- yr %>% group_by(subclass, year) %>% summarise(n = sum(n_sub), field = first(field), .groups = "drop") %>%
+  left_join(base %>% filter(month == M0) %>% group_by(subclass) %>%
+              summarise(W = sum(W_alp), B = sum(B_alp_end2023)), by = "subclass") %>%
+  filter(W > 0) %>% group_by(subclass) %>% mutate(n_pre = mean(n[year <= 2021])) %>% ungroup() %>%
+  filter(n_pre >= 2) %>% mutate(cov = B / W, y = n / n_pre, id = as.integer(factor(subclass)))
+
+# code the low-dose reference group as never-treated (dose 0, gname 0)
+set_ref <- function(x, low) x %>% mutate(D = if_else(low, 0, cov), G = if_else(low, 0, 2022)) %>% as.data.frame()
+q_f <- quantile(distinct(cd_f, field, cov)$cov, 0.25)
+q_s <- quantile(distinct(cd_s, id, cov)$cov, 0.10)
+REF <- list(
+  fields = list(`coverage < 0.05 (3 fields)`         = set_ref(cd_f, cd_f$cov < 0.05),
+                `bottom quartile of fields`           = set_ref(cd_f, cd_f$cov <= q_f)),
+  subclasses = list(`coverage < 0.02`                 = set_ref(cd_s, cd_s$cov < 0.02),
+                    `bottom decile of subclasses`     = set_ref(cd_s, cd_s$cov <= q_s)))
+map_dfr(names(REF), function(lv) map_dfr(names(REF[[lv]]), function(r) {
+  x <- REF[[lv]][[r]] %>% distinct(id = if (lv == "fields") field else id, G, D)
+  tibble(level = lv, reference = r, units = nrow(x), `in reference group` = sum(x$G == 0),
+         `max dose in reference` = round(max(REF[[lv]][[r]]$cov[REF[[lv]][[r]]$G == 0]), 3))
+})) %>% kable(caption = "Reference (low-dose) groups")
+cd_f %>% filter(cov <= q_f) %>% distinct(field, field_en, cov) %>% arrange(cov) %>%
+  kable(digits = 3, caption = "Fields in the bottom quartile of ALP coverage")
+```
+
+```{r contdid-fit}
+cd_fit <- function(x, id, degree, method = "parametric", periods = "years") {
+  if (periods == "two") {   # CCK: average pre-war and post-war years
+    x <- x %>% mutate(year = if_else(year <= 2021, 1L, 2L), G = if_else(G > 0, 2, 0)) %>%
+      group_by(across(all_of(c(id, "year", "D", "G")))) %>% summarise(y = mean(y), .groups = "drop") %>% as.data.frame()
+  }
+  args <- list(yname = "y", tname = "year", idname = id, dname = "D", gname = "G", data = x,
+               aggregation = "dose", control_group = "nevertreated", biters = 1000, cband = TRUE)
+  if (method == "cck") {   # CCK chooses the curve separately for each target
+    lv <- do.call(cont_did, c(args, target_parameter = "level", dose_est_method = "cck"))
+    sl <- do.call(cont_did, c(args, target_parameter = "slope", dose_est_method = "cck"))
+  } else {
+    lv <- sl <- do.call(cont_did, c(args, target_parameter = "level", degree = degree, num_knots = 0))
+  }
+  list(lv = lv, sl = sl, curve = tibble(dose = lv$dose, att = lv$att.d, att_lo = lv$att.d - lv$att.d_crit.val * lv$att.d_se,
+                      att_hi = lv$att.d + lv$att.d_crit.val * lv$att.d_se,
+                      acrt = sl$acrt.d, acrt_lo = sl$acrt.d - sl$acrt.d_crit.val * sl$acrt.d_se,
+                      acrt_hi = sl$acrt.d + sl$acrt.d_crit.val * sl$acrt.d_se),
+       overall = tibble(ATT = lv$overall_att, ATT_se = lv$overall_att_se, ACRT = sl$overall_acrt, ACRT_se = sl$overall_acrt_se))
+}
+sd_alp <- sd(distinct(cd_f, field, cov)$cov)   # SD of end-2023 ALP coverage across fields
+runs <- list(
+  list(level = "fields",     ref = names(REF$fields)[1],     spec = "linear",           id = "field", degree = 1),
+  list(level = "fields",     ref = names(REF$fields)[1],     spec = "quadratic",        id = "field", degree = 2),
+  list(level = "fields",     ref = names(REF$fields)[2],     spec = "linear",           id = "field", degree = 1),
+  list(level = "fields",     ref = names(REF$fields)[2],     spec = "quadratic",        id = "field", degree = 2),
+  list(level = "subclasses", ref = names(REF$subclasses)[1], spec = "cubic",            id = "id",    degree = 3),
+  list(level = "subclasses", ref = names(REF$subclasses)[1], spec = "CCK (2 periods)",  id = "id",    method = "cck"),
+  list(level = "subclasses", ref = names(REF$subclasses)[2], spec = "cubic",            id = "id",    degree = 3),
+  list(level = "subclasses", ref = names(REF$subclasses)[2], spec = "CCK (2 periods)",  id = "id",    method = "cck"))
+cd_res <- map(runs, function(r) {
+  out <- cd_fit(REF[[r$level]][[r$ref]], r$id, r$degree %||% 3, r$method %||% "parametric",
+                if (identical(r$method, "cck")) "two" else "years")
+  list(lv = out$lv, sl = out$sl, label = paste0(r$level, ", ", r$spec, ", vs ", r$ref),
+       curve = out$curve %>% mutate(level = r$level, ref = r$ref, spec = r$spec),
+       overall = out$overall %>% mutate(level = r$level, ref = r$ref, spec = r$spec))
+})
+cd_over <- map_dfr(cd_res, "overall")
+cd_over %>% mutate(`ACRT per SD` = ACRT * sd_alp, `ACRT per SD se` = ACRT_se * sd_alp) %>%
+  select(level, ref, spec, ATT, ATT_se, ACRT, ACRT_se, `ACRT per SD`, `ACRT per SD se`) %>%
+  kable(digits = 3, caption = "Overall ATT relative to the low group (not a level effect) and overall ACRT (per unit of coverage, and per SD of field coverage)")
+```
+
+The package's own plots (`ggcont_did`): the estimated curve with its uniform confidence band, for the runs with the
+nearest-to-zero reference group (results for the other reference groups are in the table above).
+
+```{r fig-contdid, fig.height = 9}
+suppressPackageStartupMessages(library(patchwork))
+pick <- function(level, spec) cd_res[[which(map_lgl(runs, ~ .x$level == level && .x$spec == spec &&
+                                                     .x$ref == names(REF[[level]])[1]))]]
+pkg_pair <- function(res) {
+  (ggcont_did(res$lv, type = "att") + ggtitle(paste(res$label, "- ATT(d) relative to the low group"))) /
+  (ggcont_did(res$sl, type = "acrt") + ggtitle(paste(res$label, "- ACRT(d)")))
+}
+p1 <- pkg_pair(pick("fields", "linear")) | pkg_pair(pick("fields", "quadratic"))
+p2 <- pkg_pair(pick("subclasses", "cubic")) | pkg_pair(pick("subclasses", "CCK (2 periods)"))
+p1 <- p1 & theme(plot.title = element_text(size = 8)); p2 <- p2 & theme(plot.title = element_text(size = 8))
+p1; p2
+ggsave(file.path(FIG, "base_contdid_fields.pdf"), p1, width = 11, height = 8)
+ggsave(file.path(FIG, "base_contdid_subclasses.pdf"), p2, width = 11, height = 8)
+```
+
+**Figures in the style of the paper** (Callaway, Goodman-Bacon and Sant'Anna, Figures 5 and 8): the estimated curve,
+the 95% **pointwise** confidence interval (dark) and the 95% **uniform** confidence band (light; it covers the whole
+curve at once, so it is the one to use for statements like "the slope is negative over the whole range").
+
+```{r fig-contdid-paper, fig.height = 9}
+paper_plot <- function(res, type, title) {
+  r <- if (type == "att") res$lv else res$sl
+  est <- if (type == "att") r$att.d else r$acrt.d
+  se  <- if (type == "att") r$att.d_se else r$acrt.d_se
+  cv  <- if (type == "att") r$att.d_crit.val else r$acrt.d_crit.val
+  dd <- tibble(dose = r$dose, est = est, plo = est - 1.96 * se, phi = est + 1.96 * se,
+               ulo = est - cv * se, uhi = est + cv * se)
+  ggplot(dd, aes(dose, est)) +
+    geom_ribbon(aes(ymin = ulo, ymax = uhi), fill = "#c6dbef") +
+    geom_ribbon(aes(ymin = plo, ymax = phi), fill = "#8db6d9") +
+    geom_line(colour = "#08306b", linewidth = 1) + geom_hline(yintercept = 0, linetype = "dotted") +
+    labs(x = "End-2023 ban coverage (ALP map)",
+         y = if (type == "att") "Effect on patents / pre-war level,\nrelative to the low group" else "Average causal response\n(per unit of coverage)",
+         title = title) +
+    theme_classic(base_size = 10) + theme(plot.title = element_text(size = 9))
+}
+fq_ <- pick("fields", "quadratic"); sc_ <- pick("subclasses", "cubic"); ck_ <- pick("subclasses", "CCK (2 periods)")
+p <- (paper_plot(fq_, "att",  "Fields, quadratic: ATT(d) relative to pharma, biotech, medical") |
+      paper_plot(fq_, "acrt", "Fields, quadratic: ACRT(d)")) /
+     (paper_plot(sc_, "att",  "Subclasses, cubic: ATT(d) relative to coverage < 0.02") |
+      paper_plot(sc_, "acrt", "Subclasses, cubic: ACRT(d)")) /
+     (paper_plot(ck_, "att",  "Subclasses, nonparametric (CCK, 2 periods): ATT(d) relative to coverage < 0.02") |
+      paper_plot(ck_, "acrt", "Subclasses, nonparametric (CCK, 2 periods): ACRT(d)"))
+p; ggsave(file.path(FIG, "base_contdid_paper_style.pdf"), p, width = 10, height = 10)
+```
+
+**Which doses the single TWFE coefficient listens to** (as the paper's Figure 6). With the dose $D$ (the low group
+at 0), the TWFE slope on $D \times \text{Post}$ is a weighted average of the ACRT curve,
+$\beta^{TWFE} = \int w^{acr}(l)\,ACRT(l)\,dl$, with weights
+$$w^{acr}(l) = \frac{\big(E[D \mid D \ge l] - E[D]\big)\,P(D \ge l)}{\operatorname{Var}(D)},$$
+which are positive and integrate to one but are not the distribution of the dose: they put most weight on doses near
+the middle of the distribution. Solid line: density of the dose among treated units; dotted: $w^{acr}$; the vertical
+line marks $E[D]$.
+
+```{r fig-contdid-weights, fig.height = 4.2}
+acr_weights <- function(D, lab) {
+  grid <- seq(0, 1, by = 0.005); m <- mean(D); v <- mean((D - m)^2)
+  w <- sapply(grid, function(l) if (any(D >= l)) (mean(D[D >= l]) - m) * mean(D >= l) / v else 0)
+  dens <- density(D[D > 0], from = 0, to = 1, n = length(grid))
+  bind_rows(tibble(dose = grid, value = w, what = "TWFE weight on ACRT(d)"),
+            tibble(dose = dens$x, value = dens$y, what = "Density of dose among treated")) %>%
+    mutate(level = lab, mean_D = m)
+}
+wt <- bind_rows(acr_weights(distinct(REF$fields[[1]], field, D)$D, "Fields (low group: coverage < 0.05)"),
+                acr_weights(distinct(REF$subclasses[[1]], id, D)$D, "Subclasses (low group: coverage < 0.02)"))
+p <- ggplot(wt, aes(dose, value, linetype = what)) + geom_line(colour = "#4682b4", linewidth = 0.9) +
+  geom_vline(aes(xintercept = mean_D), linetype = "dotted", colour = "grey40") +
+  geom_hline(yintercept = 0, colour = "#e34a33", linetype = "dotted") +
+  facet_wrap(~ level) + scale_linetype_manual(values = c("solid", "dotted"), name = NULL) +
+  labs(x = "End-2023 ban coverage (ALP map)", y = "Weight / density") +
+  theme_classic(base_size = 10) + theme(legend.position = "bottom")
+p; ggsave(file.path(FIG, "base_contdid_weights.pdf"), p, width = 9, height = 4.2)
+```
+
+### Alternative dose: coverage in force in 2023Q1
+
+The same estimates with the dose measured as **coverage in force in the first quarter of 2023** (the average of
+January–March 2023, from the monthly $B$ and $W$ of the base panel), instead of end-2023. It counts the bans of 2022
+and of the February 2023 package, but not those of June and December 2023. The low-group rules are the same
+(fields below 0.05, subclasses below 0.02).
+
+```{r contdid-q1}
+q1_months <- as.Date(c("2023-01-01", "2023-02-01", "2023-03-01"))
+q1_f <- base %>% filter(month %in% q1_months) %>% group_by(field) %>% summarise(cov_q1 = sum(B_alp) / sum(W_alp))
+q1_s <- base %>% filter(month %in% q1_months) %>% group_by(subclass) %>% summarise(cov_q1 = sum(B_alp) / sum(W_alp))
+cd_f_q1 <- cd_f %>% left_join(q1_f, by = "field") %>% mutate(cov = cov_q1)
+cd_s_q1 <- cd_s %>% left_join(q1_s, by = "subclass") %>% mutate(cov = cov_q1)
+REF_Q1 <- list(fields = set_ref(cd_f_q1, cd_f_q1$cov < 0.05), subclasses = set_ref(cd_s_q1, cd_s_q1$cov < 0.02))
+cd_f_q1 %>% distinct(field, field_en, cov) %>% filter(cov < 0.05) %>% arrange(cov) %>%
+  kable(digits = 3, caption = "Low-group fields under the 2023Q1 dose")
+tibble(level = c("fields", "subclasses"),
+       `units in low group` = c(sum(distinct(REF_Q1$fields, field, G)$G == 0), sum(distinct(REF_Q1$subclasses, id, G)$G == 0)),
+       `corr. with end-2023 dose` = c(cor(distinct(cd_f_q1, field, cov)$cov, distinct(cd_f, field, cov)$cov),
+                                      cor(distinct(cd_s_q1, id, cov)$cov, distinct(cd_s, id, cov)$cov))) %>% kable(digits = 2)
+
+runs_q1 <- list(list(level = "fields", spec = "quadratic", id = "field", degree = 2),
+                list(level = "subclasses", spec = "cubic", id = "id", degree = 3),
+                list(level = "subclasses", spec = "CCK (2 periods)", id = "id", method = "cck"))
+cd_res_q1 <- map(runs_q1, function(r) {
+  out <- cd_fit(REF_Q1[[r$level]], r$id, r$degree %||% 3, r$method %||% "parametric",
+                if (identical(r$method, "cck")) "two" else "years")
+  c(out, list(label = paste0(r$level, ", ", r$spec)))
+})
+map_dfr(seq_along(runs_q1), function(i) cd_res_q1[[i]]$overall %>%
+          mutate(level = runs_q1[[i]]$level, spec = runs_q1[[i]]$spec, .before = 1)) %>%
+  mutate(`ACRT per SD` = ACRT * sd(distinct(cd_f_q1, field, cov)$cov)) %>%
+  kable(digits = 3, caption = "2023Q1 dose: overall ATT relative to the low group and overall ACRT (per SD of 2023Q1 field coverage)")
+```
+
+```{r fig-contdid-q1, fig.height = 9}
+p <- (paper_plot(cd_res_q1[[1]], "att",  "2023Q1 dose. Fields, quadratic: ATT(d) relative to the low group") |
+      paper_plot(cd_res_q1[[1]], "acrt", "2023Q1 dose. Fields, quadratic: ACRT(d)")) /
+     (paper_plot(cd_res_q1[[2]], "att",  "2023Q1 dose. Subclasses, cubic: ATT(d) relative to coverage < 0.02") |
+      paper_plot(cd_res_q1[[2]], "acrt", "2023Q1 dose. Subclasses, cubic: ACRT(d)")) /
+     (paper_plot(cd_res_q1[[3]], "att",  "2023Q1 dose. Subclasses, CCK (2 periods): ATT(d) relative to coverage < 0.02") |
+      paper_plot(cd_res_q1[[3]], "acrt", "2023Q1 dose. Subclasses, CCK (2 periods): ACRT(d)"))
+p <- p & labs(x = "Ban coverage in force, 2023Q1 (ALP map)")
+p; ggsave(file.path(FIG, "base_contdid_paper_style_2023q1.pdf"), p, width = 10, height = 10)
+```
+
+
+
+**Pre-trends.** The same estimator aggregated by event time (`aggregation = "eventstudy"`), for the level effect
+(treated against the low group, all doses pooled) and for the slope. With the default "varying" base period, each
+pre-war coefficient compares one year with the year before, so they should be close to zero.
+
+```{r fig-contdid-es, fig.height = 7}
+cd_es <- function(x, id, tp, lab) {
+  r <- cont_did(yname = "y", tname = "year", idname = id, dname = "D", gname = "G", data = x,
+                target_parameter = tp, aggregation = "eventstudy", control_group = "nevertreated",
+                degree = if (id == "field") 1 else 3, biters = 1000)
+  autoplot(r) + ggtitle(lab) + theme(plot.title = element_text(size = 9))
+}
+p <- (cd_es(REF$fields[[1]], "field", "level", "Fields: relative to coverage < 0.05") |
+      cd_es(REF$fields[[1]], "field", "slope", "Fields: slope")) /
+     (cd_es(REF$subclasses[[1]], "id", "level", "Subclasses: relative to coverage < 0.02") |
+      cd_es(REF$subclasses[[1]], "id", "slope", "Subclasses: slope"))
+p; ggsave(file.path(FIG, "base_contdid_event_study.pdf"), p, width = 10, height = 7)
+```
+
+```{r contdid-numbers, include = FALSE}
+ov <- function(lv, rf, sp, v) cd_over %>% filter(level == lv, ref == rf, spec == sp) %>% pull(v)
+R1f <- names(REF$fields)[1]; R2f <- names(REF$fields)[2]; R1s <- names(REF$subclasses)[1]
+```
+
+**Reading.**
+
+- **Fields, against the three near-zero fields** (pharmaceuticals, biotechnology, medical technology): every other
+  field fell after 2022, relative to these three, by about `r round(-ov("fields", R1f, "linear", "ATT"), 2)` of its pre-war level relative to
+  them, with flat pre-war years in the event study. But the curve is shallow: the overall slope is
+  `r round(ov("fields", R1f, "linear", "ACRT"), 2)` per unit of coverage (`r round(ov("fields", R1f, "linear", "ACRT") * sd_alp, 3)`
+  per SD, SE `r round(ov("fields", R1f, "linear", "ACRT_se") * sd_alp, 3)`). Most of the gap is a difference
+  between the health and bio fields and everything else, the step seen in the quartile figure. It is a level effect
+  of the bans only if those three fields were unaffected and would have moved like the rest, which cannot be tested.
+- **Fields, against the bottom quartile**: a gap of `r round(ov("fields", R2f, "linear", "ATT"), 2)` and an
+  almost flat curve (slope `r round(ov("fields", R2f, "linear", "ACRT") * sd_alp, 3)` per SD, not significant).
+  Among fields with real coverage, more coverage adds little.
+- **Subclasses, against the near-zero subclasses**: no gap on average (`r round(ov("subclasses", R1s, "cubic", "ATT"), 2)`,
+  SE `r round(ov("subclasses", R1s, "cubic", "ATT_se"), 2)`), no pre-trends, and a negative but imprecise slope
+  (`r round(ov("subclasses", R1s, "cubic", "ACRT") * sd_alp, 3)` per SD of field coverage, SE
+  `r round(ov("subclasses", R1s, "cubic", "ACRT_se") * sd_alp, 3)`), driven by the most covered subclasses
+  (coverage near 1). Subclasses with no banned products did **not** grow more than the rest, unlike the health and
+  bio fields at field level, so the field-level level gap may reflect what was special about those fields rather
+  than the absence of bans; this is the strong-parallel-trends question in another form.
+- **CCK** (data-driven curve): its bands are wide at both ends, and with only two periods it compares the whole
+  2015–21 average with 2022–24, so slow pre-war trends enter the estimate. It does not change the picture and is
+  not a better main specification here; the parametric curves with yearly data and visible pre-trends are more
+  informative.
+- These curves are on a linear outcome and compare across all fields (the package takes no fixed effects or
+  covariates yet), so they are not directly comparable with the PPML estimates with field and year effects; the
+  subclass curves in particular do not hold the field fixed.
+
+# Figures
+
+## Event study of the main test, three maps
+
+$$E[P_{ft}] = \exp\Big(\alpha_f + \gamma_t + \sum_{k\neq2021}\beta_k\,\text{Ban}_f\,\mathbf 1\{t=k\}\Big):$$
+the coefficient for each year relative to 2021. Flat before 2022 = no pre-trend.
+
+```{r fig-es, fig.height = 4.5}
+es <- map_dfr(c("industry", "text", "alp"), function(mp) {
+  src <- if (mp == "alp") "base" else "official"
+  dd  <- if (src == "official") filter(off_cov, map == mp, end == 2023) %>% select(field, cov = cov_official)
+         else filter(dose_field, map == mp, end == 2023) %>% select(field, cov)
+  dd  <- dd %>% mutate(ban = (cov - mean(cov)) / sd(cov))
+  m   <- fepois(n ~ i(year, ban, ref = 2021) | field + year, data = d %>% select(-ban) %>% left_join(dd, by = "field"),
+                cluster = ~field)
+  broom::tidy(m, conf.int = TRUE) %>% mutate(year = as.integer(str_extract(term, "\\d{4}")), map = mp) %>%
+    bind_rows(tibble(year = 2021L, estimate = 0, conf.low = 0, conf.high = 0, map = mp))
+})
+p <- ggplot(es, aes(year, estimate, colour = map)) +
+  geom_hline(yintercept = 0, colour = "grey50") + geom_vline(xintercept = 2021.5, linetype = 2, colour = "grey50") +
+  geom_pointrange(aes(ymin = conf.low, ymax = conf.high), position = position_dodge(0.4), size = 0.3) +
+  scale_colour_manual(values = MAP_COL, labels = MAP_LAB, name = NULL) + scale_x_continuous(breaks = 2015:2025) +
+  labs(x = NULL, y = "Effect per SD of coverage (log points), base 2021")
+p; ggsave(file.path(FIG, "base_event_study_maps.pdf"), p, width = 9, height = 4.5)
+```
+
+## Raw patents by coverage tercile
+
+```{r fig-raw, fig.height = 4.5}
+raw <- d %>% group_by(terc, year) %>% summarise(n = sum(n), .groups = "drop") %>%
+  group_by(terc) %>% mutate(change = log(n) - log(n[year == 2021])) %>% ungroup()
+p <- ggplot(raw, aes(year, change, colour = factor(terc))) + geom_hline(yintercept = 0, colour = "grey50") +
+  geom_line(linewidth = 1) + geom_point() +
+  scale_colour_manual(values = c("1" = "#2ca02c", "2" = "grey55", "3" = "#d62728"),
+                      labels = c("Least covered third", "Middle third", "Most covered third"), name = NULL) +
+  scale_x_continuous(breaks = 2015:2025) + labs(x = NULL, y = "Log change in patents vs 2021")
+p; ggsave(file.path(FIG, "base_raw_terciles.pdf"), p, width = 9, height = 4.5)
+```
+
+## Which fields drive the lowest tercile
+
+```{r fig-fields, fig.height = 7}
+lvl <- d %>% filter(terc == 1) %>% group_by(field_en) %>% mutate(size = mean(n[year <= 2021])) %>% ungroup()
+p <- ggplot(lvl, aes(year, n)) + geom_line(colour = "#2ca02c") + facet_wrap(~ field_en, scales = "free_y", ncol = 4) +
+  scale_x_continuous(breaks = c(2015, 2020, 2025)) + labs(x = NULL, y = "Patents per year (own scale)") +
+  theme(strip.text = element_text(size = 8))
+p; ggsave(file.path(FIG, "base_lowest_tercile_fields.pdf"), p, width = 9, height = 7)
+```
+
+# Is it the war? Russia and Ukraine side by side
+
+The advisor's suggestion: show Russia and Ukraine in one table, so that the reader
+sees how much each country's patenting changed after the invasion, and then how much of the Russian change lines up
+with the bans. Ukraine has no ban coverage of its own, so it gets only a before/after term; Russia's coverage applied
+to Ukraine is kept only as a placebo column.
+
+## The stacked panel
+
+- **Russia**: the base panel of this notebook, summed to field × quarter × holder type (domestic inventions, mass
+  filers dropped, official IPC codes).
+- **Ukraine**: Ukrainian domestic inventions by field × quarter × holder type from
+  `data/processed/ru_ua_comparable/field_quarter.csv` (sample `inv`, built by `process_ru_ua_comparable.py`; same
+  WIPO fields and the same fractional counting). Utility models are left out, as in Russia.
+- Quarters 2015Q1–2024Q4 (2025 is incomplete), 2022Q1 dropped (it mixes pre- and post-invasion weeks), so
+  $\text{Post}_q = \mathbf 1\{q \ge \text{2022Q2}\}$.
+- $\text{Fee}_q = \mathbf 1\{q \ge \text{2019Q3}\}$: Ukraine raised its patent fees on 19 July 2019 and filings
+  dropped. With this dummy the Ukrainian pre-period can start in 2015, as the Russian one does.
+
+```{r ru-ua-panel}
+qlab <- function(m) paste0(year(m), "Q", quarter(m))
+HOLDERS <- c("firm", "university", "research", "individual", "other")
+
+# Russia: base panel -> field x quarter x holder type
+ru_q <- base %>% mutate(quarter = qlab(month)) %>%
+  group_by(field, quarter) %>%
+  summarise(across(all_of(paste0("n_", HOLDERS)), sum), .groups = "drop") %>%
+  pivot_longer(starts_with("n_"), names_to = "holder", names_prefix = "n_", values_to = "n") %>%
+  mutate(country = "Russia")
+
+# Ukraine: domestic inventions; records without an applicant name ("unknown") go to "other", as in Russia
+ua_q <- read_csv(file.path(PROC, "ru_ua_comparable", "field_quarter.csv"), show_col_types = FALSE) %>%
+  filter(country == "Ukraine", sample == "inv") %>%
+  mutate(holder = if_else(holder %in% HOLDERS, holder, "other")) %>%
+  group_by(country, holder, field, quarter) %>% summarise(n = sum(n), .groups = "drop")
+
+QS <- sort(unique(ru_q$quarter[ru_q$quarter <= "2024Q4"]))
+rq <- bind_rows(ru_q, ua_q) %>%
+  filter(quarter %in% QS) %>%
+  complete(country, holder, field = 1:35, quarter = QS, fill = list(n = 0)) %>%   # zeros are observations
+  left_join(select(dw, field, ban), by = "field") %>%                            # Russia's coverage (SD units)
+  mutate(ru   = as.integer(country == "Russia"),
+         ua   = 1L - ru,
+         tq   = (as.integer(substr(quarter, 1, 4)) - 2015) * 4 + as.integer(substr(quarter, 6, 6)) - 1,  # 0 = 2015Q1
+         qoy  = substr(quarter, 5, 6),                         # season: Q1..Q4
+         post = as.integer(quarter >= "2022Q2"),
+         fee  = as.integer(quarter >= "2019Q3")) %>%
+  filter(quarter != "2022Q1")
+
+# holders pooled: country x field x quarter
+rqf <- rq %>% group_by(country, ru, ua, field, ban, quarter, tq, qoy, post, fee) %>%
+  summarise(n = sum(n), .groups = "drop")
+
+rqf %>% group_by(country, year = substr(quarter, 1, 4)) %>% summarise(n = sum(n), .groups = "drop") %>%
+  pivot_wider(names_from = country, values_from = n) %>% kable(digits = 0, caption = "Patents per year in the stacked panel (2022 without Q1)")
+```
+
+## The equations: one regression per country
+
+Each column is a separate PPML regression on **one** country's field × quarter cells, with SEs clustered by field
+(35 clusters). Odd columns are Russia, even columns are Ukraine, and each pair adds the same terms to both countries.
+$t_q$ counts quarters since 2015Q1; $\mu_{s(q)}$ are season (quarter-of-year) effects; there are **no year effects**,
+because with them the before/after change $\theta$ could not be estimated: the country's own linear trend
+$\kappa\,t_q$ stands in for the pre-war path instead.
+
+**(1) Russia, before/after:**
+$$E[P_{fq}] = \exp\big(\alpha_f + \kappa\,t_q + \mu_{s(q)} + \theta\,\text{Post}_q\big)$$
+
+**(2) Ukraine, before/after**, with the 2019 fee break:
+$$E[P_{fq}] = \exp\big(\alpha_f + \kappa\,t_q + \mu_{s(q)} + \phi\,\text{Fee}_q + \theta\,\text{Post}_q\big)$$
+
+$\alpha_f$: each field's own level in that country; $\theta$: the change after the invasion for the average field,
+relative to the country's own pre-war trend and seasonality: "what the war, plus everything else from 2022, did".
+
+**(3) Russia + ban gradient:** (1) $+\ \beta\,\text{Ban}_f\,\text{Post}_q$. $\text{Ban}_f$ is centred, so $\theta$
+is now the change of a field with average coverage, and $\beta$ the extra change per SD of coverage.
+
+**(4) Ukraine + Russia's coverage (placebo):** (2) $+\ \beta\,\text{Ban}_f\,\text{Post}_q$, with $\text{Ban}_f$
+**Russia's** coverage copied to the Ukrainian field. Ukraine's true coverage is zero everywhere; the term tests
+whether fields with that label changed differently anyway.
+
+**(5)–(6) Field-specific trends:** (3) and (4) with $\kappa\,t_q$ replaced by $\tau_f\,t_q$, each field's own
+growth rate in that country.
+
+**(7)–(8) Holder composition:** (3) and (4) on field × holder type × quarter cells, with $\alpha_{fh}$ (each field's
+level for each holder type) and $\kappa_h\,t_q$ (a trend per holder type). Ukraine has many more university and
+individual patents; here each holder type is compared only with itself, and $\theta$, $\beta$ are averages over
+holder types.
+
+**Why separate regressions and not one stacked equation.** A stacked regression in which *every* term is interacted
+with the country (field × country effects, a trend per country, a Post per country, …) gives exactly the same
+coefficients as running the two countries separately: nothing in it is shared between the countries. Separate
+columns say the same thing more plainly. Stacking matters only to *test* differences between the countries (e.g.
+$\theta_{\text{RU}} = \theta_{\text{UA}}$); the chunk below checks the equivalence.
+
+```{r table4}
+d_ru  <- filter(rqf, country == "Russia");  d_ua  <- filter(rqf, country == "Ukraine")   # holders pooled
+d_ruh <- filter(rq,  country == "Russia");  d_uah <- filter(rq,  country == "Ukraine")   # by holder type
+
+# tq as a regressor = one linear trend for the country; field[tq] = a trend per field; holder[[tq]] = per holder type
+c1 <- fepois(n ~ post + tq                   | field + qoy,                        data = d_ru,  cluster = ~field)
+c2 <- fepois(n ~ post + fee + tq             | field + qoy,                        data = d_ua,  cluster = ~field)
+c3 <- fepois(n ~ post + ban:post + tq        | field + qoy,                        data = d_ru,  cluster = ~field)
+c4 <- fepois(n ~ post + ban:post + fee + tq  | field + qoy,                        data = d_ua,  cluster = ~field)
+c5 <- fepois(n ~ post + ban:post             | field[tq] + qoy,                    data = d_ru,  cluster = ~field)
+c6 <- fepois(n ~ post + ban:post + fee       | field[tq] + qoy,                    data = d_ua,  cluster = ~field)
+c7 <- fepois(n ~ post + ban:post             | field^holder + holder[[tq]] + qoy,  data = d_ruh, cluster = ~field)
+c8 <- fepois(n ~ post + ban:post + fee       | field^holder + holder[[tq]] + qoy,  data = d_uah, cluster = ~field)
+
+Y <- "Yes"; N <- ""
+etable(list(`(1) RU` = c1, `(2) UA` = c2, `(3) RU` = c3, `(4) UA` = c4,
+            `(5) RU` = c5, `(6) UA` = c6, `(7) RU` = c7, `(8) UA` = c8),
+       keep = c("^Post", "Ban", "Fee"),
+       dict = c("post" = "Post (theta)", "post:ban" = "Ban x Post (beta)", "ban:post" = "Ban x Post (beta)",
+                "fee" = "Fee 2019Q3 (phi)"),
+       order = c("^Post", "Ban", "Fee"),
+       extralines = list("Country"                 = rep(c("Russia", "Ukraine"), 4),
+                         "Field effects"           = c(Y, Y, Y, Y, Y, Y, N, N),
+                         "Field x holder effects"  = c(N, N, N, N, N, N, Y, Y),
+                         "Country trend"           = c(Y, Y, Y, Y, N, N, N, N),
+                         "Field trends"            = c(N, N, N, N, Y, Y, N, N),
+                         "Holder-type trends"      = c(N, N, N, N, N, N, Y, Y),
+                         "Season effects"          = rep(Y, 8)),
+       drop.section = c("fixef", "slopes"), fitstat = ~ n, se.below = TRUE, digits = 3, tex = FALSE) %>% kable()
+
+pct <- function(b) sprintf("%+.0f%%", 100 * (exp(b) - 1))
+cat("Columns (1)-(2) in percent: Russia", pct(coef(c1)[["post"]]), "| Ukraine", pct(coef(c2)[["post"]]), "\n")
+
+# check: a stacked regression with every term interacted with the country gives the same coefficients
+st <- fepois(n ~ ru:post + ru:ban:post + ru:tq + ua:post + ua:ban:post + ua:fee + ua:tq | field^country + country^qoy,
+             data = rqf, cluster = ~field)
+cat(sprintf("Stacked vs separate: beta Russia %.4f vs %.4f; beta Ukraine %.4f vs %.4f\n",
+            coef(st)[grep("^ru:post:ban$|^ru:ban:post$", names(coef(st)))], coef(c3)[grep("ban", names(coef(c3)))],
+            coef(st)[grep("ua.*ban|ban.*ua", names(coef(st)))], coef(c4)[grep("ban", names(coef(c4)))]))
+```
+
+How to read it:
+
+- **Columns (1) and (2)** are the two before/after changes the advisor asked for. They are each country's change after
+  February 2022 relative to its own trend; they are not comparable as "the war effect". The war hit Ukraine
+  directly (occupation, mobilisation, emigration, destroyed labs), while for Russia $\theta$ mixes the war, the
+  sanctions on average, the exit of foreign firms and the state's push for domestic technology.
+- **Column (3)** adds the within-Russia ban gradient. It should be close to the main −0.096; it differs only because
+  year effects are replaced by a trend and a post dummy, and the data are quarterly.
+- **The difference between the two $\theta$s is not the effect of the sanctions.** The ban effect comes only from
+  $\beta$, inside Russia.
+- **Column (4)**, the placebo: if Russia's coverage also predicted Ukrainian changes, the Russian gradient might
+  reflect something about the fields (e.g. a global decline of those technologies) rather than the bans. A positive
+  value is hard to read, because Ukraine's own war raised demand in the same dual-use fields.
+
+A caveat on 2023–24: the data are granted patents dated by filing; recent filings that are not yet granted are
+missing, and if Ukraine's office is slower than Rospatent since 2022, part of the Ukrainian decline is truncation.
+
+## Figure: the naked series and the country trends
+
+Total patents per quarter (log scale) in each country, with the prediction of columns (1) and (2) when
+$\text{Post}_q$ is set to zero: the country's own pre-war trend, seasonality and (for Ukraine) the fee break,
+extended past 2022. The gap after the dashed line is what $\theta$ measures.
+
+```{r fig-ru-ua, fig.height = 4.8}
+cf <- bind_rows(d_ru %>% mutate(fit0 = predict(c1, newdata = mutate(d_ru, post = 0L), type = "response")),
+                d_ua %>% mutate(fit0 = predict(c2, newdata = mutate(d_ua, post = 0L), type = "response"))) %>%
+  group_by(country, quarter) %>% summarise(actual = sum(n), `country trend, no war` = sum(fit0), .groups = "drop") %>%
+  mutate(date = as.Date(paste0(substr(quarter, 1, 4), "-", 3 * as.integer(substr(quarter, 6, 6)) - 2, "-01"))) %>%
+  pivot_longer(c(actual, `country trend, no war`), names_to = "series", values_to = "n")
+p <- ggplot(cf, aes(date, n, colour = series, linetype = series)) +
+  geom_vline(xintercept = as.Date("2022-02-24"), linetype = 2, colour = "grey50") +
+  geom_vline(data = tibble(country = "Ukraine", x = as.Date("2019-07-19")), aes(xintercept = x),
+             linetype = 3, colour = "grey50") +
+  geom_line(linewidth = 0.8) + scale_y_log10() +
+  facet_wrap(~ country, scales = "free_y") +
+  scale_colour_manual(values = c(actual = "#1f77b4", `country trend, no war` = "#ff7f0e"), name = NULL) +
+  scale_linetype_manual(values = c(actual = 1, `country trend, no war` = 2), name = NULL) +
+  labs(x = NULL, y = "Patents per quarter (log scale)",
+       caption = "Dashed vertical line: invasion (24 Feb 2022). Dotted (Ukraine): fee increase (19 Jul 2019). 2022Q1 left out.")
+p; ggsave(file.path(FIG, "base_ru_ua_trends.pdf"), p, width = 9, height = 4.8)
+```
+
+# Session
+
+```{r session}
+sessionInfo()
+```

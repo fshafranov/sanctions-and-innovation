@@ -50,6 +50,6 @@ empirics/all_figures/
 
 # Advisor meeting recordings, transcripts and notes on them (private)
 advisor feedbacks/
-# Rendered HTML of the base-panel notebook (large; the PDF is kept)
-empirics/13_base_panel/*.html
+# Rendered HTML of the exploratory notebooks (large; the PDF is kept)
+exploratory_notebooks/**/*.html
 reports/**/*.toc
