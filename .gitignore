@@ -47,3 +47,9 @@ empirics/logs/
 personal/
 # browse folder with a copy of every figure (empirics/common/collect_all_figures.py)
 empirics/all_figures/
+
+# Advisor meeting recordings, transcripts and notes on them (private)
+advisor feedbacks/
+# Rendered HTML of the base-panel notebook (large; the PDF is kept)
+empirics/13_base_panel/*.html
+reports/**/*.toc
