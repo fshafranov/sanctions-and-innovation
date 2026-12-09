@@ -1,0 +1,1391 @@
+app_year,group,area,holder_type,patents
+2012,diagnosis,"abdomen, digestive",individual,5.0
+2012,diagnosis,"abdomen, digestive",research,4.333333333333333
+2012,diagnosis,"abdomen, digestive",university,11.5
+2012,diagnosis,"bones, joints, spine",firm,0.5
+2012,diagnosis,"bones, joints, spine",individual,4.5
+2012,diagnosis,"bones, joints, spine",research,9.666666666666666
+2012,diagnosis,"bones, joints, spine",university,3.0
+2012,diagnosis,"brain, nerves, mind",individual,7.5
+2012,diagnosis,"brain, nerves, mind",research,14.666666666666666
+2012,diagnosis,"brain, nerves, mind",university,13.166666666666666
+2012,diagnosis,cancer,firm,1.0
+2012,diagnosis,cancer,individual,0.5
+2012,diagnosis,cancer,research,9.0
+2012,diagnosis,cancer,university,6.5
+2012,diagnosis,"dentistry, jaw",firm,1.0
+2012,diagnosis,"dentistry, jaw",individual,11.5
+2012,diagnosis,"dentistry, jaw",research,1.0
+2012,diagnosis,"dentistry, jaw",university,6.0
+2012,diagnosis,"ear, nose, throat",research,1.0
+2012,diagnosis,"ear, nose, throat",university,5.0
+2012,diagnosis,eye,firm,4.5
+2012,diagnosis,eye,individual,7.0
+2012,diagnosis,eye,research,20.5
+2012,diagnosis,eye,university,12.5
+2012,diagnosis,"heart, vessels",individual,8.0
+2012,diagnosis,"heart, vessels",research,18.5
+2012,diagnosis,"heart, vessels",university,22.333333333333332
+2012,diagnosis,"kidney, urology",individual,3.5
+2012,diagnosis,"kidney, urology",research,2.0
+2012,diagnosis,"kidney, urology",university,4.0
+2012,diagnosis,"lungs, infections",individual,4.0
+2012,diagnosis,"lungs, infections",research,13.5
+2012,diagnosis,"lungs, infections",university,12.833333333333334
+2012,diagnosis,"metabolism, endocrine",individual,4.333333333333333
+2012,diagnosis,"metabolism, endocrine",research,1.6666666666666665
+2012,diagnosis,"metabolism, endocrine",university,3.0
+2012,diagnosis,"pregnancy, gynaecology",firm,1.5
+2012,diagnosis,"pregnancy, gynaecology",individual,3.5
+2012,diagnosis,"pregnancy, gynaecology",research,5.833333333333333
+2012,diagnosis,"pregnancy, gynaecology",university,6.0
+2012,diagnosis,"skin, wounds, plastic",individual,4.5
+2012,diagnosis,"skin, wounds, plastic",research,5.5
+2012,diagnosis,"skin, wounds, plastic",university,6.0
+2012,diagnosis,unclassified,firm,8.833333333333334
+2012,diagnosis,unclassified,individual,32.166666666666664
+2012,diagnosis,unclassified,research,37.333333333333336
+2012,diagnosis,unclassified,university,38.666666666666664
+2012,diagnosis,veterinary,individual,1.5
+2012,diagnosis,veterinary,university,2.0
+2012,treatment,"abdomen, digestive",firm,1.0
+2012,treatment,"abdomen, digestive",individual,20.5
+2012,treatment,"abdomen, digestive",research,18.0
+2012,treatment,"abdomen, digestive",university,38.5
+2012,treatment,"bones, joints, spine",firm,5.0
+2012,treatment,"bones, joints, spine",individual,31.666666666666668
+2012,treatment,"bones, joints, spine",research,46.666666666666664
+2012,treatment,"bones, joints, spine",university,17.0
+2012,treatment,"brain, nerves, mind",firm,1.0
+2012,treatment,"brain, nerves, mind",individual,5.0
+2012,treatment,"brain, nerves, mind",research,15.5
+2012,treatment,"brain, nerves, mind",university,8.5
+2012,treatment,cancer,firm,2.0
+2012,treatment,cancer,individual,5.0
+2012,treatment,cancer,research,20.5
+2012,treatment,cancer,university,10.0
+2012,treatment,"dentistry, jaw",individual,11.0
+2012,treatment,"dentistry, jaw",research,1.0
+2012,treatment,"dentistry, jaw",university,10.0
+2012,treatment,"ear, nose, throat",individual,6.0
+2012,treatment,"ear, nose, throat",research,7.0
+2012,treatment,"ear, nose, throat",university,3.6666666666666665
+2012,treatment,eye,firm,7.0
+2012,treatment,eye,individual,9.0
+2012,treatment,eye,research,33.0
+2012,treatment,eye,university,6.0
+2012,treatment,"heart, vessels",firm,1.0
+2012,treatment,"heart, vessels",individual,8.5
+2012,treatment,"heart, vessels",research,21.5
+2012,treatment,"heart, vessels",university,15.666666666666666
+2012,treatment,"kidney, urology",individual,5.0
+2012,treatment,"kidney, urology",research,2.0
+2012,treatment,"kidney, urology",university,3.333333333333333
+2012,treatment,"lungs, infections",firm,3.5
+2012,treatment,"lungs, infections",individual,9.0
+2012,treatment,"lungs, infections",research,20.666666666666668
+2012,treatment,"lungs, infections",university,11.0
+2012,treatment,"metabolism, endocrine",individual,5.5
+2012,treatment,"metabolism, endocrine",research,4.0
+2012,treatment,"metabolism, endocrine",university,9.0
+2012,treatment,"pregnancy, gynaecology",individual,7.0
+2012,treatment,"pregnancy, gynaecology",research,6.5
+2012,treatment,"pregnancy, gynaecology",university,13.0
+2012,treatment,"skin, wounds, plastic",firm,3.0
+2012,treatment,"skin, wounds, plastic",individual,15.666666666666666
+2012,treatment,"skin, wounds, plastic",research,24.833333333333332
+2012,treatment,"skin, wounds, plastic",university,9.666666666666666
+2012,treatment,unclassified,firm,13.25
+2012,treatment,unclassified,individual,52.5
+2012,treatment,unclassified,research,57.833333333333336
+2012,treatment,unclassified,university,52.0
+2012,treatment,veterinary,firm,2.0
+2012,treatment,veterinary,individual,4.5
+2012,treatment,veterinary,research,9.0
+2012,treatment,veterinary,university,10.0
+2013,diagnosis,"abdomen, digestive",individual,2.5
+2013,diagnosis,"abdomen, digestive",research,7.0
+2013,diagnosis,"abdomen, digestive",university,8.666666666666666
+2013,diagnosis,"bones, joints, spine",individual,12.5
+2013,diagnosis,"bones, joints, spine",research,5.0
+2013,diagnosis,"bones, joints, spine",university,6.5
+2013,diagnosis,"brain, nerves, mind",individual,4.0
+2013,diagnosis,"brain, nerves, mind",research,11.333333333333334
+2013,diagnosis,"brain, nerves, mind",university,8.0
+2013,diagnosis,cancer,individual,1.0
+2013,diagnosis,cancer,research,4.166666666666666
+2013,diagnosis,cancer,university,7.5
+2013,diagnosis,"dentistry, jaw",individual,4.0
+2013,diagnosis,"dentistry, jaw",research,2.0
+2013,diagnosis,"dentistry, jaw",university,4.5
+2013,diagnosis,"ear, nose, throat",individual,1.0
+2013,diagnosis,"ear, nose, throat",university,2.6666666666666665
+2013,diagnosis,eye,firm,4.5
+2013,diagnosis,eye,individual,10.0
+2013,diagnosis,eye,research,29.0
+2013,diagnosis,eye,university,18.0
+2013,diagnosis,"heart, vessels",firm,1.0
+2013,diagnosis,"heart, vessels",individual,7.0
+2013,diagnosis,"heart, vessels",research,13.0
+2013,diagnosis,"heart, vessels",university,22.0
+2013,diagnosis,"kidney, urology",research,1.0
+2013,diagnosis,"kidney, urology",university,2.0
+2013,diagnosis,"lungs, infections",individual,6.0
+2013,diagnosis,"lungs, infections",research,6.5
+2013,diagnosis,"lungs, infections",university,9.333333333333334
+2013,diagnosis,"metabolism, endocrine",research,2.0
+2013,diagnosis,"metabolism, endocrine",university,6.5
+2013,diagnosis,"pregnancy, gynaecology",firm,0.6666666666666666
+2013,diagnosis,"pregnancy, gynaecology",individual,2.0
+2013,diagnosis,"pregnancy, gynaecology",research,9.5
+2013,diagnosis,"pregnancy, gynaecology",university,5.5
+2013,diagnosis,"skin, wounds, plastic",individual,4.0
+2013,diagnosis,"skin, wounds, plastic",research,1.3333333333333333
+2013,diagnosis,"skin, wounds, plastic",university,2.0
+2013,diagnosis,unclassified,firm,7.0
+2013,diagnosis,unclassified,individual,22.333333333333332
+2013,diagnosis,unclassified,research,38.5
+2013,diagnosis,unclassified,university,40.0
+2013,diagnosis,veterinary,research,0.3333333333333333
+2013,diagnosis,veterinary,university,0.5
+2013,treatment,"abdomen, digestive",firm,1.0
+2013,treatment,"abdomen, digestive",individual,21.0
+2013,treatment,"abdomen, digestive",research,23.0
+2013,treatment,"abdomen, digestive",university,30.5
+2013,treatment,"bones, joints, spine",firm,4.0
+2013,treatment,"bones, joints, spine",individual,27.0
+2013,treatment,"bones, joints, spine",research,45.0
+2013,treatment,"bones, joints, spine",university,48.833333333333336
+2013,treatment,"brain, nerves, mind",individual,10.5
+2013,treatment,"brain, nerves, mind",research,16.0
+2013,treatment,"brain, nerves, mind",university,5.0
+2013,treatment,cancer,firm,4.5
+2013,treatment,cancer,individual,6.666666666666666
+2013,treatment,cancer,research,24.5
+2013,treatment,cancer,university,6.0
+2013,treatment,"dentistry, jaw",firm,1.0
+2013,treatment,"dentistry, jaw",individual,18.166666666666668
+2013,treatment,"dentistry, jaw",university,18.0
+2013,treatment,"ear, nose, throat",firm,1.0
+2013,treatment,"ear, nose, throat",individual,5.666666666666667
+2013,treatment,"ear, nose, throat",research,6.0
+2013,treatment,"ear, nose, throat",university,5.0
+2013,treatment,eye,firm,5.0
+2013,treatment,eye,individual,9.5
+2013,treatment,eye,research,48.666666666666664
+2013,treatment,eye,university,9.0
+2013,treatment,"heart, vessels",firm,2.0
+2013,treatment,"heart, vessels",individual,9.0
+2013,treatment,"heart, vessels",research,11.0
+2013,treatment,"heart, vessels",university,16.5
+2013,treatment,"kidney, urology",individual,2.6666666666666665
+2013,treatment,"kidney, urology",research,5.0
+2013,treatment,"kidney, urology",university,6.5
+2013,treatment,"lungs, infections",firm,1.0
+2013,treatment,"lungs, infections",individual,7.0
+2013,treatment,"lungs, infections",research,19.5
+2013,treatment,"lungs, infections",university,15.5
+2013,treatment,"metabolism, endocrine",individual,4.5
+2013,treatment,"metabolism, endocrine",research,11.0
+2013,treatment,"metabolism, endocrine",university,5.0
+2013,treatment,"pregnancy, gynaecology",individual,2.0
+2013,treatment,"pregnancy, gynaecology",research,11.5
+2013,treatment,"pregnancy, gynaecology",university,9.5
+2013,treatment,"skin, wounds, plastic",firm,2.6666666666666665
+2013,treatment,"skin, wounds, plastic",individual,10.0
+2013,treatment,"skin, wounds, plastic",research,19.0
+2013,treatment,"skin, wounds, plastic",university,12.0
+2013,treatment,unclassified,firm,12.5
+2013,treatment,unclassified,individual,54.0
+2013,treatment,unclassified,research,50.5
+2013,treatment,unclassified,university,52.5
+2013,treatment,veterinary,firm,2.0
+2013,treatment,veterinary,research,13.0
+2013,treatment,veterinary,university,8.0
+2014,diagnosis,"abdomen, digestive",firm,1.0
+2014,diagnosis,"abdomen, digestive",individual,6.333333333333333
+2014,diagnosis,"abdomen, digestive",research,11.0
+2014,diagnosis,"abdomen, digestive",university,12.5
+2014,diagnosis,"bones, joints, spine",individual,6.5
+2014,diagnosis,"bones, joints, spine",research,6.0
+2014,diagnosis,"bones, joints, spine",university,12.5
+2014,diagnosis,"brain, nerves, mind",individual,9.0
+2014,diagnosis,"brain, nerves, mind",research,12.0
+2014,diagnosis,"brain, nerves, mind",university,6.0
+2014,diagnosis,cancer,firm,0.5
+2014,diagnosis,cancer,individual,3.0
+2014,diagnosis,cancer,research,15.166666666666666
+2014,diagnosis,cancer,university,2.5
+2014,diagnosis,"dentistry, jaw",firm,0.5
+2014,diagnosis,"dentistry, jaw",individual,5.0
+2014,diagnosis,"dentistry, jaw",research,1.0
+2014,diagnosis,"dentistry, jaw",university,14.0
+2014,diagnosis,"ear, nose, throat",university,1.3333333333333333
+2014,diagnosis,eye,firm,3.0
+2014,diagnosis,eye,individual,9.0
+2014,diagnosis,eye,research,16.166666666666668
+2014,diagnosis,eye,university,4.666666666666666
+2014,diagnosis,"heart, vessels",firm,1.0
+2014,diagnosis,"heart, vessels",individual,12.5
+2014,diagnosis,"heart, vessels",research,24.0
+2014,diagnosis,"heart, vessels",university,18.0
+2014,diagnosis,"kidney, urology",individual,1.0
+2014,diagnosis,"kidney, urology",research,4.0
+2014,diagnosis,"kidney, urology",university,1.0
+2014,diagnosis,"lungs, infections",individual,7.0
+2014,diagnosis,"lungs, infections",research,10.0
+2014,diagnosis,"lungs, infections",university,11.0
+2014,diagnosis,"metabolism, endocrine",individual,1.0
+2014,diagnosis,"metabolism, endocrine",research,3.6666666666666665
+2014,diagnosis,"metabolism, endocrine",university,3.0
+2014,diagnosis,"pregnancy, gynaecology",firm,2.1666666666666665
+2014,diagnosis,"pregnancy, gynaecology",individual,2.5
+2014,diagnosis,"pregnancy, gynaecology",research,4.5
+2014,diagnosis,"pregnancy, gynaecology",university,11.5
+2014,diagnosis,"skin, wounds, plastic",individual,4.0
+2014,diagnosis,"skin, wounds, plastic",research,3.0
+2014,diagnosis,"skin, wounds, plastic",university,4.0
+2014,diagnosis,unclassified,firm,3.0
+2014,diagnosis,unclassified,individual,25.5
+2014,diagnosis,unclassified,research,37.333333333333336
+2014,diagnosis,unclassified,university,34.166666666666664
+2014,diagnosis,veterinary,research,2.5
+2014,diagnosis,veterinary,university,0.5
+2014,treatment,"abdomen, digestive",firm,1.5
+2014,treatment,"abdomen, digestive",individual,19.0
+2014,treatment,"abdomen, digestive",research,18.0
+2014,treatment,"abdomen, digestive",university,25.5
+2014,treatment,"bones, joints, spine",firm,4.0
+2014,treatment,"bones, joints, spine",individual,43.5
+2014,treatment,"bones, joints, spine",research,33.0
+2014,treatment,"bones, joints, spine",university,22.5
+2014,treatment,"brain, nerves, mind",individual,6.0
+2014,treatment,"brain, nerves, mind",research,16.0
+2014,treatment,"brain, nerves, mind",university,8.0
+2014,treatment,cancer,firm,2.0
+2014,treatment,cancer,individual,6.0
+2014,treatment,cancer,research,22.5
+2014,treatment,cancer,university,7.666666666666666
+2014,treatment,"dentistry, jaw",individual,19.0
+2014,treatment,"dentistry, jaw",research,8.0
+2014,treatment,"dentistry, jaw",university,21.0
+2014,treatment,"ear, nose, throat",individual,3.0
+2014,treatment,"ear, nose, throat",research,10.0
+2014,treatment,"ear, nose, throat",university,8.0
+2014,treatment,eye,firm,1.0
+2014,treatment,eye,individual,8.0
+2014,treatment,eye,research,29.0
+2014,treatment,eye,university,6.0
+2014,treatment,"heart, vessels",firm,2.0
+2014,treatment,"heart, vessels",individual,14.0
+2014,treatment,"heart, vessels",research,23.666666666666668
+2014,treatment,"heart, vessels",university,12.0
+2014,treatment,"kidney, urology",firm,1.0
+2014,treatment,"kidney, urology",individual,5.5
+2014,treatment,"kidney, urology",research,3.0
+2014,treatment,"kidney, urology",university,7.5
+2014,treatment,"lungs, infections",firm,1.0
+2014,treatment,"lungs, infections",individual,4.0
+2014,treatment,"lungs, infections",research,17.5
+2014,treatment,"lungs, infections",university,9.5
+2014,treatment,"metabolism, endocrine",firm,2.0
+2014,treatment,"metabolism, endocrine",individual,4.0
+2014,treatment,"metabolism, endocrine",research,1.0
+2014,treatment,"metabolism, endocrine",university,3.0
+2014,treatment,"pregnancy, gynaecology",firm,1.5
+2014,treatment,"pregnancy, gynaecology",individual,5.0
+2014,treatment,"pregnancy, gynaecology",research,12.0
+2014,treatment,"pregnancy, gynaecology",university,8.0
+2014,treatment,"skin, wounds, plastic",firm,3.0
+2014,treatment,"skin, wounds, plastic",individual,31.5
+2014,treatment,"skin, wounds, plastic",research,14.0
+2014,treatment,"skin, wounds, plastic",university,19.0
+2014,treatment,unclassified,firm,8.0
+2014,treatment,unclassified,individual,47.166666666666664
+2014,treatment,unclassified,research,31.5
+2014,treatment,unclassified,university,58.833333333333336
+2014,treatment,veterinary,individual,2.0
+2014,treatment,veterinary,research,7.0
+2014,treatment,veterinary,university,11.0
+2015,diagnosis,"abdomen, digestive",firm,1.0
+2015,diagnosis,"abdomen, digestive",individual,2.0
+2015,diagnosis,"abdomen, digestive",research,5.5
+2015,diagnosis,"abdomen, digestive",university,13.5
+2015,diagnosis,"bones, joints, spine",individual,8.0
+2015,diagnosis,"bones, joints, spine",research,6.5
+2015,diagnosis,"bones, joints, spine",university,10.5
+2015,diagnosis,"brain, nerves, mind",firm,5.0
+2015,diagnosis,"brain, nerves, mind",individual,3.0
+2015,diagnosis,"brain, nerves, mind",research,10.5
+2015,diagnosis,"brain, nerves, mind",university,6.5
+2015,diagnosis,cancer,firm,0.5
+2015,diagnosis,cancer,individual,2.5
+2015,diagnosis,cancer,research,12.0
+2015,diagnosis,cancer,university,6.0
+2015,diagnosis,"dentistry, jaw",individual,7.5
+2015,diagnosis,"dentistry, jaw",research,5.5
+2015,diagnosis,"dentistry, jaw",university,9.5
+2015,diagnosis,"ear, nose, throat",research,2.0
+2015,diagnosis,"ear, nose, throat",university,3.0
+2015,diagnosis,eye,firm,3.0
+2015,diagnosis,eye,individual,11.5
+2015,diagnosis,eye,research,20.0
+2015,diagnosis,eye,university,6.5
+2015,diagnosis,"heart, vessels",firm,1.0
+2015,diagnosis,"heart, vessels",individual,9.0
+2015,diagnosis,"heart, vessels",research,20.0
+2015,diagnosis,"heart, vessels",university,19.0
+2015,diagnosis,"kidney, urology",individual,0.5
+2015,diagnosis,"kidney, urology",research,1.5
+2015,diagnosis,"kidney, urology",university,0.5
+2015,diagnosis,"lungs, infections",firm,1.5
+2015,diagnosis,"lungs, infections",individual,5.0
+2015,diagnosis,"lungs, infections",research,10.0
+2015,diagnosis,"lungs, infections",university,5.333333333333333
+2015,diagnosis,"metabolism, endocrine",individual,3.0
+2015,diagnosis,"metabolism, endocrine",research,2.5
+2015,diagnosis,"metabolism, endocrine",university,2.1666666666666665
+2015,diagnosis,"pregnancy, gynaecology",firm,0.5
+2015,diagnosis,"pregnancy, gynaecology",individual,1.6666666666666665
+2015,diagnosis,"pregnancy, gynaecology",research,7.0
+2015,diagnosis,"pregnancy, gynaecology",university,14.5
+2015,diagnosis,"skin, wounds, plastic",individual,3.5
+2015,diagnosis,"skin, wounds, plastic",research,5.5
+2015,diagnosis,"skin, wounds, plastic",university,6.5
+2015,diagnosis,unclassified,firm,7.5
+2015,diagnosis,unclassified,individual,29.333333333333332
+2015,diagnosis,unclassified,research,43.0
+2015,diagnosis,unclassified,university,38.166666666666664
+2015,diagnosis,veterinary,research,4.0
+2015,diagnosis,veterinary,university,3.0
+2015,treatment,"abdomen, digestive",individual,19.666666666666668
+2015,treatment,"abdomen, digestive",research,18.166666666666668
+2015,treatment,"abdomen, digestive",university,25.0
+2015,treatment,"bones, joints, spine",firm,1.0
+2015,treatment,"bones, joints, spine",individual,44.0
+2015,treatment,"bones, joints, spine",research,44.0
+2015,treatment,"bones, joints, spine",university,30.0
+2015,treatment,"brain, nerves, mind",individual,7.0
+2015,treatment,"brain, nerves, mind",research,9.666666666666666
+2015,treatment,"brain, nerves, mind",university,12.0
+2015,treatment,cancer,firm,2.0
+2015,treatment,cancer,individual,4.0
+2015,treatment,cancer,research,27.166666666666668
+2015,treatment,cancer,university,6.666666666666667
+2015,treatment,"dentistry, jaw",firm,1.0
+2015,treatment,"dentistry, jaw",individual,21.0
+2015,treatment,"dentistry, jaw",research,3.0
+2015,treatment,"dentistry, jaw",university,17.5
+2015,treatment,"ear, nose, throat",individual,8.0
+2015,treatment,"ear, nose, throat",research,9.0
+2015,treatment,"ear, nose, throat",university,2.0
+2015,treatment,eye,firm,5.0
+2015,treatment,eye,individual,17.0
+2015,treatment,eye,research,27.0
+2015,treatment,eye,university,13.5
+2015,treatment,"heart, vessels",individual,19.0
+2015,treatment,"heart, vessels",research,11.0
+2015,treatment,"heart, vessels",university,13.5
+2015,treatment,"kidney, urology",firm,1.0
+2015,treatment,"kidney, urology",individual,4.0
+2015,treatment,"kidney, urology",research,2.0
+2015,treatment,"kidney, urology",university,3.5
+2015,treatment,"lungs, infections",firm,2.0
+2015,treatment,"lungs, infections",individual,12.0
+2015,treatment,"lungs, infections",research,18.5
+2015,treatment,"lungs, infections",university,11.0
+2015,treatment,"metabolism, endocrine",individual,2.0
+2015,treatment,"metabolism, endocrine",research,7.0
+2015,treatment,"metabolism, endocrine",university,5.333333333333333
+2015,treatment,"pregnancy, gynaecology",firm,1.0
+2015,treatment,"pregnancy, gynaecology",individual,8.0
+2015,treatment,"pregnancy, gynaecology",research,11.5
+2015,treatment,"pregnancy, gynaecology",university,14.0
+2015,treatment,"skin, wounds, plastic",firm,2.0
+2015,treatment,"skin, wounds, plastic",individual,19.666666666666668
+2015,treatment,"skin, wounds, plastic",research,21.666666666666668
+2015,treatment,"skin, wounds, plastic",university,30.5
+2015,treatment,unclassified,firm,7.5
+2015,treatment,unclassified,individual,59.5
+2015,treatment,unclassified,research,54.0
+2015,treatment,unclassified,university,49.75
+2015,treatment,veterinary,individual,2.0
+2015,treatment,veterinary,research,11.0
+2015,treatment,veterinary,university,9.0
+2016,diagnosis,"abdomen, digestive",firm,1.5
+2016,diagnosis,"abdomen, digestive",individual,1.5
+2016,diagnosis,"abdomen, digestive",research,9.5
+2016,diagnosis,"abdomen, digestive",university,15.5
+2016,diagnosis,"bones, joints, spine",firm,1.5
+2016,diagnosis,"bones, joints, spine",individual,4.0
+2016,diagnosis,"bones, joints, spine",research,6.5
+2016,diagnosis,"bones, joints, spine",university,8.833333333333334
+2016,diagnosis,"brain, nerves, mind",firm,2.0
+2016,diagnosis,"brain, nerves, mind",individual,2.0
+2016,diagnosis,"brain, nerves, mind",research,7.5
+2016,diagnosis,"brain, nerves, mind",university,12.5
+2016,diagnosis,cancer,individual,1.0
+2016,diagnosis,cancer,research,18.666666666666668
+2016,diagnosis,cancer,university,8.5
+2016,diagnosis,"dentistry, jaw",individual,10.0
+2016,diagnosis,"dentistry, jaw",university,6.0
+2016,diagnosis,"ear, nose, throat",individual,2.0
+2016,diagnosis,"ear, nose, throat",research,2.5
+2016,diagnosis,"ear, nose, throat",university,2.0
+2016,diagnosis,eye,firm,3.5
+2016,diagnosis,eye,individual,9.5
+2016,diagnosis,eye,research,18.833333333333332
+2016,diagnosis,eye,university,6.0
+2016,diagnosis,"heart, vessels",firm,1.5
+2016,diagnosis,"heart, vessels",individual,11.5
+2016,diagnosis,"heart, vessels",research,12.666666666666666
+2016,diagnosis,"heart, vessels",university,23.0
+2016,diagnosis,"kidney, urology",individual,2.0
+2016,diagnosis,"kidney, urology",research,3.0
+2016,diagnosis,"kidney, urology",university,1.0
+2016,diagnosis,"lungs, infections",individual,3.5
+2016,diagnosis,"lungs, infections",research,23.333333333333332
+2016,diagnosis,"lungs, infections",university,19.5
+2016,diagnosis,"metabolism, endocrine",individual,1.0
+2016,diagnosis,"metabolism, endocrine",research,2.0
+2016,diagnosis,"metabolism, endocrine",university,1.0
+2016,diagnosis,"pregnancy, gynaecology",individual,3.6666666666666665
+2016,diagnosis,"pregnancy, gynaecology",research,5.333333333333333
+2016,diagnosis,"pregnancy, gynaecology",university,14.833333333333334
+2016,diagnosis,"skin, wounds, plastic",individual,5.0
+2016,diagnosis,"skin, wounds, plastic",research,5.5
+2016,diagnosis,"skin, wounds, plastic",university,8.5
+2016,diagnosis,unclassified,firm,7.5
+2016,diagnosis,unclassified,individual,36.0
+2016,diagnosis,unclassified,research,35.833333333333336
+2016,diagnosis,unclassified,university,48.666666666666664
+2016,diagnosis,veterinary,research,1.0
+2016,diagnosis,veterinary,university,1.0
+2016,treatment,"abdomen, digestive",firm,1.0
+2016,treatment,"abdomen, digestive",individual,17.0
+2016,treatment,"abdomen, digestive",research,11.5
+2016,treatment,"abdomen, digestive",university,41.0
+2016,treatment,"bones, joints, spine",firm,4.0
+2016,treatment,"bones, joints, spine",individual,23.0
+2016,treatment,"bones, joints, spine",research,37.5
+2016,treatment,"bones, joints, spine",university,32.5
+2016,treatment,"brain, nerves, mind",firm,2.0
+2016,treatment,"brain, nerves, mind",individual,10.0
+2016,treatment,"brain, nerves, mind",research,15.5
+2016,treatment,"brain, nerves, mind",university,8.0
+2016,treatment,cancer,firm,3.0
+2016,treatment,cancer,individual,3.5
+2016,treatment,cancer,research,17.166666666666668
+2016,treatment,cancer,university,7.0
+2016,treatment,"dentistry, jaw",firm,1.0
+2016,treatment,"dentistry, jaw",individual,10.0
+2016,treatment,"dentistry, jaw",research,4.0
+2016,treatment,"dentistry, jaw",university,17.0
+2016,treatment,"ear, nose, throat",individual,5.0
+2016,treatment,"ear, nose, throat",research,15.0
+2016,treatment,"ear, nose, throat",university,7.0
+2016,treatment,eye,firm,3.0
+2016,treatment,eye,individual,13.0
+2016,treatment,eye,research,41.0
+2016,treatment,eye,university,12.5
+2016,treatment,"heart, vessels",firm,2.0
+2016,treatment,"heart, vessels",individual,21.0
+2016,treatment,"heart, vessels",research,18.666666666666668
+2016,treatment,"heart, vessels",university,20.5
+2016,treatment,"kidney, urology",individual,5.0
+2016,treatment,"kidney, urology",research,4.0
+2016,treatment,"kidney, urology",university,4.333333333333333
+2016,treatment,"lungs, infections",firm,2.6666666666666665
+2016,treatment,"lungs, infections",individual,8.0
+2016,treatment,"lungs, infections",research,25.166666666666668
+2016,treatment,"lungs, infections",university,12.0
+2016,treatment,"metabolism, endocrine",individual,5.5
+2016,treatment,"metabolism, endocrine",research,4.0
+2016,treatment,"metabolism, endocrine",university,3.5
+2016,treatment,"pregnancy, gynaecology",firm,2.0
+2016,treatment,"pregnancy, gynaecology",individual,6.0
+2016,treatment,"pregnancy, gynaecology",research,5.5
+2016,treatment,"pregnancy, gynaecology",university,6.5
+2016,treatment,"skin, wounds, plastic",firm,6.0
+2016,treatment,"skin, wounds, plastic",individual,22.0
+2016,treatment,"skin, wounds, plastic",research,23.0
+2016,treatment,"skin, wounds, plastic",university,31.333333333333332
+2016,treatment,unclassified,firm,13.25
+2016,treatment,unclassified,individual,51.333333333333336
+2016,treatment,unclassified,research,48.0
+2016,treatment,unclassified,university,66.33333333333333
+2016,treatment,veterinary,individual,1.0
+2016,treatment,veterinary,research,9.5
+2016,treatment,veterinary,university,14.666666666666666
+2017,diagnosis,"abdomen, digestive",firm,2.0
+2017,diagnosis,"abdomen, digestive",individual,4.0
+2017,diagnosis,"abdomen, digestive",research,9.5
+2017,diagnosis,"abdomen, digestive",university,19.5
+2017,diagnosis,"bones, joints, spine",firm,2.0
+2017,diagnosis,"bones, joints, spine",individual,7.0
+2017,diagnosis,"bones, joints, spine",research,3.0
+2017,diagnosis,"bones, joints, spine",university,15.5
+2017,diagnosis,"brain, nerves, mind",firm,2.0
+2017,diagnosis,"brain, nerves, mind",individual,5.833333333333333
+2017,diagnosis,"brain, nerves, mind",research,7.5
+2017,diagnosis,"brain, nerves, mind",university,9.5
+2017,diagnosis,cancer,firm,1.3333333333333333
+2017,diagnosis,cancer,individual,4.0
+2017,diagnosis,cancer,research,13.0
+2017,diagnosis,cancer,university,6.666666666666667
+2017,diagnosis,"dentistry, jaw",individual,7.0
+2017,diagnosis,"dentistry, jaw",research,1.0
+2017,diagnosis,"dentistry, jaw",university,9.5
+2017,diagnosis,"ear, nose, throat",individual,1.0
+2017,diagnosis,"ear, nose, throat",university,5.0
+2017,diagnosis,eye,firm,3.0
+2017,diagnosis,eye,individual,13.5
+2017,diagnosis,eye,research,19.5
+2017,diagnosis,eye,university,10.333333333333334
+2017,diagnosis,"heart, vessels",individual,7.0
+2017,diagnosis,"heart, vessels",research,26.0
+2017,diagnosis,"heart, vessels",university,32.833333333333336
+2017,diagnosis,"kidney, urology",university,1.0
+2017,diagnosis,"lungs, infections",individual,1.5
+2017,diagnosis,"lungs, infections",research,18.166666666666668
+2017,diagnosis,"lungs, infections",university,11.0
+2017,diagnosis,"metabolism, endocrine",individual,1.0
+2017,diagnosis,"metabolism, endocrine",research,3.0
+2017,diagnosis,"metabolism, endocrine",university,2.5
+2017,diagnosis,"pregnancy, gynaecology",research,5.833333333333333
+2017,diagnosis,"pregnancy, gynaecology",university,10.0
+2017,diagnosis,"skin, wounds, plastic",individual,5.0
+2017,diagnosis,"skin, wounds, plastic",research,2.5
+2017,diagnosis,"skin, wounds, plastic",university,8.0
+2017,diagnosis,unclassified,firm,8.5
+2017,diagnosis,unclassified,individual,26.333333333333332
+2017,diagnosis,unclassified,research,35.5
+2017,diagnosis,unclassified,university,32.333333333333336
+2017,diagnosis,veterinary,individual,1.0
+2017,diagnosis,veterinary,research,2.5
+2017,diagnosis,veterinary,university,1.5
+2017,treatment,"abdomen, digestive",firm,1.6666666666666665
+2017,treatment,"abdomen, digestive",individual,18.0
+2017,treatment,"abdomen, digestive",research,15.0
+2017,treatment,"abdomen, digestive",university,40.5
+2017,treatment,"bones, joints, spine",firm,2.0
+2017,treatment,"bones, joints, spine",individual,31.5
+2017,treatment,"bones, joints, spine",research,29.666666666666668
+2017,treatment,"bones, joints, spine",university,35.5
+2017,treatment,"brain, nerves, mind",firm,1.0
+2017,treatment,"brain, nerves, mind",individual,10.0
+2017,treatment,"brain, nerves, mind",research,11.0
+2017,treatment,"brain, nerves, mind",university,8.0
+2017,treatment,cancer,firm,1.0
+2017,treatment,cancer,individual,7.0
+2017,treatment,cancer,research,25.333333333333332
+2017,treatment,cancer,university,20.0
+2017,treatment,"dentistry, jaw",firm,2.0
+2017,treatment,"dentistry, jaw",individual,14.0
+2017,treatment,"dentistry, jaw",research,5.0
+2017,treatment,"dentistry, jaw",university,18.166666666666668
+2017,treatment,"ear, nose, throat",firm,1.0
+2017,treatment,"ear, nose, throat",individual,9.0
+2017,treatment,"ear, nose, throat",research,7.0
+2017,treatment,"ear, nose, throat",university,3.0
+2017,treatment,eye,firm,6.5
+2017,treatment,eye,individual,7.0
+2017,treatment,eye,research,51.0
+2017,treatment,eye,university,10.0
+2017,treatment,"heart, vessels",firm,5.0
+2017,treatment,"heart, vessels",individual,18.0
+2017,treatment,"heart, vessels",research,20.0
+2017,treatment,"heart, vessels",university,16.666666666666668
+2017,treatment,"kidney, urology",individual,4.0
+2017,treatment,"kidney, urology",research,5.0
+2017,treatment,"kidney, urology",university,10.0
+2017,treatment,"lungs, infections",individual,3.0
+2017,treatment,"lungs, infections",research,22.0
+2017,treatment,"lungs, infections",university,6.0
+2017,treatment,"metabolism, endocrine",firm,1.0
+2017,treatment,"metabolism, endocrine",individual,4.0
+2017,treatment,"metabolism, endocrine",research,2.0
+2017,treatment,"metabolism, endocrine",university,2.5
+2017,treatment,"pregnancy, gynaecology",firm,2.0
+2017,treatment,"pregnancy, gynaecology",individual,8.0
+2017,treatment,"pregnancy, gynaecology",research,10.166666666666666
+2017,treatment,"pregnancy, gynaecology",university,11.0
+2017,treatment,"skin, wounds, plastic",firm,3.0
+2017,treatment,"skin, wounds, plastic",individual,22.0
+2017,treatment,"skin, wounds, plastic",research,22.0
+2017,treatment,"skin, wounds, plastic",university,18.666666666666668
+2017,treatment,unclassified,firm,11.0
+2017,treatment,unclassified,individual,47.666666666666664
+2017,treatment,unclassified,research,35.5
+2017,treatment,unclassified,university,56.666666666666664
+2017,treatment,veterinary,individual,2.0
+2017,treatment,veterinary,research,14.5
+2017,treatment,veterinary,university,11.5
+2018,diagnosis,"abdomen, digestive",firm,1.5
+2018,diagnosis,"abdomen, digestive",individual,6.666666666666667
+2018,diagnosis,"abdomen, digestive",research,11.0
+2018,diagnosis,"abdomen, digestive",university,20.166666666666668
+2018,diagnosis,"bones, joints, spine",firm,2.0
+2018,diagnosis,"bones, joints, spine",individual,6.666666666666666
+2018,diagnosis,"bones, joints, spine",research,7.0
+2018,diagnosis,"bones, joints, spine",university,12.0
+2018,diagnosis,"brain, nerves, mind",individual,4.0
+2018,diagnosis,"brain, nerves, mind",research,14.166666666666666
+2018,diagnosis,"brain, nerves, mind",university,6.0
+2018,diagnosis,cancer,individual,3.5
+2018,diagnosis,cancer,research,20.5
+2018,diagnosis,cancer,university,14.166666666666666
+2018,diagnosis,"dentistry, jaw",firm,6.0
+2018,diagnosis,"dentistry, jaw",individual,8.0
+2018,diagnosis,"dentistry, jaw",research,0.5
+2018,diagnosis,"dentistry, jaw",university,10.5
+2018,diagnosis,"ear, nose, throat",research,5.0
+2018,diagnosis,"ear, nose, throat",university,2.5
+2018,diagnosis,eye,firm,1.0
+2018,diagnosis,eye,individual,11.0
+2018,diagnosis,eye,research,34.0
+2018,diagnosis,eye,university,7.5
+2018,diagnosis,"heart, vessels",firm,2.0
+2018,diagnosis,"heart, vessels",individual,12.0
+2018,diagnosis,"heart, vessels",research,25.5
+2018,diagnosis,"heart, vessels",university,32.5
+2018,diagnosis,"kidney, urology",individual,2.0
+2018,diagnosis,"kidney, urology",research,1.8333333333333333
+2018,diagnosis,"kidney, urology",university,3.0
+2018,diagnosis,"lungs, infections",firm,1.0
+2018,diagnosis,"lungs, infections",individual,3.5
+2018,diagnosis,"lungs, infections",research,13.5
+2018,diagnosis,"lungs, infections",university,28.5
+2018,diagnosis,"metabolism, endocrine",individual,4.0
+2018,diagnosis,"metabolism, endocrine",research,6.5
+2018,diagnosis,"metabolism, endocrine",university,5.333333333333333
+2018,diagnosis,"pregnancy, gynaecology",individual,1.0
+2018,diagnosis,"pregnancy, gynaecology",research,2.5
+2018,diagnosis,"pregnancy, gynaecology",university,9.5
+2018,diagnosis,"skin, wounds, plastic",individual,2.5
+2018,diagnosis,"skin, wounds, plastic",research,7.5
+2018,diagnosis,"skin, wounds, plastic",university,4.5
+2018,diagnosis,unclassified,firm,5.666666666666666
+2018,diagnosis,unclassified,individual,21.166666666666668
+2018,diagnosis,unclassified,research,34.5
+2018,diagnosis,unclassified,university,49.833333333333336
+2018,diagnosis,veterinary,individual,1.0
+2018,diagnosis,veterinary,research,3.0
+2018,diagnosis,veterinary,university,5.0
+2018,treatment,"abdomen, digestive",individual,18.0
+2018,treatment,"abdomen, digestive",research,16.166666666666668
+2018,treatment,"abdomen, digestive",university,35.0
+2018,treatment,"bones, joints, spine",firm,5.0
+2018,treatment,"bones, joints, spine",individual,29.0
+2018,treatment,"bones, joints, spine",research,37.0
+2018,treatment,"bones, joints, spine",university,42.0
+2018,treatment,"brain, nerves, mind",firm,1.0
+2018,treatment,"brain, nerves, mind",individual,6.0
+2018,treatment,"brain, nerves, mind",research,11.0
+2018,treatment,"brain, nerves, mind",university,11.5
+2018,treatment,cancer,firm,2.3333333333333335
+2018,treatment,cancer,individual,8.0
+2018,treatment,cancer,research,31.0
+2018,treatment,cancer,university,11.833333333333334
+2018,treatment,"dentistry, jaw",firm,4.0
+2018,treatment,"dentistry, jaw",individual,17.0
+2018,treatment,"dentistry, jaw",research,7.0
+2018,treatment,"dentistry, jaw",university,17.0
+2018,treatment,"ear, nose, throat",firm,1.0
+2018,treatment,"ear, nose, throat",individual,4.0
+2018,treatment,"ear, nose, throat",research,4.0
+2018,treatment,"ear, nose, throat",university,10.0
+2018,treatment,eye,firm,7.0
+2018,treatment,eye,individual,21.0
+2018,treatment,eye,research,45.0
+2018,treatment,eye,university,5.5
+2018,treatment,"heart, vessels",firm,1.0
+2018,treatment,"heart, vessels",individual,20.0
+2018,treatment,"heart, vessels",research,24.666666666666668
+2018,treatment,"heart, vessels",university,16.0
+2018,treatment,"kidney, urology",individual,8.0
+2018,treatment,"kidney, urology",research,13.0
+2018,treatment,"kidney, urology",university,7.0
+2018,treatment,"lungs, infections",firm,3.0
+2018,treatment,"lungs, infections",individual,13.0
+2018,treatment,"lungs, infections",research,23.0
+2018,treatment,"lungs, infections",university,13.666666666666666
+2018,treatment,"metabolism, endocrine",individual,2.0
+2018,treatment,"metabolism, endocrine",research,7.0
+2018,treatment,"metabolism, endocrine",university,4.833333333333333
+2018,treatment,"pregnancy, gynaecology",individual,5.0
+2018,treatment,"pregnancy, gynaecology",research,7.0
+2018,treatment,"pregnancy, gynaecology",university,17.333333333333332
+2018,treatment,"skin, wounds, plastic",firm,5.0
+2018,treatment,"skin, wounds, plastic",individual,18.0
+2018,treatment,"skin, wounds, plastic",research,25.0
+2018,treatment,"skin, wounds, plastic",university,35.666666666666664
+2018,treatment,unclassified,firm,9.5
+2018,treatment,unclassified,individual,49.833333333333336
+2018,treatment,unclassified,research,56.333333333333336
+2018,treatment,unclassified,university,55.166666666666664
+2018,treatment,veterinary,firm,1.0
+2018,treatment,veterinary,individual,1.0
+2018,treatment,veterinary,research,11.0
+2018,treatment,veterinary,university,9.5
+2019,diagnosis,"abdomen, digestive",firm,0.5
+2019,diagnosis,"abdomen, digestive",individual,6.0
+2019,diagnosis,"abdomen, digestive",research,11.5
+2019,diagnosis,"abdomen, digestive",university,17.166666666666668
+2019,diagnosis,"bones, joints, spine",firm,1.0
+2019,diagnosis,"bones, joints, spine",individual,8.0
+2019,diagnosis,"bones, joints, spine",research,9.5
+2019,diagnosis,"bones, joints, spine",university,3.5
+2019,diagnosis,"brain, nerves, mind",firm,4.0
+2019,diagnosis,"brain, nerves, mind",individual,3.5
+2019,diagnosis,"brain, nerves, mind",research,14.0
+2019,diagnosis,"brain, nerves, mind",university,15.166666666666666
+2019,diagnosis,cancer,individual,4.166666666666666
+2019,diagnosis,cancer,research,20.833333333333332
+2019,diagnosis,cancer,university,16.0
+2019,diagnosis,"dentistry, jaw",firm,1.0
+2019,diagnosis,"dentistry, jaw",individual,6.5
+2019,diagnosis,"dentistry, jaw",research,5.0
+2019,diagnosis,"dentistry, jaw",university,18.5
+2019,diagnosis,"ear, nose, throat",individual,2.0
+2019,diagnosis,"ear, nose, throat",research,4.0
+2019,diagnosis,"ear, nose, throat",university,3.0
+2019,diagnosis,eye,firm,6.0
+2019,diagnosis,eye,individual,5.5
+2019,diagnosis,eye,research,29.333333333333332
+2019,diagnosis,eye,university,6.0
+2019,diagnosis,"heart, vessels",individual,11.0
+2019,diagnosis,"heart, vessels",research,26.5
+2019,diagnosis,"heart, vessels",university,20.75
+2019,diagnosis,"kidney, urology",individual,3.0
+2019,diagnosis,"kidney, urology",research,1.5
+2019,diagnosis,"kidney, urology",university,1.0
+2019,diagnosis,"lungs, infections",firm,1.0
+2019,diagnosis,"lungs, infections",individual,5.0
+2019,diagnosis,"lungs, infections",research,29.5
+2019,diagnosis,"lungs, infections",university,12.666666666666666
+2019,diagnosis,"metabolism, endocrine",individual,2.5
+2019,diagnosis,"metabolism, endocrine",research,5.166666666666667
+2019,diagnosis,"metabolism, endocrine",university,3.333333333333333
+2019,diagnosis,"pregnancy, gynaecology",firm,1.1666666666666665
+2019,diagnosis,"pregnancy, gynaecology",individual,3.5
+2019,diagnosis,"pregnancy, gynaecology",research,6.0
+2019,diagnosis,"pregnancy, gynaecology",university,6.166666666666667
+2019,diagnosis,"skin, wounds, plastic",firm,1.0
+2019,diagnosis,"skin, wounds, plastic",individual,4.5
+2019,diagnosis,"skin, wounds, plastic",research,7.833333333333333
+2019,diagnosis,"skin, wounds, plastic",university,5.666666666666667
+2019,diagnosis,unclassified,firm,10.5
+2019,diagnosis,unclassified,individual,27.0
+2019,diagnosis,unclassified,research,36.5
+2019,diagnosis,unclassified,university,35.5
+2019,diagnosis,veterinary,research,6.0
+2019,diagnosis,veterinary,university,3.333333333333333
+2019,treatment,"abdomen, digestive",firm,1.0
+2019,treatment,"abdomen, digestive",individual,17.5
+2019,treatment,"abdomen, digestive",research,18.0
+2019,treatment,"abdomen, digestive",university,26.5
+2019,treatment,"bones, joints, spine",firm,4.0
+2019,treatment,"bones, joints, spine",individual,34.5
+2019,treatment,"bones, joints, spine",research,49.5
+2019,treatment,"bones, joints, spine",university,34.0
+2019,treatment,"brain, nerves, mind",firm,2.5
+2019,treatment,"brain, nerves, mind",individual,12.5
+2019,treatment,"brain, nerves, mind",research,11.166666666666666
+2019,treatment,"brain, nerves, mind",university,7.0
+2019,treatment,cancer,individual,8.5
+2019,treatment,cancer,research,42.333333333333336
+2019,treatment,cancer,university,13.666666666666666
+2019,treatment,"dentistry, jaw",firm,1.0
+2019,treatment,"dentistry, jaw",individual,17.5
+2019,treatment,"dentistry, jaw",research,7.0
+2019,treatment,"dentistry, jaw",university,19.0
+2019,treatment,"ear, nose, throat",firm,1.0
+2019,treatment,"ear, nose, throat",individual,4.0
+2019,treatment,"ear, nose, throat",research,13.0
+2019,treatment,"ear, nose, throat",university,6.0
+2019,treatment,eye,firm,7.0
+2019,treatment,eye,individual,12.666666666666666
+2019,treatment,eye,research,52.166666666666664
+2019,treatment,eye,university,8.5
+2019,treatment,"heart, vessels",firm,1.0
+2019,treatment,"heart, vessels",individual,13.333333333333334
+2019,treatment,"heart, vessels",research,30.0
+2019,treatment,"heart, vessels",university,11.166666666666666
+2019,treatment,"kidney, urology",individual,11.0
+2019,treatment,"kidney, urology",research,11.0
+2019,treatment,"kidney, urology",university,5.0
+2019,treatment,"lungs, infections",individual,8.0
+2019,treatment,"lungs, infections",research,16.5
+2019,treatment,"lungs, infections",university,13.166666666666666
+2019,treatment,"metabolism, endocrine",individual,5.5
+2019,treatment,"metabolism, endocrine",research,6.0
+2019,treatment,"metabolism, endocrine",university,7.5
+2019,treatment,"pregnancy, gynaecology",firm,1.5
+2019,treatment,"pregnancy, gynaecology",individual,12.5
+2019,treatment,"pregnancy, gynaecology",research,13.666666666666666
+2019,treatment,"pregnancy, gynaecology",university,15.5
+2019,treatment,"skin, wounds, plastic",firm,2.0
+2019,treatment,"skin, wounds, plastic",individual,22.166666666666668
+2019,treatment,"skin, wounds, plastic",research,34.0
+2019,treatment,"skin, wounds, plastic",university,33.0
+2019,treatment,unclassified,firm,12.0
+2019,treatment,unclassified,individual,77.5
+2019,treatment,unclassified,research,47.5
+2019,treatment,unclassified,university,67.0
+2019,treatment,veterinary,firm,1.0
+2019,treatment,veterinary,individual,3.0
+2019,treatment,veterinary,research,9.666666666666666
+2019,treatment,veterinary,university,12.5
+2020,diagnosis,"abdomen, digestive",firm,2.0
+2020,diagnosis,"abdomen, digestive",individual,5.5
+2020,diagnosis,"abdomen, digestive",research,7.166666666666666
+2020,diagnosis,"abdomen, digestive",university,22.0
+2020,diagnosis,"bones, joints, spine",individual,7.0
+2020,diagnosis,"bones, joints, spine",research,19.166666666666668
+2020,diagnosis,"bones, joints, spine",university,18.666666666666668
+2020,diagnosis,"brain, nerves, mind",firm,5.0
+2020,diagnosis,"brain, nerves, mind",individual,4.0
+2020,diagnosis,"brain, nerves, mind",research,13.5
+2020,diagnosis,"brain, nerves, mind",university,12.333333333333334
+2020,diagnosis,cancer,firm,2.5
+2020,diagnosis,cancer,individual,4.666666666666666
+2020,diagnosis,cancer,research,24.0
+2020,diagnosis,cancer,university,6.166666666666667
+2020,diagnosis,"dentistry, jaw",firm,5.0
+2020,diagnosis,"dentistry, jaw",individual,6.0
+2020,diagnosis,"dentistry, jaw",research,3.0
+2020,diagnosis,"dentistry, jaw",university,15.5
+2020,diagnosis,"ear, nose, throat",individual,1.0
+2020,diagnosis,"ear, nose, throat",research,3.833333333333333
+2020,diagnosis,"ear, nose, throat",university,0.5
+2020,diagnosis,eye,firm,6.0
+2020,diagnosis,eye,individual,1.5
+2020,diagnosis,eye,research,30.666666666666668
+2020,diagnosis,eye,university,4.0
+2020,diagnosis,"heart, vessels",firm,2.0
+2020,diagnosis,"heart, vessels",individual,7.5
+2020,diagnosis,"heart, vessels",research,25.333333333333332
+2020,diagnosis,"heart, vessels",university,34.333333333333336
+2020,diagnosis,"kidney, urology",individual,3.0
+2020,diagnosis,"kidney, urology",university,5.5
+2020,diagnosis,"lungs, infections",firm,1.0
+2020,diagnosis,"lungs, infections",individual,5.0
+2020,diagnosis,"lungs, infections",research,28.25
+2020,diagnosis,"lungs, infections",university,18.5
+2020,diagnosis,"metabolism, endocrine",firm,0.5
+2020,diagnosis,"metabolism, endocrine",individual,3.0
+2020,diagnosis,"metabolism, endocrine",research,10.416666666666666
+2020,diagnosis,"metabolism, endocrine",university,4.5
+2020,diagnosis,"pregnancy, gynaecology",firm,0.3333333333333333
+2020,diagnosis,"pregnancy, gynaecology",individual,3.5
+2020,diagnosis,"pregnancy, gynaecology",research,10.5
+2020,diagnosis,"pregnancy, gynaecology",university,11.0
+2020,diagnosis,"skin, wounds, plastic",individual,1.0
+2020,diagnosis,"skin, wounds, plastic",research,6.0
+2020,diagnosis,"skin, wounds, plastic",university,0.5
+2020,diagnosis,unclassified,firm,11.833333333333334
+2020,diagnosis,unclassified,individual,19.833333333333332
+2020,diagnosis,unclassified,research,48.333333333333336
+2020,diagnosis,unclassified,university,38.5
+2020,diagnosis,veterinary,firm,1.0
+2020,diagnosis,veterinary,research,1.1666666666666665
+2020,diagnosis,veterinary,university,2.5
+2020,treatment,"abdomen, digestive",firm,2.0
+2020,treatment,"abdomen, digestive",individual,17.5
+2020,treatment,"abdomen, digestive",research,21.5
+2020,treatment,"abdomen, digestive",university,29.5
+2020,treatment,"bones, joints, spine",firm,3.0
+2020,treatment,"bones, joints, spine",individual,30.0
+2020,treatment,"bones, joints, spine",research,65.5
+2020,treatment,"bones, joints, spine",university,36.5
+2020,treatment,"brain, nerves, mind",firm,2.0
+2020,treatment,"brain, nerves, mind",individual,13.5
+2020,treatment,"brain, nerves, mind",research,16.0
+2020,treatment,"brain, nerves, mind",university,12.0
+2020,treatment,cancer,firm,0.5
+2020,treatment,cancer,individual,7.5
+2020,treatment,cancer,research,39.333333333333336
+2020,treatment,cancer,university,4.0
+2020,treatment,"dentistry, jaw",firm,1.0
+2020,treatment,"dentistry, jaw",individual,13.0
+2020,treatment,"dentistry, jaw",research,8.0
+2020,treatment,"dentistry, jaw",university,8.0
+2020,treatment,"ear, nose, throat",individual,3.0
+2020,treatment,"ear, nose, throat",research,7.0
+2020,treatment,"ear, nose, throat",university,14.0
+2020,treatment,eye,firm,4.0
+2020,treatment,eye,individual,13.0
+2020,treatment,eye,research,37.0
+2020,treatment,eye,university,8.25
+2020,treatment,"heart, vessels",firm,1.0
+2020,treatment,"heart, vessels",individual,12.5
+2020,treatment,"heart, vessels",research,29.0
+2020,treatment,"heart, vessels",university,16.666666666666668
+2020,treatment,"kidney, urology",individual,6.0
+2020,treatment,"kidney, urology",research,16.0
+2020,treatment,"kidney, urology",university,10.0
+2020,treatment,"lungs, infections",firm,2.0
+2020,treatment,"lungs, infections",individual,10.333333333333334
+2020,treatment,"lungs, infections",research,32.5
+2020,treatment,"lungs, infections",university,13.333333333333334
+2020,treatment,"metabolism, endocrine",individual,1.0
+2020,treatment,"metabolism, endocrine",research,4.0
+2020,treatment,"metabolism, endocrine",university,7.0
+2020,treatment,"pregnancy, gynaecology",individual,12.0
+2020,treatment,"pregnancy, gynaecology",research,8.0
+2020,treatment,"pregnancy, gynaecology",university,19.0
+2020,treatment,"skin, wounds, plastic",firm,3.0
+2020,treatment,"skin, wounds, plastic",individual,19.0
+2020,treatment,"skin, wounds, plastic",research,22.0
+2020,treatment,"skin, wounds, plastic",university,27.0
+2020,treatment,unclassified,firm,7.666666666666666
+2020,treatment,unclassified,individual,70.0
+2020,treatment,unclassified,research,69.66666666666667
+2020,treatment,unclassified,university,52.833333333333336
+2020,treatment,veterinary,individual,1.0
+2020,treatment,veterinary,research,6.0
+2020,treatment,veterinary,university,11.5
+2021,diagnosis,"abdomen, digestive",firm,3.1666666666666665
+2021,diagnosis,"abdomen, digestive",individual,5.5
+2021,diagnosis,"abdomen, digestive",research,12.166666666666666
+2021,diagnosis,"abdomen, digestive",university,14.5
+2021,diagnosis,"bones, joints, spine",firm,2.5
+2021,diagnosis,"bones, joints, spine",individual,6.0
+2021,diagnosis,"bones, joints, spine",research,6.0
+2021,diagnosis,"bones, joints, spine",university,9.666666666666666
+2021,diagnosis,"brain, nerves, mind",firm,1.0
+2021,diagnosis,"brain, nerves, mind",individual,4.0
+2021,diagnosis,"brain, nerves, mind",research,19.5
+2021,diagnosis,"brain, nerves, mind",university,15.5
+2021,diagnosis,cancer,firm,2.5
+2021,diagnosis,cancer,individual,3.3333333333333335
+2021,diagnosis,cancer,research,21.833333333333332
+2021,diagnosis,cancer,university,5.833333333333333
+2021,diagnosis,"dentistry, jaw",individual,4.333333333333333
+2021,diagnosis,"dentistry, jaw",research,3.0
+2021,diagnosis,"dentistry, jaw",university,6.5
+2021,diagnosis,"ear, nose, throat",firm,1.0
+2021,diagnosis,"ear, nose, throat",individual,0.5
+2021,diagnosis,"ear, nose, throat",research,2.0
+2021,diagnosis,"ear, nose, throat",university,3.5
+2021,diagnosis,eye,firm,1.5
+2021,diagnosis,eye,individual,6.0
+2021,diagnosis,eye,research,36.5
+2021,diagnosis,eye,university,8.0
+2021,diagnosis,"heart, vessels",firm,1.0
+2021,diagnosis,"heart, vessels",individual,5.0
+2021,diagnosis,"heart, vessels",research,16.0
+2021,diagnosis,"heart, vessels",university,18.166666666666668
+2021,diagnosis,"kidney, urology",firm,0.5
+2021,diagnosis,"kidney, urology",individual,1.0
+2021,diagnosis,"kidney, urology",research,3.0
+2021,diagnosis,"kidney, urology",university,3.8333333333333335
+2021,diagnosis,"lungs, infections",firm,2.75
+2021,diagnosis,"lungs, infections",individual,2.6666666666666665
+2021,diagnosis,"lungs, infections",research,27.333333333333332
+2021,diagnosis,"lungs, infections",university,17.583333333333332
+2021,diagnosis,"metabolism, endocrine",firm,1.0
+2021,diagnosis,"metabolism, endocrine",individual,0.5
+2021,diagnosis,"metabolism, endocrine",research,6.5
+2021,diagnosis,"metabolism, endocrine",university,2.5
+2021,diagnosis,"pregnancy, gynaecology",individual,6.166666666666666
+2021,diagnosis,"pregnancy, gynaecology",research,7.166666666666667
+2021,diagnosis,"pregnancy, gynaecology",university,15.333333333333334
+2021,diagnosis,"skin, wounds, plastic",firm,1.0
+2021,diagnosis,"skin, wounds, plastic",individual,4.0
+2021,diagnosis,"skin, wounds, plastic",research,2.0
+2021,diagnosis,"skin, wounds, plastic",university,8.0
+2021,diagnosis,unclassified,firm,4.0
+2021,diagnosis,unclassified,individual,17.0
+2021,diagnosis,unclassified,research,51.583333333333336
+2021,diagnosis,unclassified,university,32.833333333333336
+2021,diagnosis,veterinary,university,2.5
+2021,treatment,"abdomen, digestive",firm,2.0
+2021,treatment,"abdomen, digestive",individual,17.0
+2021,treatment,"abdomen, digestive",research,24.5
+2021,treatment,"abdomen, digestive",university,26.166666666666668
+2021,treatment,"bones, joints, spine",firm,4.5
+2021,treatment,"bones, joints, spine",individual,31.5
+2021,treatment,"bones, joints, spine",research,43.5
+2021,treatment,"bones, joints, spine",university,49.0
+2021,treatment,"brain, nerves, mind",firm,3.333333333333333
+2021,treatment,"brain, nerves, mind",individual,5.0
+2021,treatment,"brain, nerves, mind",research,9.0
+2021,treatment,"brain, nerves, mind",university,12.666666666666666
+2021,treatment,cancer,firm,3.0
+2021,treatment,cancer,individual,9.0
+2021,treatment,cancer,research,35.333333333333336
+2021,treatment,cancer,university,8.0
+2021,treatment,"dentistry, jaw",firm,3.0
+2021,treatment,"dentistry, jaw",individual,14.0
+2021,treatment,"dentistry, jaw",research,6.0
+2021,treatment,"dentistry, jaw",university,14.666666666666666
+2021,treatment,"ear, nose, throat",firm,1.0
+2021,treatment,"ear, nose, throat",individual,6.0
+2021,treatment,"ear, nose, throat",research,10.5
+2021,treatment,"ear, nose, throat",university,9.0
+2021,treatment,eye,firm,6.0
+2021,treatment,eye,individual,12.5
+2021,treatment,eye,research,70.16666666666667
+2021,treatment,eye,university,11.0
+2021,treatment,"heart, vessels",firm,4.0
+2021,treatment,"heart, vessels",individual,9.0
+2021,treatment,"heart, vessels",research,24.0
+2021,treatment,"heart, vessels",university,12.666666666666666
+2021,treatment,"kidney, urology",firm,2.0
+2021,treatment,"kidney, urology",individual,7.0
+2021,treatment,"kidney, urology",research,9.0
+2021,treatment,"kidney, urology",university,5.0
+2021,treatment,"lungs, infections",firm,2.0
+2021,treatment,"lungs, infections",individual,13.0
+2021,treatment,"lungs, infections",research,25.166666666666668
+2021,treatment,"lungs, infections",university,9.5
+2021,treatment,"metabolism, endocrine",individual,7.0
+2021,treatment,"metabolism, endocrine",research,5.5
+2021,treatment,"metabolism, endocrine",university,2.6666666666666665
+2021,treatment,"pregnancy, gynaecology",individual,5.5
+2021,treatment,"pregnancy, gynaecology",research,8.0
+2021,treatment,"pregnancy, gynaecology",university,8.666666666666666
+2021,treatment,"skin, wounds, plastic",firm,4.5
+2021,treatment,"skin, wounds, plastic",individual,13.5
+2021,treatment,"skin, wounds, plastic",research,29.0
+2021,treatment,"skin, wounds, plastic",university,27.0
+2021,treatment,unclassified,firm,16.0
+2021,treatment,unclassified,individual,63.5
+2021,treatment,unclassified,research,46.5
+2021,treatment,unclassified,university,48.666666666666664
+2021,treatment,veterinary,firm,1.0
+2021,treatment,veterinary,individual,1.5
+2021,treatment,veterinary,research,13.5
+2021,treatment,veterinary,university,7.0
+2022,diagnosis,"abdomen, digestive",firm,0.5
+2022,diagnosis,"abdomen, digestive",individual,3.1666666666666665
+2022,diagnosis,"abdomen, digestive",research,13.166666666666666
+2022,diagnosis,"abdomen, digestive",university,14.666666666666666
+2022,diagnosis,"bones, joints, spine",individual,5.0
+2022,diagnosis,"bones, joints, spine",research,7.5
+2022,diagnosis,"bones, joints, spine",university,15.5
+2022,diagnosis,"brain, nerves, mind",firm,0.8333333333333333
+2022,diagnosis,"brain, nerves, mind",individual,3.833333333333333
+2022,diagnosis,"brain, nerves, mind",research,17.0
+2022,diagnosis,"brain, nerves, mind",university,9.166666666666666
+2022,diagnosis,cancer,firm,1.0
+2022,diagnosis,cancer,individual,1.8333333333333333
+2022,diagnosis,cancer,research,24.583333333333332
+2022,diagnosis,cancer,university,10.0
+2022,diagnosis,"dentistry, jaw",firm,1.0
+2022,diagnosis,"dentistry, jaw",individual,6.666666666666666
+2022,diagnosis,"dentistry, jaw",research,9.0
+2022,diagnosis,"dentistry, jaw",university,12.666666666666666
+2022,diagnosis,"ear, nose, throat",individual,3.5
+2022,diagnosis,"ear, nose, throat",research,4.666666666666667
+2022,diagnosis,"ear, nose, throat",university,2.5
+2022,diagnosis,eye,firm,1.3333333333333333
+2022,diagnosis,eye,individual,7.5
+2022,diagnosis,eye,research,25.5
+2022,diagnosis,eye,university,3.8333333333333335
+2022,diagnosis,"heart, vessels",firm,2.0
+2022,diagnosis,"heart, vessels",individual,1.5
+2022,diagnosis,"heart, vessels",research,24.0
+2022,diagnosis,"heart, vessels",university,29.5
+2022,diagnosis,"kidney, urology",individual,2.6666666666666665
+2022,diagnosis,"kidney, urology",research,2.0
+2022,diagnosis,"kidney, urology",university,3.0
+2022,diagnosis,"lungs, infections",individual,5.0
+2022,diagnosis,"lungs, infections",research,41.833333333333336
+2022,diagnosis,"lungs, infections",university,20.833333333333332
+2022,diagnosis,"metabolism, endocrine",firm,0.3333333333333333
+2022,diagnosis,"metabolism, endocrine",individual,2.6666666666666665
+2022,diagnosis,"metabolism, endocrine",research,5.333333333333333
+2022,diagnosis,"metabolism, endocrine",university,6.166666666666667
+2022,diagnosis,"pregnancy, gynaecology",individual,7.0
+2022,diagnosis,"pregnancy, gynaecology",research,6.166666666666667
+2022,diagnosis,"pregnancy, gynaecology",university,7.0
+2022,diagnosis,"skin, wounds, plastic",individual,5.0
+2022,diagnosis,"skin, wounds, plastic",research,4.0
+2022,diagnosis,"skin, wounds, plastic",university,8.0
+2022,diagnosis,unclassified,firm,7.25
+2022,diagnosis,unclassified,individual,24.5
+2022,diagnosis,unclassified,research,58.833333333333336
+2022,diagnosis,unclassified,university,39.5
+2022,diagnosis,veterinary,research,4.0
+2022,diagnosis,veterinary,university,5.0
+2022,treatment,"abdomen, digestive",firm,1.8333333333333333
+2022,treatment,"abdomen, digestive",individual,15.0
+2022,treatment,"abdomen, digestive",research,22.0
+2022,treatment,"abdomen, digestive",university,42.333333333333336
+2022,treatment,"bones, joints, spine",firm,6.0
+2022,treatment,"bones, joints, spine",individual,34.0
+2022,treatment,"bones, joints, spine",research,61.166666666666664
+2022,treatment,"bones, joints, spine",university,30.5
+2022,treatment,"brain, nerves, mind",firm,2.0
+2022,treatment,"brain, nerves, mind",individual,4.0
+2022,treatment,"brain, nerves, mind",research,18.0
+2022,treatment,"brain, nerves, mind",university,8.666666666666666
+2022,treatment,cancer,firm,3.6666666666666665
+2022,treatment,cancer,individual,6.5
+2022,treatment,cancer,research,36.0
+2022,treatment,cancer,university,11.0
+2022,treatment,"dentistry, jaw",firm,5.0
+2022,treatment,"dentistry, jaw",individual,7.0
+2022,treatment,"dentistry, jaw",research,8.0
+2022,treatment,"dentistry, jaw",university,23.666666666666668
+2022,treatment,"ear, nose, throat",firm,1.0
+2022,treatment,"ear, nose, throat",individual,3.0
+2022,treatment,"ear, nose, throat",research,8.0
+2022,treatment,"ear, nose, throat",university,7.0
+2022,treatment,eye,firm,4.5
+2022,treatment,eye,individual,12.0
+2022,treatment,eye,research,74.0
+2022,treatment,eye,university,11.0
+2022,treatment,"heart, vessels",firm,2.0
+2022,treatment,"heart, vessels",individual,15.5
+2022,treatment,"heart, vessels",research,24.5
+2022,treatment,"heart, vessels",university,9.5
+2022,treatment,"kidney, urology",firm,0.5
+2022,treatment,"kidney, urology",individual,11.0
+2022,treatment,"kidney, urology",research,7.0
+2022,treatment,"kidney, urology",university,10.0
+2022,treatment,"lungs, infections",firm,1.0
+2022,treatment,"lungs, infections",individual,12.0
+2022,treatment,"lungs, infections",research,32.666666666666664
+2022,treatment,"lungs, infections",university,16.166666666666668
+2022,treatment,"metabolism, endocrine",firm,1.0
+2022,treatment,"metabolism, endocrine",individual,2.0
+2022,treatment,"metabolism, endocrine",research,9.0
+2022,treatment,"metabolism, endocrine",university,10.0
+2022,treatment,"pregnancy, gynaecology",firm,2.0
+2022,treatment,"pregnancy, gynaecology",individual,8.0
+2022,treatment,"pregnancy, gynaecology",research,12.0
+2022,treatment,"pregnancy, gynaecology",university,8.5
+2022,treatment,"skin, wounds, plastic",firm,1.0
+2022,treatment,"skin, wounds, plastic",individual,20.0
+2022,treatment,"skin, wounds, plastic",research,36.833333333333336
+2022,treatment,"skin, wounds, plastic",university,28.5
+2022,treatment,unclassified,firm,17.333333333333332
+2022,treatment,unclassified,individual,59.333333333333336
+2022,treatment,unclassified,research,62.916666666666664
+2022,treatment,unclassified,university,69.83333333333333
+2022,treatment,veterinary,individual,7.0
+2022,treatment,veterinary,research,7.0
+2022,treatment,veterinary,university,16.0
+2023,diagnosis,"abdomen, digestive",firm,1.0
+2023,diagnosis,"abdomen, digestive",individual,5.666666666666666
+2023,diagnosis,"abdomen, digestive",research,10.166666666666666
+2023,diagnosis,"abdomen, digestive",university,21.833333333333332
+2023,diagnosis,"bones, joints, spine",firm,3.0
+2023,diagnosis,"bones, joints, spine",individual,7.5
+2023,diagnosis,"bones, joints, spine",research,4.5
+2023,diagnosis,"bones, joints, spine",university,12.5
+2023,diagnosis,"brain, nerves, mind",firm,1.6666666666666665
+2023,diagnosis,"brain, nerves, mind",individual,5.0
+2023,diagnosis,"brain, nerves, mind",research,20.5
+2023,diagnosis,"brain, nerves, mind",university,4.0
+2023,diagnosis,cancer,firm,0.5
+2023,diagnosis,cancer,individual,4.333333333333333
+2023,diagnosis,cancer,research,23.0
+2023,diagnosis,cancer,university,17.666666666666668
+2023,diagnosis,"dentistry, jaw",firm,2.0
+2023,diagnosis,"dentistry, jaw",individual,6.0
+2023,diagnosis,"dentistry, jaw",research,4.5
+2023,diagnosis,"dentistry, jaw",university,13.666666666666666
+2023,diagnosis,"ear, nose, throat",individual,1.5
+2023,diagnosis,"ear, nose, throat",research,2.0
+2023,diagnosis,"ear, nose, throat",university,3.0
+2023,diagnosis,eye,firm,2.0
+2023,diagnosis,eye,individual,8.5
+2023,diagnosis,eye,research,37.0
+2023,diagnosis,eye,university,37.166666666666664
+2023,diagnosis,"heart, vessels",individual,5.5
+2023,diagnosis,"heart, vessels",research,26.333333333333332
+2023,diagnosis,"heart, vessels",university,25.0
+2023,diagnosis,"kidney, urology",individual,1.0
+2023,diagnosis,"kidney, urology",research,3.1666666666666665
+2023,diagnosis,"kidney, urology",university,5.0
+2023,diagnosis,"lungs, infections",individual,5.166666666666666
+2023,diagnosis,"lungs, infections",research,49.333333333333336
+2023,diagnosis,"lungs, infections",university,25.833333333333332
+2023,diagnosis,"metabolism, endocrine",firm,1.0
+2023,diagnosis,"metabolism, endocrine",individual,2.0
+2023,diagnosis,"metabolism, endocrine",research,4.166666666666667
+2023,diagnosis,"metabolism, endocrine",university,7.5
+2023,diagnosis,"pregnancy, gynaecology",individual,5.5
+2023,diagnosis,"pregnancy, gynaecology",research,9.0
+2023,diagnosis,"pregnancy, gynaecology",university,15.166666666666666
+2023,diagnosis,"skin, wounds, plastic",firm,2.0
+2023,diagnosis,"skin, wounds, plastic",individual,0.5
+2023,diagnosis,"skin, wounds, plastic",research,8.833333333333334
+2023,diagnosis,"skin, wounds, plastic",university,8.5
+2023,diagnosis,unclassified,firm,3.1666666666666665
+2023,diagnosis,unclassified,individual,18.0
+2023,diagnosis,unclassified,research,78.33333333333333
+2023,diagnosis,unclassified,university,71.66666666666667
+2023,diagnosis,veterinary,firm,0.5
+2023,diagnosis,veterinary,research,1.3333333333333333
+2023,diagnosis,veterinary,university,5.5
+2023,treatment,"abdomen, digestive",individual,27.0
+2023,treatment,"abdomen, digestive",research,23.5
+2023,treatment,"abdomen, digestive",university,45.666666666666664
+2023,treatment,"bones, joints, spine",firm,1.6666666666666665
+2023,treatment,"bones, joints, spine",individual,53.0
+2023,treatment,"bones, joints, spine",research,50.833333333333336
+2023,treatment,"bones, joints, spine",university,47.0
+2023,treatment,"brain, nerves, mind",firm,3.0
+2023,treatment,"brain, nerves, mind",individual,12.0
+2023,treatment,"brain, nerves, mind",research,15.166666666666666
+2023,treatment,"brain, nerves, mind",university,20.5
+2023,treatment,cancer,individual,14.5
+2023,treatment,cancer,research,45.666666666666664
+2023,treatment,cancer,university,12.666666666666666
+2023,treatment,"dentistry, jaw",firm,6.666666666666666
+2023,treatment,"dentistry, jaw",individual,15.5
+2023,treatment,"dentistry, jaw",research,3.0
+2023,treatment,"dentistry, jaw",university,24.5
+2023,treatment,"ear, nose, throat",individual,8.5
+2023,treatment,"ear, nose, throat",research,21.0
+2023,treatment,"ear, nose, throat",university,13.0
+2023,treatment,eye,firm,11.0
+2023,treatment,eye,individual,17.75
+2023,treatment,eye,research,66.0
+2023,treatment,eye,university,9.0
+2023,treatment,"heart, vessels",firm,3.0
+2023,treatment,"heart, vessels",individual,19.0
+2023,treatment,"heart, vessels",research,26.833333333333332
+2023,treatment,"heart, vessels",university,19.5
+2023,treatment,"kidney, urology",firm,1.0
+2023,treatment,"kidney, urology",individual,7.0
+2023,treatment,"kidney, urology",research,13.0
+2023,treatment,"kidney, urology",university,9.833333333333334
+2023,treatment,"lungs, infections",firm,3.5
+2023,treatment,"lungs, infections",individual,14.5
+2023,treatment,"lungs, infections",research,27.666666666666668
+2023,treatment,"lungs, infections",university,16.833333333333332
+2023,treatment,"metabolism, endocrine",firm,1.0
+2023,treatment,"metabolism, endocrine",individual,4.0
+2023,treatment,"metabolism, endocrine",research,13.5
+2023,treatment,"pregnancy, gynaecology",individual,14.0
+2023,treatment,"pregnancy, gynaecology",research,8.666666666666666
+2023,treatment,"pregnancy, gynaecology",university,15.0
+2023,treatment,"skin, wounds, plastic",firm,10.0
+2023,treatment,"skin, wounds, plastic",individual,32.0
+2023,treatment,"skin, wounds, plastic",research,33.5
+2023,treatment,"skin, wounds, plastic",university,36.333333333333336
+2023,treatment,unclassified,firm,19.333333333333332
+2023,treatment,unclassified,individual,94.33333333333333
+2023,treatment,unclassified,research,67.75
+2023,treatment,unclassified,university,68.66666666666667
+2023,treatment,veterinary,firm,1.0
+2023,treatment,veterinary,individual,1.5
+2023,treatment,veterinary,research,13.0
+2023,treatment,veterinary,university,13.333333333333334
+2024,diagnosis,"abdomen, digestive",firm,1.0
+2024,diagnosis,"abdomen, digestive",individual,7.0
+2024,diagnosis,"abdomen, digestive",research,17.666666666666668
+2024,diagnosis,"abdomen, digestive",university,31.5
+2024,diagnosis,"bones, joints, spine",firm,0.5
+2024,diagnosis,"bones, joints, spine",individual,7.0
+2024,diagnosis,"bones, joints, spine",research,7.166666666666667
+2024,diagnosis,"bones, joints, spine",university,13.166666666666666
+2024,diagnosis,"brain, nerves, mind",firm,3.0
+2024,diagnosis,"brain, nerves, mind",individual,5.5
+2024,diagnosis,"brain, nerves, mind",research,23.166666666666668
+2024,diagnosis,"brain, nerves, mind",university,13.666666666666666
+2024,diagnosis,cancer,firm,1.5
+2024,diagnosis,cancer,individual,6.5
+2024,diagnosis,cancer,research,32.0
+2024,diagnosis,cancer,university,20.166666666666668
+2024,diagnosis,"dentistry, jaw",firm,2.0
+2024,diagnosis,"dentistry, jaw",individual,7.5
+2024,diagnosis,"dentistry, jaw",research,0.5
+2024,diagnosis,"dentistry, jaw",university,20.333333333333332
+2024,diagnosis,"ear, nose, throat",individual,0.5
+2024,diagnosis,"ear, nose, throat",research,2.0
+2024,diagnosis,"ear, nose, throat",university,3.0
+2024,diagnosis,eye,firm,3.5
+2024,diagnosis,eye,individual,10.5
+2024,diagnosis,eye,research,15.833333333333334
+2024,diagnosis,eye,university,62.166666666666664
+2024,diagnosis,"heart, vessels",individual,4.5
+2024,diagnosis,"heart, vessels",research,12.5
+2024,diagnosis,"heart, vessels",university,33.166666666666664
+2024,diagnosis,"kidney, urology",individual,2.5
+2024,diagnosis,"kidney, urology",research,2.6666666666666665
+2024,diagnosis,"kidney, urology",university,5.5
+2024,diagnosis,"lungs, infections",firm,1.0
+2024,diagnosis,"lungs, infections",individual,6.5
+2024,diagnosis,"lungs, infections",research,56.5
+2024,diagnosis,"lungs, infections",university,17.5
+2024,diagnosis,"metabolism, endocrine",individual,0.5
+2024,diagnosis,"metabolism, endocrine",research,2.0
+2024,diagnosis,"metabolism, endocrine",university,14.333333333333334
+2024,diagnosis,"pregnancy, gynaecology",individual,4.666666666666667
+2024,diagnosis,"pregnancy, gynaecology",research,13.666666666666666
+2024,diagnosis,"pregnancy, gynaecology",university,17.166666666666668
+2024,diagnosis,"skin, wounds, plastic",firm,1.0
+2024,diagnosis,"skin, wounds, plastic",individual,5.0
+2024,diagnosis,"skin, wounds, plastic",research,5.5
+2024,diagnosis,"skin, wounds, plastic",university,10.833333333333334
+2024,diagnosis,unclassified,firm,6.5
+2024,diagnosis,unclassified,individual,22.5
+2024,diagnosis,unclassified,research,66.83333333333333
+2024,diagnosis,unclassified,university,60.5
+2024,diagnosis,veterinary,individual,1.0
+2024,diagnosis,veterinary,research,0.3333333333333333
+2024,diagnosis,veterinary,university,3.5
+2024,treatment,"abdomen, digestive",firm,3.0
+2024,treatment,"abdomen, digestive",individual,39.666666666666664
+2024,treatment,"abdomen, digestive",research,20.833333333333332
+2024,treatment,"abdomen, digestive",university,37.5
+2024,treatment,"bones, joints, spine",firm,11.0
+2024,treatment,"bones, joints, spine",individual,56.0
+2024,treatment,"bones, joints, spine",research,55.333333333333336
+2024,treatment,"bones, joints, spine",university,43.833333333333336
+2024,treatment,"brain, nerves, mind",firm,2.5
+2024,treatment,"brain, nerves, mind",individual,14.0
+2024,treatment,"brain, nerves, mind",research,24.0
+2024,treatment,"brain, nerves, mind",university,11.5
+2024,treatment,cancer,firm,1.0
+2024,treatment,cancer,individual,13.0
+2024,treatment,cancer,research,44.166666666666664
+2024,treatment,cancer,university,12.0
+2024,treatment,"dentistry, jaw",firm,5.0
+2024,treatment,"dentistry, jaw",individual,26.666666666666668
+2024,treatment,"dentistry, jaw",research,11.0
+2024,treatment,"dentistry, jaw",university,19.0
+2024,treatment,"ear, nose, throat",individual,13.0
+2024,treatment,"ear, nose, throat",research,12.5
+2024,treatment,"ear, nose, throat",university,7.0
+2024,treatment,eye,firm,7.0
+2024,treatment,eye,individual,25.5
+2024,treatment,eye,research,74.66666666666667
+2024,treatment,eye,university,19.666666666666668
+2024,treatment,"heart, vessels",firm,1.0
+2024,treatment,"heart, vessels",individual,18.5
+2024,treatment,"heart, vessels",research,23.0
+2024,treatment,"heart, vessels",university,21.5
+2024,treatment,"kidney, urology",individual,13.0
+2024,treatment,"kidney, urology",research,5.0
+2024,treatment,"kidney, urology",university,17.0
+2024,treatment,"lungs, infections",firm,5.0
+2024,treatment,"lungs, infections",individual,13.833333333333334
+2024,treatment,"lungs, infections",research,18.0
+2024,treatment,"lungs, infections",university,20.5
+2024,treatment,"metabolism, endocrine",firm,1.0
+2024,treatment,"metabolism, endocrine",individual,3.5
+2024,treatment,"metabolism, endocrine",research,6.5
+2024,treatment,"metabolism, endocrine",university,8.333333333333334
+2024,treatment,"pregnancy, gynaecology",firm,1.0
+2024,treatment,"pregnancy, gynaecology",individual,14.5
+2024,treatment,"pregnancy, gynaecology",research,7.333333333333333
+2024,treatment,"pregnancy, gynaecology",university,17.333333333333332
+2024,treatment,"skin, wounds, plastic",firm,3.5
+2024,treatment,"skin, wounds, plastic",individual,43.5
+2024,treatment,"skin, wounds, plastic",research,30.0
+2024,treatment,"skin, wounds, plastic",university,48.5
+2024,treatment,unclassified,firm,20.0
+2024,treatment,unclassified,individual,72.5
+2024,treatment,unclassified,research,59.666666666666664
+2024,treatment,unclassified,university,73.0
+2024,treatment,veterinary,research,6.166666666666666
+2024,treatment,veterinary,university,17.0

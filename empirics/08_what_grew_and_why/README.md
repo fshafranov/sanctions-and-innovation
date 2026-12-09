@@ -16,6 +16,13 @@ Run: `uv run python empirics/08_what_grew_and_why/run.py` (add `--list` to see t
 | `125_robust_placebo_countries.R` | placebo - Russia's ban coverage applied to each other country (QC2, 9 Dec 2026; user request). |
 | `126_explore_placebo_countries_figure.R` | figures for the country placebo (QC2, 9 Dec 2026), from the tables of 125_robust_placebo_countries.R (no estimation here). |
 | `127_explore_country_field_growth.py` | Which technology fields grew in each country? |
+| `128_explore_health_patent_types.py` | what kind of health patents grew after 2022? |
+| `129_explore_health_patent_types_figure.py` | Figures for the health patent types (HT1, 9 Dec 2026), from the tables of 128_explore_health_patent_types.py (no classification here). |
+| `130_explore_treatment_areas.py` | which medical areas do the new treatment and diagnosis method patents come from, and is war medicine visible (HT2, 9 Dec 2026; user question: what kind of treatments are those?). |
+| `131_explore_treatment_areas_figure.py` | Figures for the treatment and diagnosis method patents by medical area (HT2, 9 Dec 2026), from the tables of 130_explore_treatment_areas.py (no classification here). |
+| `132_explore_ministry_holders.py` | holder x year panel for the ministry test (MT1, 9 Dec 2026; research-state next step 1, user go-ahead 9 Dec): do organisations supervised by the federal Ministry of Health (Минздрав России) patent more after 2022 than comparable organisations under other super |
+| `133_analyze_ministry_es.R` | the ministry test (MT1, 9 Dec 2026). Do state bodies supervised by the federal Ministry of Health patent more after 2022 than comparable state bodies under other supervisors? |
+| `134_explore_ministry_es_figure.R` | figures for the ministry test (MT1, 9 Dec 2026), from the tables of 132_explore_ministry_holders.py and 133_analyze_ministry_es.R (no estimation here). |
 | `23_analyze_patents_holder_region.R` | EXPLORATORY (session 5). Two extensions of the main test (note 11): (A) Holder-type heterogeneity: field x holder type x year panel (firm, university, research institute, individual). |
 | `61_explore_patent_totals.R` | total domestic invention patents per filing year, 2005-2025 (the main outcome summed over the 35 WIPO fields). |
 | `62_explore_growth_by_unit.R` | which WIPO fields and NACE industries increased domestic patenting after 2022? |
@@ -56,3 +63,13 @@ Run: `uv run python empirics/08_what_grew_and_why/run.py` (add `--list` to see t
 | [`fig140_placebo_countries_dist`](figures/fig140_placebo_countries_dist.png) | `126_explore_placebo_countries_figure.R` |
 | [`fig141_field_growth_national`](figures/fig141_field_growth_national.png) | `127_explore_country_field_growth.py` |
 | [`fig142_field_growth_pct`](figures/fig142_field_growth_pct.png) | `127_explore_country_field_growth.py` |
+| [`fig143_country_fields_national`](figures/fig143_country_fields_national.png) | `127_explore_country_field_growth.py` |
+| [`fig144_country_fields_pct`](figures/fig144_country_fields_pct.png) | `127_explore_country_field_growth.py` |
+| [`fig145_country_groups`](figures/fig145_country_groups.png) | `127_explore_country_field_growth.py` |
+| [`fig146_country_movers`](figures/fig146_country_movers.png) | `127_explore_country_field_growth.py` |
+| [`fig147_health_types`](figures/fig147_health_types.png) | `129_explore_health_patent_types_figure.py` |
+| [`fig148_health_types_holders`](figures/fig148_health_types_holders.png) | `129_explore_health_patent_types_figure.py` |
+| [`fig149_treatment_areas`](figures/fig149_treatment_areas.png) | `131_explore_treatment_areas_figure.py` |
+| [`fig150_war_terms`](figures/fig150_war_terms.png) | `131_explore_treatment_areas_figure.py` |
+| [`fig151_ministry_groups`](figures/fig151_ministry_groups.png) | `134_explore_ministry_es_figure.R` |
+| [`fig152_ministry_es`](figures/fig152_ministry_es.png) | `134_explore_ministry_es_figure.R` |
