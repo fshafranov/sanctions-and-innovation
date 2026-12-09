@@ -1,0 +1,2182 @@
+app_year,field,holder_type,type,patents
+2012,13,firm,diagnosis method,14.833333333333334
+2012,13,firm,drug or compound,3.5
+2012,13,firm,medical device,35.0
+2012,13,firm,other method,7.866666666666666
+2012,13,firm,other product,4.5
+2012,13,firm,"production: drug, bio, chemical",3.5
+2012,13,firm,treatment method: drug,2.333333333333333
+2012,13,firm,treatment method: procedure,18.75
+2012,13,individual,diagnosis method,85.66666666666667
+2012,13,individual,drug or compound,0.5
+2012,13,individual,food or feed,1.0
+2012,13,individual,medical device,120.33333333333333
+2012,13,individual,other method,44.833333333333336
+2012,13,individual,other product,8.0
+2012,13,individual,"production: drug, bio, chemical",14.333333333333334
+2012,13,individual,treatment method: drug,18.166666666666668
+2012,13,individual,treatment method: procedure,133.5
+2012,13,research,diagnosis method,107.91666666666667
+2012,13,research,drug or compound,1.5
+2012,13,research,medical device,52.916666666666664
+2012,13,research,other method,34.833333333333336
+2012,13,research,other product,5.833333333333333
+2012,13,research,"production: drug, bio, chemical",8.916666666666666
+2012,13,research,treatment method: drug,29.0
+2012,13,research,treatment method: procedure,158.5
+2012,13,university,diagnosis method,126.5
+2012,13,university,drug or compound,0.5
+2012,13,university,medical device,53.083333333333336
+2012,13,university,other method,18.0
+2012,13,university,other product,5.666666666666666
+2012,13,university,"production: drug, bio, chemical",15.583333333333332
+2012,13,university,treatment method: drug,19.333333333333332
+2012,13,university,treatment method: procedure,100.0
+2012,14,firm,drug or compound,16.666666666666668
+2012,14,firm,food or feed,0.3333333333333333
+2012,14,firm,other method,1.5
+2012,14,firm,other product,0.6666666666666666
+2012,14,firm,"production: drug, bio, chemical",30.083333333333332
+2012,14,firm,treatment method: drug,0.3333333333333333
+2012,14,firm,treatment method: procedure,0.5
+2012,14,individual,diagnosis method,0.3333333333333333
+2012,14,individual,drug or compound,15.25
+2012,14,individual,other method,3.5
+2012,14,individual,other product,0.3333333333333333
+2012,14,individual,"production: drug, bio, chemical",13.333333333333334
+2012,14,individual,treatment method: drug,0.5
+2012,14,research,biological material,1.0
+2012,14,research,diagnosis method,0.5
+2012,14,research,drug or compound,33.416666666666664
+2012,14,research,food or feed,1.3333333333333333
+2012,14,research,other method,5.25
+2012,14,research,other product,1.8333333333333333
+2012,14,research,"production: drug, bio, chemical",108.5
+2012,14,research,production: food,0.5
+2012,14,research,treatment method: drug,0.5
+2012,14,research,treatment method: procedure,0.5
+2012,14,university,diagnosis method,0.5
+2012,14,university,drug or compound,42.166666666666664
+2012,14,university,other method,3.6666666666666665
+2012,14,university,other product,0.3333333333333333
+2012,14,university,"production: drug, bio, chemical",72.33333333333333
+2012,14,university,production: food,1.5
+2012,14,university,treatment method: drug,0.6666666666666666
+2012,14,university,treatment method: procedure,0.5
+2012,15,firm,biological material,15.5
+2012,15,firm,diagnosis method,2.0
+2012,15,firm,drug or compound,2.333333333333333
+2012,15,firm,food or feed,1.5
+2012,15,firm,other method,1.0
+2012,15,firm,other product,6.0
+2012,15,firm,"production: drug, bio, chemical",6.583333333333333
+2012,15,firm,production: food,1.0
+2012,15,firm,treatment method: drug,0.5
+2012,15,individual,biological material,5.166666666666667
+2012,15,individual,diagnosis method,4.833333333333333
+2012,15,individual,drug or compound,1.75
+2012,15,individual,food or feed,0.3333333333333333
+2012,15,individual,other method,3.333333333333333
+2012,15,individual,other product,3.25
+2012,15,individual,"production: drug, bio, chemical",5.833333333333333
+2012,15,individual,production: food,1.0
+2012,15,research,biological material,79.66666666666667
+2012,15,research,diagnosis method,25.5
+2012,15,research,drug or compound,10.5
+2012,15,research,other method,4.583333333333333
+2012,15,research,other product,23.833333333333332
+2012,15,research,"production: drug, bio, chemical",37.333333333333336
+2012,15,research,production: food,0.5
+2012,15,research,treatment method: drug,2.833333333333333
+2012,15,research,treatment method: procedure,5.0
+2012,15,university,biological material,13.666666666666666
+2012,15,university,diagnosis method,14.5
+2012,15,university,drug or compound,3.5
+2012,15,university,other method,9.333333333333334
+2012,15,university,other product,10.25
+2012,15,university,"production: drug, bio, chemical",24.833333333333332
+2012,15,university,production: food,1.0
+2012,15,university,treatment method: drug,0.5
+2012,15,university,treatment method: procedure,1.0
+2012,16,firm,biological material,3.5
+2012,16,firm,diagnosis method,0.5
+2012,16,firm,drug or compound,87.83333333333333
+2012,16,firm,medical device,2.5
+2012,16,firm,other method,2.833333333333333
+2012,16,firm,"production: drug, bio, chemical",8.833333333333332
+2012,16,firm,treatment method: drug,14.333333333333334
+2012,16,individual,biological material,2.1666666666666665
+2012,16,individual,diagnosis method,4.666666666666667
+2012,16,individual,drug or compound,89.25
+2012,16,individual,medical device,1.0
+2012,16,individual,other method,13.666666666666666
+2012,16,individual,"production: drug, bio, chemical",11.5
+2012,16,individual,treatment method: drug,42.666666666666664
+2012,16,research,biological material,11.333333333333334
+2012,16,research,diagnosis method,7.75
+2012,16,research,drug or compound,110.08333333333333
+2012,16,research,medical device,1.0833333333333333
+2012,16,research,other method,9.583333333333334
+2012,16,research,"production: drug, bio, chemical",33.333333333333336
+2012,16,research,treatment method: drug,87.33333333333333
+2012,16,university,biological material,3.6666666666666665
+2012,16,university,diagnosis method,7.0
+2012,16,university,drug or compound,62.166666666666664
+2012,16,university,medical device,1.1666666666666665
+2012,16,university,other method,19.166666666666668
+2012,16,university,"production: drug, bio, chemical",34.166666666666664
+2012,16,university,treatment method: drug,90.5
+2012,18,firm,drug or compound,1.0
+2012,18,firm,food or feed,29.833333333333332
+2012,18,firm,other method,3.333333333333333
+2012,18,firm,"production: drug, bio, chemical",0.3333333333333333
+2012,18,firm,production: food,23.833333333333332
+2012,18,firm,treatment method: procedure,2.0
+2012,18,individual,biological material,0.8333333333333333
+2012,18,individual,diagnosis method,2.0
+2012,18,individual,drug or compound,2.25
+2012,18,individual,food or feed,41.0
+2012,18,individual,other method,9.0
+2012,18,individual,other product,1.0
+2012,18,individual,"production: drug, bio, chemical",8.5
+2012,18,individual,production: food,151.25
+2012,18,individual,treatment method: drug,1.0
+2012,18,research,biological material,4.5
+2012,18,research,diagnosis method,2.833333333333333
+2012,18,research,drug or compound,0.3333333333333333
+2012,18,research,food or feed,43.0
+2012,18,research,other method,26.833333333333332
+2012,18,research,other product,1.0
+2012,18,research,"production: drug, bio, chemical",6.333333333333333
+2012,18,research,production: food,69.5
+2012,18,research,treatment method: drug,0.3333333333333333
+2012,18,research,treatment method: procedure,4.0
+2012,18,university,biological material,0.3333333333333333
+2012,18,university,diagnosis method,4.0
+2012,18,university,drug or compound,1.0
+2012,18,university,food or feed,57.5
+2012,18,university,other method,20.833333333333332
+2012,18,university,other product,10.0
+2012,18,university,"production: drug, bio, chemical",4.0
+2012,18,university,production: food,176.0
+2012,18,university,treatment method: drug,0.8333333333333333
+2012,18,university,treatment method: procedure,4.0
+2013,13,firm,diagnosis method,9.333333333333334
+2013,13,firm,drug or compound,5.0
+2013,13,firm,medical device,41.333333333333336
+2013,13,firm,other method,11.0
+2013,13,firm,other product,1.0
+2013,13,firm,"production: drug, bio, chemical",7.416666666666667
+2013,13,firm,treatment method: drug,4.666666666666667
+2013,13,firm,treatment method: procedure,12.5
+2013,13,individual,diagnosis method,71.16666666666667
+2013,13,individual,drug or compound,1.0
+2013,13,individual,food or feed,1.0
+2013,13,individual,medical device,113.33333333333333
+2013,13,individual,other method,44.833333333333336
+2013,13,individual,other product,7.0
+2013,13,individual,"production: drug, bio, chemical",17.833333333333332
+2013,13,individual,treatment method: drug,15.583333333333334
+2013,13,individual,treatment method: procedure,114.5
+2013,13,research,biological material,0.5
+2013,13,research,diagnosis method,102.83333333333333
+2013,13,research,drug or compound,2.0
+2013,13,research,medical device,63.333333333333336
+2013,13,research,other method,36.333333333333336
+2013,13,research,other product,9.5
+2013,13,research,"production: drug, bio, chemical",7.0
+2013,13,research,treatment method: drug,27.333333333333332
+2013,13,research,treatment method: procedure,183.5
+2013,13,university,diagnosis method,128.16666666666666
+2013,13,university,drug or compound,2.0
+2013,13,university,food or feed,1.0
+2013,13,university,medical device,52.5
+2013,13,university,other method,28.0
+2013,13,university,other product,7.0
+2013,13,university,"production: drug, bio, chemical",18.0
+2013,13,university,treatment method: drug,22.5
+2013,13,university,treatment method: procedure,132.5
+2013,14,firm,drug or compound,27.583333333333332
+2013,14,firm,food or feed,0.5
+2013,14,firm,other method,3.5
+2013,14,firm,other product,0.3333333333333333
+2013,14,firm,"production: drug, bio, chemical",27.416666666666668
+2013,14,firm,treatment method: procedure,0.5
+2013,14,individual,drug or compound,11.583333333333334
+2013,14,individual,other method,2.5
+2013,14,individual,other product,0.5
+2013,14,individual,"production: drug, bio, chemical",13.833333333333334
+2013,14,individual,treatment method: drug,0.5
+2013,14,research,biological material,0.5
+2013,14,research,diagnosis method,1.0
+2013,14,research,drug or compound,29.75
+2013,14,research,food or feed,1.5
+2013,14,research,medical device,0.3333333333333333
+2013,14,research,other method,3.6666666666666665
+2013,14,research,"production: drug, bio, chemical",98.91666666666667
+2013,14,university,diagnosis method,0.5
+2013,14,university,drug or compound,24.0
+2013,14,university,other method,6.833333333333333
+2013,14,university,other product,1.0
+2013,14,university,"production: drug, bio, chemical",73.75
+2013,14,university,treatment method: drug,0.5
+2013,15,firm,biological material,14.5
+2013,15,firm,diagnosis method,3.5
+2013,15,firm,drug or compound,5.0
+2013,15,firm,other method,3.833333333333333
+2013,15,firm,other product,7.166666666666666
+2013,15,firm,"production: drug, bio, chemical",9.25
+2013,15,firm,production: food,0.5
+2013,15,individual,biological material,0.8333333333333333
+2013,15,individual,diagnosis method,2.0
+2013,15,individual,drug or compound,1.8333333333333333
+2013,15,individual,food or feed,0.3333333333333333
+2013,15,individual,other method,3.5
+2013,15,individual,other product,3.5
+2013,15,individual,"production: drug, bio, chemical",10.666666666666666
+2013,15,individual,production: food,0.5
+2013,15,individual,treatment method: drug,0.5
+2013,15,individual,treatment method: procedure,2.0
+2013,15,research,biological material,83.58333333333333
+2013,15,research,diagnosis method,20.166666666666668
+2013,15,research,drug or compound,7.833333333333333
+2013,15,research,food or feed,2.0
+2013,15,research,other method,11.666666666666666
+2013,15,research,other product,27.083333333333332
+2013,15,research,"production: drug, bio, chemical",29.833333333333332
+2013,15,research,production: food,1.0
+2013,15,research,treatment method: drug,1.8333333333333333
+2013,15,research,treatment method: procedure,2.5
+2013,15,university,biological material,12.333333333333334
+2013,15,university,diagnosis method,7.333333333333333
+2013,15,university,drug or compound,4.5
+2013,15,university,other method,2.333333333333333
+2013,15,university,other product,10.25
+2013,15,university,"production: drug, bio, chemical",14.666666666666666
+2013,15,university,production: food,2.0
+2013,15,university,treatment method: procedure,2.0
+2013,16,firm,biological material,0.5
+2013,16,firm,diagnosis method,0.3333333333333333
+2013,16,firm,drug or compound,90.83333333333333
+2013,16,firm,medical device,1.6666666666666665
+2013,16,firm,other method,3.25
+2013,16,firm,"production: drug, bio, chemical",12.583333333333334
+2013,16,firm,treatment method: drug,18.666666666666668
+2013,16,individual,biological material,0.8333333333333333
+2013,16,individual,diagnosis method,2.1666666666666665
+2013,16,individual,drug or compound,68.0
+2013,16,individual,medical device,2.6666666666666665
+2013,16,individual,other method,38.666666666666664
+2013,16,individual,"production: drug, bio, chemical",25.75
+2013,16,individual,treatment method: drug,54.583333333333336
+2013,16,research,biological material,10.75
+2013,16,research,diagnosis method,5.166666666666667
+2013,16,research,drug or compound,123.16666666666667
+2013,16,research,medical device,2.5
+2013,16,research,other method,18.333333333333332
+2013,16,research,"production: drug, bio, chemical",32.833333333333336
+2013,16,research,treatment method: drug,86.83333333333333
+2013,16,university,biological material,0.3333333333333333
+2013,16,university,diagnosis method,6.166666666666667
+2013,16,university,drug or compound,70.0
+2013,16,university,medical device,0.25
+2013,16,university,other method,18.0
+2013,16,university,"production: drug, bio, chemical",29.75
+2013,16,university,treatment method: drug,88.0
+2013,18,firm,drug or compound,1.0
+2013,18,firm,food or feed,25.0
+2013,18,firm,other method,3.083333333333333
+2013,18,firm,"production: drug, bio, chemical",1.3333333333333333
+2013,18,firm,production: food,25.333333333333332
+2013,18,firm,treatment method: drug,0.3333333333333333
+2013,18,individual,biological material,0.3333333333333333
+2013,18,individual,diagnosis method,1.0
+2013,18,individual,food or feed,24.5
+2013,18,individual,other method,5.833333333333333
+2013,18,individual,other product,2.333333333333333
+2013,18,individual,"production: drug, bio, chemical",5.0
+2013,18,individual,production: food,105.5
+2013,18,research,biological material,0.75
+2013,18,research,diagnosis method,1.5
+2013,18,research,drug or compound,1.0
+2013,18,research,food or feed,59.5
+2013,18,research,other method,36.5
+2013,18,research,other product,4.5
+2013,18,research,"production: drug, bio, chemical",5.333333333333333
+2013,18,research,production: food,83.5
+2013,18,research,treatment method: drug,1.6666666666666665
+2013,18,university,biological material,0.8333333333333333
+2013,18,university,diagnosis method,1.5
+2013,18,university,food or feed,74.83333333333333
+2013,18,university,other method,39.5
+2013,18,university,other product,6.0
+2013,18,university,"production: drug, bio, chemical",7.416666666666666
+2013,18,university,production: food,215.5
+2013,18,university,treatment method: drug,0.3333333333333333
+2013,18,university,treatment method: procedure,2.0
+2014,13,firm,diagnosis method,6.5
+2014,13,firm,drug or compound,2.5
+2014,13,firm,food or feed,1.0
+2014,13,firm,medical device,41.0
+2014,13,firm,other method,7.0
+2014,13,firm,other product,2.0
+2014,13,firm,"production: drug, bio, chemical",7.75
+2014,13,firm,treatment method: drug,4.0
+2014,13,firm,treatment method: procedure,10.5
+2014,13,individual,diagnosis method,88.33333333333333
+2014,13,individual,medical device,119.5
+2014,13,individual,other method,52.333333333333336
+2014,13,individual,other product,8.5
+2014,13,individual,"production: drug, bio, chemical",19.0
+2014,13,individual,treatment method: drug,14.333333333333334
+2014,13,individual,treatment method: procedure,150.16666666666666
+2014,13,research,diagnosis method,111.0
+2014,13,research,drug or compound,2.5
+2014,13,research,food or feed,1.5
+2014,13,research,medical device,49.833333333333336
+2014,13,research,other method,30.166666666666668
+2014,13,research,other product,13.166666666666666
+2014,13,research,"production: drug, bio, chemical",10.0
+2014,13,research,treatment method: drug,21.583333333333332
+2014,13,research,treatment method: procedure,156.0
+2014,13,university,diagnosis method,121.5
+2014,13,university,drug or compound,0.5
+2014,13,university,food or feed,1.0
+2014,13,university,medical device,50.833333333333336
+2014,13,university,other method,55.833333333333336
+2014,13,university,other product,6.5
+2014,13,university,"production: drug, bio, chemical",17.916666666666668
+2014,13,university,treatment method: drug,26.666666666666668
+2014,13,university,treatment method: procedure,109.5
+2014,14,firm,biological material,0.5
+2014,14,firm,diagnosis method,0.5833333333333333
+2014,14,firm,drug or compound,20.083333333333332
+2014,14,firm,food or feed,2.5
+2014,14,firm,other method,1.5
+2014,14,firm,other product,1.5
+2014,14,firm,"production: drug, bio, chemical",32.5
+2014,14,firm,treatment method: procedure,1.0
+2014,14,individual,drug or compound,13.45
+2014,14,individual,other method,0.5833333333333333
+2014,14,individual,"production: drug, bio, chemical",11.583333333333334
+2014,14,individual,treatment method: drug,3.5
+2014,14,research,drug or compound,29.833333333333332
+2014,14,research,food or feed,0.5
+2014,14,research,medical device,0.3333333333333333
+2014,14,research,other method,1.8333333333333333
+2014,14,research,"production: drug, bio, chemical",93.2
+2014,14,research,production: food,0.5
+2014,14,university,biological material,0.5
+2014,14,university,drug or compound,38.583333333333336
+2014,14,university,food or feed,0.5
+2014,14,university,other method,4.866666666666666
+2014,14,university,"production: drug, bio, chemical",55.083333333333336
+2014,14,university,treatment method: drug,1.8333333333333333
+2014,14,university,treatment method: procedure,0.5
+2014,15,firm,biological material,10.5
+2014,15,firm,diagnosis method,3.083333333333333
+2014,15,firm,drug or compound,1.8333333333333333
+2014,15,firm,food or feed,1.5
+2014,15,firm,medical device,0.5
+2014,15,firm,other method,1.5
+2014,15,firm,other product,5.5
+2014,15,firm,"production: drug, bio, chemical",5.0
+2014,15,firm,production: food,0.5
+2014,15,individual,biological material,1.5
+2014,15,individual,diagnosis method,1.5
+2014,15,individual,drug or compound,1.5
+2014,15,individual,other method,0.25
+2014,15,individual,other product,4.166666666666666
+2014,15,individual,"production: drug, bio, chemical",7.083333333333333
+2014,15,individual,production: food,0.8333333333333333
+2014,15,individual,treatment method: drug,0.5
+2014,15,research,biological material,59.833333333333336
+2014,15,research,diagnosis method,26.0
+2014,15,research,drug or compound,8.333333333333334
+2014,15,research,food or feed,2.0
+2014,15,research,medical device,0.25
+2014,15,research,other method,7.5
+2014,15,research,other product,16.5
+2014,15,research,"production: drug, bio, chemical",24.666666666666668
+2014,15,research,production: food,0.5
+2014,15,research,treatment method: procedure,1.0
+2014,15,university,biological material,20.0
+2014,15,university,diagnosis method,7.5
+2014,15,university,drug or compound,3.333333333333333
+2014,15,university,food or feed,0.3333333333333333
+2014,15,university,other method,3.5
+2014,15,university,other product,8.666666666666666
+2014,15,university,"production: drug, bio, chemical",13.916666666666666
+2014,15,university,treatment method: drug,1.0
+2014,15,university,treatment method: procedure,1.0
+2014,16,firm,biological material,1.5
+2014,16,firm,diagnosis method,1.0
+2014,16,firm,drug or compound,67.33333333333333
+2014,16,firm,other method,1.3333333333333333
+2014,16,firm,"production: drug, bio, chemical",13.333333333333334
+2014,16,firm,treatment method: drug,11.0
+2014,16,individual,biological material,1.5
+2014,16,individual,diagnosis method,2.5
+2014,16,individual,drug or compound,63.916666666666664
+2014,16,individual,medical device,0.8333333333333333
+2014,16,individual,other method,16.833333333333332
+2014,16,individual,"production: drug, bio, chemical",41.333333333333336
+2014,16,individual,treatment method: drug,47.333333333333336
+2014,16,research,biological material,6.5
+2014,16,research,diagnosis method,11.0
+2014,16,research,drug or compound,104.25
+2014,16,research,medical device,1.3333333333333333
+2014,16,research,other method,14.166666666666666
+2014,16,research,"production: drug, bio, chemical",23.583333333333332
+2014,16,research,treatment method: drug,66.08333333333333
+2014,16,university,biological material,9.5
+2014,16,university,diagnosis method,4.666666666666666
+2014,16,university,drug or compound,78.33333333333333
+2014,16,university,medical device,0.5
+2014,16,university,other method,14.5
+2014,16,university,"production: drug, bio, chemical",23.25
+2014,16,university,treatment method: drug,82.66666666666667
+2014,18,firm,biological material,0.5
+2014,18,firm,drug or compound,0.5
+2014,18,firm,food or feed,20.0
+2014,18,firm,other method,3.0
+2014,18,firm,other product,1.0
+2014,18,firm,"production: drug, bio, chemical",0.5
+2014,18,firm,production: food,34.833333333333336
+2014,18,firm,treatment method: procedure,0.5
+2014,18,individual,drug or compound,0.5
+2014,18,individual,food or feed,35.0
+2014,18,individual,other method,7.75
+2014,18,individual,other product,6.0
+2014,18,individual,"production: drug, bio, chemical",6.083333333333333
+2014,18,individual,production: food,109.16666666666667
+2014,18,individual,treatment method: drug,0.3333333333333333
+2014,18,individual,treatment method: procedure,1.5
+2014,18,research,biological material,2.5
+2014,18,research,diagnosis method,2.333333333333333
+2014,18,research,food or feed,32.0
+2014,18,research,other method,28.0
+2014,18,research,other product,4.5
+2014,18,research,"production: drug, bio, chemical",5.083333333333333
+2014,18,research,production: food,63.5
+2014,18,research,treatment method: drug,1.0
+2014,18,research,treatment method: procedure,0.5
+2014,18,university,biological material,3.0
+2014,18,university,diagnosis method,3.0
+2014,18,university,drug or compound,1.0
+2014,18,university,food or feed,85.0
+2014,18,university,other method,26.5
+2014,18,university,other product,4.0
+2014,18,university,"production: drug, bio, chemical",5.833333333333333
+2014,18,university,production: food,187.0
+2014,18,university,treatment method: drug,0.3333333333333333
+2014,18,university,treatment method: procedure,4.0
+2015,13,firm,diagnosis method,14.0
+2015,13,firm,drug or compound,2.333333333333333
+2015,13,firm,medical device,51.166666666666664
+2015,13,firm,other method,7.5
+2015,13,firm,other product,3.5
+2015,13,firm,"production: drug, bio, chemical",5.866666666666667
+2015,13,firm,treatment method: drug,2.0
+2015,13,firm,treatment method: procedure,11.5
+2015,13,individual,biological material,1.0
+2015,13,individual,diagnosis method,82.16666666666667
+2015,13,individual,drug or compound,0.5
+2015,13,individual,food or feed,3.0
+2015,13,individual,medical device,124.91666666666667
+2015,13,individual,other method,55.166666666666664
+2015,13,individual,other product,7.833333333333333
+2015,13,individual,"production: drug, bio, chemical",36.58333333333333
+2015,13,individual,treatment method: drug,21.5
+2015,13,individual,treatment method: procedure,171.33333333333334
+2015,13,research,diagnosis method,113.0
+2015,13,research,drug or compound,2.0
+2015,13,research,medical device,60.666666666666664
+2015,13,research,other method,35.083333333333336
+2015,13,research,other product,4.5
+2015,13,research,"production: drug, bio, chemical",16.366666666666667
+2015,13,research,treatment method: drug,20.833333333333332
+2015,13,research,treatment method: procedure,170.0
+2015,13,university,diagnosis method,118.83333333333333
+2015,13,university,drug or compound,1.5
+2015,13,university,medical device,62.333333333333336
+2015,13,university,other method,40.0
+2015,13,university,other product,3.5
+2015,13,university,"production: drug, bio, chemical",18.75
+2015,13,university,treatment method: drug,17.166666666666668
+2015,13,university,treatment method: procedure,138.0
+2015,14,firm,diagnosis method,0.25
+2015,14,firm,drug or compound,22.416666666666668
+2015,14,firm,food or feed,0.5
+2015,14,firm,other method,4.0
+2015,14,firm,other product,0.5
+2015,14,firm,"production: drug, bio, chemical",32.166666666666664
+2015,14,firm,treatment method: procedure,2.0
+2015,14,individual,drug or compound,16.0
+2015,14,individual,food or feed,1.5
+2015,14,individual,medical device,0.3333333333333333
+2015,14,individual,other method,2.8333333333333335
+2015,14,individual,"production: drug, bio, chemical",6.75
+2015,14,individual,treatment method: drug,2.0
+2015,14,research,diagnosis method,0.5
+2015,14,research,drug or compound,33.5
+2015,14,research,other method,5.5
+2015,14,research,"production: drug, bio, chemical",76.03333333333333
+2015,14,research,treatment method: procedure,1.0
+2015,14,university,biological material,0.5
+2015,14,university,drug or compound,38.583333333333336
+2015,14,university,other method,4.333333333333333
+2015,14,university,other product,1.25
+2015,14,university,"production: drug, bio, chemical",78.41666666666667
+2015,14,university,production: food,0.5
+2015,14,university,treatment method: drug,0.8333333333333333
+2015,14,university,treatment method: procedure,1.25
+2015,15,firm,biological material,12.833333333333334
+2015,15,firm,diagnosis method,5.75
+2015,15,firm,drug or compound,3.5
+2015,15,firm,food or feed,0.5
+2015,15,firm,other method,4.5
+2015,15,firm,other product,6.0
+2015,15,firm,"production: drug, bio, chemical",6.033333333333333
+2015,15,firm,production: food,0.5
+2015,15,individual,biological material,5.0
+2015,15,individual,diagnosis method,2.5
+2015,15,individual,drug or compound,1.0
+2015,15,individual,food or feed,1.0
+2015,15,individual,other product,3.5
+2015,15,individual,"production: drug, bio, chemical",9.333333333333334
+2015,15,individual,production: food,1.0
+2015,15,individual,treatment method: procedure,1.5
+2015,15,research,biological material,64.5
+2015,15,research,diagnosis method,35.0
+2015,15,research,drug or compound,10.333333333333334
+2015,15,research,food or feed,2.5
+2015,15,research,other method,5.0
+2015,15,research,other product,21.5
+2015,15,research,"production: drug, bio, chemical",25.5
+2015,15,research,production: food,0.5
+2015,15,research,treatment method: drug,1.5
+2015,15,research,treatment method: procedure,5.5
+2015,15,university,biological material,22.666666666666668
+2015,15,university,diagnosis method,19.5
+2015,15,university,drug or compound,3.0
+2015,15,university,food or feed,1.0
+2015,15,university,medical device,0.5
+2015,15,university,other method,4.166666666666666
+2015,15,university,other product,8.666666666666666
+2015,15,university,"production: drug, bio, chemical",15.416666666666666
+2015,15,university,treatment method: drug,1.0
+2015,15,university,treatment method: procedure,1.8333333333333333
+2015,16,firm,biological material,2.833333333333333
+2015,16,firm,drug or compound,88.16666666666667
+2015,16,firm,medical device,1.3333333333333333
+2015,16,firm,other method,3.5
+2015,16,firm,"production: drug, bio, chemical",14.2
+2015,16,firm,treatment method: drug,7.0
+2015,16,individual,biological material,3.5
+2015,16,individual,diagnosis method,1.8333333333333333
+2015,16,individual,drug or compound,60.5
+2015,16,individual,medical device,1.8333333333333333
+2015,16,individual,other method,11.5
+2015,16,individual,"production: drug, bio, chemical",37.416666666666664
+2015,16,individual,treatment method: drug,50.5
+2015,16,research,biological material,8.833333333333334
+2015,16,research,diagnosis method,4.5
+2015,16,research,drug or compound,102.0
+2015,16,research,medical device,2.0
+2015,16,research,other method,6.333333333333333
+2015,16,research,"production: drug, bio, chemical",29.03333333333333
+2015,16,research,treatment method: drug,74.83333333333333
+2015,16,university,biological material,7.166666666666667
+2015,16,university,diagnosis method,5.833333333333333
+2015,16,university,drug or compound,89.66666666666667
+2015,16,university,medical device,1.0
+2015,16,university,other method,14.666666666666666
+2015,16,university,"production: drug, bio, chemical",34.916666666666664
+2015,16,university,treatment method: drug,80.66666666666667
+2015,18,firm,food or feed,29.0
+2015,18,firm,other product,0.5
+2015,18,firm,production: food,24.833333333333332
+2015,18,individual,drug or compound,0.5
+2015,18,individual,food or feed,146.0
+2015,18,individual,other method,4.5
+2015,18,individual,other product,1.0
+2015,18,individual,"production: drug, bio, chemical",2.0
+2015,18,individual,production: food,111.83333333333333
+2015,18,research,diagnosis method,2.5
+2015,18,research,drug or compound,1.5
+2015,18,research,food or feed,32.0
+2015,18,research,other method,27.333333333333332
+2015,18,research,other product,3.0
+2015,18,research,"production: drug, bio, chemical",8.833333333333334
+2015,18,research,production: food,49.25
+2015,18,research,treatment method: procedure,1.0
+2015,18,university,biological material,1.1666666666666665
+2015,18,university,diagnosis method,0.5
+2015,18,university,food or feed,116.0
+2015,18,university,other method,29.0
+2015,18,university,other product,4.0
+2015,18,university,"production: drug, bio, chemical",8.666666666666666
+2015,18,university,production: food,183.5
+2015,18,university,treatment method: procedure,2.5
+2016,13,firm,diagnosis method,15.5
+2016,13,firm,drug or compound,2.5
+2016,13,firm,food or feed,1.0
+2016,13,firm,medical device,67.33333333333333
+2016,13,firm,other method,12.833333333333334
+2016,13,firm,other product,5.833333333333333
+2016,13,firm,"production: drug, bio, chemical",7.666666666666667
+2016,13,firm,treatment method: drug,2.833333333333333
+2016,13,firm,treatment method: procedure,25.25
+2016,13,individual,diagnosis method,89.33333333333333
+2016,13,individual,drug or compound,3.5
+2016,13,individual,food or feed,1.0
+2016,13,individual,medical device,115.83333333333333
+2016,13,individual,other method,54.333333333333336
+2016,13,individual,other product,8.0
+2016,13,individual,"production: drug, bio, chemical",27.416666666666664
+2016,13,individual,treatment method: drug,18.833333333333332
+2016,13,individual,treatment method: procedure,138.83333333333334
+2016,13,research,diagnosis method,107.66666666666667
+2016,13,research,drug or compound,0.5
+2016,13,research,medical device,70.66666666666667
+2016,13,research,other method,38.75
+2016,13,research,other product,9.0
+2016,13,research,"production: drug, bio, chemical",15.333333333333334
+2016,13,research,treatment method: drug,21.75
+2016,13,research,treatment method: procedure,185.0
+2016,13,university,diagnosis method,149.5
+2016,13,university,drug or compound,1.8333333333333333
+2016,13,university,medical device,79.95
+2016,13,university,other method,44.333333333333336
+2016,13,university,other product,6.5
+2016,13,university,"production: drug, bio, chemical",25.083333333333332
+2016,13,university,treatment method: drug,24.166666666666668
+2016,13,university,treatment method: procedure,160.0
+2016,14,firm,drug or compound,18.583333333333332
+2016,14,firm,other method,2.1666666666666665
+2016,14,firm,"production: drug, bio, chemical",53.75
+2016,14,individual,drug or compound,12.25
+2016,14,individual,food or feed,1.0
+2016,14,individual,medical device,0.3333333333333333
+2016,14,individual,other method,0.3333333333333333
+2016,14,individual,other product,0.3333333333333333
+2016,14,individual,"production: drug, bio, chemical",8.333333333333334
+2016,14,individual,treatment method: drug,0.8333333333333333
+2016,14,research,biological material,0.5
+2016,14,research,diagnosis method,1.0
+2016,14,research,drug or compound,39.166666666666664
+2016,14,research,food or feed,1.8333333333333333
+2016,14,research,medical device,0.5
+2016,14,research,other method,2.333333333333333
+2016,14,research,other product,0.3333333333333333
+2016,14,research,"production: drug, bio, chemical",76.41666666666667
+2016,14,university,drug or compound,49.916666666666664
+2016,14,university,food or feed,1.0
+2016,14,university,other method,4.666666666666667
+2016,14,university,"production: drug, bio, chemical",79.25
+2016,14,university,production: food,0.5
+2016,14,university,treatment method: drug,0.8333333333333333
+2016,14,university,treatment method: procedure,3.8333333333333335
+2016,15,firm,biological material,12.0
+2016,15,firm,diagnosis method,2.0
+2016,15,firm,drug or compound,5.166666666666666
+2016,15,firm,other product,7.0
+2016,15,firm,"production: drug, bio, chemical",7.0
+2016,15,firm,treatment method: procedure,0.5
+2016,15,individual,biological material,11.0
+2016,15,individual,diagnosis method,1.0
+2016,15,individual,drug or compound,2.8333333333333335
+2016,15,individual,other method,1.5
+2016,15,individual,other product,3.3333333333333335
+2016,15,individual,"production: drug, bio, chemical",11.5
+2016,15,individual,treatment method: procedure,0.5
+2016,15,research,biological material,61.0
+2016,15,research,diagnosis method,39.0
+2016,15,research,drug or compound,11.083333333333334
+2016,15,research,food or feed,1.5
+2016,15,research,medical device,0.5
+2016,15,research,other method,7.5
+2016,15,research,other product,20.25
+2016,15,research,"production: drug, bio, chemical",32.583333333333336
+2016,15,research,production: food,0.5
+2016,15,research,treatment method: drug,0.5
+2016,15,research,treatment method: procedure,1.5
+2016,15,university,biological material,13.0
+2016,15,university,diagnosis method,19.333333333333332
+2016,15,university,drug or compound,1.8333333333333333
+2016,15,university,other method,5.25
+2016,15,university,other product,4.333333333333333
+2016,15,university,"production: drug, bio, chemical",11.25
+2016,15,university,production: food,1.0
+2016,15,university,treatment method: drug,1.5
+2016,15,university,treatment method: procedure,0.6666666666666666
+2016,16,firm,biological material,4.0
+2016,16,firm,drug or compound,65.5
+2016,16,firm,medical device,1.0
+2016,16,firm,other method,2.333333333333333
+2016,16,firm,"production: drug, bio, chemical",14.333333333333334
+2016,16,firm,treatment method: drug,11.333333333333334
+2016,16,individual,biological material,3.0
+2016,16,individual,diagnosis method,1.3333333333333333
+2016,16,individual,drug or compound,66.66666666666667
+2016,16,individual,medical device,0.3333333333333333
+2016,16,individual,other method,7.833333333333333
+2016,16,individual,"production: drug, bio, chemical",33.5
+2016,16,individual,treatment method: drug,41.333333333333336
+2016,16,research,biological material,8.666666666666666
+2016,16,research,diagnosis method,3.1666666666666665
+2016,16,research,drug or compound,123.66666666666667
+2016,16,research,medical device,2.5
+2016,16,research,other method,9.5
+2016,16,research,"production: drug, bio, chemical",37.583333333333336
+2016,16,research,treatment method: drug,66.75
+2016,16,university,biological material,2.0
+2016,16,university,diagnosis method,4.5
+2016,16,university,drug or compound,99.66666666666667
+2016,16,university,medical device,0.5
+2016,16,university,other method,12.916666666666666
+2016,16,university,"production: drug, bio, chemical",21.583333333333332
+2016,16,university,treatment method: drug,90.16666666666667
+2016,18,firm,biological material,0.5
+2016,18,firm,drug or compound,0.5
+2016,18,firm,food or feed,20.5
+2016,18,firm,other method,3.0
+2016,18,firm,"production: drug, bio, chemical",1.0
+2016,18,firm,production: food,29.0
+2016,18,individual,biological material,0.5
+2016,18,individual,diagnosis method,1.0
+2016,18,individual,drug or compound,2.5
+2016,18,individual,food or feed,32.0
+2016,18,individual,other method,5.833333333333333
+2016,18,individual,other product,2.0
+2016,18,individual,"production: drug, bio, chemical",3.5
+2016,18,individual,production: food,122.33333333333333
+2016,18,individual,treatment method: procedure,1.0
+2016,18,research,biological material,1.5
+2016,18,research,diagnosis method,1.3333333333333333
+2016,18,research,food or feed,32.5
+2016,18,research,other method,20.25
+2016,18,research,other product,2.8333333333333335
+2016,18,research,"production: drug, bio, chemical",7.5
+2016,18,research,production: food,51.0
+2016,18,research,treatment method: procedure,4.0
+2016,18,university,diagnosis method,3.5
+2016,18,university,drug or compound,1.3333333333333333
+2016,18,university,food or feed,96.5
+2016,18,university,other method,32.25
+2016,18,university,other product,8.5
+2016,18,university,"production: drug, bio, chemical",6.0
+2016,18,university,production: food,272.3333333333333
+2016,18,university,treatment method: drug,0.5
+2016,18,university,treatment method: procedure,2.5
+2017,13,firm,diagnosis method,15.833333333333334
+2017,13,firm,drug or compound,1.5
+2017,13,firm,medical device,72.08333333333333
+2017,13,firm,other method,13.5
+2017,13,firm,other product,2.0
+2017,13,firm,"production: drug, bio, chemical",4.333333333333333
+2017,13,firm,treatment method: drug,5.0
+2017,13,firm,treatment method: procedure,17.5
+2017,13,individual,biological material,1.0
+2017,13,individual,diagnosis method,77.83333333333333
+2017,13,individual,drug or compound,0.8333333333333333
+2017,13,individual,food or feed,1.5
+2017,13,individual,medical device,132.5
+2017,13,individual,other method,53.833333333333336
+2017,13,individual,other product,8.0
+2017,13,individual,"production: drug, bio, chemical",11.666666666666666
+2017,13,individual,treatment method: drug,16.666666666666668
+2017,13,individual,treatment method: procedure,151.5
+2017,13,research,diagnosis method,115.33333333333333
+2017,13,research,drug or compound,2.0
+2017,13,research,food or feed,1.0
+2017,13,research,medical device,54.333333333333336
+2017,13,research,other method,42.166666666666664
+2017,13,research,other product,6.0
+2017,13,research,"production: drug, bio, chemical",11.95
+2017,13,research,treatment method: drug,21.666666666666668
+2017,13,research,treatment method: procedure,175.83333333333334
+2017,13,university,diagnosis method,155.5
+2017,13,university,drug or compound,3.25
+2017,13,university,food or feed,2.0
+2017,13,university,medical device,52.166666666666664
+2017,13,university,other method,51.833333333333336
+2017,13,university,other product,2.5
+2017,13,university,"production: drug, bio, chemical",16.333333333333332
+2017,13,university,treatment method: drug,27.333333333333332
+2017,13,university,treatment method: procedure,145.33333333333334
+2017,14,firm,diagnosis method,1.0
+2017,14,firm,drug or compound,30.333333333333332
+2017,14,firm,other method,3.0
+2017,14,firm,other product,1.0
+2017,14,firm,"production: drug, bio, chemical",28.5
+2017,14,individual,drug or compound,27.75
+2017,14,individual,medical device,0.3333333333333333
+2017,14,individual,other method,2.1666666666666665
+2017,14,individual,other product,0.3333333333333333
+2017,14,individual,"production: drug, bio, chemical",9.333333333333334
+2017,14,individual,production: food,1.0
+2017,14,individual,treatment method: drug,1.3333333333333333
+2017,14,research,biological material,1.0
+2017,14,research,drug or compound,31.583333333333332
+2017,14,research,food or feed,1.0
+2017,14,research,other method,2.333333333333333
+2017,14,research,"production: drug, bio, chemical",64.58333333333333
+2017,14,university,drug or compound,26.333333333333332
+2017,14,university,other method,2.083333333333333
+2017,14,university,other product,0.5
+2017,14,university,"production: drug, bio, chemical",60.75
+2017,15,firm,biological material,12.333333333333334
+2017,15,firm,diagnosis method,1.5
+2017,15,firm,drug or compound,1.8333333333333333
+2017,15,firm,medical device,0.25
+2017,15,firm,other method,3.833333333333333
+2017,15,firm,other product,10.333333333333334
+2017,15,firm,"production: drug, bio, chemical",4.5
+2017,15,firm,production: food,0.5
+2017,15,firm,treatment method: procedure,1.8333333333333333
+2017,15,individual,biological material,8.333333333333334
+2017,15,individual,diagnosis method,5.333333333333333
+2017,15,individual,drug or compound,1.5
+2017,15,individual,food or feed,1.3333333333333333
+2017,15,individual,other method,0.8333333333333333
+2017,15,individual,other product,10.666666666666666
+2017,15,individual,"production: drug, bio, chemical",8.0
+2017,15,research,biological material,55.833333333333336
+2017,15,research,diagnosis method,22.333333333333332
+2017,15,research,drug or compound,10.0
+2017,15,research,food or feed,1.0
+2017,15,research,other method,6.333333333333333
+2017,15,research,other product,20.916666666666668
+2017,15,research,"production: drug, bio, chemical",24.333333333333332
+2017,15,research,treatment method: drug,0.8333333333333333
+2017,15,research,treatment method: procedure,3.5
+2017,15,university,biological material,16.333333333333332
+2017,15,university,diagnosis method,15.5
+2017,15,university,drug or compound,1.3333333333333333
+2017,15,university,other method,6.5
+2017,15,university,other product,10.833333333333334
+2017,15,university,"production: drug, bio, chemical",11.0
+2017,15,university,production: food,0.5
+2017,15,university,treatment method: drug,0.3333333333333333
+2017,15,university,treatment method: procedure,0.5
+2017,16,firm,biological material,2.5
+2017,16,firm,diagnosis method,0.5
+2017,16,firm,drug or compound,64.83333333333333
+2017,16,firm,medical device,0.5
+2017,16,firm,other method,3.0
+2017,16,firm,"production: drug, bio, chemical",7.333333333333333
+2017,16,firm,treatment method: drug,12.5
+2017,16,individual,biological material,1.8333333333333333
+2017,16,individual,diagnosis method,1.0
+2017,16,individual,drug or compound,75.41666666666667
+2017,16,individual,medical device,1.1666666666666665
+2017,16,individual,other method,5.833333333333333
+2017,16,individual,"production: drug, bio, chemical",20.5
+2017,16,individual,treatment method: drug,35.666666666666664
+2017,16,research,biological material,8.833333333333334
+2017,16,research,diagnosis method,8.833333333333334
+2017,16,research,drug or compound,96.66666666666667
+2017,16,research,medical device,3.0
+2017,16,research,other method,12.5
+2017,16,research,"production: drug, bio, chemical",18.416666666666668
+2017,16,research,treatment method: drug,66.0
+2017,16,university,biological material,2.333333333333333
+2017,16,university,diagnosis method,3.1666666666666665
+2017,16,university,drug or compound,89.33333333333333
+2017,16,university,medical device,1.1666666666666665
+2017,16,university,other method,15.166666666666666
+2017,16,university,"production: drug, bio, chemical",33.666666666666664
+2017,16,university,treatment method: drug,92.16666666666667
+2017,18,firm,biological material,0.3333333333333333
+2017,18,firm,food or feed,32.5
+2017,18,firm,other method,11.0
+2017,18,firm,"production: drug, bio, chemical",1.0
+2017,18,firm,production: food,25.0
+2017,18,firm,treatment method: procedure,0.3333333333333333
+2017,18,individual,biological material,0.3333333333333333
+2017,18,individual,drug or compound,1.0833333333333333
+2017,18,individual,food or feed,45.833333333333336
+2017,18,individual,medical device,0.5
+2017,18,individual,other method,6.5
+2017,18,individual,other product,1.0
+2017,18,individual,"production: drug, bio, chemical",6.0
+2017,18,individual,production: food,119.5
+2017,18,research,biological material,1.0
+2017,18,research,diagnosis method,0.5
+2017,18,research,drug or compound,0.6666666666666666
+2017,18,research,food or feed,27.5
+2017,18,research,other method,15.333333333333334
+2017,18,research,other product,4.5
+2017,18,research,"production: drug, bio, chemical",3.0
+2017,18,research,production: food,40.5
+2017,18,research,treatment method: drug,0.3333333333333333
+2017,18,research,treatment method: procedure,7.0
+2017,18,university,biological material,0.3333333333333333
+2017,18,university,diagnosis method,1.0
+2017,18,university,drug or compound,1.0
+2017,18,university,food or feed,73.5
+2017,18,university,other method,12.5
+2017,18,university,other product,5.0
+2017,18,university,"production: drug, bio, chemical",3.3333333333333335
+2017,18,university,production: food,146.5
+2017,18,university,treatment method: procedure,2.5
+2018,13,firm,diagnosis method,15.333333333333334
+2018,13,firm,drug or compound,1.0
+2018,13,firm,food or feed,1.0
+2018,13,firm,medical device,50.666666666666664
+2018,13,firm,other method,10.416666666666666
+2018,13,firm,other product,8.166666666666666
+2018,13,firm,"production: drug, bio, chemical",10.5
+2018,13,firm,production: food,0.3333333333333333
+2018,13,firm,treatment method: drug,2.0
+2018,13,firm,treatment method: procedure,26.333333333333332
+2018,13,individual,biological material,1.0
+2018,13,individual,diagnosis method,81.75
+2018,13,individual,drug or compound,1.0
+2018,13,individual,food or feed,2.5
+2018,13,individual,medical device,130.66666666666666
+2018,13,individual,other method,62.666666666666664
+2018,13,individual,other product,6.833333333333333
+2018,13,individual,"production: drug, bio, chemical",14.25
+2018,13,individual,treatment method: drug,13.5
+2018,13,individual,treatment method: procedure,177.83333333333334
+2018,13,research,biological material,1.5
+2018,13,research,diagnosis method,141.33333333333334
+2018,13,research,drug or compound,2.833333333333333
+2018,13,research,medical device,53.5
+2018,13,research,other method,38.916666666666664
+2018,13,research,other product,5.0
+2018,13,research,"production: drug, bio, chemical",14.166666666666666
+2018,13,research,treatment method: drug,25.166666666666668
+2018,13,research,treatment method: procedure,208.33333333333334
+2018,13,university,diagnosis method,159.66666666666666
+2018,13,university,drug or compound,2.1666666666666665
+2018,13,university,medical device,63.166666666666664
+2018,13,university,other method,45.333333333333336
+2018,13,university,other product,3.5
+2018,13,university,"production: drug, bio, chemical",15.083333333333334
+2018,13,university,treatment method: drug,24.666666666666668
+2018,13,university,treatment method: procedure,174.16666666666666
+2018,14,firm,biological material,0.5
+2018,14,firm,diagnosis method,0.3333333333333333
+2018,14,firm,drug or compound,31.666666666666668
+2018,14,firm,other method,5.0
+2018,14,firm,"production: drug, bio, chemical",23.833333333333332
+2018,14,individual,drug or compound,33.666666666666664
+2018,14,individual,other method,7.166666666666666
+2018,14,individual,"production: drug, bio, chemical",13.75
+2018,14,research,biological material,0.3333333333333333
+2018,14,research,diagnosis method,1.0
+2018,14,research,drug or compound,36.5
+2018,14,research,other method,1.5
+2018,14,research,"production: drug, bio, chemical",43.583333333333336
+2018,14,university,drug or compound,29.833333333333332
+2018,14,university,other method,2.8333333333333335
+2018,14,university,other product,0.3333333333333333
+2018,14,university,"production: drug, bio, chemical",40.5
+2018,14,university,treatment method: drug,1.1666666666666665
+2018,14,university,treatment method: procedure,1.0
+2018,15,firm,biological material,16.833333333333332
+2018,15,firm,diagnosis method,2.5
+2018,15,firm,drug or compound,7.833333333333333
+2018,15,firm,food or feed,0.5
+2018,15,firm,other method,1.25
+2018,15,firm,other product,11.5
+2018,15,firm,"production: drug, bio, chemical",8.333333333333334
+2018,15,firm,production: food,1.3333333333333333
+2018,15,firm,treatment method: procedure,0.5
+2018,15,individual,biological material,7.0
+2018,15,individual,diagnosis method,3.1666666666666665
+2018,15,individual,other method,1.0
+2018,15,individual,other product,5.333333333333333
+2018,15,individual,"production: drug, bio, chemical",5.083333333333333
+2018,15,individual,treatment method: procedure,1.0
+2018,15,research,biological material,73.0
+2018,15,research,diagnosis method,34.0
+2018,15,research,drug or compound,10.166666666666666
+2018,15,research,medical device,0.5
+2018,15,research,other method,8.333333333333334
+2018,15,research,other product,21.5
+2018,15,research,"production: drug, bio, chemical",15.333333333333334
+2018,15,research,production: food,1.5
+2018,15,research,treatment method: drug,1.3333333333333333
+2018,15,research,treatment method: procedure,4.333333333333333
+2018,15,university,biological material,22.5
+2018,15,university,diagnosis method,40.5
+2018,15,university,drug or compound,5.5
+2018,15,university,food or feed,0.3333333333333333
+2018,15,university,other method,2.5
+2018,15,university,other product,22.5
+2018,15,university,"production: drug, bio, chemical",17.666666666666668
+2018,15,university,production: food,1.0
+2018,15,university,treatment method: drug,1.1666666666666665
+2018,15,university,treatment method: procedure,2.333333333333333
+2018,16,firm,biological material,3.833333333333333
+2018,16,firm,diagnosis method,1.0
+2018,16,firm,drug or compound,64.83333333333333
+2018,16,firm,medical device,2.0
+2018,16,firm,other method,0.25
+2018,16,firm,"production: drug, bio, chemical",11.583333333333334
+2018,16,firm,treatment method: drug,11.0
+2018,16,individual,biological material,5.0
+2018,16,individual,diagnosis method,2.083333333333333
+2018,16,individual,drug or compound,50.333333333333336
+2018,16,individual,medical device,0.3333333333333333
+2018,16,individual,other method,13.666666666666666
+2018,16,individual,"production: drug, bio, chemical",44.25
+2018,16,individual,treatment method: drug,27.5
+2018,16,research,biological material,9.0
+2018,16,research,diagnosis method,9.666666666666666
+2018,16,research,drug or compound,85.0
+2018,16,research,other method,9.333333333333332
+2018,16,research,"production: drug, bio, chemical",28.166666666666668
+2018,16,research,treatment method: drug,68.5
+2018,16,university,biological material,5.0
+2018,16,university,diagnosis method,8.5
+2018,16,university,drug or compound,74.0
+2018,16,university,medical device,0.8333333333333333
+2018,16,university,other method,12.333333333333334
+2018,16,university,"production: drug, bio, chemical",25.95
+2018,16,university,treatment method: drug,87.0
+2018,18,firm,biological material,2.5
+2018,18,firm,food or feed,21.5
+2018,18,firm,other method,7.0
+2018,18,firm,"production: drug, bio, chemical",0.3333333333333333
+2018,18,firm,production: food,31.333333333333332
+2018,18,individual,food or feed,59.0
+2018,18,individual,other method,7.2
+2018,18,individual,other product,0.5
+2018,18,individual,"production: drug, bio, chemical",0.5
+2018,18,individual,production: food,59.5
+2018,18,research,biological material,2.1666666666666665
+2018,18,research,diagnosis method,1.0
+2018,18,research,drug or compound,0.3333333333333333
+2018,18,research,food or feed,20.333333333333332
+2018,18,research,other method,25.333333333333332
+2018,18,research,other product,2.0
+2018,18,research,"production: drug, bio, chemical",2.1666666666666665
+2018,18,research,production: food,45.5
+2018,18,research,treatment method: drug,0.5
+2018,18,research,treatment method: procedure,10.0
+2018,18,university,biological material,2.0
+2018,18,university,diagnosis method,2.333333333333333
+2018,18,university,drug or compound,1.5
+2018,18,university,food or feed,77.66666666666667
+2018,18,university,other method,24.5
+2018,18,university,other product,4.0
+2018,18,university,"production: drug, bio, chemical",4.5
+2018,18,university,production: food,140.33333333333334
+2018,18,university,treatment method: procedure,0.5
+2019,13,firm,diagnosis method,19.5
+2019,13,firm,drug or compound,2.0
+2019,13,firm,food or feed,1.0
+2019,13,firm,medical device,66.58333333333333
+2019,13,firm,other method,18.333333333333332
+2019,13,firm,other product,7.333333333333333
+2019,13,firm,"production: drug, bio, chemical",9.0
+2019,13,firm,treatment method: drug,1.0
+2019,13,firm,treatment method: procedure,27.0
+2019,13,individual,diagnosis method,84.33333333333333
+2019,13,individual,drug or compound,2.1666666666666665
+2019,13,individual,food or feed,1.0
+2019,13,individual,medical device,141.36666666666667
+2019,13,individual,other method,65.33333333333333
+2019,13,individual,other product,5.5
+2019,13,individual,"production: drug, bio, chemical",18.75
+2019,13,individual,treatment method: drug,15.0
+2019,13,individual,treatment method: procedure,201.0
+2019,13,research,diagnosis method,149.66666666666666
+2019,13,research,drug or compound,1.1666666666666665
+2019,13,research,food or feed,1.0
+2019,13,research,medical device,64.33333333333333
+2019,13,research,other method,44.166666666666664
+2019,13,research,other product,7.833333333333333
+2019,13,research,"production: drug, bio, chemical",22.916666666666668
+2019,13,research,treatment method: drug,19.0
+2019,13,research,treatment method: procedure,261.0
+2019,13,university,diagnosis method,137.16666666666666
+2019,13,university,drug or compound,2.2
+2019,13,university,food or feed,2.0
+2019,13,university,medical device,48.166666666666664
+2019,13,university,other method,47.166666666666664
+2019,13,university,other product,7.5
+2019,13,university,"production: drug, bio, chemical",20.25
+2019,13,university,treatment method: drug,20.333333333333332
+2019,13,university,treatment method: procedure,167.0
+2019,14,firm,diagnosis method,0.8333333333333333
+2019,14,firm,drug or compound,22.666666666666668
+2019,14,firm,other method,0.25
+2019,14,firm,other product,3.0
+2019,14,firm,"production: drug, bio, chemical",29.283333333333335
+2019,14,individual,diagnosis method,0.5
+2019,14,individual,drug or compound,18.416666666666668
+2019,14,individual,food or feed,0.8333333333333333
+2019,14,individual,other method,3.3333333333333335
+2019,14,individual,"production: drug, bio, chemical",11.166666666666666
+2019,14,individual,treatment method: drug,1.0
+2019,14,research,biological material,1.0
+2019,14,research,diagnosis method,0.3333333333333333
+2019,14,research,drug or compound,36.333333333333336
+2019,14,research,food or feed,1.0
+2019,14,research,medical device,0.3333333333333333
+2019,14,research,other method,0.8333333333333333
+2019,14,research,other product,0.5
+2019,14,research,"production: drug, bio, chemical",63.25
+2019,14,research,treatment method: drug,1.5
+2019,14,university,drug or compound,41.166666666666664
+2019,14,university,other method,0.75
+2019,14,university,"production: drug, bio, chemical",45.5
+2019,14,university,production: food,0.5
+2019,14,university,treatment method: drug,0.3333333333333333
+2019,14,university,treatment method: procedure,1.5
+2019,15,firm,biological material,19.833333333333332
+2019,15,firm,diagnosis method,4.833333333333333
+2019,15,firm,drug or compound,7.0
+2019,15,firm,food or feed,1.5
+2019,15,firm,other method,4.833333333333333
+2019,15,firm,other product,16.833333333333332
+2019,15,firm,"production: drug, bio, chemical",7.833333333333333
+2019,15,firm,production: food,0.3333333333333333
+2019,15,firm,treatment method: procedure,1.0
+2019,15,individual,biological material,8.0
+2019,15,individual,diagnosis method,7.333333333333333
+2019,15,individual,drug or compound,2.0
+2019,15,individual,medical device,0.25
+2019,15,individual,other method,1.0
+2019,15,individual,other product,4.666666666666666
+2019,15,individual,"production: drug, bio, chemical",7.833333333333333
+2019,15,individual,production: food,0.6666666666666666
+2019,15,individual,treatment method: drug,0.3333333333333333
+2019,15,individual,treatment method: procedure,0.5
+2019,15,research,biological material,73.0
+2019,15,research,diagnosis method,51.666666666666664
+2019,15,research,drug or compound,9.0
+2019,15,research,food or feed,0.5
+2019,15,research,medical device,0.5
+2019,15,research,other method,10.0
+2019,15,research,other product,39.833333333333336
+2019,15,research,"production: drug, bio, chemical",29.833333333333332
+2019,15,research,production: food,0.5
+2019,15,research,treatment method: drug,1.0
+2019,15,research,treatment method: procedure,8.0
+2019,15,university,biological material,13.0
+2019,15,university,diagnosis method,23.25
+2019,15,university,drug or compound,5.5
+2019,15,university,food or feed,1.0
+2019,15,university,other method,5.333333333333333
+2019,15,university,other product,19.0
+2019,15,university,"production: drug, bio, chemical",18.0
+2019,15,university,production: food,0.5
+2019,15,university,treatment method: procedure,0.5
+2019,16,firm,biological material,2.333333333333333
+2019,16,firm,drug or compound,92.33333333333333
+2019,16,firm,medical device,0.3333333333333333
+2019,16,firm,other method,1.75
+2019,16,firm,"production: drug, bio, chemical",9.166666666666666
+2019,16,firm,treatment method: drug,5.0
+2019,16,individual,biological material,1.5
+2019,16,individual,drug or compound,46.166666666666664
+2019,16,individual,medical device,0.5
+2019,16,individual,other method,9.833333333333334
+2019,16,individual,"production: drug, bio, chemical",30.25
+2019,16,individual,treatment method: drug,40.833333333333336
+2019,16,research,biological material,9.5
+2019,16,research,diagnosis method,9.5
+2019,16,research,drug or compound,95.5
+2019,16,research,medical device,1.5
+2019,16,research,other method,18.833333333333332
+2019,16,research,"production: drug, bio, chemical",31.25
+2019,16,research,treatment method: drug,67.5
+2019,16,university,biological material,1.0
+2019,16,university,diagnosis method,6.333333333333333
+2019,16,university,drug or compound,97.36666666666666
+2019,16,university,medical device,1.3333333333333333
+2019,16,university,other method,9.166666666666666
+2019,16,university,"production: drug, bio, chemical",25.78333333333333
+2019,16,university,treatment method: drug,87.33333333333333
+2019,18,firm,diagnosis method,1.0
+2019,18,firm,food or feed,22.5
+2019,18,firm,medical device,0.25
+2019,18,firm,other method,6.5
+2019,18,firm,other product,1.0
+2019,18,firm,"production: drug, bio, chemical",0.3333333333333333
+2019,18,firm,production: food,25.333333333333332
+2019,18,individual,drug or compound,2.1666666666666665
+2019,18,individual,food or feed,50.5
+2019,18,individual,other method,14.166666666666666
+2019,18,individual,other product,3.0
+2019,18,individual,"production: drug, bio, chemical",1.8333333333333333
+2019,18,individual,production: food,59.666666666666664
+2019,18,individual,treatment method: drug,0.5
+2019,18,individual,treatment method: procedure,1.0
+2019,18,research,biological material,1.5
+2019,18,research,diagnosis method,2.0
+2019,18,research,food or feed,27.0
+2019,18,research,other method,26.333333333333332
+2019,18,research,"production: drug, bio, chemical",6.333333333333333
+2019,18,research,production: food,34.0
+2019,18,research,treatment method: procedure,3.5
+2019,18,university,diagnosis method,1.0
+2019,18,university,food or feed,90.0
+2019,18,university,other method,28.333333333333332
+2019,18,university,other product,10.0
+2019,18,university,"production: drug, bio, chemical",2.0
+2019,18,university,production: food,158.5
+2019,18,university,treatment method: procedure,2.5
+2020,13,firm,biological material,1.0
+2020,13,firm,diagnosis method,26.666666666666668
+2020,13,firm,drug or compound,1.8333333333333333
+2020,13,firm,food or feed,1.0
+2020,13,firm,medical device,80.83333333333333
+2020,13,firm,other method,24.5
+2020,13,firm,other product,8.166666666666666
+2020,13,firm,"production: drug, bio, chemical",9.333333333333334
+2020,13,firm,treatment method: drug,0.5
+2020,13,firm,treatment method: procedure,18.666666666666668
+2020,13,individual,biological material,1.5
+2020,13,individual,diagnosis method,65.66666666666667
+2020,13,individual,drug or compound,0.8333333333333333
+2020,13,individual,food or feed,3.5
+2020,13,individual,medical device,152.58333333333334
+2020,13,individual,other method,58.0
+2020,13,individual,other product,15.5
+2020,13,individual,"production: drug, bio, chemical",13.416666666666666
+2020,13,individual,treatment method: drug,13.166666666666666
+2020,13,individual,treatment method: procedure,175.16666666666666
+2020,13,research,diagnosis method,174.08333333333334
+2020,13,research,drug or compound,0.8333333333333333
+2020,13,research,food or feed,1.0
+2020,13,research,medical device,63.833333333333336
+2020,13,research,other method,41.666666666666664
+2020,13,research,other product,7.333333333333333
+2020,13,research,"production: drug, bio, chemical",13.75
+2020,13,research,treatment method: drug,22.0
+2020,13,research,treatment method: procedure,275.5
+2020,13,university,biological material,1.0
+2020,13,university,diagnosis method,161.0
+2020,13,university,drug or compound,3.1666666666666665
+2020,13,university,food or feed,1.0
+2020,13,university,medical device,58.416666666666664
+2020,13,university,other method,55.75
+2020,13,university,other product,7.333333333333333
+2020,13,university,"production: drug, bio, chemical",12.333333333333332
+2020,13,university,treatment method: drug,11.833333333333334
+2020,13,university,treatment method: procedure,178.58333333333334
+2020,14,firm,drug or compound,18.916666666666668
+2020,14,firm,other method,1.5
+2020,14,firm,other product,0.3333333333333333
+2020,14,firm,"production: drug, bio, chemical",35.5
+2020,14,individual,drug or compound,14.0
+2020,14,individual,other method,3.6666666666666665
+2020,14,individual,other product,0.25
+2020,14,individual,"production: drug, bio, chemical",5.0
+2020,14,individual,treatment method: drug,1.5
+2020,14,research,biological material,0.3333333333333333
+2020,14,research,diagnosis method,0.3333333333333333
+2020,14,research,drug or compound,37.333333333333336
+2020,14,research,food or feed,1.0
+2020,14,research,medical device,0.3333333333333333
+2020,14,research,other method,1.8333333333333333
+2020,14,research,other product,0.5
+2020,14,research,"production: drug, bio, chemical",50.666666666666664
+2020,14,research,treatment method: drug,1.1666666666666665
+2020,14,university,biological material,0.5
+2020,14,university,drug or compound,29.916666666666668
+2020,14,university,food or feed,0.5
+2020,14,university,other method,4.833333333333333
+2020,14,university,other product,0.5
+2020,14,university,"production: drug, bio, chemical",33.166666666666664
+2020,14,university,treatment method: procedure,0.5
+2020,15,firm,biological material,9.5
+2020,15,firm,diagnosis method,8.0
+2020,15,firm,drug or compound,5.25
+2020,15,firm,food or feed,1.5
+2020,15,firm,medical device,1.1666666666666665
+2020,15,firm,other method,3.0
+2020,15,firm,other product,14.5
+2020,15,firm,"production: drug, bio, chemical",14.916666666666666
+2020,15,firm,production: food,0.5
+2020,15,firm,treatment method: drug,0.5
+2020,15,firm,treatment method: procedure,1.0
+2020,15,individual,biological material,2.833333333333333
+2020,15,individual,diagnosis method,5.5
+2020,15,individual,drug or compound,1.5
+2020,15,individual,food or feed,0.5
+2020,15,individual,other method,3.0
+2020,15,individual,other product,8.333333333333334
+2020,15,individual,"production: drug, bio, chemical",8.0
+2020,15,individual,production: food,1.0
+2020,15,individual,treatment method: procedure,0.3333333333333333
+2020,15,research,biological material,59.333333333333336
+2020,15,research,diagnosis method,51.75
+2020,15,research,drug or compound,11.666666666666666
+2020,15,research,other method,10.0
+2020,15,research,other product,29.833333333333332
+2020,15,research,"production: drug, bio, chemical",28.75
+2020,15,research,production: food,0.5
+2020,15,research,treatment method: drug,1.0
+2020,15,research,treatment method: procedure,1.0
+2020,15,university,biological material,9.5
+2020,15,university,diagnosis method,23.833333333333332
+2020,15,university,drug or compound,4.5
+2020,15,university,other method,5.5
+2020,15,university,other product,11.666666666666666
+2020,15,university,"production: drug, bio, chemical",17.0
+2020,15,university,treatment method: procedure,0.3333333333333333
+2020,16,firm,biological material,2.5
+2020,16,firm,diagnosis method,1.0
+2020,16,firm,drug or compound,55.916666666666664
+2020,16,firm,medical device,2.6666666666666665
+2020,16,firm,other method,1.5
+2020,16,firm,"production: drug, bio, chemical",12.666666666666666
+2020,16,firm,treatment method: drug,5.0
+2020,16,individual,biological material,0.8333333333333333
+2020,16,individual,diagnosis method,1.3333333333333333
+2020,16,individual,drug or compound,40.833333333333336
+2020,16,individual,medical device,0.3333333333333333
+2020,16,individual,other method,5.833333333333333
+2020,16,individual,"production: drug, bio, chemical",26.666666666666668
+2020,16,individual,treatment method: drug,38.166666666666664
+2020,16,research,biological material,7.833333333333333
+2020,16,research,diagnosis method,3.833333333333333
+2020,16,research,drug or compound,80.75
+2020,16,research,medical device,1.3333333333333333
+2020,16,research,other method,11.333333333333334
+2020,16,research,"production: drug, bio, chemical",19.333333333333332
+2020,16,research,treatment method: drug,74.33333333333333
+2020,16,university,biological material,1.0
+2020,16,university,diagnosis method,8.166666666666666
+2020,16,university,drug or compound,67.5
+2020,16,university,medical device,0.8333333333333333
+2020,16,university,other method,10.5
+2020,16,university,"production: drug, bio, chemical",26.53333333333333
+2020,16,university,treatment method: drug,72.33333333333333
+2020,18,firm,diagnosis method,1.5
+2020,18,firm,drug or compound,2.25
+2020,18,firm,food or feed,25.833333333333332
+2020,18,firm,other method,4.5
+2020,18,firm,other product,0.75
+2020,18,firm,"production: drug, bio, chemical",2.333333333333333
+2020,18,firm,production: food,29.0
+2020,18,firm,treatment method: procedure,0.5
+2020,18,individual,biological material,0.8333333333333333
+2020,18,individual,food or feed,36.5
+2020,18,individual,other method,7.0
+2020,18,individual,other product,2.333333333333333
+2020,18,individual,"production: drug, bio, chemical",3.1666666666666665
+2020,18,individual,production: food,40.0
+2020,18,individual,treatment method: procedure,1.0
+2020,18,research,biological material,2.0
+2020,18,research,diagnosis method,1.3333333333333333
+2020,18,research,food or feed,19.0
+2020,18,research,other method,20.0
+2020,18,research,other product,1.5
+2020,18,research,"production: drug, bio, chemical",6.0
+2020,18,research,production: food,20.833333333333332
+2020,18,research,treatment method: procedure,6.5
+2020,18,university,biological material,2.0
+2020,18,university,diagnosis method,1.5
+2020,18,university,drug or compound,1.0
+2020,18,university,food or feed,77.5
+2020,18,university,other method,26.5
+2020,18,university,other product,3.5
+2020,18,university,"production: drug, bio, chemical",9.333333333333334
+2020,18,university,production: food,127.33333333333333
+2020,18,university,treatment method: procedure,6.0
+2021,13,firm,diagnosis method,16.75
+2021,13,firm,drug or compound,3.5
+2021,13,firm,food or feed,2.0
+2021,13,firm,medical device,73.28333333333333
+2021,13,firm,other method,11.666666666666666
+2021,13,firm,other product,7.583333333333333
+2021,13,firm,"production: drug, bio, chemical",7.583333333333333
+2021,13,firm,treatment method: drug,5.833333333333333
+2021,13,firm,treatment method: procedure,28.833333333333332
+2021,13,individual,diagnosis method,59.5
+2021,13,individual,drug or compound,2.0
+2021,13,individual,food or feed,3.0
+2021,13,individual,medical device,127.41666666666667
+2021,13,individual,other method,47.333333333333336
+2021,13,individual,other product,8.5
+2021,13,individual,"production: drug, bio, chemical",10.0
+2021,13,individual,treatment method: drug,17.833333333333332
+2021,13,individual,treatment method: procedure,164.5
+2021,13,research,biological material,1.0
+2021,13,research,diagnosis method,153.08333333333334
+2021,13,research,drug or compound,0.7
+2021,13,research,food or feed,1.0
+2021,13,research,medical device,60.36666666666667
+2021,13,research,other method,46.0
+2021,13,research,other product,2.5
+2021,13,research,"production: drug, bio, chemical",15.666666666666666
+2021,13,research,treatment method: drug,26.416666666666668
+2021,13,research,treatment method: procedure,257.6666666666667
+2021,13,university,diagnosis method,123.75
+2021,13,university,drug or compound,2.333333333333333
+2021,13,university,medical device,80.66666666666667
+2021,13,university,other method,63.083333333333336
+2021,13,university,other product,7.0
+2021,13,university,"production: drug, bio, chemical",15.416666666666666
+2021,13,university,treatment method: drug,23.5
+2021,13,university,treatment method: procedure,162.83333333333334
+2021,14,firm,biological material,0.5
+2021,14,firm,diagnosis method,0.3333333333333333
+2021,14,firm,drug or compound,24.083333333333332
+2021,14,firm,food or feed,0.5
+2021,14,firm,medical device,0.2
+2021,14,firm,other method,1.3333333333333333
+2021,14,firm,other product,1.5
+2021,14,firm,"production: drug, bio, chemical",28.666666666666668
+2021,14,firm,treatment method: drug,0.3333333333333333
+2021,14,firm,treatment method: procedure,0.5
+2021,14,individual,drug or compound,10.333333333333334
+2021,14,individual,other method,1.5
+2021,14,individual,"production: drug, bio, chemical",6.833333333333333
+2021,14,individual,treatment method: drug,0.8333333333333333
+2021,14,research,biological material,1.0
+2021,14,research,diagnosis method,0.3333333333333333
+2021,14,research,drug or compound,29.7
+2021,14,research,food or feed,0.5
+2021,14,research,other method,2.333333333333333
+2021,14,research,"production: drug, bio, chemical",41.083333333333336
+2021,14,research,treatment method: drug,0.3333333333333333
+2021,14,university,drug or compound,48.416666666666664
+2021,14,university,food or feed,0.8333333333333333
+2021,14,university,other method,1.5
+2021,14,university,"production: drug, bio, chemical",46.666666666666664
+2021,14,university,treatment method: drug,0.8333333333333333
+2021,14,university,treatment method: procedure,0.5
+2021,15,firm,biological material,16.5
+2021,15,firm,diagnosis method,4.333333333333333
+2021,15,firm,drug or compound,8.666666666666666
+2021,15,firm,food or feed,3.5
+2021,15,firm,medical device,0.3333333333333333
+2021,15,firm,other method,1.8333333333333333
+2021,15,firm,other product,18.333333333333332
+2021,15,firm,"production: drug, bio, chemical",10.833333333333334
+2021,15,firm,production: food,0.5
+2021,15,firm,treatment method: drug,0.3333333333333333
+2021,15,firm,treatment method: procedure,6.0
+2021,15,individual,biological material,8.0
+2021,15,individual,diagnosis method,5.5
+2021,15,individual,drug or compound,0.75
+2021,15,individual,other method,3.1666666666666665
+2021,15,individual,other product,9.833333333333334
+2021,15,individual,"production: drug, bio, chemical",7.5
+2021,15,individual,production: food,0.5
+2021,15,individual,treatment method: procedure,0.5
+2021,15,research,biological material,54.333333333333336
+2021,15,research,diagnosis method,51.666666666666664
+2021,15,research,drug or compound,13.0
+2021,15,research,food or feed,1.0
+2021,15,research,medical device,0.5
+2021,15,research,other method,11.5
+2021,15,research,other product,30.333333333333332
+2021,15,research,"production: drug, bio, chemical",30.78333333333333
+2021,15,research,production: food,2.0
+2021,15,research,treatment method: drug,1.0
+2021,15,research,treatment method: procedure,1.8333333333333333
+2021,15,university,biological material,12.0
+2021,15,university,diagnosis method,31.583333333333332
+2021,15,university,drug or compound,5.5
+2021,15,university,other method,12.5
+2021,15,university,other product,11.666666666666666
+2021,15,university,"production: drug, bio, chemical",20.666666666666668
+2021,15,university,production: food,1.0
+2021,15,university,treatment method: drug,0.5
+2021,15,university,treatment method: procedure,2.833333333333333
+2021,16,firm,biological material,5.0
+2021,16,firm,diagnosis method,0.5
+2021,16,firm,drug or compound,65.75
+2021,16,firm,medical device,2.3666666666666667
+2021,16,firm,other method,2.8333333333333335
+2021,16,firm,"production: drug, bio, chemical",7.083333333333333
+2021,16,firm,treatment method: drug,10.5
+2021,16,individual,biological material,1.0
+2021,16,individual,diagnosis method,1.0
+2021,16,individual,drug or compound,43.916666666666664
+2021,16,individual,medical device,0.5
+2021,16,individual,other method,4.0
+2021,16,individual,"production: drug, bio, chemical",10.666666666666666
+2021,16,individual,treatment method: drug,29.833333333333332
+2021,16,research,biological material,8.333333333333334
+2021,16,research,diagnosis method,8.25
+2021,16,research,drug or compound,61.78333333333333
+2021,16,research,medical device,1.7
+2021,16,research,other method,15.666666666666666
+2021,16,research,"production: drug, bio, chemical",19.53333333333333
+2021,16,research,treatment method: drug,66.58333333333333
+2021,16,university,biological material,1.5
+2021,16,university,diagnosis method,8.916666666666666
+2021,16,university,drug or compound,93.75
+2021,16,university,medical device,1.1666666666666665
+2021,16,university,other method,15.583333333333334
+2021,16,university,"production: drug, bio, chemical",27.0
+2021,16,university,treatment method: drug,58.666666666666664
+2021,18,firm,biological material,1.0
+2021,18,firm,drug or compound,1.5
+2021,18,firm,food or feed,28.75
+2021,18,firm,other method,2.5
+2021,18,firm,other product,2.5
+2021,18,firm,"production: drug, bio, chemical",2.5
+2021,18,firm,production: food,23.5
+2021,18,individual,drug or compound,0.75
+2021,18,individual,food or feed,45.833333333333336
+2021,18,individual,other method,3.5
+2021,18,individual,other product,0.3333333333333333
+2021,18,individual,"production: drug, bio, chemical",3.0
+2021,18,individual,production: food,27.0
+2021,18,individual,treatment method: procedure,1.5
+2021,18,research,biological material,1.0
+2021,18,research,diagnosis method,1.25
+2021,18,research,drug or compound,0.25
+2021,18,research,food or feed,32.0
+2021,18,research,other method,27.0
+2021,18,research,other product,1.5
+2021,18,research,"production: drug, bio, chemical",4.833333333333333
+2021,18,research,production: food,35.833333333333336
+2021,18,research,treatment method: drug,0.3333333333333333
+2021,18,research,treatment method: procedure,5.5
+2021,18,university,drug or compound,1.5
+2021,18,university,food or feed,81.33333333333333
+2021,18,university,other method,33.0
+2021,18,university,other product,7.0
+2021,18,university,"production: drug, bio, chemical",12.25
+2021,18,university,production: food,186.83333333333334
+2021,18,university,treatment method: procedure,2.0
+2022,13,firm,diagnosis method,12.75
+2022,13,firm,drug or compound,0.5
+2022,13,firm,medical device,46.75
+2022,13,firm,other method,10.333333333333334
+2022,13,firm,other product,5.833333333333333
+2022,13,firm,"production: drug, bio, chemical",4.5
+2022,13,firm,treatment method: drug,2.833333333333333
+2022,13,firm,treatment method: procedure,27.166666666666668
+2022,13,individual,diagnosis method,69.66666666666667
+2022,13,individual,drug or compound,2.083333333333333
+2022,13,individual,medical device,116.91666666666667
+2022,13,individual,other method,54.5
+2022,13,individual,other product,6.333333333333333
+2022,13,individual,"production: drug, bio, chemical",15.5
+2022,13,individual,treatment method: drug,24.666666666666668
+2022,13,individual,treatment method: procedure,146.5
+2022,13,research,biological material,1.0
+2022,13,research,diagnosis method,172.5
+2022,13,research,drug or compound,1.0
+2022,13,research,food or feed,2.0
+2022,13,research,medical device,58.416666666666664
+2022,13,research,other method,43.833333333333336
+2022,13,research,other product,6.0
+2022,13,research,"production: drug, bio, chemical",13.416666666666666
+2022,13,research,treatment method: drug,41.5
+2022,13,research,treatment method: procedure,304.8333333333333
+2022,13,university,biological material,1.0
+2022,13,university,diagnosis method,148.0
+2022,13,university,drug or compound,3.5
+2022,13,university,food or feed,1.0
+2022,13,university,medical device,82.66666666666667
+2022,13,university,other method,60.666666666666664
+2022,13,university,other product,9.333333333333334
+2022,13,university,"production: drug, bio, chemical",23.166666666666668
+2022,13,university,treatment method: drug,35.5
+2022,13,university,treatment method: procedure,182.33333333333334
+2022,14,firm,biological material,0.5
+2022,14,firm,diagnosis method,0.25
+2022,14,firm,drug or compound,18.916666666666668
+2022,14,firm,food or feed,1.0
+2022,14,firm,other method,3.0
+2022,14,firm,"production: drug, bio, chemical",30.5
+2022,14,firm,treatment method: procedure,0.5
+2022,14,individual,diagnosis method,0.5
+2022,14,individual,drug or compound,9.916666666666666
+2022,14,individual,medical device,0.3333333333333333
+2022,14,individual,other method,1.5
+2022,14,individual,"production: drug, bio, chemical",7.2
+2022,14,individual,treatment method: drug,0.6666666666666666
+2022,14,research,biological material,0.5
+2022,14,research,diagnosis method,0.5
+2022,14,research,drug or compound,33.083333333333336
+2022,14,research,other method,2.6666666666666665
+2022,14,research,other product,0.3333333333333333
+2022,14,research,"production: drug, bio, chemical",39.666666666666664
+2022,14,research,treatment method: drug,0.6666666666666666
+2022,14,university,diagnosis method,0.3333333333333333
+2022,14,university,drug or compound,74.33333333333333
+2022,14,university,"production: drug, bio, chemical",52.333333333333336
+2022,14,university,production: food,0.5833333333333333
+2022,14,university,treatment method: drug,1.6666666666666665
+2022,15,firm,biological material,19.0
+2022,15,firm,diagnosis method,1.0
+2022,15,firm,drug or compound,8.25
+2022,15,firm,food or feed,0.5
+2022,15,firm,other method,3.0
+2022,15,firm,other product,17.833333333333332
+2022,15,firm,"production: drug, bio, chemical",8.166666666666666
+2022,15,firm,production: food,0.3333333333333333
+2022,15,firm,treatment method: procedure,12.0
+2022,15,individual,biological material,4.0
+2022,15,individual,diagnosis method,7.166666666666667
+2022,15,individual,drug or compound,2.0
+2022,15,individual,food or feed,0.3333333333333333
+2022,15,individual,other method,2.0
+2022,15,individual,other product,10.0
+2022,15,individual,"production: drug, bio, chemical",3.8333333333333335
+2022,15,individual,treatment method: procedure,1.3333333333333333
+2022,15,research,biological material,90.0
+2022,15,research,diagnosis method,62.25
+2022,15,research,drug or compound,9.083333333333334
+2022,15,research,food or feed,3.5
+2022,15,research,other method,17.833333333333332
+2022,15,research,other product,28.333333333333332
+2022,15,research,"production: drug, bio, chemical",38.583333333333336
+2022,15,research,production: food,1.0
+2022,15,research,treatment method: drug,1.5
+2022,15,research,treatment method: procedure,3.083333333333333
+2022,15,university,biological material,32.5
+2022,15,university,diagnosis method,29.666666666666668
+2022,15,university,drug or compound,5.333333333333333
+2022,15,university,other method,6.0
+2022,15,university,other product,20.0
+2022,15,university,"production: drug, bio, chemical",22.03333333333333
+2022,15,university,production: food,0.5
+2022,15,university,treatment method: drug,1.0
+2022,15,university,treatment method: procedure,0.3333333333333333
+2022,16,firm,biological material,5.0
+2022,16,firm,diagnosis method,0.25
+2022,16,firm,drug or compound,57.75
+2022,16,firm,medical device,1.0
+2022,16,firm,other method,1.5
+2022,16,firm,"production: drug, bio, chemical",12.333333333333334
+2022,16,firm,treatment method: drug,5.333333333333333
+2022,16,individual,biological material,3.0
+2022,16,individual,diagnosis method,2.0
+2022,16,individual,drug or compound,29.416666666666668
+2022,16,individual,medical device,0.8333333333333333
+2022,16,individual,other method,2.5
+2022,16,individual,"production: drug, bio, chemical",9.25
+2022,16,individual,treatment method: drug,40.666666666666664
+2022,16,research,biological material,15.5
+2022,16,research,diagnosis method,9.333333333333334
+2022,16,research,drug or compound,87.78333333333333
+2022,16,research,medical device,1.25
+2022,16,research,other method,14.5
+2022,16,research,"production: drug, bio, chemical",20.25
+2022,16,research,treatment method: drug,63.5
+2022,16,university,biological material,0.5
+2022,16,university,diagnosis method,8.833333333333334
+2022,16,university,drug or compound,132.91666666666666
+2022,16,university,medical device,1.0
+2022,16,university,other method,13.833333333333334
+2022,16,university,"production: drug, bio, chemical",37.78333333333333
+2022,16,university,treatment method: drug,73.5
+2022,18,firm,drug or compound,0.5
+2022,18,firm,food or feed,29.833333333333332
+2022,18,firm,other method,2.0
+2022,18,firm,other product,1.1666666666666665
+2022,18,firm,"production: drug, bio, chemical",3.0
+2022,18,firm,production: food,25.833333333333332
+2022,18,firm,treatment method: procedure,1.0
+2022,18,individual,diagnosis method,0.5
+2022,18,individual,food or feed,31.0
+2022,18,individual,other method,6.0
+2022,18,individual,other product,0.5
+2022,18,individual,"production: drug, bio, chemical",1.0
+2022,18,individual,production: food,37.166666666666664
+2022,18,individual,treatment method: drug,1.5
+2022,18,individual,treatment method: procedure,1.0
+2022,18,research,biological material,2.0
+2022,18,research,diagnosis method,3.0
+2022,18,research,drug or compound,0.5
+2022,18,research,food or feed,19.5
+2022,18,research,other method,21.0
+2022,18,research,other product,1.0
+2022,18,research,"production: drug, bio, chemical",8.833333333333334
+2022,18,research,production: food,31.5
+2022,18,research,treatment method: procedure,4.0
+2022,18,university,diagnosis method,0.5
+2022,18,university,drug or compound,1.5
+2022,18,university,food or feed,102.16666666666667
+2022,18,university,other method,37.0
+2022,18,university,other product,5.5
+2022,18,university,"production: drug, bio, chemical",11.833333333333334
+2022,18,university,production: food,177.75
+2022,18,university,treatment method: drug,0.3333333333333333
+2022,18,university,treatment method: procedure,8.0
+2023,13,firm,diagnosis method,13.5
+2023,13,firm,drug or compound,2.333333333333333
+2023,13,firm,medical device,62.53333333333333
+2023,13,firm,other method,12.5
+2023,13,firm,other product,10.0
+2023,13,firm,"production: drug, bio, chemical",10.5
+2023,13,firm,treatment method: drug,9.666666666666666
+2023,13,firm,treatment method: procedure,23.5
+2023,13,individual,diagnosis method,66.16666666666667
+2023,13,individual,drug or compound,2.0
+2023,13,individual,food or feed,0.5
+2023,13,individual,medical device,137.0
+2023,13,individual,other method,75.33333333333333
+2023,13,individual,other product,6.033333333333333
+2023,13,individual,"production: drug, bio, chemical",14.0
+2023,13,individual,treatment method: drug,28.583333333333332
+2023,13,individual,treatment method: procedure,235.83333333333334
+2023,13,research,biological material,1.3333333333333333
+2023,13,research,diagnosis method,186.91666666666666
+2023,13,research,drug or compound,3.6666666666666665
+2023,13,research,food or feed,1.0
+2023,13,research,medical device,75.0
+2023,13,research,other method,51.333333333333336
+2023,13,research,other product,5.333333333333333
+2023,13,research,"production: drug, bio, chemical",18.166666666666668
+2023,13,research,treatment method: drug,45.583333333333336
+2023,13,research,treatment method: procedure,295.4166666666667
+2023,13,university,diagnosis method,196.0
+2023,13,university,drug or compound,2.5
+2023,13,university,medical device,95.83333333333333
+2023,13,university,other method,54.0
+2023,13,university,other product,7.0
+2023,13,university,"production: drug, bio, chemical",24.333333333333332
+2023,13,university,treatment method: drug,42.166666666666664
+2023,13,university,treatment method: procedure,203.16666666666666
+2023,14,firm,drug or compound,31.833333333333332
+2023,14,firm,food or feed,2.0
+2023,14,firm,other method,0.5
+2023,14,firm,other product,1.5
+2023,14,firm,"production: drug, bio, chemical",45.0
+2023,14,firm,treatment method: drug,1.3333333333333333
+2023,14,firm,treatment method: procedure,1.0
+2023,14,individual,diagnosis method,0.6666666666666666
+2023,14,individual,drug or compound,12.5
+2023,14,individual,medical device,0.5
+2023,14,individual,other method,2.0
+2023,14,individual,"production: drug, bio, chemical",7.833333333333333
+2023,14,individual,treatment method: drug,2.833333333333333
+2023,14,research,biological material,0.8333333333333333
+2023,14,research,drug or compound,46.916666666666664
+2023,14,research,other method,2.1666666666666665
+2023,14,research,other product,0.75
+2023,14,research,"production: drug, bio, chemical",45.0
+2023,14,research,treatment method: drug,2.0
+2023,14,university,biological material,0.3333333333333333
+2023,14,university,diagnosis method,0.5
+2023,14,university,drug or compound,87.0
+2023,14,university,medical device,0.3333333333333333
+2023,14,university,other method,3.3333333333333335
+2023,14,university,other product,0.5
+2023,14,university,"production: drug, bio, chemical",79.11666666666666
+2023,14,university,treatment method: drug,1.1666666666666665
+2023,15,firm,biological material,20.833333333333332
+2023,15,firm,diagnosis method,1.6666666666666665
+2023,15,firm,drug or compound,8.083333333333334
+2023,15,firm,food or feed,0.5
+2023,15,firm,medical device,0.2
+2023,15,firm,other method,0.5
+2023,15,firm,other product,17.0
+2023,15,firm,"production: drug, bio, chemical",5.833333333333333
+2023,15,firm,treatment method: drug,1.5
+2023,15,firm,treatment method: procedure,5.5
+2023,15,individual,biological material,3.5
+2023,15,individual,diagnosis method,6.333333333333333
+2023,15,individual,drug or compound,1.8333333333333333
+2023,15,individual,food or feed,2.0
+2023,15,individual,medical device,0.5
+2023,15,individual,other method,1.5
+2023,15,individual,other product,4.833333333333333
+2023,15,individual,"production: drug, bio, chemical",4.333333333333333
+2023,15,individual,treatment method: drug,0.25
+2023,15,individual,treatment method: procedure,1.0
+2023,15,research,biological material,95.16666666666667
+2023,15,research,diagnosis method,84.25
+2023,15,research,drug or compound,19.75
+2023,15,research,food or feed,0.5
+2023,15,research,medical device,1.3333333333333333
+2023,15,research,other method,13.083333333333334
+2023,15,research,other product,29.75
+2023,15,research,"production: drug, bio, chemical",41.166666666666664
+2023,15,research,production: food,1.5
+2023,15,research,treatment method: drug,1.0
+2023,15,research,treatment method: procedure,0.5
+2023,15,university,biological material,26.166666666666668
+2023,15,university,diagnosis method,67.16666666666667
+2023,15,university,drug or compound,7.333333333333333
+2023,15,university,other method,12.25
+2023,15,university,other product,32.75
+2023,15,university,"production: drug, bio, chemical",36.03333333333333
+2023,15,university,production: food,0.5
+2023,15,university,treatment method: drug,0.8333333333333333
+2023,15,university,treatment method: procedure,4.0
+2023,16,firm,biological material,6.833333333333333
+2023,16,firm,diagnosis method,0.6666666666666666
+2023,16,firm,drug or compound,64.83333333333333
+2023,16,firm,medical device,1.0333333333333332
+2023,16,firm,other method,2.5
+2023,16,firm,"production: drug, bio, chemical",10.666666666666666
+2023,16,firm,treatment method: drug,18.166666666666668
+2023,16,individual,diagnosis method,3.0
+2023,16,individual,drug or compound,34.666666666666664
+2023,16,individual,medical device,1.3333333333333333
+2023,16,individual,other method,6.333333333333333
+2023,16,individual,"production: drug, bio, chemical",5.666666666666667
+2023,16,individual,treatment method: drug,64.58333333333333
+2023,16,research,biological material,25.666666666666668
+2023,16,research,diagnosis method,6.0
+2023,16,research,drug or compound,101.61666666666666
+2023,16,research,medical device,2.5
+2023,16,research,other method,11.083333333333334
+2023,16,research,"production: drug, bio, chemical",26.75
+2023,16,research,treatment method: drug,79.58333333333333
+2023,16,university,biological material,2.833333333333333
+2023,16,university,diagnosis method,6.833333333333333
+2023,16,university,drug or compound,146.0
+2023,16,university,medical device,3.6666666666666665
+2023,16,university,other method,19.916666666666668
+2023,16,university,"production: drug, bio, chemical",42.95
+2023,16,university,treatment method: drug,95.5
+2023,18,firm,biological material,1.3333333333333333
+2023,18,firm,diagnosis method,1.0
+2023,18,firm,drug or compound,0.8333333333333333
+2023,18,firm,food or feed,40.0
+2023,18,firm,medical device,0.5
+2023,18,firm,other method,5.0
+2023,18,firm,other product,2.5
+2023,18,firm,production: food,41.5
+2023,18,firm,treatment method: drug,0.5
+2023,18,individual,drug or compound,1.5
+2023,18,individual,food or feed,35.0
+2023,18,individual,other method,1.5
+2023,18,individual,other product,1.5
+2023,18,individual,"production: drug, bio, chemical",2.5
+2023,18,individual,production: food,34.5
+2023,18,individual,treatment method: procedure,1.5
+2023,18,research,diagnosis method,5.0
+2023,18,research,food or feed,31.333333333333332
+2023,18,research,other method,36.833333333333336
+2023,18,research,other product,1.0
+2023,18,research,"production: drug, bio, chemical",2.0
+2023,18,research,production: food,33.333333333333336
+2023,18,research,treatment method: drug,1.0
+2023,18,research,treatment method: procedure,4.0
+2023,18,university,biological material,0.5
+2023,18,university,diagnosis method,3.5
+2023,18,university,drug or compound,1.5
+2023,18,university,food or feed,138.0
+2023,18,university,other method,64.5
+2023,18,university,other product,7.7
+2023,18,university,"production: drug, bio, chemical",19.833333333333332
+2023,18,university,production: food,196.5
+2023,18,university,treatment method: procedure,5.0
+2024,13,firm,diagnosis method,16.5
+2024,13,firm,drug or compound,2.5
+2024,13,firm,food or feed,1.0
+2024,13,firm,medical device,127.83333333333333
+2024,13,firm,other method,17.0
+2024,13,firm,other product,8.333333333333334
+2024,13,firm,"production: drug, bio, chemical",10.166666666666666
+2024,13,firm,treatment method: drug,2.5
+2024,13,firm,treatment method: procedure,41.5
+2024,13,individual,diagnosis method,83.5
+2024,13,individual,drug or compound,1.0
+2024,13,individual,food or feed,1.5
+2024,13,individual,medical device,135.16666666666666
+2024,13,individual,other method,56.666666666666664
+2024,13,individual,other product,10.166666666666666
+2024,13,individual,"production: drug, bio, chemical",14.833333333333334
+2024,13,individual,treatment method: drug,33.333333333333336
+2024,13,individual,treatment method: procedure,257.8333333333333
+2024,13,none,medical device,1.0
+2024,13,research,diagnosis method,154.91666666666666
+2024,13,research,drug or compound,0.3333333333333333
+2024,13,research,food or feed,1.5
+2024,13,research,medical device,62.53333333333333
+2024,13,research,other method,41.666666666666664
+2024,13,research,other product,12.666666666666666
+2024,13,research,"production: drug, bio, chemical",20.7
+2024,13,research,treatment method: drug,29.333333333333332
+2024,13,research,treatment method: procedure,301.0
+2024,13,university,diagnosis method,224.5
+2024,13,university,drug or compound,4.0
+2024,13,university,medical device,100.41666666666667
+2024,13,university,other method,57.583333333333336
+2024,13,university,other product,6.5
+2024,13,university,"production: drug, bio, chemical",31.95
+2024,13,university,treatment method: drug,33.666666666666664
+2024,13,university,treatment method: procedure,226.83333333333334
+2024,14,firm,drug or compound,43.75
+2024,14,firm,food or feed,0.8333333333333333
+2024,14,firm,other method,3.0
+2024,14,firm,other product,0.5
+2024,14,firm,"production: drug, bio, chemical",59.333333333333336
+2024,14,firm,treatment method: drug,1.0
+2024,14,individual,drug or compound,26.333333333333332
+2024,14,individual,other method,2.833333333333333
+2024,14,individual,other product,0.5
+2024,14,individual,"production: drug, bio, chemical",16.333333333333332
+2024,14,individual,treatment method: drug,5.333333333333333
+2024,14,research,diagnosis method,0.8333333333333333
+2024,14,research,drug or compound,32.083333333333336
+2024,14,research,medical device,0.2
+2024,14,research,other method,0.8333333333333333
+2024,14,research,other product,1.0
+2024,14,research,"production: drug, bio, chemical",54.0
+2024,14,university,biological material,1.6666666666666665
+2024,14,university,diagnosis method,1.0
+2024,14,university,drug or compound,73.33333333333333
+2024,14,university,other method,5.333333333333333
+2024,14,university,"production: drug, bio, chemical",62.75
+2024,14,university,treatment method: drug,2.1666666666666665
+2024,14,university,treatment method: procedure,1.0
+2024,15,firm,biological material,17.5
+2024,15,firm,diagnosis method,3.5
+2024,15,firm,drug or compound,5.5
+2024,15,firm,food or feed,1.5
+2024,15,firm,other product,13.7
+2024,15,firm,"production: drug, bio, chemical",9.333333333333334
+2024,15,firm,production: food,1.1666666666666665
+2024,15,firm,treatment method: drug,1.0
+2024,15,firm,treatment method: procedure,4.5
+2024,15,individual,biological material,4.5
+2024,15,individual,diagnosis method,6.333333333333333
+2024,15,individual,drug or compound,2.5
+2024,15,individual,medical device,0.5
+2024,15,individual,other method,1.3333333333333333
+2024,15,individual,other product,6.5
+2024,15,individual,"production: drug, bio, chemical",9.5
+2024,15,individual,production: food,0.5
+2024,15,individual,treatment method: drug,0.6666666666666666
+2024,15,individual,treatment method: procedure,1.3333333333333333
+2024,15,research,biological material,96.5
+2024,15,research,diagnosis method,89.75
+2024,15,research,drug or compound,16.833333333333332
+2024,15,research,food or feed,1.0
+2024,15,research,medical device,1.5
+2024,15,research,other method,17.666666666666668
+2024,15,research,other product,34.0
+2024,15,research,"production: drug, bio, chemical",40.0
+2024,15,research,production: food,0.3333333333333333
+2024,15,research,treatment method: drug,2.8333333333333335
+2024,15,research,treatment method: procedure,2.5
+2024,15,university,biological material,28.666666666666668
+2024,15,university,diagnosis method,91.33333333333333
+2024,15,university,drug or compound,5.0
+2024,15,university,food or feed,2.0
+2024,15,university,medical device,1.0
+2024,15,university,other method,13.833333333333334
+2024,15,university,other product,29.5
+2024,15,university,"production: drug, bio, chemical",33.416666666666664
+2024,15,university,production: food,1.0
+2024,15,university,treatment method: procedure,4.5
+2024,16,firm,biological material,2.0
+2024,16,firm,drug or compound,59.5
+2024,16,firm,other method,2.0
+2024,16,firm,"production: drug, bio, chemical",8.833333333333334
+2024,16,firm,treatment method: drug,10.0
+2024,16,individual,diagnosis method,1.3333333333333333
+2024,16,individual,drug or compound,35.5
+2024,16,individual,medical device,0.5
+2024,16,individual,other method,10.0
+2024,16,individual,"production: drug, bio, chemical",7.666666666666667
+2024,16,individual,treatment method: drug,68.66666666666667
+2024,16,research,biological material,15.0
+2024,16,research,diagnosis method,9.833333333333332
+2024,16,research,drug or compound,92.83333333333333
+2024,16,research,medical device,1.8666666666666667
+2024,16,research,other method,10.666666666666666
+2024,16,research,"production: drug, bio, chemical",26.866666666666667
+2024,16,research,treatment method: drug,60.5
+2024,16,university,biological material,4.666666666666666
+2024,16,university,diagnosis method,6.833333333333333
+2024,16,university,drug or compound,119.08333333333333
+2024,16,university,medical device,3.5
+2024,16,university,other method,23.083333333333332
+2024,16,university,"production: drug, bio, chemical",38.86666666666667
+2024,16,university,treatment method: drug,93.16666666666667
+2024,18,firm,drug or compound,2.0
+2024,18,firm,food or feed,52.5
+2024,18,firm,other method,4.5
+2024,18,firm,other product,3.0
+2024,18,firm,"production: drug, bio, chemical",0.8333333333333333
+2024,18,firm,production: food,37.166666666666664
+2024,18,firm,treatment method: drug,0.5
+2024,18,individual,diagnosis method,0.5
+2024,18,individual,food or feed,37.833333333333336
+2024,18,individual,other method,7.333333333333333
+2024,18,individual,other product,3.0
+2024,18,individual,"production: drug, bio, chemical",2.0
+2024,18,individual,production: food,38.0
+2024,18,research,biological material,5.5
+2024,18,research,diagnosis method,3.0
+2024,18,research,drug or compound,2.583333333333333
+2024,18,research,food or feed,15.0
+2024,18,research,other method,29.5
+2024,18,research,other product,2.5
+2024,18,research,"production: drug, bio, chemical",2.0
+2024,18,research,production: food,19.333333333333332
+2024,18,research,treatment method: procedure,2.0
+2024,18,university,biological material,1.8333333333333333
+2024,18,university,diagnosis method,2.8333333333333335
+2024,18,university,drug or compound,1.0
+2024,18,university,food or feed,138.5
+2024,18,university,other method,60.333333333333336
+2024,18,university,other product,5.5
+2024,18,university,"production: drug, bio, chemical",11.333333333333334
+2024,18,university,production: food,224.5
+2024,18,university,treatment method: drug,0.3333333333333333
+2024,18,university,treatment method: procedure,12.0
+2025,13,firm,diagnosis method,17.333333333333332
+2025,13,firm,drug or compound,2.0
+2025,13,firm,food or feed,2.5
+2025,13,firm,medical device,89.83333333333333
+2025,13,firm,other method,9.0
+2025,13,firm,other product,5.25
+2025,13,firm,"production: drug, bio, chemical",8.166666666666666
+2025,13,firm,treatment method: drug,5.0
+2025,13,firm,treatment method: procedure,23.833333333333332
+2025,13,individual,diagnosis method,97.5
+2025,13,individual,drug or compound,1.0
+2025,13,individual,medical device,121.41666666666667
+2025,13,individual,other method,89.08333333333333
+2025,13,individual,other product,9.0
+2025,13,individual,"production: drug, bio, chemical",13.166666666666666
+2025,13,individual,treatment method: drug,32.416666666666664
+2025,13,individual,treatment method: procedure,226.0
+2025,13,none,other method,0.5
+2025,13,none,treatment method: procedure,2.0
+2025,13,research,biological material,1.0
+2025,13,research,diagnosis method,163.75
+2025,13,research,drug or compound,5.0
+2025,13,research,medical device,67.83333333333333
+2025,13,research,other method,49.0
+2025,13,research,other product,3.5
+2025,13,research,"production: drug, bio, chemical",12.333333333333332
+2025,13,research,production: food,0.5
+2025,13,research,treatment method: drug,33.166666666666664
+2025,13,research,treatment method: procedure,234.83333333333334
+2025,13,university,biological material,1.0
+2025,13,university,diagnosis method,199.5
+2025,13,university,drug or compound,2.8333333333333335
+2025,13,university,food or feed,1.0
+2025,13,university,medical device,106.33333333333333
+2025,13,university,other method,75.16666666666667
+2025,13,university,other product,8.0
+2025,13,university,"production: drug, bio, chemical",32.5
+2025,13,university,treatment method: drug,51.5
+2025,13,university,treatment method: procedure,268.0
+2025,14,firm,drug or compound,39.333333333333336
+2025,14,firm,food or feed,1.5
+2025,14,firm,medical device,0.3333333333333333
+2025,14,firm,other method,1.0
+2025,14,firm,other product,2.333333333333333
+2025,14,firm,"production: drug, bio, chemical",41.333333333333336
+2025,14,firm,treatment method: procedure,1.3333333333333333
+2025,14,individual,drug or compound,19.0
+2025,14,individual,other method,1.5
+2025,14,individual,other product,0.5
+2025,14,individual,"production: drug, bio, chemical",13.5
+2025,14,individual,treatment method: drug,1.75
+2025,14,research,drug or compound,32.666666666666664
+2025,14,research,other method,1.75
+2025,14,research,"production: drug, bio, chemical",41.666666666666664
+2025,14,research,treatment method: drug,0.3333333333333333
+2025,14,research,treatment method: procedure,1.0
+2025,14,university,drug or compound,41.583333333333336
+2025,14,university,food or feed,0.5
+2025,14,university,other method,2.0
+2025,14,university,other product,0.5
+2025,14,university,"production: drug, bio, chemical",59.166666666666664
+2025,14,university,production: food,0.3333333333333333
+2025,14,university,treatment method: drug,1.3333333333333333
+2025,15,firm,biological material,14.833333333333334
+2025,15,firm,diagnosis method,1.5
+2025,15,firm,drug or compound,7.333333333333333
+2025,15,firm,food or feed,1.5
+2025,15,firm,other method,4.0
+2025,15,firm,other product,10.5
+2025,15,firm,"production: drug, bio, chemical",8.833333333333334
+2025,15,firm,production: food,0.8333333333333333
+2025,15,firm,treatment method: drug,1.0
+2025,15,firm,treatment method: procedure,14.0
+2025,15,individual,biological material,2.5
+2025,15,individual,diagnosis method,3.5
+2025,15,individual,other method,0.3333333333333333
+2025,15,individual,other product,0.5
+2025,15,individual,"production: drug, bio, chemical",4.5
+2025,15,individual,production: food,0.8333333333333333
+2025,15,individual,treatment method: drug,0.5
+2025,15,research,biological material,72.33333333333333
+2025,15,research,diagnosis method,93.08333333333333
+2025,15,research,drug or compound,23.25
+2025,15,research,medical device,0.5
+2025,15,research,other method,7.833333333333333
+2025,15,research,other product,35.166666666666664
+2025,15,research,"production: drug, bio, chemical",35.5
+2025,15,research,production: food,1.0
+2025,15,research,treatment method: drug,0.5
+2025,15,research,treatment method: procedure,1.0
+2025,15,university,biological material,28.0
+2025,15,university,diagnosis method,53.416666666666664
+2025,15,university,drug or compound,4.166666666666666
+2025,15,university,food or feed,1.5
+2025,15,university,other method,8.833333333333334
+2025,15,university,other product,18.5
+2025,15,university,"production: drug, bio, chemical",18.666666666666668
+2025,15,university,production: food,1.5
+2025,15,university,treatment method: drug,0.5
+2025,15,university,treatment method: procedure,1.0
+2025,16,firm,biological material,0.3333333333333333
+2025,16,firm,drug or compound,49.333333333333336
+2025,16,firm,medical device,2.0
+2025,16,firm,other method,0.5
+2025,16,firm,"production: drug, bio, chemical",8.666666666666666
+2025,16,firm,treatment method: drug,12.5
+2025,16,individual,biological material,0.5
+2025,16,individual,diagnosis method,2.0
+2025,16,individual,drug or compound,25.5
+2025,16,individual,medical device,1.5
+2025,16,individual,other method,15.583333333333334
+2025,16,individual,"production: drug, bio, chemical",6.166666666666666
+2025,16,individual,treatment method: drug,52.916666666666664
+2025,16,research,biological material,20.833333333333332
+2025,16,research,diagnosis method,7.666666666666666
+2025,16,research,drug or compound,72.25
+2025,16,research,medical device,1.5
+2025,16,research,other method,10.166666666666666
+2025,16,research,"production: drug, bio, chemical",13.333333333333334
+2025,16,research,treatment method: drug,61.666666666666664
+2025,16,university,biological material,0.5
+2025,16,university,diagnosis method,9.25
+2025,16,university,drug or compound,86.75
+2025,16,university,medical device,1.8333333333333333
+2025,16,university,other method,22.666666666666668
+2025,16,university,"production: drug, bio, chemical",38.25
+2025,16,university,treatment method: drug,87.83333333333333
+2025,18,firm,diagnosis method,1.5
+2025,18,firm,drug or compound,0.3333333333333333
+2025,18,firm,food or feed,66.5
+2025,18,firm,other method,4.833333333333333
+2025,18,firm,other product,4.0
+2025,18,firm,"production: drug, bio, chemical",1.3333333333333333
+2025,18,firm,production: food,25.833333333333332
+2025,18,individual,drug or compound,2.5
+2025,18,individual,food or feed,26.5
+2025,18,individual,other method,5.5
+2025,18,individual,other product,3.0
+2025,18,individual,"production: drug, bio, chemical",4.0
+2025,18,individual,production: food,38.333333333333336
+2025,18,individual,treatment method: drug,0.5
+2025,18,research,diagnosis method,2.0
+2025,18,research,drug or compound,1.3333333333333333
+2025,18,research,food or feed,25.5
+2025,18,research,other method,20.5
+2025,18,research,other product,2.0
+2025,18,research,"production: drug, bio, chemical",5.333333333333333
+2025,18,research,production: food,20.5
+2025,18,university,biological material,1.5
+2025,18,university,diagnosis method,1.0
+2025,18,university,drug or compound,2.5
+2025,18,university,food or feed,109.5
+2025,18,university,other method,49.666666666666664
+2025,18,university,other product,9.5
+2025,18,university,"production: drug, bio, chemical",13.166666666666666
+2025,18,university,production: food,226.83333333333334
+2025,18,university,treatment method: procedure,4.5

@@ -283,6 +283,13 @@ STEPS = [
     ("empirics", "empirics/08_what_grew_and_why/scripts/126_explore_placebo_countries_figure.R", ["125_robust_placebo_countries"]),
     ("empirics", "empirics/08_what_grew_and_why/scripts/127_explore_country_field_growth.py",
      ["process_country_field_panel", "process_official_ipc_panels", "process_ban_coverage"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/128_explore_health_patent_types.py", ["process_patent_quality"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/129_explore_health_patent_types_figure.py", ["128_explore_health_patent_types"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/130_explore_treatment_areas.py", ["128_explore_health_patent_types"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/131_explore_treatment_areas_figure.py", ["130_explore_treatment_areas"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/132_explore_ministry_holders.py", ["process_holder_ownership"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/133_analyze_ministry_es.R", ["132_explore_ministry_holders"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/134_explore_ministry_es_figure.R", ["133_analyze_ministry_es"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run

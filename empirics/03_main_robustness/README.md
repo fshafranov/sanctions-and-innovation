@@ -76,6 +76,12 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | [`fig119_three_maps_firms`](figures/fig119_three_maps_firms.png) | `107_explore_three_maps_es_figures.R` |
 | [`fig120_map_comparison`](figures/fig120_map_comparison.png) | `108_explore_map_comparison_figure.py` |
 | [`fig121_time_varying_ban`](figures/fig121_time_varying_ban.png) | `110_explore_time_varying_ban_figure.R` |
+| [`fig123_contdid_curves_2023Q1`](figures/fig123_contdid_curves_2023Q1.png) | `114_explore_contdid_figure.R` |
+| [`fig123_contdid_curves_end2023`](figures/fig123_contdid_curves_end2023.png) | `114_explore_contdid_figure.R` |
+| [`fig124_contdid_weights`](figures/fig124_contdid_weights.png) | `114_explore_contdid_figure.R` |
+| [`fig125_contdid_event_study`](figures/fig125_contdid_event_study.png) | `114_explore_contdid_figure.R` |
+| [`fig126_contdid_package_2023Q1`](figures/fig126_contdid_package_2023Q1.png) | `114_explore_contdid_figure.R` |
+| [`fig126_contdid_package_end2023`](figures/fig126_contdid_package_end2023.png) | `114_explore_contdid_figure.R` |
 | [`fig130_ownership_by_type`](figures/fig130_ownership_by_type.png) | `117_explore_ownership_figure.R` |
 | [`fig131_ownership_by_owner`](figures/fig131_ownership_by_owner.png) | `117_explore_ownership_figure.R` |
 
