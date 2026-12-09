@@ -8,6 +8,14 @@ Run: `uv run python empirics/08_what_grew_and_why/run.py` (add `--list` to see t
 
 | Script | What it does |
 |---|---|
+| `120_explore_q1_drivers.py` | Who drives patenting in the least-covered fields (Q1), which carry most of the main coefficient? |
+| `121_robust_q1_drivers.R` | how much of the main coefficient does each holder group's post-war patenting carry? |
+| `122_explore_q1_drivers_figure.py` | Figures for the Q1 drivers (QD1, 9 Dec 2026), from the tables of 120_explore_q1_drivers.py and 121_robust_q1_drivers.R (no estimation here). |
+| `123_analyze_q1_other_countries.R` | did the least-covered fields (Q1, mostly health) grow after 2022 in other countries too, or only in Russia? |
+| `124_explore_q1_countries_figure.R` | figures for the cross-country Q1 test (QC1, 9 Dec 2026), from the tables of 123_analyze_q1_other_countries.R (no estimation here). |
+| `125_robust_placebo_countries.R` | placebo - Russia's ban coverage applied to each other country (QC2, 9 Dec 2026; user request). |
+| `126_explore_placebo_countries_figure.R` | figures for the country placebo (QC2, 9 Dec 2026), from the tables of 125_robust_placebo_countries.R (no estimation here). |
+| `127_explore_country_field_growth.py` | Which technology fields grew in each country? |
 | `23_analyze_patents_holder_region.R` | EXPLORATORY (session 5). Two extensions of the main test (note 11): (A) Holder-type heterogeneity: field x holder type x year panel (firm, university, research institute, individual). |
 | `61_explore_patent_totals.R` | total domestic invention patents per filing year, 2005-2025 (the main outcome summed over the 35 WIPO fields). |
 | `62_explore_growth_by_unit.R` | which WIPO fields and NACE industries increased domestic patenting after 2022? |
@@ -39,3 +47,12 @@ Run: `uv run python empirics/08_what_grew_and_why/run.py` (add `--list` to see t
 | [`fig103_method_health`](figures/fig103_method_health.png) | `90_explore_method_health_figure.R` |
 | [`fig104_priority2030`](figures/fig104_priority2030.png) | `92_explore_priority2030_figure.R` |
 | [`fig105_inventor_moves`](figures/fig105_inventor_moves.png) | `94_explore_inventor_moves_figure.R` |
+| [`fig134_q1_groups`](figures/fig134_q1_groups.png) | `122_explore_q1_drivers_figure.py` |
+| [`fig135_q1_decomposition`](figures/fig135_q1_decomposition.png) | `122_explore_q1_drivers_figure.py` |
+| [`fig136_q1_top_holders`](figures/fig136_q1_top_holders.png) | `122_explore_q1_drivers_figure.py` |
+| [`fig137_q1_share_countries`](figures/fig137_q1_share_countries.png) | `124_explore_q1_countries_figure.R` |
+| [`fig138_q1_countries_es`](figures/fig138_q1_countries_es.png) | `124_explore_q1_countries_figure.R` |
+| [`fig139_placebo_countries_es`](figures/fig139_placebo_countries_es.png) | `126_explore_placebo_countries_figure.R` |
+| [`fig140_placebo_countries_dist`](figures/fig140_placebo_countries_dist.png) | `126_explore_placebo_countries_figure.R` |
+| [`fig141_field_growth_national`](figures/fig141_field_growth_national.png) | `127_explore_country_field_growth.py` |
+| [`fig142_field_growth_pct`](figures/fig142_field_growth_pct.png) | `127_explore_country_field_growth.py` |

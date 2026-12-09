@@ -1,0 +1,529 @@
+area,group,year,patents,map
+Q1,firms: JSC,2015,175.33333333333334,industry
+Q1,firms: JSC,2016,161.66666666666666,industry
+Q1,firms: JSC,2017,148.66666666666666,industry
+Q1,firms: JSC,2018,174.0,industry
+Q1,firms: JSC,2019,202.0,industry
+Q1,firms: JSC,2020,190.20238095238096,industry
+Q1,firms: JSC,2021,184.2,industry
+Q1,firms: JSC,2022,160.66666666666666,industry
+Q1,firms: JSC,2023,179.41666666666666,industry
+Q1,firms: JSC,2024,241.16666666666666,industry
+Q1,firms: JSC,2025,176.53333333333333,industry
+Q1,firms: private,2015,397.93333333333334,industry
+Q1,firms: private,2016,438.75,industry
+Q1,firms: private,2017,449.0833333333333,industry
+Q1,firms: private,2018,429.6166666666667,industry
+Q1,firms: private,2019,477.6666666666667,industry
+Q1,firms: private,2020,483.4,industry
+Q1,firms: private,2021,484.35,industry
+Q1,firms: private,2022,421.75,industry
+Q1,firms: private,2023,550.1833333333333,industry
+Q1,firms: private,2024,583.5666666666667,industry
+Q1,firms: private,2025,532.4166666666666,industry
+Q1,firms: state,2015,9.5,industry
+Q1,firms: state,2016,2.0,industry
+Q1,firms: state,2017,3.5,industry
+Q1,firms: state,2018,8.0,industry
+Q1,firms: state,2019,6.5,industry
+Q1,firms: state,2020,6.5,industry
+Q1,firms: state,2021,5.5,industry
+Q1,firms: state,2022,2.5,industry
+Q1,firms: state,2023,4.5,industry
+Q1,firms: state,2024,7.166666666666666,industry
+Q1,firms: state,2025,1.5,industry
+Q1,individuals,2015,1245.45,industry
+Q1,individuals,2016,1121.45,industry
+Q1,individuals,2017,1094.9,industry
+Q1,individuals,2018,1095.3,industry
+Q1,individuals,2019,1163.15,industry
+Q1,individuals,2020,1015.8666666666667,industry
+Q1,individuals,2021,883.9166666666666,industry
+Q1,individuals,2022,833.2833333333333,industry
+Q1,individuals,2023,1029.2833333333333,industry
+Q1,individuals,2024,1146.3333333333333,industry
+Q1,individuals,2025,1036.5,industry
+Q1,research institutes: medical,2015,549.4333333333333,industry
+Q1,research institutes: medical,2016,622.3333333333334,industry
+Q1,research institutes: medical,2017,594.1666666666666,industry
+Q1,research institutes: medical,2018,614.1666666666666,industry
+Q1,research institutes: medical,2019,750.8333333333334,industry
+Q1,research institutes: medical,2020,790.0833333333334,industry
+Q1,research institutes: medical,2021,731.25,industry
+Q1,research institutes: medical,2022,835.75,industry
+Q1,research institutes: medical,2023,878.0,industry
+Q1,research institutes: medical,2024,843.75,industry
+Q1,research institutes: medical,2025,793.6666666666666,industry
+Q1,research institutes: other,2015,930.7,industry
+Q1,research institutes: other,2016,899.452380952381,industry
+Q1,research institutes: other,2017,713.0666666666667,industry
+Q1,research institutes: other,2018,710.4166666666666,industry
+Q1,research institutes: other,2019,830.3333333333334,industry
+Q1,research institutes: other,2020,704.5,industry
+Q1,research institutes: other,2021,705.4666666666667,industry
+Q1,research institutes: other,2022,736.7166666666667,industry
+Q1,research institutes: other,2023,849.0333333333333,industry
+Q1,research institutes: other,2024,735.95,industry
+Q1,research institutes: other,2025,645.0,industry
+Q1,universities: medical,2015,512.0,industry
+Q1,universities: medical,2016,618.3333333333334,industry
+Q1,universities: medical,2017,659.0,industry
+Q1,universities: medical,2018,637.5,industry
+Q1,universities: medical,2019,599.0,industry
+Q1,universities: medical,2020,601.3333333333334,industry
+Q1,universities: medical,2021,550.0,industry
+Q1,universities: medical,2022,696.25,industry
+Q1,universities: medical,2023,806.7666666666667,industry
+Q1,universities: medical,2024,913.9166666666666,industry
+Q1,universities: medical,2025,894.0833333333334,industry
+Q1,universities: other,2015,1071.0833333333333,industry
+Q1,universities: other,2016,1112.1833333333334,industry
+Q1,universities: other,2017,777.6666666666666,industry
+Q1,universities: other,2018,837.7666666666667,industry
+Q1,universities: other,2019,876.2,industry
+Q1,universities: other,2020,783.65,industry
+Q1,universities: other,2021,991.45,industry
+Q1,universities: other,2022,1051.0166666666667,industry
+Q1,universities: other,2023,1337.3666666666666,industry
+Q1,universities: other,2024,1262.3,industry
+Q1,universities: other,2025,1082.2833333333333,industry
+rest,firms: JSC,2015,1374.6666666666667,industry
+rest,firms: JSC,2016,1413.3333333333333,industry
+rest,firms: JSC,2017,1380.3333333333333,industry
+rest,firms: JSC,2018,1498.0,industry
+rest,firms: JSC,2019,1473.0,industry
+rest,firms: JSC,2020,1422.797619047619,industry
+rest,firms: JSC,2021,1369.8,industry
+rest,firms: JSC,2022,1252.3333333333333,industry
+rest,firms: JSC,2023,1331.5833333333333,industry
+rest,firms: JSC,2024,1334.8333333333333,industry
+rest,firms: JSC,2025,1282.4666666666667,industry
+rest,firms: private,2015,1251.0666666666666,industry
+rest,firms: private,2016,1301.25,industry
+rest,firms: private,2017,1294.9166666666667,industry
+rest,firms: private,2018,1339.3833333333334,industry
+rest,firms: private,2019,1460.3333333333333,industry
+rest,firms: private,2020,1589.6,industry
+rest,firms: private,2021,1472.65,industry
+rest,firms: private,2022,1417.25,industry
+rest,firms: private,2023,1637.8166666666666,industry
+rest,firms: private,2024,1834.4333333333334,industry
+rest,firms: private,2025,1688.5833333333333,industry
+rest,firms: state,2015,122.5,industry
+rest,firms: state,2016,109.0,industry
+rest,firms: state,2017,117.5,industry
+rest,firms: state,2018,107.0,industry
+rest,firms: state,2019,89.5,industry
+rest,firms: state,2020,62.5,industry
+rest,firms: state,2021,54.5,industry
+rest,firms: state,2022,48.5,industry
+rest,firms: state,2023,15.5,industry
+rest,firms: state,2024,12.833333333333334,industry
+rest,firms: state,2025,13.5,industry
+rest,individuals,2015,3443.55,industry
+rest,individuals,2016,3283.55,industry
+rest,individuals,2017,2868.1,industry
+rest,individuals,2018,2743.7,industry
+rest,individuals,2019,2872.85,industry
+rest,individuals,2020,2527.133333333333,industry
+rest,individuals,2021,2284.0833333333335,industry
+rest,individuals,2022,2054.7166666666667,industry
+rest,individuals,2023,2120.7166666666667,industry
+rest,individuals,2024,2330.6666666666665,industry
+rest,individuals,2025,1932.5,industry
+rest,research institutes: medical,2015,25.566666666666666,industry
+rest,research institutes: medical,2016,33.666666666666664,industry
+rest,research institutes: medical,2017,17.833333333333332,industry
+rest,research institutes: medical,2018,29.833333333333332,industry
+rest,research institutes: medical,2019,45.166666666666664,industry
+rest,research institutes: medical,2020,46.916666666666664,industry
+rest,research institutes: medical,2021,51.75,industry
+rest,research institutes: medical,2022,48.25,industry
+rest,research institutes: medical,2023,57.0,industry
+rest,research institutes: medical,2024,72.25,industry
+rest,research institutes: medical,2025,69.33333333333333,industry
+rest,research institutes: other,2015,2573.3,industry
+rest,research institutes: other,2016,2590.5476190476193,industry
+rest,research institutes: other,2017,2241.9333333333334,industry
+rest,research institutes: other,2018,2304.5833333333335,industry
+rest,research institutes: other,2019,2385.6666666666665,industry
+rest,research institutes: other,2020,2189.5,industry
+rest,research institutes: other,2021,2150.5333333333333,industry
+rest,research institutes: other,2022,1945.2833333333333,industry
+rest,research institutes: other,2023,1908.9666666666667,industry
+rest,research institutes: other,2024,1859.05,industry
+rest,research institutes: other,2025,1779.0,industry
+rest,universities: medical,2015,45.0,industry
+rest,universities: medical,2016,55.666666666666664,industry
+rest,universities: medical,2017,44.0,industry
+rest,universities: medical,2018,51.5,industry
+rest,universities: medical,2019,48.0,industry
+rest,universities: medical,2020,58.666666666666664,industry
+rest,universities: medical,2021,60.0,industry
+rest,universities: medical,2022,72.75,industry
+rest,universities: medical,2023,83.23333333333333,industry
+rest,universities: medical,2024,83.08333333333333,industry
+rest,universities: medical,2025,87.91666666666667,industry
+rest,universities: other,2015,3773.9166666666665,industry
+rest,universities: other,2016,3600.8166666666666,industry
+rest,universities: other,2017,3021.3333333333335,industry
+rest,universities: other,2018,3301.233333333333,industry
+rest,universities: other,2019,3291.8,industry
+rest,universities: other,2020,3097.35,industry
+rest,universities: other,2021,3331.55,industry
+rest,universities: other,2022,3462.983333333333,industry
+rest,universities: other,2023,3729.633333333333,industry
+rest,universities: other,2024,3512.7,industry
+rest,universities: other,2025,3015.7166666666667,industry
+Q1,firms: JSC,2015,139.83333333333334,text
+Q1,firms: JSC,2016,127.66666666666667,text
+Q1,firms: JSC,2017,105.83333333333333,text
+Q1,firms: JSC,2018,132.0,text
+Q1,firms: JSC,2019,145.25,text
+Q1,firms: JSC,2020,153.41666666666666,text
+Q1,firms: JSC,2021,151.7,text
+Q1,firms: JSC,2022,129.91666666666666,text
+Q1,firms: JSC,2023,140.5,text
+Q1,firms: JSC,2024,163.58333333333334,text
+Q1,firms: JSC,2025,128.61666666666667,text
+Q1,firms: private,2015,354.18333333333334,text
+Q1,firms: private,2016,392.9166666666667,text
+Q1,firms: private,2017,435.0,text
+Q1,firms: private,2018,409.3666666666667,text
+Q1,firms: private,2019,448.45,text
+Q1,firms: private,2020,401.0,text
+Q1,firms: private,2021,428.3,text
+Q1,firms: private,2022,368.4166666666667,text
+Q1,firms: private,2023,487.76666666666665,text
+Q1,firms: private,2024,531.0666666666667,text
+Q1,firms: private,2025,464.0,text
+Q1,firms: state,2015,9.333333333333334,text
+Q1,firms: state,2016,4.0,text
+Q1,firms: state,2017,7.0,text
+Q1,firms: state,2018,11.5,text
+Q1,firms: state,2019,5.75,text
+Q1,firms: state,2020,8.833333333333334,text
+Q1,firms: state,2021,4.5,text
+Q1,firms: state,2022,3.5,text
+Q1,firms: state,2023,3.5,text
+Q1,firms: state,2024,6.5,text
+Q1,firms: state,2025,1.0,text
+Q1,individuals,2015,1153.5,text
+Q1,individuals,2016,1029.95,text
+Q1,individuals,2017,1032.8333333333333,text
+Q1,individuals,2018,1024.6166666666666,text
+Q1,individuals,2019,1050.3666666666666,text
+Q1,individuals,2020,924.8333333333334,text
+Q1,individuals,2021,813.0333333333333,text
+Q1,individuals,2022,758.3666666666667,text
+Q1,individuals,2023,930.4,text
+Q1,individuals,2024,1037.3333333333333,text
+Q1,individuals,2025,949.25,text
+Q1,research institutes: medical,2015,555.6,text
+Q1,research institutes: medical,2016,633.4166666666666,text
+Q1,research institutes: medical,2017,597.6666666666666,text
+Q1,research institutes: medical,2018,622.8333333333334,text
+Q1,research institutes: medical,2019,763.75,text
+Q1,research institutes: medical,2020,807.5833333333334,text
+Q1,research institutes: medical,2021,751.6666666666666,text
+Q1,research institutes: medical,2022,852.8333333333334,text
+Q1,research institutes: medical,2023,892.0,text
+Q1,research institutes: medical,2024,859.5833333333334,text
+Q1,research institutes: medical,2025,807.1666666666666,text
+Q1,research institutes: other,2015,837.8666666666667,text
+Q1,research institutes: other,2016,831.702380952381,text
+Q1,research institutes: other,2017,651.8166666666667,text
+Q1,research institutes: other,2018,664.0666666666667,text
+Q1,research institutes: other,2019,763.15,text
+Q1,research institutes: other,2020,653.7833333333333,text
+Q1,research institutes: other,2021,658.3833333333333,text
+Q1,research institutes: other,2022,664.8166666666667,text
+Q1,research institutes: other,2023,784.15,text
+Q1,research institutes: other,2024,691.7833333333333,text
+Q1,research institutes: other,2025,565.8333333333334,text
+Q1,universities: medical,2015,531.3333333333334,text
+Q1,universities: medical,2016,646.3333333333334,text
+Q1,universities: medical,2017,667.8333333333334,text
+Q1,universities: medical,2018,661.5,text
+Q1,universities: medical,2019,624.8333333333334,text
+Q1,universities: medical,2020,621.75,text
+Q1,universities: medical,2021,568.6666666666666,text
+Q1,universities: medical,2022,716.1666666666666,text
+Q1,universities: medical,2023,832.3,text
+Q1,universities: medical,2024,941.1666666666666,text
+Q1,universities: medical,2025,923.8333333333334,text
+Q1,universities: other,2015,1001.0333333333333,text
+Q1,universities: other,2016,1080.0,text
+Q1,universities: other,2017,745.5833333333334,text
+Q1,universities: other,2018,826.3333333333334,text
+Q1,universities: other,2019,860.4166666666666,text
+Q1,universities: other,2020,768.9,text
+Q1,universities: other,2021,963.2,text
+Q1,universities: other,2022,1017.1833333333333,text
+Q1,universities: other,2023,1263.45,text
+Q1,universities: other,2024,1190.9666666666667,text
+Q1,universities: other,2025,1061.75,text
+rest,firms: JSC,2015,1410.1666666666667,text
+rest,firms: JSC,2016,1447.3333333333333,text
+rest,firms: JSC,2017,1423.1666666666667,text
+rest,firms: JSC,2018,1540.0,text
+rest,firms: JSC,2019,1529.75,text
+rest,firms: JSC,2020,1459.5833333333333,text
+rest,firms: JSC,2021,1402.3,text
+rest,firms: JSC,2022,1283.0833333333333,text
+rest,firms: JSC,2023,1370.5,text
+rest,firms: JSC,2024,1412.4166666666667,text
+rest,firms: JSC,2025,1330.3833333333334,text
+rest,firms: private,2015,1294.8166666666666,text
+rest,firms: private,2016,1347.0833333333333,text
+rest,firms: private,2017,1309.0,text
+rest,firms: private,2018,1359.6333333333334,text
+rest,firms: private,2019,1489.55,text
+rest,firms: private,2020,1672.0,text
+rest,firms: private,2021,1528.7,text
+rest,firms: private,2022,1470.5833333333333,text
+rest,firms: private,2023,1700.2333333333333,text
+rest,firms: private,2024,1886.9333333333334,text
+rest,firms: private,2025,1757.0,text
+rest,firms: state,2015,122.66666666666667,text
+rest,firms: state,2016,107.0,text
+rest,firms: state,2017,114.0,text
+rest,firms: state,2018,103.5,text
+rest,firms: state,2019,90.25,text
+rest,firms: state,2020,60.166666666666664,text
+rest,firms: state,2021,55.5,text
+rest,firms: state,2022,47.5,text
+rest,firms: state,2023,16.5,text
+rest,firms: state,2024,13.5,text
+rest,firms: state,2025,14.0,text
+rest,individuals,2015,3535.5,text
+rest,individuals,2016,3375.05,text
+rest,individuals,2017,2930.1666666666665,text
+rest,individuals,2018,2814.383333333333,text
+rest,individuals,2019,2985.633333333333,text
+rest,individuals,2020,2618.1666666666665,text
+rest,individuals,2021,2354.9666666666667,text
+rest,individuals,2022,2129.633333333333,text
+rest,individuals,2023,2219.6,text
+rest,individuals,2024,2439.6666666666665,text
+rest,individuals,2025,2019.75,text
+rest,research institutes: medical,2015,19.4,text
+rest,research institutes: medical,2016,22.583333333333332,text
+rest,research institutes: medical,2017,14.333333333333332,text
+rest,research institutes: medical,2018,21.166666666666668,text
+rest,research institutes: medical,2019,32.25,text
+rest,research institutes: medical,2020,29.416666666666668,text
+rest,research institutes: medical,2021,31.333333333333332,text
+rest,research institutes: medical,2022,31.166666666666668,text
+rest,research institutes: medical,2023,43.0,text
+rest,research institutes: medical,2024,56.416666666666664,text
+rest,research institutes: medical,2025,55.833333333333336,text
+rest,research institutes: other,2015,2666.133333333333,text
+rest,research institutes: other,2016,2658.2976190476193,text
+rest,research institutes: other,2017,2303.1833333333334,text
+rest,research institutes: other,2018,2350.9333333333334,text
+rest,research institutes: other,2019,2452.85,text
+rest,research institutes: other,2020,2240.2166666666667,text
+rest,research institutes: other,2021,2197.616666666667,text
+rest,research institutes: other,2022,2017.1833333333334,text
+rest,research institutes: other,2023,1973.85,text
+rest,research institutes: other,2024,1903.2166666666667,text
+rest,research institutes: other,2025,1858.1666666666667,text
+rest,universities: medical,2015,25.666666666666668,text
+rest,universities: medical,2016,27.666666666666668,text
+rest,universities: medical,2017,35.166666666666664,text
+rest,universities: medical,2018,27.5,text
+rest,universities: medical,2019,22.166666666666668,text
+rest,universities: medical,2020,38.25,text
+rest,universities: medical,2021,41.333333333333336,text
+rest,universities: medical,2022,52.833333333333336,text
+rest,universities: medical,2023,57.7,text
+rest,universities: medical,2024,55.833333333333336,text
+rest,universities: medical,2025,58.166666666666664,text
+rest,universities: other,2015,3843.9666666666667,text
+rest,universities: other,2016,3633.0,text
+rest,universities: other,2017,3053.4166666666665,text
+rest,universities: other,2018,3312.6666666666665,text
+rest,universities: other,2019,3307.5833333333335,text
+rest,universities: other,2020,3112.1,text
+rest,universities: other,2021,3359.8,text
+rest,universities: other,2022,3496.8166666666666,text
+rest,universities: other,2023,3803.55,text
+rest,universities: other,2024,3584.0333333333333,text
+rest,universities: other,2025,3036.25,text
+Q1,firms: JSC,2015,232.25,alp
+Q1,firms: JSC,2016,222.66666666666666,alp
+Q1,firms: JSC,2017,196.5,alp
+Q1,firms: JSC,2018,202.25,alp
+Q1,firms: JSC,2019,197.33333333333334,alp
+Q1,firms: JSC,2020,196.45238095238096,alp
+Q1,firms: JSC,2021,197.95,alp
+Q1,firms: JSC,2022,169.75,alp
+Q1,firms: JSC,2023,185.33333333333334,alp
+Q1,firms: JSC,2024,238.08333333333334,alp
+Q1,firms: JSC,2025,201.7,alp
+Q1,firms: private,2015,363.55,alp
+Q1,firms: private,2016,426.3333333333333,alp
+Q1,firms: private,2017,432.25,alp
+Q1,firms: private,2018,420.06666666666666,alp
+Q1,firms: private,2019,485.8833333333333,alp
+Q1,firms: private,2020,450.7833333333333,alp
+Q1,firms: private,2021,478.5,alp
+Q1,firms: private,2022,409.1666666666667,alp
+Q1,firms: private,2023,560.85,alp
+Q1,firms: private,2024,625.0166666666667,alp
+Q1,firms: private,2025,572.6666666666666,alp
+Q1,firms: state,2015,9.0,alp
+Q1,firms: state,2016,4.0,alp
+Q1,firms: state,2017,6.5,alp
+Q1,firms: state,2018,12.0,alp
+Q1,firms: state,2019,10.0,alp
+Q1,firms: state,2020,11.0,alp
+Q1,firms: state,2021,12.5,alp
+Q1,firms: state,2022,5.5,alp
+Q1,firms: state,2023,5.5,alp
+Q1,firms: state,2024,10.5,alp
+Q1,firms: state,2025,3.833333333333333,alp
+Q1,individuals,2015,1480.9833333333333,alp
+Q1,individuals,2016,1298.7,alp
+Q1,individuals,2017,1256.2166666666667,alp
+Q1,individuals,2018,1235.0833333333333,alp
+Q1,individuals,2019,1327.95,alp
+Q1,individuals,2020,1122.45,alp
+Q1,individuals,2021,1010.95,alp
+Q1,individuals,2022,962.2333333333333,alp
+Q1,individuals,2023,1181.9833333333333,alp
+Q1,individuals,2024,1319.75,alp
+Q1,individuals,2025,1158.0,alp
+Q1,research institutes: medical,2015,442.1333333333333,alp
+Q1,research institutes: medical,2016,492.4166666666667,alp
+Q1,research institutes: medical,2017,494.1666666666667,alp
+Q1,research institutes: medical,2018,540.5,alp
+Q1,research institutes: medical,2019,644.25,alp
+Q1,research institutes: medical,2020,676.5833333333334,alp
+Q1,research institutes: medical,2021,641.6666666666666,alp
+Q1,research institutes: medical,2022,739.4166666666666,alp
+Q1,research institutes: medical,2023,792.5,alp
+Q1,research institutes: medical,2024,752.1666666666666,alp
+Q1,research institutes: medical,2025,712.8333333333334,alp
+Q1,research institutes: other,2015,1063.6833333333334,alp
+Q1,research institutes: other,2016,1009.7595238095238,alp
+Q1,research institutes: other,2017,846.9833333333333,alp
+Q1,research institutes: other,2018,891.9833333333333,alp
+Q1,research institutes: other,2019,1008.2,alp
+Q1,research institutes: other,2020,868.3333333333334,alp
+Q1,research institutes: other,2021,863.4666666666667,alp
+Q1,research institutes: other,2022,841.4,alp
+Q1,research institutes: other,2023,929.4,alp
+Q1,research institutes: other,2024,877.6166666666667,alp
+Q1,research institutes: other,2025,776.4166666666666,alp
+Q1,universities: medical,2015,415.5,alp
+Q1,universities: medical,2016,506.0,alp
+Q1,universities: medical,2017,529.5,alp
+Q1,universities: medical,2018,527.3333333333334,alp
+Q1,universities: medical,2019,483.3333333333333,alp
+Q1,universities: medical,2020,507.4166666666667,alp
+Q1,universities: medical,2021,461.3333333333333,alp
+Q1,universities: medical,2022,602.0833333333334,alp
+Q1,universities: medical,2023,698.8833333333333,alp
+Q1,universities: medical,2024,801.5833333333334,alp
+Q1,universities: medical,2025,785.0833333333334,alp
+Q1,universities: other,2015,1328.65,alp
+Q1,universities: other,2016,1393.7666666666667,alp
+Q1,universities: other,2017,986.8333333333334,alp
+Q1,universities: other,2018,1096.0833333333333,alp
+Q1,universities: other,2019,1110.9166666666667,alp
+Q1,universities: other,2020,1044.3166666666666,alp
+Q1,universities: other,2021,1277.8666666666666,alp
+Q1,universities: other,2022,1375.0166666666667,alp
+Q1,universities: other,2023,1705.2333333333333,alp
+Q1,universities: other,2024,1515.8833333333334,alp
+Q1,universities: other,2025,1322.6666666666667,alp
+rest,firms: JSC,2015,1317.75,alp
+rest,firms: JSC,2016,1352.3333333333333,alp
+rest,firms: JSC,2017,1332.5,alp
+rest,firms: JSC,2018,1469.75,alp
+rest,firms: JSC,2019,1477.6666666666667,alp
+rest,firms: JSC,2020,1416.547619047619,alp
+rest,firms: JSC,2021,1356.05,alp
+rest,firms: JSC,2022,1243.25,alp
+rest,firms: JSC,2023,1325.6666666666667,alp
+rest,firms: JSC,2024,1337.9166666666667,alp
+rest,firms: JSC,2025,1257.3,alp
+rest,firms: private,2015,1285.45,alp
+rest,firms: private,2016,1313.6666666666667,alp
+rest,firms: private,2017,1311.75,alp
+rest,firms: private,2018,1348.9333333333334,alp
+rest,firms: private,2019,1452.1166666666666,alp
+rest,firms: private,2020,1622.2166666666667,alp
+rest,firms: private,2021,1478.5,alp
+rest,firms: private,2022,1429.8333333333333,alp
+rest,firms: private,2023,1627.15,alp
+rest,firms: private,2024,1792.9833333333333,alp
+rest,firms: private,2025,1648.3333333333333,alp
+rest,firms: state,2015,123.0,alp
+rest,firms: state,2016,107.0,alp
+rest,firms: state,2017,114.5,alp
+rest,firms: state,2018,103.0,alp
+rest,firms: state,2019,86.0,alp
+rest,firms: state,2020,58.0,alp
+rest,firms: state,2021,47.5,alp
+rest,firms: state,2022,45.5,alp
+rest,firms: state,2023,14.5,alp
+rest,firms: state,2024,9.5,alp
+rest,firms: state,2025,11.166666666666666,alp
+rest,individuals,2015,3208.016666666667,alp
+rest,individuals,2016,3106.3,alp
+rest,individuals,2017,2706.7833333333333,alp
+rest,individuals,2018,2603.9166666666665,alp
+rest,individuals,2019,2708.05,alp
+rest,individuals,2020,2420.55,alp
+rest,individuals,2021,2157.05,alp
+rest,individuals,2022,1925.7666666666667,alp
+rest,individuals,2023,1968.0166666666667,alp
+rest,individuals,2024,2157.25,alp
+rest,individuals,2025,1811.0,alp
+rest,research institutes: medical,2015,132.86666666666667,alp
+rest,research institutes: medical,2016,163.58333333333334,alp
+rest,research institutes: medical,2017,117.83333333333333,alp
+rest,research institutes: medical,2018,103.5,alp
+rest,research institutes: medical,2019,151.75,alp
+rest,research institutes: medical,2020,160.41666666666666,alp
+rest,research institutes: medical,2021,141.33333333333334,alp
+rest,research institutes: medical,2022,144.58333333333334,alp
+rest,research institutes: medical,2023,142.5,alp
+rest,research institutes: medical,2024,163.83333333333334,alp
+rest,research institutes: medical,2025,150.16666666666666,alp
+rest,research institutes: other,2015,2440.3166666666666,alp
+rest,research institutes: other,2016,2480.2404761904763,alp
+rest,research institutes: other,2017,2108.016666666667,alp
+rest,research institutes: other,2018,2123.016666666667,alp
+rest,research institutes: other,2019,2207.8,alp
+rest,research institutes: other,2020,2025.6666666666667,alp
+rest,research institutes: other,2021,1992.5333333333333,alp
+rest,research institutes: other,2022,1840.6,alp
+rest,research institutes: other,2023,1828.6,alp
+rest,research institutes: other,2024,1717.3833333333334,alp
+rest,research institutes: other,2025,1647.5833333333333,alp
+rest,universities: medical,2015,141.5,alp
+rest,universities: medical,2016,168.0,alp
+rest,universities: medical,2017,173.5,alp
+rest,universities: medical,2018,161.66666666666666,alp
+rest,universities: medical,2019,163.66666666666666,alp
+rest,universities: medical,2020,152.58333333333334,alp
+rest,universities: medical,2021,148.66666666666666,alp
+rest,universities: medical,2022,166.91666666666666,alp
+rest,universities: medical,2023,191.11666666666667,alp
+rest,universities: medical,2024,195.41666666666666,alp
+rest,universities: medical,2025,196.91666666666666,alp
+rest,universities: other,2015,3516.35,alp
+rest,universities: other,2016,3319.233333333333,alp
+rest,universities: other,2017,2812.1666666666665,alp
+rest,universities: other,2018,3042.9166666666665,alp
+rest,universities: other,2019,3057.0833333333335,alp
+rest,universities: other,2020,2836.6833333333334,alp
+rest,universities: other,2021,3045.133333333333,alp
+rest,universities: other,2022,3138.983333333333,alp
+rest,universities: other,2023,3361.766666666667,alp
+rest,universities: other,2024,3259.116666666667,alp
+rest,universities: other,2025,2775.3333333333335,alp

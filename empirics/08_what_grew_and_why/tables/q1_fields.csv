@@ -1,0 +1,106 @@
+map,field,field_en,coverage,q1
+alp,16,Pharmaceuticals,0.015374595990320275,True
+alp,15,Biotechnology,0.023046008243696042,True
+alp,13,Medical technology,0.03182649045845015,True
+alp,14,Organic fine chemistry,0.0960670385917843,True
+alp,22,Micro-structural and nano-technology,0.15405582929841832,True
+alp,18,Food chemistry,0.3013753782500027,True
+alp,29,Other special machines,0.31017842086060715,True
+alp,34,Other consumer goods,0.31869403824726994,True
+alp,9,Optics,0.3923104086458742,True
+alp,20,"Materials, metallurgy",0.41190921646681217,False
+alp,33,"Furniture, games",0.4642959419344954,False
+alp,25,Handling,0.4643886106377198,False
+alp,24,Environmental technology,0.49552854194026474,False
+alp,2,Audio-visual technology,0.5127381301674895,False
+alp,31,Mechanical elements,0.5191512064601027,False
+alp,21,"Surface technology, coating",0.5248898318602827,False
+alp,28,Textile and paper machines,0.5338918925550725,False
+alp,19,Basic materials chemistry,0.5584059793007183,False
+alp,1,"Electrical machinery, apparatus, energy",0.5832995825330308,False
+alp,7,IT methods for management,0.5899890523443263,False
+alp,11,Analysis of biological materials,0.5931632511252152,False
+alp,17,"Macromolecular chemistry, polymers",0.596055768992956,False
+alp,23,Chemical engineering,0.6240121947805125,False
+alp,32,Transport,0.629902317732405,False
+alp,10,Measurement,0.6444432757750644,False
+alp,30,Thermal processes and apparatus,0.6485232966022185,False
+alp,26,Machine tools,0.6763525635290166,False
+alp,12,Control,0.6782615498781859,False
+alp,27,"Engines, pumps, turbines",0.701465184642001,False
+alp,35,Civil engineering,0.7384017763692956,False
+alp,6,Computer technology,0.8250355742756018,False
+alp,5,Basic communication processes,0.8312780926998351,False
+alp,3,Telecommunications,0.8353718372583664,False
+alp,8,Semiconductors,0.8416748917619936,False
+alp,4,Digital communication,0.936934708992677,False
+industry,16,Pharmaceuticals,0.07150877006220226,True
+industry,15,Biotechnology,0.18400728928859042,True
+industry,13,Medical technology,0.19453986547067417,True
+industry,14,Organic fine chemistry,0.19664484209540267,True
+industry,11,Analysis of biological materials,0.26863353850760113,True
+industry,19,Basic materials chemistry,0.3234464919711548,True
+industry,34,Other consumer goods,0.3869580828739087,True
+industry,18,Food chemistry,0.42941476567181613,True
+industry,2,Audio-visual technology,0.4622258153221981,True
+industry,23,Chemical engineering,0.4789620914482814,False
+industry,28,Textile and paper machines,0.4868516825000675,False
+industry,29,Other special machines,0.49240272952787073,False
+industry,33,"Furniture, games",0.5067711768846692,False
+industry,35,Civil engineering,0.5068109232846761,False
+industry,9,Optics,0.507996249162596,False
+industry,17,"Macromolecular chemistry, polymers",0.5094900811532854,False
+industry,21,"Surface technology, coating",0.5131830924454056,False
+industry,24,Environmental technology,0.5430238415010696,False
+industry,20,"Materials, metallurgy",0.5456154948944277,False
+industry,1,"Electrical machinery, apparatus, energy",0.5521692225993392,False
+industry,31,Mechanical elements,0.5522375275202934,False
+industry,8,Semiconductors,0.5653608158247165,False
+industry,10,Measurement,0.5682877441026616,False
+industry,30,Thermal processes and apparatus,0.5747172926652009,False
+industry,25,Handling,0.5915309102556902,False
+industry,6,Computer technology,0.5922230205439301,False
+industry,27,"Engines, pumps, turbines",0.5960478176970797,False
+industry,12,Control,0.5974468691161651,False
+industry,32,Transport,0.6028973867984383,False
+industry,5,Basic communication processes,0.6103316323849185,False
+industry,22,Micro-structural and nano-technology,0.6208994829780822,False
+industry,26,Machine tools,0.6241356429706605,False
+industry,7,IT methods for management,0.6376545745619744,False
+industry,4,Digital communication,0.6568691346777398,False
+industry,3,Telecommunications,0.6646974470397933,False
+text,16,Pharmaceuticals,0.09669665504338104,True
+text,15,Biotechnology,0.131281947843105,True
+text,11,Analysis of biological materials,0.19739614182572077,True
+text,13,Medical technology,0.22747934018710367,True
+text,18,Food chemistry,0.22877451977644925,True
+text,14,Organic fine chemistry,0.2346658110536027,True
+text,7,IT methods for management,0.3650072773830058,True
+text,12,Control,0.4154512092090808,True
+text,22,Micro-structural and nano-technology,0.42678713801358154,True
+text,25,Handling,0.43409817269902234,False
+text,29,Other special machines,0.4347493320013448,False
+text,34,Other consumer goods,0.4353963926114234,False
+text,19,Basic materials chemistry,0.4502858913559372,False
+text,33,"Furniture, games",0.4516688597780245,False
+text,21,"Surface technology, coating",0.4730650795324983,False
+text,28,Textile and paper machines,0.4764547658438884,False
+text,20,"Materials, metallurgy",0.48760456017891635,False
+text,9,Optics,0.5029040640819552,False
+text,17,"Macromolecular chemistry, polymers",0.5500645374716893,False
+text,10,Measurement,0.5657805575706343,False
+text,27,"Engines, pumps, turbines",0.5658767954997344,False
+text,31,Mechanical elements,0.5712357744922569,False
+text,5,Basic communication processes,0.5736497864649497,False
+text,1,"Electrical machinery, apparatus, energy",0.6073082081559955,False
+text,26,Machine tools,0.6146074189023587,False
+text,24,Environmental technology,0.6559249058825138,False
+text,32,Transport,0.6717952385106285,False
+text,35,Civil engineering,0.6834616609556023,False
+text,23,Chemical engineering,0.6925510201472794,False
+text,30,Thermal processes and apparatus,0.6972182862870222,False
+text,6,Computer technology,0.7102630051301299,False
+text,8,Semiconductors,0.7174138511752282,False
+text,2,Audio-visual technology,0.7740476934030409,False
+text,4,Digital communication,0.8055414435281807,False
+text,3,Telecommunications,0.8315753361077994,False

@@ -16,11 +16,13 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | `105_explore_three_maps_figure.R` | fig115, the main estimates on three product-to-field maps (MAP3, 30 Nov 2026), from the tables of 104_robust_three_maps.R. |
 | `106_robust_three_maps_es.R` | event studies of the main field-level designs on three product-to-field maps (MAP3, 1 Dec 2026; user request). |
 | `107_explore_three_maps_es_figures.R` | event-study figures on three product-to-field maps (MAP3, 1 Dec 2026), from the tables of 106_robust_three_maps_es.R. |
-| `108_explore_map_comparison_figure.py` | ban coverage of each field on the three maps and their rank correlations (MAP3, 1 Dec 2026). |
-| `109_robust_time_varying_ban.R` | the main field-level test with ban coverage that changes with the sanctions packages (quarters, years, package intervals; TWFE, pre-war lead tests, DIDHAD) instead of the fixed end-2023 value (TV1, 2 Dec 2026; user request). |
-| `110_explore_time_varying_ban_figure.R` | fig121, DIDHAD effects by year and pooled TWFE estimates for the time-varying ban coverage (TV1, 2 Dec 2026), from the tables of 109_robust_time_varying_ban.R. |
-| `113_robust_contdid.R` | continuous-treatment DiD (Callaway, Goodman-Bacon and Sant'Anna; R package contdid): ATT(d) relative to the least-covered units and ACRT(d) curves for fields and subclasses on the ALP map, end-2023 and 2023Q1 coverage, parametric and CCK, event studies, TWFE weights (CD1, 8 Dec 2026; user request). |
-| `114_explore_contdid_figure.R` | fig123-fig126, dose-response curves in the style of the CGS paper, TWFE weights, event studies and the package's own plots (CD1, 8 Dec 2026), from the tables of 113_robust_contdid.R. |
+| `108_explore_map_comparison_figure.py` | EU ban coverage of each WIPO field on the three product-to-field maps (MAP3, 1 Dec 2026); descriptive, shared matplotlib style. |
+| `109_robust_time_varying_ban.R` | the main field-level test with ban coverage that changes over time with the sanctions packages instead of being fixed at its end-2023 value (TV1, 2 Dec 2026; user request). |
+| `110_explore_time_varying_ban_figure.R` | figure for the time-varying ban coverage (TV1, 2 Dec 2026), from the tables of 109_robust_time_varying_ban.R. |
+| `113_robust_contdid.R` | continuous-treatment DiD (Callaway, Goodman-Bacon and Sant'Anna) with Callaway's R package contdid (alpha, 0.1.3): dose-response curves ATT(d) and ACRT(d) for fields and IPC subclasses on the ALP map (CD1, 8 Dec 2026; user request: curves at field and subclass |
+| `114_explore_contdid_figure.R` | figures for the continuous-treatment DiD (CD1, 8 Dec 2026), from the tables and estimate objects of 113_robust_contdid.R. |
+| `116_robust_ownership.R` | the main field result by holder type and by ownership read from the holder's legal form (OW1, 9 Dec 2026; user request: state-owned vs other holders, firms and universities separately). |
+| `117_explore_ownership_figure.R` | event studies of the main field design by holder type and ownership (OW1, 9 Dec 2026), |
 | `15_explore_title_classifier_check.R` | does the title-based field imputation (data/scripts/processing/process_title_fields.py) reproduce IPC-based field counts? |
 | `19_robust_patents_ban_trends.R` | EXPLORATORY trend checks for the main test (not pre-registered; notes/11 §Exploratory). |
 | `21_robust_patents_staggered.R` | EXPLORATORY (notes/11 §Staggered). Domestic invention patents (n_top) by field x year. |
@@ -74,10 +76,8 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | [`fig119_three_maps_firms`](figures/fig119_three_maps_firms.png) | `107_explore_three_maps_es_figures.R` |
 | [`fig120_map_comparison`](figures/fig120_map_comparison.png) | `108_explore_map_comparison_figure.py` |
 | [`fig121_time_varying_ban`](figures/fig121_time_varying_ban.png) | `110_explore_time_varying_ban_figure.R` |
-| [`fig123_contdid_curves_end2023`](figures/fig123_contdid_curves_end2023.png), [`fig123_contdid_curves_2023Q1`](figures/fig123_contdid_curves_2023Q1.png) | `114_explore_contdid_figure.R` |
-| [`fig124_contdid_weights`](figures/fig124_contdid_weights.png) | `114_explore_contdid_figure.R` |
-| [`fig125_contdid_event_study`](figures/fig125_contdid_event_study.png) | `114_explore_contdid_figure.R` |
-| [`fig126_contdid_package_end2023`](figures/fig126_contdid_package_end2023.png), [`fig126_contdid_package_2023Q1`](figures/fig126_contdid_package_2023Q1.png) | `114_explore_contdid_figure.R` |
+| [`fig130_ownership_by_type`](figures/fig130_ownership_by_type.png) | `117_explore_ownership_figure.R` |
+| [`fig131_ownership_by_owner`](figures/fig131_ownership_by_owner.png) | `117_explore_ownership_figure.R` |
 
 ## Reads from other topics
 
