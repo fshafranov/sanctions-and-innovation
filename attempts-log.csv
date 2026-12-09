@@ -116,3 +116,32 @@ timestamp,actor,what,command,outcome,details,git_commit
 2026-12-02 20:35:04,run_all,pipeline run,run_all.py --only 110_explore_time_varying,success,1 steps,a39a68e-dirty
 2026-12-02 20:43:56,run_all,pipeline run,run_all.py --only process_isic4_panel,success,1 steps,9f4a480-dirty
 2026-12-02 20:43:57,run_all,pipeline run,run_all.py --only 112_robust_isic4,success,1 steps,9f4a480-dirty
+2026-12-09 15:26:21,run_all,pipeline run,run_all.py --only clean_eu_annex4,success,1 steps,0f1ea67-dirty
+2026-12-09 15:26:26,run_all,pipeline run,run_all.py --only clean_opensanctions,success,1 steps,0f1ea67-dirty
+2026-12-09 15:26:33,run_all,pipeline run,run_all.py --only process_holder_ownership,success,1 steps,0f1ea67-dirty
+2026-12-09 15:26:38,run_all,pipeline run,run_all.py --only process_listed_holders,success,1 steps,0f1ea67-dirty
+2026-12-09 15:26:40,run_all,pipeline run,run_all.py --only 117_explore,success,1 steps,0f1ea67-dirty
+2026-12-09 15:26:58,run_all,pipeline run,run_all.py --only 118_analyze,success,1 steps,0f1ea67-dirty
+2026-12-09 15:27:00,run_all,pipeline run,run_all.py --only 119_explore,success,1 steps,0f1ea67-dirty
+2026-12-09 15:27:25,run_all,pipeline run,run_all.py --only 119_explore,success,1 steps,0f1ea67-dirty
+2026-12-09 15:29:47,run_all,pipeline run,run_all.py --only process_holder_ownership,success,1 steps,0f1ea67-dirty
+2026-12-09 15:31:55,run_all,pipeline run,run_all.py --only 120_explore_q1,success,1 steps,0f1ea67-dirty
+2026-12-09 15:31:57,run_all,pipeline run,run_all.py --only 121_robust_q1,success,1 steps,0f1ea67-dirty
+2026-12-09 15:31:58,run_all,pipeline run,run_all.py --only 122_explore_q1,success,1 steps,0f1ea67-dirty
+2026-12-09 15:35:58,run_all,pipeline run,run_all.py --only 116_robust_ownership,success,1 steps,0f1ea67-dirty
+2026-12-09 15:36:00,run_all,pipeline run,run_all.py --only 117_explore_ownership,success,1 steps,0f1ea67-dirty
+2026-12-09 16:14:22,run_all,pipeline run,run_all.py --only process_country_field_panel,success,1 steps,0f1ea67-dirty
+2026-12-09 16:14:25,run_all,pipeline run,run_all.py --only 123_analyze_q1,success,1 steps,0f1ea67-dirty
+2026-12-09 16:14:26,run_all,pipeline run,run_all.py --only 124_explore_q1,success,1 steps,0f1ea67-dirty
+2026-12-09 16:20:32,run_all,pipeline run,run_all.py --only 125_robust_placebo,success,1 steps,0f1ea67-dirty
+2026-12-09 16:20:34,run_all,pipeline run,run_all.py --only 126_explore_placebo,success,1 steps,0f1ea67-dirty
+2026-12-09 16:20:38,run_all,pipeline run,run_all.py --only 127_explore_country_field,success,1 steps,0f1ea67-dirty
+2026-12-09 16:23:18,run_all,pipeline run,run_all.py --only 127_explore_country_field,success,1 steps,0f1ea67-dirty
+2026-12-09 16:26:31,run_all,pipeline run,run_all.py --only 127_explore_country_field,success,1 steps,0f1ea67-dirty
+2026-12-09 16:32:51,run_all,pipeline run,run_all.py --only process_subclass_coverage_points,failure,failed at data/scripts/processing/process_subclass_coverage_points.py,0f1ea67-dirty
+2026-12-09 16:32:52,run_all,pipeline run,run_all.py --only 113_robust_contdid,failure,failed at empirics/03_main_robustness/scripts/113_robust_contdid.R,0f1ea67-dirty
+2026-12-09 16:32:53,run_all,pipeline run,run_all.py --only 114_explore_contdid,failure,failed at empirics/03_main_robustness/scripts/114_explore_contdid_figure.R,0f1ea67-dirty
+2026-12-09 16:33:59,run_all,pipeline run,run_all.py --only clean_eu_sanctions,success,1 steps,0f1ea67-dirty
+2026-12-09 16:34:01,run_all,pipeline run,run_all.py --only process_subclass_coverage_points,success,1 steps,0f1ea67-dirty
+2026-12-09 16:34:15,run_all,pipeline run,run_all.py --only 113_robust_contdid,success,1 steps,0f1ea67-dirty
+2026-12-09 16:34:20,run_all,pipeline run,run_all.py --only 114_explore_contdid,success,1 steps,0f1ea67-dirty

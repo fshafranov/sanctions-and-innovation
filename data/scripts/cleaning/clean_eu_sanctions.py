@@ -43,6 +43,9 @@ RAW, CLEAN = ROOT / "data" / "raw" / "eu_sanctions", ROOT / "data" / "clean"
 
 ART = re.compile(r"referred to in (?:[Aa]rticles? )(2aa|3b|3c|3h|3k|2, 2a|3)\b(?![a-z])")
 PART_B = re.compile(r">\s*Part B\s*<")  # B6: heading of Annex VII Part B (CN-coded list)
+# B6 switch. Off (user, 9 Dec 2026): the main estimation and all results so far use the ban list without Annex VII;
+# keep it that way until the user decides to rerun the pipeline with B6. True reads Annex VII Part B as described above.
+APPLY_B6 = False
 CODE = re.compile(r"^(ex\s*)?(\d{2}(?:\s?\d{2}){0,3})$", re.I)
 
 
@@ -63,6 +66,8 @@ def parse(path):
         m = ART.search(sub)
         min_len = 2
         if annex == "VII" and "Articles 2a" in sub:
+            if not APPLY_B6:
+                continue  # B6 switched off: Annex VII skipped, as in all estimates so far
             # B6: only Part B has CN codes; read its table rows only, codes of 4+ digits
             pb = PART_B.search(seg)
             if not pb:

@@ -57,6 +57,10 @@ STEPS = [
     ("collection", "data/scripts/collection/acquire_alp_crosswalk.py", []),
     ("collection", "data/scripts/collection/acquire_ua_patents.py", []),
     ("collection", "data/scripts/collection/acquire_rfsd.py", []),
+    ("collection", "data/scripts/collection/acquire_ofac_sdn.py", []),
+    ("collection", "data/scripts/collection/acquire_fns_sshr.py", []),
+    ("collection", "data/scripts/collection/acquire_bigquery_fields.py", []),
+    ("collection", "data/scripts/collection/acquire_bigquery_intl.py", []),
     ("collection", "data/scripts/collection/acquire_bigquery_movers.py", []),
     ("collection", "data/scripts/collection/acquire_openalex_authors.py", []),
     ("cleaning", "data/scripts/cleaning/clean_gsdb.py", []),
@@ -69,6 +73,8 @@ STEPS = [
     ("cleaning", "data/scripts/cleaning/clean_uk_sanctions.py", []),
     ("cleaning", "data/scripts/cleaning/clean_jp_sanctions.py", []),
     ("cleaning", "data/scripts/cleaning/clean_kr_tw_sanctions.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_eu_annex4.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_opensanctions.py", ["clean_eu_annex4"]),
     ("cleaning", "data/scripts/cleaning/clean_rospatent_api.py", []),
     ("cleaning", "data/scripts/cleaning/clean_rospatent_api_apps.py", []),
     ("cleaning", "data/scripts/cleaning/clean_bea.py", []),
@@ -139,6 +145,9 @@ STEPS = [
     ("processing", "data/scripts/processing/process_ru_ua_comparable.py",
      ["process_patent_quality", "clean_rospatent_api_um", "process_ru_um_panels", "process_ru_quarterly_panels", "process_ua_panels"]),
     ("processing", "data/scripts/processing/process_firm_panels.py", ["process_patent_quality", "clean_rospatent"]),
+    ("processing", "data/scripts/processing/process_holder_ownership.py", ["clean_rospatent", "clean_rospatent_api", "process_official_ipc_panels"]),
+    ("processing", "data/scripts/processing/process_listed_holders.py", ["clean_opensanctions", "process_holder_ownership"]),
+    ("processing", "data/scripts/processing/process_country_field_panel.py", []),
     ("processing", "data/scripts/processing/process_claims_text.py", ["clean_rospatent_api_docs", "process_patent_quality"]),
     ("processing", "data/scripts/processing/process_priority2030_match.py", ["process_patent_quality"]),
     ("processing", "data/scripts/processing/process_inventor_panel.py",
@@ -259,18 +268,33 @@ STEPS = [
      ["process_subclass_coverage_points", "process_ban_timing_panels", "process_alp_map", "process_official_ipc_panels"]),
     ("empirics", "empirics/03_main_robustness/scripts/114_explore_contdid_figure.R", ["113_robust_contdid"]),
     ("empirics", "empirics/02_main_design/scripts/115_explore_sanctioner_coverage.py", ["process_sanctioner_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/116_robust_ownership.R", ["process_holder_ownership", "process_ban_coverage"]),
+    ("empirics", "empirics/03_main_robustness/scripts/117_explore_ownership_figure.R", ["116_robust_ownership"]),
+    ("empirics", "empirics/13_entity_listings/scripts/118_analyze_listing_event_study.R", ["process_listed_holders"]),
+    ("empirics", "empirics/13_entity_listings/scripts/119_explore_listing_figures.R", ["118_analyze_listing_event_study"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/120_explore_q1_drivers.py", ["process_holder_ownership", "process_ban_coverage", "process_alp_map"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/121_robust_q1_drivers.R", ["120_explore_q1_drivers"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/122_explore_q1_drivers_figure.py", ["120_explore_q1_drivers", "121_robust_q1_drivers"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/123_analyze_q1_other_countries.R",
+     ["process_country_field_panel", "process_official_ipc_panels", "process_ban_coverage", "process_alp_map"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/124_explore_q1_countries_figure.R", ["123_analyze_q1_other_countries"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/125_robust_placebo_countries.R",
+     ["process_country_field_panel", "process_official_ipc_panels", "process_ban_coverage", "process_alp_map"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/126_explore_placebo_countries_figure.R", ["125_robust_placebo_countries"]),
+    ("empirics", "empirics/08_what_grew_and_why/scripts/127_explore_country_field_growth.py",
+     ["process_country_field_panel", "process_official_ipc_panels", "process_ban_coverage"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
 DATA_DIRS = ["data/logs", "empirics/logs",
              *(f"data/clean/{d}" for d in ("gsdb", "rospatent", "rospatent_api", "wb", "concordances", "eu_sanctions",
-                                           "bea")),
+                                           "bea", "opensanctions")),
              *(f"data/processed/{d}" for d in (
                  "country_panel", "field_panel_2014", "ru_patents_google", "region_panel", "title_fields",
                  "title_subclasses", "ru_imports", "hs_field_maps", "field_exposure", "ban_coverage",
                  "subclass_ban_coverage", "field_holder_panel", "official_ipc_panels", "filings_panel", "tech_proximity",
                  "prewar_characteristics", "dualuse_2014", "industry_panel", "isic4_panel", "input_exposure", "input_exposure_ru",
-                 "inventor_panel", "sdid_cases", "final_panels", "map_variants"))]
+                 "inventor_panel", "sdid_cases", "final_panels", "map_variants", "holder_ownership", "listed_holders", "country_field_panel"))]
 
 
 def stata_bin():

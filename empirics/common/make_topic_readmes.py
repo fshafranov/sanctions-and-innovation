@@ -16,6 +16,7 @@ Q = {
  "10_patent_quality": "Patent quality beyond counts: citation-based and other measures from the literature, their artefacts after 2022, concentration of citations across holders, and claims and text from the full texts.",
  "11_ukraine": "Ukraine as a placebo and comparison country: Russia's ban coverage in Ukrainian data, the Russia-minus-Ukraine triple difference (yearly and quarterly), the 2019 Ukrainian fee break, changes associated with the war alone, and total patents in both countries.",
  "12_regions": "Russian regions: exposure to the West and changes in patents and publications after 2014 and 2022, with maps.",
+ "13_entity_listings": "Do Western entity listings (US Entity List and SDN, EU, UK) change the patenting of the listed Russian organisations? Listed organisations matched to Rospatent holders by name, staggered PPML event studies against never-listed and later-listed organisations, by ownership and holder type (after Zhang, Liu and Liu 2026 for China).",
 }
 SHORT = {"01_cross_country": "Do sanctions change innovation at the country level? (first design)",
  "02_main_design": "Did the EU bans reduce patenting in the fields they covered? (main result)",
@@ -23,7 +24,8 @@ SHORT = {"01_cross_country": "Do sanctions change innovation at the country leve
  "05_episode_2014": "What happened after the 2014 sanctions?", "06_filings_and_types": "Filings, foreign filers, utility models",
  "07_spillovers": "Do bans spill over to related fields?", "08_what_grew_and_why": "Which fields grew after 2022, and why?",
  "09_inventors_mobility": "Do inventors stop or leave Russia?", "10_patent_quality": "Patent quality, citations, claims and text",
- "11_ukraine": "Ukraine as placebo and comparison", "12_regions": "Russian regions and maps"}
+ "11_ukraine": "Ukraine as placebo and comparison", "12_regions": "Russian regions and maps",
+ "13_entity_listings": "Do entity listings change listed organisations' patenting?"}
 fm = list(csv.DictReader(open(E / "figure_map.csv")))
 def header(p):
     out = []

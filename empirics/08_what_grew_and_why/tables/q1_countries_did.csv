@@ -1,0 +1,61 @@
+source,map,comparison,spec,beta,se,offices
+national offices (Russia: Rospatent),industry,all,Russia only: Ban x Post,-0.09399648279861074,0.023471924197283108,13
+national offices (Russia: Rospatent),industry,all,Other countries: Ban x Post (placebo),0.10414252435094748,0.055610339493973635,13
+national offices (Russia: Rospatent),industry,all,Triple diff: Ban x Post x Russia,-0.12042498990656682,0.031779134098045364,13
+national offices (Russia: Rospatent),industry,all,Triple diff + Russia sector x year FE,-0.11843816382820274,0.027968790060205414,13
+national offices (Russia: Rospatent),industry,all,Triple diff: Q1 x Post x Russia,0.33226387852129724,0.11558602020225535,13
+national offices (Russia: Rospatent),industry,non-sanctioning,Russia only: Ban x Post,-0.09399648279861074,0.023471924197283108,3
+national offices (Russia: Rospatent),industry,non-sanctioning,Other countries: Ban x Post (placebo),0.13861372695641513,0.0686417452266026,3
+national offices (Russia: Rospatent),industry,non-sanctioning,Triple diff: Ban x Post x Russia,-0.14628261189653263,0.04328385553951857,3
+national offices (Russia: Rospatent),industry,non-sanctioning,Triple diff + Russia sector x year FE,-0.13293077607044063,0.03470289183636551,3
+national offices (Russia: Rospatent),industry,non-sanctioning,Triple diff: Q1 x Post x Russia,0.40251137650721863,0.15235044767018688,3
+national offices (Russia: Rospatent),text,all,Russia only: Ban x Post,-0.09445509770683776,0.02489824302662077,13
+national offices (Russia: Rospatent),text,all,Other countries: Ban x Post (placebo),0.100154971708968,0.0639680747591539,13
+national offices (Russia: Rospatent),text,all,Triple diff: Ban x Post x Russia,-0.14762279209347445,0.04372623130054599,13
+national offices (Russia: Rospatent),text,all,Triple diff + Russia sector x year FE,-0.164116137287541,0.037104859884464866,13
+national offices (Russia: Rospatent),text,all,Triple diff: Q1 x Post x Russia,0.2431164662319164,0.11733570546083072,13
+national offices (Russia: Rospatent),text,non-sanctioning,Russia only: Ban x Post,-0.09445509770683776,0.02489824302662077,3
+national offices (Russia: Rospatent),text,non-sanctioning,Other countries: Ban x Post (placebo),0.1531872464356361,0.0783395241179757,3
+national offices (Russia: Rospatent),text,non-sanctioning,Triple diff: Ban x Post x Russia,-0.1826532745942096,0.0574739077683374,3
+national offices (Russia: Rospatent),text,non-sanctioning,Triple diff + Russia sector x year FE,-0.19415222432278784,0.0462246346921011,3
+national offices (Russia: Rospatent),text,non-sanctioning,Triple diff: Q1 x Post x Russia,0.2988652126092188,0.15215239127049232,3
+national offices (Russia: Rospatent),alp,all,Russia only: Ban x Post,-0.10057170611779011,0.01918428108497413,13
+national offices (Russia: Rospatent),alp,all,Other countries: Ban x Post (placebo),0.12444022538387267,0.06741985210322672,13
+national offices (Russia: Rospatent),alp,all,Triple diff: Ban x Post x Russia,-0.140070538439008,0.043489636692088496,13
+national offices (Russia: Rospatent),alp,all,Triple diff + Russia sector x year FE,-0.13417375105828747,0.024248112800706597,13
+national offices (Russia: Rospatent),alp,all,Triple diff: Q1 x Post x Russia,0.3439879571845366,0.10140767175138121,13
+national offices (Russia: Rospatent),alp,non-sanctioning,Russia only: Ban x Post,-0.10057170611779011,0.01918428108497413,3
+national offices (Russia: Rospatent),alp,non-sanctioning,Other countries: Ban x Post (placebo),0.17264391162768777,0.08326887931011345,3
+national offices (Russia: Rospatent),alp,non-sanctioning,Triple diff: Ban x Post x Russia,-0.16965092233467663,0.05789846767576649,3
+national offices (Russia: Rospatent),alp,non-sanctioning,Triple diff + Russia sector x year FE,-0.15670807435216372,0.0328915793766627,3
+national offices (Russia: Rospatent),alp,non-sanctioning,Triple diff: Q1 x Post x Russia,0.41205808339836175,0.13406976756710376,3
+PCT applications (all countries),industry,all,Russia only: Ban x Post,0.009675617382836732,0.03475422859448427,35
+PCT applications (all countries),industry,all,Other countries: Ban x Post (placebo),-0.015982210786121918,0.021782085777145282,35
+PCT applications (all countries),industry,all,Triple diff: Ban x Post x Russia,0.04745826906976498,0.02725396442867506,35
+PCT applications (all countries),industry,all,Triple diff + Russia sector x year FE,0.06676435631614705,0.04137309783330505,35
+PCT applications (all countries),industry,all,Triple diff: Q1 x Post x Russia,-0.10575729332285991,0.08572818001678324,35
+PCT applications (all countries),industry,non-sanctioning,Russia only: Ban x Post,0.009675617382836732,0.03475422859448427,9
+PCT applications (all countries),industry,non-sanctioning,Other countries: Ban x Post (placebo),-0.03475827882416929,0.03377796713768425,9
+PCT applications (all countries),industry,non-sanctioning,Triple diff: Ban x Post x Russia,0.07208641296120452,0.03315973080145899,9
+PCT applications (all countries),industry,non-sanctioning,Triple diff + Russia sector x year FE,0.10953238459879644,0.052421422083589145,9
+PCT applications (all countries),industry,non-sanctioning,Triple diff: Q1 x Post x Russia,-0.13252451841411098,0.10553304777330978,9
+PCT applications (all countries),text,all,Russia only: Ban x Post,0.04595947218507371,0.038190592703873656,35
+PCT applications (all countries),text,all,Other countries: Ban x Post (placebo),-0.004525990884722317,0.025636088545319086,35
+PCT applications (all countries),text,all,Triple diff: Ban x Post x Russia,0.07037458750951413,0.02974551639377609,35
+PCT applications (all countries),text,all,Triple diff + Russia sector x year FE,0.09080390798833675,0.04475990147463831,35
+PCT applications (all countries),text,all,Triple diff: Q1 x Post x Russia,-0.1373441770704381,0.08654612751772313,35
+PCT applications (all countries),text,non-sanctioning,Russia only: Ban x Post,0.04595947218507371,0.038190592703873656,9
+PCT applications (all countries),text,non-sanctioning,Other countries: Ban x Post (placebo),-0.016045017765638672,0.03848462228615004,9
+PCT applications (all countries),text,non-sanctioning,Triple diff: Ban x Post x Russia,0.08462824082062377,0.036183544129925,9
+PCT applications (all countries),text,non-sanctioning,Triple diff + Russia sector x year FE,0.1103992082132467,0.05671049375192009,9
+PCT applications (all countries),text,non-sanctioning,Triple diff: Q1 x Post x Russia,-0.10725076344408568,0.1232720685342583,9
+PCT applications (all countries),alp,all,Russia only: Ban x Post,0.037100992211034814,0.03864451610766624,35
+PCT applications (all countries),alp,all,Other countries: Ban x Post (placebo),-0.0019737556267438914,0.02471977993137346,35
+PCT applications (all countries),alp,all,Triple diff: Ban x Post x Russia,0.0656384502030796,0.02780887202711747,35
+PCT applications (all countries),alp,all,Triple diff + Russia sector x year FE,0.08779811160610082,0.04488838718845096,35
+PCT applications (all countries),alp,all,Triple diff: Q1 x Post x Russia,-0.18398931408998678,0.07005900302752663,35
+PCT applications (all countries),alp,non-sanctioning,Russia only: Ban x Post,0.037100992211034814,0.03864451610766624,9
+PCT applications (all countries),alp,non-sanctioning,Other countries: Ban x Post (placebo),-0.01642310222214704,0.03513897128340867,9
+PCT applications (all countries),alp,non-sanctioning,Triple diff: Ban x Post x Russia,0.09497309570595112,0.03394590010279025,9
+PCT applications (all countries),alp,non-sanctioning,Triple diff + Russia sector x year FE,0.12723715615909603,0.057219411760918576,9
+PCT applications (all countries),alp,non-sanctioning,Triple diff: Q1 x Post x Russia,-0.2034842129681034,0.0891238876912198,9
