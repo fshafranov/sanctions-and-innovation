@@ -307,6 +307,9 @@ STEPS = [
     ("empirics", "empirics/03_main_robustness/scripts/141_robust_sanctioners_main.R",
      ["process_sanctioner_coverage", "process_official_ipc_panels"]),
     ("empirics", "empirics/03_main_robustness/scripts/142_explore_sanctioners_main_figure.R", ["141_robust_sanctioners_main"]),
+    ("empirics", "empirics/03_main_robustness/scripts/143_robust_subclass_three_maps.R",
+     ["process_subclass_coverage_points", "process_official_ipc_panels"]),
+    ("empirics", "empirics/03_main_robustness/scripts/144_explore_subclass_three_maps_figure.R", ["143_robust_subclass_three_maps"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
