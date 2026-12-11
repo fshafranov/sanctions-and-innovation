@@ -1,0 +1,11 @@
+sanctioner,ref,in_low_group,max_low_dose,min_treated_dose,mean_dose,sd_dose,low_fields
+EU,bottom quartile,9,0.392421838375207,0.4130450213055349,0.5300015854256037,0.24770552720041975,Optics; Medical technology; Organic fine chemistry; Biotechnology; Pharmaceuticals; Food chemistry; Micro-structural and nano-technology; Other special machines; Other consumer goods
+EU,lowest 3,3,0.03203191177226337,0.09635066859955994,0.5300015854256037,0.24770552720041975,Medical technology; Biotechnology; Pharmaceuticals
+Other,bottom quartile,9,0.3492913507596365,0.368056334472774,0.5036718306521626,0.24774826284617948,"Medical technology; Organic fine chemistry; Biotechnology; Pharmaceuticals; Food chemistry; Materials, metallurgy; Micro-structural and nano-technology; Handling; Other special machines"
+Other,lowest 3,3,0.03657069298518902,0.18352371372118584,0.5036718306521626,0.24774826284617948,Medical technology; Biotechnology; Pharmaceuticals
+Total,bottom quartile,9,0.6210723499289317,0.6371463496262009,0.7313038358360336,0.25170761388862056,"Medical technology; Organic fine chemistry; Biotechnology; Pharmaceuticals; Food chemistry; Micro-structural and nano-technology; Handling; Textile and paper machines; Furniture, games"
+Total,lowest 3,3,0.22514895703369303,0.4302081180725668,0.7313038358360336,0.25170761388862056,Biotechnology; Pharmaceuticals; Micro-structural and nano-technology
+UK,bottom quartile,9,0.3938524296664204,0.49421831888614326,0.6259391425227124,0.27701236985815264,"Medical technology; Organic fine chemistry; Biotechnology; Pharmaceuticals; Food chemistry; Materials, metallurgy; Micro-structural and nano-technology; Other special machines; Other consumer goods"
+UK,lowest 3,3,0.10285793608863636,0.2172355883111924,0.6259391425227124,0.27701236985815264,Medical technology; Biotechnology; Pharmaceuticals
+US,bottom quartile,9,0.5185882256685347,0.5365578949822443,0.6574517008487736,0.2765197204865896,"Medical technology; Organic fine chemistry; Biotechnology; Pharmaceuticals; Macromolecular chemistry, polymers; Food chemistry; Micro-structural and nano-technology; Handling; Furniture, games"
+US,lowest 3,3,0.19040655319298352,0.2251307293555586,0.6574517008487736,0.2765197204865896,Biotechnology; Pharmaceuticals; Micro-structural and nano-technology

@@ -9,7 +9,7 @@ and the shared helpers; `figure_map.csv` maps the paths before the reorganisatio
 |---|---|---|---|
 | [`01_cross_country`](01_cross_country/README.md) | Do sanctions change innovation at the country level? (first design) | 10 | 16 |
 | [`02_main_design`](02_main_design/README.md) | Did the EU bans reduce patenting in the fields they covered? (main result) | 12 | 20 |
-| [`03_main_robustness`](03_main_robustness/README.md) | How robust is the main result? | 35 | 36 |
+| [`03_main_robustness`](03_main_robustness/README.md) | How robust is the main result? | 43 | 41 |
 | [`04_industry_inputs`](04_industry_inputs/README.md) | Industry-level test; do input bans matter? | 8 | 8 |
 | [`05_episode_2014`](05_episode_2014/README.md) | What happened after the 2014 sanctions? | 6 | 10 |
 | [`06_filings_and_types`](06_filings_and_types/README.md) | Filings, foreign filers, utility models | 3 | 2 |
