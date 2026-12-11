@@ -23,6 +23,14 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | `114_explore_contdid_figure.R` | figures for the continuous-treatment DiD (CD1, 8 Dec 2026), from the tables and estimate objects of 113_robust_contdid.R. |
 | `116_robust_ownership.R` | the main field result by holder type and by ownership read from the holder's legal form (OW1, 9 Dec 2026; user request: state-owned vs other holders, firms and universities separately). |
 | `117_explore_ownership_figure.R` | event studies of the main field design by holder type and ownership (OW1, 9 Dec 2026), |
+| `135_robust_shift_share_products.R` | the shift-share reading of ban coverage at the level of the shocks, i.e. |
+| `136_robust_shift_share_recentered.R` | main design with recentered ban coverage (SS1, 9 Dec 2026; user request: Borusyak-Hull recentering of the shift-share coverage measure on the three maps, at field and subclass level). |
+| `137_explore_shift_share_figure.R` | event-study figures for the shift-share reading of ban coverage (SS1, 9 Dec 2026), |
+| `138_explore_shift_share_tables.R` | LaTeX tables of the pooled shift-share results (SS1, 9 Dec 2026; user request: the pooled results as a LaTeX table), from the tables of 135_robust_shift_share_products.R and 136_robust_shift_share_recentered.R. |
+| `139_robust_contdid_sanctioners.R` | continuous-treatment DiD (Callaway, Goodman-Bacon and Sant'Anna; R package contdid) with ban coverage by sanctioner (CD2, 9 Dec 2026; user request: contdid specifications for the coverage of the different sanctioning countries). |
+| `140_explore_contdid_sanctioners_figure.R` | figures for the continuous-treatment DiD by sanctioner (CD2, 9 Dec 2026), from the tables of 139_robust_contdid_sanctioners.R, in the style of fig123 (Callaway, Goodman-Bacon and Sant'Anna, Figures 5 and 8): curve, 95% pointwise interval (dark), 95% uniform ba |
+| `141_robust_sanctioners_main.R` | the main field design with ban coverage by sanctioner on the three maps (SC2, 9 Dec 2026; user request: the coverage of the different sanctioning countries in the main specification, three maps). |
+| `142_explore_sanctioners_main_figure.R` | event studies and a LaTeX table for the main field design with ban coverage by sanctioner on three maps (SC2, 9 Dec 2026), from the tables of 141_robust_sanctioners_main.R. |
 | `15_explore_title_classifier_check.R` | does the title-based field imputation (data/scripts/processing/process_title_fields.py) reproduce IPC-based field counts? |
 | `19_robust_patents_ban_trends.R` | EXPLORATORY trend checks for the main test (not pre-registered; notes/11 §Exploratory). |
 | `21_robust_patents_staggered.R` | EXPLORATORY (notes/11 §Staggered). Domestic invention patents (n_top) by field x year. |
@@ -84,6 +92,11 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | [`fig126_contdid_package_end2023`](figures/fig126_contdid_package_end2023.png) | `114_explore_contdid_figure.R` |
 | [`fig130_ownership_by_type`](figures/fig130_ownership_by_type.png) | `117_explore_ownership_figure.R` |
 | [`fig131_ownership_by_owner`](figures/fig131_ownership_by_owner.png) | `117_explore_ownership_figure.R` |
+| [`fig153_shift_share_es`](figures/fig153_shift_share_es.png) | `137_explore_shift_share_figure.R` |
+| [`fig154_shift_share_imports`](figures/fig154_shift_share_imports.png) | `137_explore_shift_share_figure.R` |
+| [`fig155_contdid_sanctioners_curves`](figures/fig155_contdid_sanctioners_curves.png) | `140_explore_contdid_sanctioners_figure.R` |
+| [`fig156_contdid_sanctioners_es`](figures/fig156_contdid_sanctioners_es.png) | `140_explore_contdid_sanctioners_figure.R` |
+| [`fig157_sanctioners_main_es`](figures/fig157_sanctioners_main_es.png) | `142_explore_sanctioners_main_figure.R` |
 
 ## Reads from other topics
 

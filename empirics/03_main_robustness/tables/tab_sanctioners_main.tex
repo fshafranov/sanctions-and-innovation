@@ -1,0 +1,35 @@
+\begin{tabular}{lccc}
+\toprule
+ & Industry map & Product-name map & ALP map \\
+\midrule
+\multicolumn{4}{l}{\textit{A. One sanctioner at a time}} \\
+US & $-0.100^{***}$ & $-0.062^{**}$ & $-0.094^{***}$ \\
+ & (0.032) & (0.030) & (0.031) \\
+\quad pre-trend $p$ & $0.071$ & $<0.001$ & $0.003$ \\
+EU & $-0.100^{***}$ & $-0.094^{***}$ & $-0.103^{***}$ \\
+ & (0.027) & (0.028) & (0.022) \\
+\quad pre-trend $p$ & $0.023$ & $0.003$ & $0.024$ \\
+UK & $-0.101^{***}$ & $-0.102^{***}$ & $-0.105^{***}$ \\
+ & (0.028) & (0.027) & (0.022) \\
+\quad pre-trend $p$ & $0.046$ & $0.003$ & $0.015$ \\
+Other (Japan, Korea, Taiwan) & $-0.102^{***}$ & $-0.094^{***}$ & $-0.105^{***}$ \\
+ & (0.027) & (0.028) & (0.022) \\
+\quad pre-trend $p$ & $0.029$ & $0.010$ & $0.024$ \\
+Total (all four) & $-0.094^{***}$ & $-0.071^{**}$ & $-0.099^{***}$ \\
+ & (0.028) & (0.032) & (0.036) \\
+\quad pre-trend $p$ & $0.027$ & $<0.001$ & $0.006$ \\
+\midrule
+\multicolumn{4}{l}{\textit{B. US, EU, UK and Other jointly}} \\
+US & $0.157^{*}$ & $0.078^{*}$ & $0.007$ \\
+ & (0.081) & (0.041) & (0.038) \\
+EU & $-0.013$ & $0.016$ & $0.003$ \\
+ & (0.082) & (0.053) & (0.069) \\
+UK & $-0.079$ & $-0.204^{***}$ & $-0.095$ \\
+ & (0.067) & (0.039) & (0.063) \\
+Other (Japan, Korea, Taiwan) & $-0.155^{*}$ & $0.033$ & $-0.019$ \\
+ & (0.082) & (0.047) & (0.047) \\
+\midrule
+Fields $\times$ years & 385 & 385 & 385 \\
+\bottomrule
+\multicolumn{4}{p{0.95\linewidth}}{\footnotesize PPML, $E[P_{ft}]=\exp(\alpha_f+\gamma_t+\beta\,\mathrm{Ban}^G_f\,\mathrm{post}_t)$, domestic invention patents with official IPC, fractional counts, 35 fields, 2015--2025, post from 2022. $\mathrm{Ban}^G_f$: share of the field's 2019--21 imports from the sanctioning coalition (HS 28--97) in products that group $G$ bans for export at end-2023, z-scored across fields; Other = Japan, South Korea, Taiwan; Total = all four. Standard errors clustered by field; $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$. Pre-trend $p$: Wald test that the leads 2015--2020 of the event study (base 2021) are zero. Panel B: the four groups' coverages in one regression; they correlate at 0.83--0.98 with the EU's, so the panel is close to unidentified.} \\
+\end{tabular}
