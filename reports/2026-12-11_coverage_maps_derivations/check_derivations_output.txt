@@ -1,0 +1,66 @@
+W: 4058 products, 118.2 bn US$/yr (2019-21 mean, West, HS 28-97)
+DH area35 3-digit: row sums min 1.0000 max 1.0000 (244 industries)
+DH ipc4 3-digit: row sums min 1.0000 max 1.0000 (248 industries)
+industry field map rebuilt vs file: max|diff|, rows here, rows file = (0.0, 188356, 188356)
+industry subclass map rebuilt vs file: (0.0, 1663954, 1663954)
+industry field: products with kept mass r_p < 0.999: 60, import-weighted lost mass 0.0000
+industry subclass: products with kept mass r_p < 0.999: 60, import-weighted lost mass 0.0000
+text field map rebuilt vs file: (0.0, 173600, 173600)
+text subclass map rebuilt vs file: (0.0, 50782, 50782)
+text subclass: 458 classes; mass in top-10 per HS22 code: median 0.400, min 0.107
+text field: 35 classes; probability of the top field per HS22 code: median 0.499
+ALP: 4610 products; sum_c a_pc min 1.000000 max 1.000000
+ALP subclasses split across fields (sigma < 1): {'A61K': {16: 0.929, 14: 0.071, 13: 0.001}, 'B01D': {23: 0.605, 24: 0.395}, 'C13B': {18: 0.922, 29: 0.078}, 'E01F': {35: 0.882, 24: 0.118}, 'G01N': {10: 0.525, 11: 0.475}, 'H04N': {2: 0.928, 4: 0.063, 3: 0.009}}
+ALP subclasses without a WIPO field: []
+ALP field map rebuilt (no renormalisation) vs file: (2.0000000011677344e-07, 13334, 13334)
+ALP sum_f w_pf: min 1.0 max 1.0
+nesting industry: field coverage vs import-weighted average of subclass coverage: max|diff| 1.59e-01, corr 0.976
+nesting text: field coverage vs import-weighted average of subclass coverage: max|diff| 2.02e-01, corr 0.955
+nesting alp: field coverage vs import-weighted average of subclass coverage: max|diff| 2.22e-16, corr 1.000
+2023Q1 versions in force (days): {'20221217': 31, '20230201': 4, '20230205': 21, '20230226': 34}
+linearity industry: coverage with day-averaged b vs 2023Q1 cov22 in the pipeline: max|diff| 1.1e-16
+linearity text: coverage with day-averaged b vs 2023Q1 cov22 in the pipeline: max|diff| 1.1e-16
+linearity alp: coverage with day-averaged b vs 2023Q1 cov22 in the pipeline: max|diff| 1.1e-16
+
+=== EXAMPLES ===
+Aeroplanes 880240: W = 2842 $m/yr; b end-2023 = 1.00; b 26 Feb 2023 = 1.00
+  industry chain HS->ISIC (k) ->NACE3: [['2811', 281, 0.25], ['2829', 289, 0.25], ['3030', 303, 0.25], ['3315', 331, 0.25]]
+  DH row NACE 281: [('Mechanical elements', 0.337), ('Engines, pumps, turbines', 0.229), ('Transport', 0.082), ('Civil engineering', 0.049)] | textile+paper machines (28): 0.002
+  DH row NACE 289: [('Textile and paper machines', 0.267), ('Handling', 0.147), ('Machine tools', 0.115), ('Chemical engineering', 0.066)] | textile+paper machines (28): 0.267
+  DH row NACE 303: [('Transport', 0.369), ('Engines, pumps, turbines', 0.122), ('Measurement', 0.096), ('Other special machines', 0.09)] | textile+paper machines (28): 0.003
+  DH row NACE 331: [('Transport', 0.391), ('Mechanical elements', 0.134), ('Measurement', 0.076), ('Handling', 0.071)] | textile+paper machines (28): 0.002
+  industry w_pf: fields>0 35, >=0.05 8: [('Transport', 0.214), ('Mechanical elements', 0.138), ('Engines, pumps, turbines', 0.106), ('Textile and paper machines', 0.069), ('Handling', 0.06), ('Measurement', 0.057), ('Other special machines', 0.054), ('Machine tools', 0.053)] | pharma 0.001 med 0.006 textile 0.069
+  text w_pf: fields>0 35, >=0.05 2: [('Transport', 0.658), ('Other special machines', 0.07), ('Medical technology', 0.037), ('Measurement', 0.017), ('Pharmaceuticals', 0.016), ('Mechanical elements', 0.015), ('Control', 0.015), ('Furniture, games', 0.014)] | pharma 0.016 med 0.037 textile 0.005
+  alp w_pf: fields>0 1, >=0.05 1: [('Transport', 1.0)] | pharma 0.0 med 0.0 textile 0.0
+  HS22 children of HS07 880240: ['880240', '880610', '880629', '880699']
+   text P(field|880240): transport 0.740, pharma 0.011, med 0.030; desc: самолеты и прочие летательные аппараты, с массой пустого снаряженного 
+   text P(field|880610): transport 0.627, pharma 0.017, med 0.054; desc: вертолеты: (с 01.01.2022) с массой пустого снаряженного аппарата не бо
+   text P(field|880629): transport 0.633, pharma 0.019, med 0.031; desc: вертолеты: (с 01.01.2022) с массой пустого снаряженного аппарата не бо
+   text P(field|880699): transport 0.633, pharma 0.019, med 0.031; desc: вертолеты: (с 01.01.2022) с массой пустого снаряженного аппарата не бо
+  ALP a_pc: [('B64C', 0.504), ('B64D', 0.375), ('B64F', 0.121)]
+  field Pharmaceuticals (industry, 26 Feb 2023): C 0.058; aeroplanes $2m of $2144m basket (s = 0.001, rank 86); without aeroplanes 0.057
+  field Pharmaceuticals (text, 26 Feb 2023): C 0.077; aeroplanes $46m of $7078m basket (s = 0.007, rank 20); without aeroplanes 0.071
+  field Pharmaceuticals (alp, 26 Feb 2023): C 0.014; aeroplanes $0m of $6439m basket (s = 0.000, rank None); without aeroplanes 0.014
+  field Medical technology (industry, 26 Feb 2023): C 0.156; aeroplanes $16m of $7253m basket (s = 0.002, rank 62); without aeroplanes 0.154
+  field Medical technology (text, 26 Feb 2023): C 0.158; aeroplanes $104m of $5554m basket (s = 0.019, rank 9); without aeroplanes 0.142
+  field Medical technology (alp, 26 Feb 2023): C 0.024; aeroplanes $0m of $5720m basket (s = 0.000, rank None); without aeroplanes 0.024
+  field Machine tools (industry, 26 Feb 2023): C 0.462; aeroplanes $151m of $3913m basket (s = 0.038, rank 1); without aeroplanes 0.441
+  field Machine tools (text, 26 Feb 2023): C 0.394; aeroplanes $17m of $5077m basket (s = 0.003, rank 83); without aeroplanes 0.392
+  field Machine tools (alp, 26 Feb 2023): C 0.358; aeroplanes $0m of $4115m basket (s = 0.000, rank None); without aeroplanes 0.358
+  300490 industry: n>0 35: [('Medical technology', 0.36), ('Organic fine chemistry', 0.16), ('Pharmaceuticals', 0.14), ('Biotechnology', 0.06)]
+  300490 text: n>0 35: [('Pharmaceuticals', 0.55), ('Medical technology', 0.11), ('Organic fine chemistry', 0.07), ('Handling', 0.04)]
+  300490 alp: n>0 3: [('Pharmaceuticals', 0.71), ('Medical technology', 0.24), ('Organic fine chemistry', 0.06)]
+  901890 industry: n>0 34: [('Medical technology', 0.17), ('Transport', 0.14), ('Mechanical elements', 0.09), ('Measurement', 0.07)]
+  901890 text: n>0 35: [('Medical technology', 0.8), ('Measurement', 0.11), ('Optics', 0.02), ('Control', 0.01)]
+  901890 alp: n>0 1: [('Medical technology', 1.0)]
+  854231 industry: n>0 35: [('Transport', 0.19), ('Electrical machinery, ap', 0.18), ('Measurement', 0.08), ('Semiconductors', 0.07)]
+  854231 text: n>0 35: [('Electrical machinery, ap', 0.26), ('Materials, metallurgy', 0.24), ('Computer technology', 0.08), ('Audio-visual technology', 0.06)]
+  854231 alp: n>0 7: [('Computer technology', 0.63), ('Electrical machinery, ap', 0.1), ('Measurement', 0.1), ('Audio-visual technology', 0.05)]
+  847989 industry: n>0 35: [('Transport', 0.17), ('Civil engineering', 0.09), ('Mechanical elements', 0.08), ('Textile and paper machin', 0.07)]
+  847989 text: n>0 35: [('Transport', 0.21), ('Other special machines', 0.16), ('Materials, metallurgy', 0.12), ('Machine tools', 0.12)]
+  847989 alp: n>0 4: [('Chemical engineering', 0.49), ('Other special machines', 0.34), ('Computer technology', 0.14), ('Thermal processes and ap', 0.03)]
+ALP 902780 a_pc: [('B01L', 0.218), ('G01N', 0.782)] | sigma G01N: {10: 0.5245539657304363, 11: 0.47544603426956367} | w_pf: [(10, 0.41), (11, 0.372), (23, 0.218)]
+medical technology basket (industry, 26 Feb 2023): [('300490', 0.301, 0.0), ('300210', 0.11, 0.0), ('300439', 0.019, 0.0), ('901890', 0.018, 0.0), ('841989', 0.017, 1.0)] C = 0.156 basket $bn 7.3
+split product 841919: HS22 children [0.5] ['841912', '841919']
+split product 842139: HS22 children [0.33333333] ['841470', '842132', '842139']
+fractional b on 26 Feb 2023: 34 of 4058 products, 0.042 of W; banned part 0.021
