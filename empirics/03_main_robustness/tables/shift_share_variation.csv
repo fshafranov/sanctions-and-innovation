@@ -1,0 +1,25 @@
+map,strata,treatment,weights,q1_share
+industry,hs2,raw,PPML (pre-war counts),0.700748132765756
+industry,hs2,raw,equal,0.717212758669886
+industry,hs2,recentered,PPML (pre-war counts),0.3777275524397134
+industry,hs2,recentered,equal,0.3604251675640019
+industry,hs4,raw,PPML (pre-war counts),0.700748132765756
+industry,hs4,raw,equal,0.717212758669886
+industry,hs4,recentered,PPML (pre-war counts),0.2134033093260541
+industry,hs4,recentered,equal,0.2592106521816316
+text,hs2,raw,PPML (pre-war counts),0.5861305389185522
+text,hs2,raw,equal,0.5435048881752155
+text,hs2,recentered,PPML (pre-war counts),0.41842944612341737
+text,hs2,recentered,equal,0.3556385786032053
+text,hs4,raw,PPML (pre-war counts),0.5861305389185522
+text,hs4,raw,equal,0.5435048881752155
+text,hs4,recentered,PPML (pre-war counts),0.05932491460056255
+text,hs4,recentered,equal,0.08938628208300614
+alp,hs2,raw,PPML (pre-war counts),0.6249459796641056
+alp,hs2,raw,equal,0.5944637309789298
+alp,hs2,recentered,PPML (pre-war counts),0.5242565430890143
+alp,hs2,recentered,equal,0.4236450590240431
+alp,hs4,raw,PPML (pre-war counts),0.6249459796641056
+alp,hs4,raw,equal,0.5944637309789298
+alp,hs4,recentered,PPML (pre-war counts),0.1758261487484448
+alp,hs4,recentered,equal,0.17085856218279313
