@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\setstretch{1.08}
+\newcommand{\1}{\mathbf{1}}
+
+\title{\textbf{Ban Coverage by Field and Subclass:\\ the Three Product-to-Patent Maps, Derived}}
+\author{Fyodor Shafranov\thanks{LMU Munich. Work in progress. Every formula is transcribed from the pipeline
+(\texttt{process\_hs\_field\_maps.py}, \texttt{process\_alp\_map.py}, \texttt{process\_subclass\_ban\_coverage.py},
+\texttt{process\_subclass\_coverage\_points.py}, \texttt{process\_ban\_coverage.py},
+\texttt{process\_ban\_timing\_panels.py}, \texttt{isic\_nace.py}). Every number is produced by
+\texttt{check\_derivations.py} in this folder, which rebuilds all six maps from their raw inputs with the formulas
+below and compares them with the pipeline's files (output in \texttt{check\_derivations\_output.txt}).}}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This note writes out, for each of the three maps (industry chain, product names, ALP) and at both
+levels (35 WIPO fields and IPC subclasses), how a product's import dollars are assigned to technology units and how
+coverage follows. All six maps rebuilt with these formulas equal the pipeline's map files exactly. The worked examples
+are the ones discussed on 11 December, above all large aeroplanes (HS 880240).
+
+\tableofcontents
+
+\section{The common part}
+
+\subsection{Notation}
+
+\begin{center}\small
+\begin{tabular}{>{$}l<{$} p{12.5cm}}
+\toprule
+p & HS 2007 six-digit product, chapters 28--97 (4{,}058 products with Western imports) \\
+f & WIPO technology field (35) \\
+s & IPC subclass (about 650, e.g.\ H04W) \\
+W_p & Russia's mean yearly imports of $p$ from the sanctions coalition, 2019--21 (CEPII BACI); \$118.2bn a year in total \\
+b_p & share of $p$ under the EU export bans (Section~\ref{sec:b}) \\
+w_{pf},\ w_{ps} & map weights: how much of product $p$ is assigned to field $f$ or subclass $s$; for every product they sum to 1 over fields (or over subclasses) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Subscripts are always product first: $w_{pf}$, $w_{ps}$. The three maps differ only in these weights;
+$W_p$ and $b_p$ are the same for all of them.
+
+\subsection{Coverage}
+
+\begin{equation}
+  C_f = \frac{\sum_p w_{pf}\, W_p\, b_p}{\sum_p w_{pf}\, W_p},
+  \qquad
+  C_s = \frac{\sum_p w_{ps}\, W_p\, b_p}{\sum_p w_{ps}\, W_p}.
+  \label{eq:cov}
+\end{equation}
+The denominator is the field's \emph{basket}: the import dollars the map assigns to it. The numerator is the part of
+the basket from banned products. Coverage is a share of import value; it counts neither patents nor HS codes.
+
+\paragraph{Basket shares.} The share of field $f$'s basket that comes from product $p$ is
+\begin{equation}
+  \theta_{pf} = \frac{w_{pf}\, W_p}{\sum_q w_{qf}\, W_q},
+  \qquad\text{so that}\qquad C_f = \sum_p \theta_{pf}\, b_p .
+  \label{eq:theta}
+\end{equation}
+$w_{pf}$ reads the link from the product (sums to 1 over fields), $\theta_{pf}$ from the field (sums to 1 over
+products). In (\ref{eq:theta}) $p$ names one product, so the sum in the denominator needs its own letter $q$; in
+(\ref{eq:cov}) both sums run over all products and no letter is needed. Earlier notes wrote $\theta_{pf}$ as $s_{fp}$.
+
+\subsection{The ban share $b_p$}\label{sec:b}
+
+A listed CN code bans every HS 2022 six-digit code that starts with its first six (or fewer) digits. If the UN
+correspondence links product $p$ to the HS 2022 codes $h_1,\dots,h_n$,
+\begin{equation}
+  b_p = \frac{\text{number of } h_1,\dots,h_n \text{ that are banned}}{n}.
+\end{equation}
+So $b_p$ is 0 or 1 unless the HS revision split $p$ and only some parts are banned. On 26 Feb 2023 this concerns 34
+of 4{,}058 products, but large catch-all ones (machines n.e.s.\ 847989, road tractors 870120, chemical preparations
+n.e.s.\ 382490): 4.2\% of $W$, of which the banned part is 2.1\%. Example: HS 2007 841919 became HS 2022 841912 and
+841919; only 841919 is banned, so $b_p=\tfrac12$. An 8-digit or ``ex'' code bans its whole six-digit product
+($b_p=1$; an over-count, problem P4).
+
+\subsection{The 2023Q1 dose}
+
+Coverage is linear in $b_p$, so the average of daily coverage over a quarter equals coverage computed with each
+product's average ban share over the quarter's days, $\bar b_p$. In 2023Q1 four versions were in force (17 Dec 2022
+for 31 days, 1 Feb for 4, 5 Feb for 21, 26 Feb for 34). Coverage with $\bar b_p$ equals the pipeline's 2023Q1 dose
+on all three maps to $10^{-16}$.
+
+\section{Map 1: the industry chain}
+
+\subsection{Field level}
+
+\begin{equation}
+  w_{pf} = \sum_g k_{pg}\, D_{gf}.
+\end{equation}
+\begin{itemize}
+\item $k_{pg}$: the share of product $p$ assigned to NACE group $g$ (3-digit industry). The HS--ISIC concordance
+  (R package \texttt{concordance}) lists the ISIC classes that make $p$; each gets an equal share; each ISIC class is
+  passed to NACE groups with the official UNSD correspondence (rule M4). $\sum_g k_{pg}=1$.
+\item $D_{gf}$: the Dorner--Harhoff (2018) table: of the patents of German firms in group $g$ (EPO 1999--2011), the
+  share in field $f$. $\sum_f D_{gf}=1$. A group missing from the 3-digit table uses its 2-digit row (rule M3).
+\end{itemize}
+Both factors sum to 1, so $\sum_f w_{pf}=1$. (Where a link is lost, the product's weights are rescaled to sum to 1;
+this happens for 60 products with practically no imports.) \emph{Reading:} a product counts towards the fields in
+which the industries that make it patent. The field maps keep repair industries (ISIC 33xx); RB18 drops them.
+
+\subsection{Subclass level}
+
+The same $k_{pg}$, with the Dorner--Harhoff table at subclass level ($D_{gs}$: share of group $g$'s patents in
+subclass $s$):
+\begin{equation}
+  w_{ps} = \sum_g k_{pg}\, D_{gs}.
+\end{equation}
+The field and subclass tables are estimated separately, so the subclass map does not add up to the field map
+(Section~\ref{sec:nest}).
+
+\subsection{Example: aeroplanes on the industry map}
+
+HS 880240 (aeroplanes over 15 t; \$2{,}842m a year, banned from 28 Feb 2022 under Annex XI, which bans all of
+chapter 88) is linked to four ISIC classes, each with share 0.25, each going to one NACE group:
+
+\begin{center}\small
+\begin{tabular}{llr p{7.2cm}}
+\toprule
+ISIC & NACE group $g$ & $k_{pg}$ & largest $D_{gf}$ \\
+\midrule
+2811 & 28.1 general-purpose machinery & 0.25 & mechanical elements .34, engines .23, transport .08 \\
+2829 & 28.9 other special-purpose machinery & 0.25 & \textbf{textile and paper machines .27}, handling .15, machine tools .12 \\
+3030 & 30.3 air and spacecraft & 0.25 & transport .37, engines .12, measurement .10 \\
+3315 & 33.1 repair & 0.25 & transport .39, mechanical elements .13, measurement .08 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Hence $w_{pf}$ for aeroplanes: transport .214, mechanical elements .138, engines/pumps/turbines .106,
+\textbf{textile and paper machines .069} ($\approx 0.25\times0.267$, almost all through ISIC 2829), handling .060,
+measurement .057, other special machines .054, machine tools .053; all 35 fields get some weight, 8 at least 0.05.
+The link to ISIC 2829 is not explained by the classification (the aircraft-related items of 2829, launching gear and
+catapults, are HS 8805); with equal shares it gets as much as aircraft manufacturing itself. On 26 Feb 2023
+aeroplanes are the \emph{largest} product in the machine-tools basket (\$151m of \$3{,}913m, $\theta=0.038$) and raise
+its coverage from 0.441 to 0.462.
+
+\section{Map 2: product names}
+
+\subsection{Field level}
+
+For each HS 2022 code $h$, the names of its 10-digit lines in the Russian tariff (TN VED) are joined into one text,
+without the generic ``prochie'' (``other''). The patent-title classifier, trained on Russian patent titles with known
+fields, gives probabilities $P(f\mid h)$ that sum to 1 over fields and are positive for every field. A product's
+weight is the average over its HS 2022 codes:
+\begin{equation}
+  w_{pf} = \frac{\sum_{h \to p} \kappa_h\, P(f\mid h)}{\sum_{h\to p} \kappa_h},
+\end{equation}
+where the sums run over the HS 2022 codes $h$ linked to $p$. If $h$ is linked to $m$ HS 2007 codes, $\kappa_h=1/m$:
+a code shared by several products is split equally. \emph{Reading:} a product counts towards the fields
+whose patent titles its name resembles. The classifier spreads some probability over every field (median
+probability of the top field: 0.50), so every product has small weights everywhere.
+
+\subsection{Subclass level}
+
+A separate classifier trained on subclass labels gives $P(s\mid h)$ (458 subclasses with at least 200 labelled
+patents; rarer subclasses get no weight). Only the 10 most likely subclasses of each code are kept:
+\begin{equation}
+  w_{ps} \propto \sum_{h\to p} \kappa_h\, P(s\mid h)\,\1\{s \text{ among the 10 most likely for } h\},
+\end{equation}
+rescaled so that $\sum_s w_{ps}=1$. The top 10 hold a median 40\% of the probability (minimum 11\%), so the subclass
+map is truncated and the field map is not: the two levels differ in method, not only in resolution.
+
+\subsection{Example: aeroplanes on the product-name map}
+
+HS 2007 880240 is made of four HS 2022 codes: 880240 itself and the new unmanned-aircraft codes 880610, 880629,
+880699 (heading 8806), each with $\kappa_h=1$:
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+$P(f\mid h)$ for HS 2022 code $h$ & transport & medical tech. & pharma \\
+\midrule
+880240 aeroplanes & 0.740 & 0.030 & 0.011 \\
+880610, 880629, 880699 unmanned aircraft & 0.63 & 0.03--0.05 & 0.017--0.019 \\
+\midrule
+$w_{pf}$ for HS 2007 880240 (average) & 0.658 & 0.037 & 0.016 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The names of the 8806 lines in the tariff file begin with the helicopter heading text (``vertolety'',
+helicopters); why is not checked. The medical and pharmaceutical weights are classifier noise, not a technological
+link. They matter because aeroplanes are large and banned (26 Feb 2023): pharmaceuticals receive \$46m of a
+\$7{,}078m basket and coverage rises from 0.071 to 0.077; medical technology receives \$104m of \$5{,}554m
+(aeroplanes are its 9th largest product) and coverage rises from 0.142 to 0.158.
+
+\section{Map 3: ALP}
+
+\subsection{Subclass level}
+
+Lybbert and Zolas (2014) give probabilities $a_{ps}$ linking HS 2007 products to IPC subclasses (version 2209,
+without services), summing to 1 for every product (checked: 4{,}610 products). They are the subclass weights:
+\begin{equation}
+  w_{ps} = a_{ps}.
+\end{equation}
+ALP keeps few links per product (aeroplanes: 3 subclasses), so it is the least diffuse map. It uses IPC version 8
+(2006): subclasses created later (B64U drones, G06V, H10B--H10H) get no weight (problem P2).
+
+\subsection{Field level}
+
+One more link, $\pi_{sf}$: the share of subclass $s$ that belongs to field $f$ ($\sum_f \pi_{sf}=1$). For most
+subclasses the WIPO table puts the whole subclass in one field ($\pi_{sf}$ is 1 or 0). Six subclasses are split by
+group; for them $\pi_{sf}$ is the share of the subclass's IPC codes on Russian patents filed 2015--21 that lie in
+field $f$:
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+subclass $s$ & $\pi_{sf}$ \\
+\midrule
+A61K & pharmaceuticals .929, organic fine chemistry .071, medical technology .001 \\
+B01D & chemical engineering .605, environmental technology .395 \\
+C13B & food chemistry .922, other special machines .078 \\
+E01F & civil engineering .882, environmental technology .118 \\
+G01N & measurement .525, analysis of biological materials .475 \\
+H04N & audio-visual .928, digital communication .063, telecommunications .009 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{equation}
+  w_{pf} = \sum_s a_{ps}\, \pi_{sf}.
+\end{equation}
+These sum to 1 over fields because $a_{ps}$ and $\pi_{sf}$ do; every subclass in ALP has a WIPO field (checked),
+so nothing is rescaled.
+
+\subsection{Field coverage is an average of subclass coverage}
+
+Put $w_{pf}=\sum_s a_{ps}\pi_{sf}$ into (\ref{eq:cov}) and sum over products first:
+\begin{equation}
+  C_f
+  = \frac{\sum_s \pi_{sf} \sum_p a_{ps} W_p b_p}{\sum_s \pi_{sf} \sum_p a_{ps} W_p}
+  = \sum_s \lambda_{sf}\, C_s,
+  \qquad
+  \lambda_{sf} = \frac{\pi_{sf} \sum_p a_{ps} W_p}{\sum_{s'} \pi_{s'f} \sum_p a_{ps'} W_p}.
+\end{equation}
+$\lambda_{sf}$ is subclass $s$'s share of field $f$'s basket. So on ALP a field's coverage is the import-weighted
+average of its subclasses' coverage. This is (\ref{eq:cov}) rewritten, not a different measure: computed both ways
+for the end-2023 list, the largest difference over the 35 fields is $2\times10^{-16}$.
+
+\subsection{Examples on ALP}
+
+\emph{Aeroplanes} (880240): $a_{ps}$ = B64C .504, B64D .375, B64F .121; all three subclasses are in transport, so
+$w_{pf}=1$ for transport and 0 elsewhere. On ALP aeroplanes add nothing to machine tools, pharmaceuticals or medical
+technology.
+
+\emph{Instruments for physical or chemical analysis} (902780): $a_{ps}$ = G01N .782, B01L .218. B01L is in chemical
+engineering; G01N is split. Hence measurement $.782\times.525=.410$, analysis of biological materials
+$.782\times.475=.372$, chemical engineering $.218$.
+
+\section{Comparing the maps}\label{sec:nest}
+
+\subsection{Do field and subclass coverage nest?}
+
+For each map, field coverage is compared with the import-weighted average of that map's subclass coverage
+(aggregated with $\pi_{sf}$ as for ALP), end-2023 list:
+
+\begin{center}\small
+\begin{tabular}{lccl}
+\toprule
+map & max $|$difference$|$ & correlation & why \\
+\midrule
+ALP & $2\times10^{-16}$ & 1.000 & field map is built from the subclass map \\
+industry & 0.159 & 0.976 & two Dorner--Harhoff tables, estimated separately \\
+product names & 0.202 & 0.955 & two classifiers; subclass map truncated to top 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Only on ALP are the field and subclass measures one measure at two resolutions. On the other maps they are
+related but separate measurements.
+
+\subsection{Aeroplanes across the maps}
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+& industry & product names & ALP \\
+\midrule
+fields with $w_{pf}>0$ & 35 & 35 & 1 \\
+fields with $w_{pf}\ge0.05$ & 8 & 2 & 1 \\
+transport & .214 & .658 & 1.000 \\
+textile and paper machines & .069 & .005 & 0 \\
+medical technology & .006 & .037 & 0 \\
+pharmaceuticals & .001 & .016 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Effect on three fields (26 Feb 2023 list): coverage, aeroplanes' share of the basket, and coverage without
+aeroplanes:
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+field & industry & product names & ALP \\
+\midrule
+machine tools & .462 ($\theta$=.038, rank 1) $\to$ .441 & .394 $\to$ .392 & .358 (none) \\
+medical technology & .156 $\to$ .154 & .158 ($\theta$=.019, rank 9) $\to$ .142 & .024 (none) \\
+pharmaceuticals & .058 $\to$ .057 & .077 ($\theta$=.007) $\to$ .071 & .014 (none) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The two diffuse maps let one large banned product leak into fields it has nothing to do with: through
+industry links on the industry map, through classifier noise on the product-name map. The leaks are small per
+field but work against the low coverage of the health fields.
+
+\subsection{Other products}
+
+\begin{center}\small
+\begin{tabular}{p{2.6cm} p{3.9cm} p{3.9cm} p{3.6cm}}
+\toprule
+product & industry & product names & ALP \\
+\midrule
+300490 medicaments & medical tech .36, organic chem .16, pharma .14 & pharma .55, medical tech .11, organic chem .07 & pharma .71, medical tech .24, organic chem .06 \\
+901890 medical instruments & medical tech .17, transport .14, mech.\ elements .09 & medical tech .80, measurement .11 & medical tech 1.00 \\
+854231 processors & transport .19, electrical mach.\ .18, measurement .08 & electrical mach.\ .26, materials .24, computer tech .08 & computer tech .63, electrical mach.\ .10, measurement .10 \\
+847989 machines n.e.s. & transport .17, civil eng.\ .09, mech.\ elements .08 & transport .21, other special mach.\ .16, materials .12 & chemical eng.\ .49, other special mach.\ .34, computer tech .14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent \emph{A field's basket.} Medical technology on the industry map has a basket of \$7.3bn a year. Medicaments
+(300490) are 30.1\% of it and blood products and vaccines (300210) 11.0\%, both unbanned; the first banned item is
+steam and heating equipment (841989, 1.7\%). Coverage on 26 Feb 2023: 0.156.
+
+\section{What follows for the sensitivity checks}
+
+The derivations show where each map's arbitrariness sits, which is what the planned checks vary:
+\begin{itemize}
+\item industry map: equal shares over ISIC links (in $k_{pg}$) and the links themselves (880240 $\to$
+  2829); variants: output-weighted links, main industry only, without repair links (RB18, done);
+\item product-name map: classifier noise spread over all fields; variants: cut weights below 0.05 or 0.10 and
+  renormalise, top field only (RB24, not yet recorded);
+\item all maps: the import window for $W_p$ (RB25, 2015--21; not yet recorded) and the split-product rule for
+  $b_p$ (RB23, recorded).
+\end{itemize}
+Nothing in the pipeline was changed for this note.
+
+\end{document}
