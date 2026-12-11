@@ -1,0 +1,836 @@
+---
+title: 'From sanctions texts to ban coverage by technology field'
+subtitle: The EU annexes, the alta.ru list, imports and the three product-to-field maps, step by step
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: show
+    df_print: kable
+  pdf_document:
+    toc: true
+    number_sections: true
+    latex_engine: xelatex
+---
+
+<!--
+How to run: in RStudio, open this file and press "Knit". From a terminal (project root):
+  Rscript -e 'Sys.setenv(RSTUDIO_PANDOC="/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64");
+              rmarkdown::render("exploratory_notebooks/ban_coverage/ban_coverage_walkthrough.Rmd", output_format = "all")'
+The code is Python (run through reticulate with the project's .venv); R only prints the tables.
+Runtime: about 1-2 minutes (parsing 35 consolidated versions of Regulation 833/2014).
+The notebook reads project files and writes nothing to data/.
+-->
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 9, fig.height = 4.2, dpi = 110)
+root <- normalizePath(file.path(dirname(knitr::current_input(dir = TRUE)), "..", ".."))
+reticulate::use_python(file.path(root, ".venv", "bin", "python"), required = TRUE)
+invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
+# tables: a pandas DataFrame by name; text columns are cast to plain Python objects first (pandas 3 stores them as
+# Arrow strings, which reticulate does not convert to R character vectors)
+tb <- function(name, digits = 3, ...)
+  knitr::kable(reticulate::py_eval(sprintf("rdf(%s)", name)), digits = digits, row.names = FALSE, ...)
+```
+
+```{python setup-tables, include = FALSE}
+import pandas as pd
+def rdf(df):
+    df = df.reset_index(drop=True).copy()
+    for c in df.columns:
+        if pd.api.types.is_string_dtype(df[c]) or df[c].dtype == object:
+            df[c] = df[c].astype(object).where(df[c].notna(), "")
+    return df
+```
+
+# The question this notebook answers
+
+A patent is in a **technology field** (35 WIPO fields). A sanction bans a **traded product** (HS 6-digit code). The two
+classifications have nothing in common, so "how much of field *f* is banned" needs a bridge. The measure used in the
+paper is:
+
+> **Ban coverage of field *f*** = of the pre-war Western imports that belong to field *f*, the share that the EU
+> later banned from export to Russia.
+
+Formally, with products $p$ (HS 2007 six-digit codes, chapters 28-97),
+
+$$
+\text{coverage}_f \;=\; \frac{\sum_p w_{pf}\, W_p\, b_p}{\sum_p w_{pf}\, W_p} \;=\; \sum_p s_{fp}\, b_p ,
+\qquad s_{fp} = \frac{w_{pf} W_p}{\sum_q w_{qf} W_q}
+$$
+
+Three ingredients:
+
+| symbol | what it is | where it comes from | section |
+|---|---|---|---|
+| $b_p$ | share of product $p$ under an export ban (0 to 1) on a given day | EU Regulation 833/2014 annexes (official texts); independently, the alta.ru list | 3, 4 |
+| $W_p$ | Russia's average yearly imports of $p$ from the sanctions coalition, 2019-2021 | CEPII BACI | 5 |
+| $w_{pf}$ | how much of product $p$ "belongs" to field $f$; for each product the weights sum to 1 over the 35 fields | one of three maps: industry chain, product names, ALP | 6 |
+
+The key point for reading the measure: **a product is not assigned to one field.** Each product's import dollars are
+split over fields in proportion to $w_{pf}$. A field's denominator is the dollars it receives from all products; its
+numerator is the part of those dollars coming from banned products. So $s_{fp}$ is the share of field $f$'s import
+"basket" that product $p$ makes up, and coverage is the banned share of that basket. It is **not** a share of patents
+and not a share of HS codes: it is a share of import value.
+
+## A toy example
+
+Three products, two fields.
+
+```{python toy}
+import pandas as pd, numpy as np
+toy = pd.DataFrame({
+    "product":          ["CNC lathe", "X-ray machine", "Steel bolt"],
+    "W (imports, $m)":  [100, 50, 200],
+    "banned b":         [1.0, 0.0, 0.0],
+    "w(Machine tools)": [0.8, 0.0, 0.3],
+    "w(Medical tech)":  [0.0, 0.9, 0.0],
+    "w(other fields)":  [0.2, 0.1, 0.7],
+})
+rows = []
+for f in ["Machine tools", "Medical tech"]:
+    d = toy["W (imports, $m)"] * toy[f"w({f})"]
+    rows.append({"field": f, "dollars in basket": d.sum(), "banned dollars": (d * toy["banned b"]).sum(),
+                 "coverage": (d * toy["banned b"]).sum() / d.sum()})
+toy_cov = pd.DataFrame(rows)
+```
+
+```{r}
+tb("toy"); tb("toy_cov")
+```
+
+Machine tools gets 80 of the lathe's 100 and 60 of the bolts' 200: a basket of 140, of which 80 banned, so
+coverage 0.57. The bolts are not banned but dilute the field. Medical technology receives only X-ray dollars:
+coverage 0. Changing the map (the $w$ columns) changes the coverage even when the ban list and imports are the same:
+that is why the paper reports three maps.
+
+# Setup
+
+```{python setup-py}
+import html, importlib.util, io, re, sys, zipfile
+from collections import Counter
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+ROOT = Path(r.root)
+sys.path.insert(0, str(ROOT / "empirics" / "common"))
+from figure_style import *          # colours, facets(), title()
+import matplotlib.pyplot as plt
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+# pipeline code, imported (not run): the parser of the official texts
+ces = load("ces", ROOT / "data/scripts/cleaning/clean_eu_sanctions.py")
+FIELDS = (pd.read_csv(ROOT / "data/processed/ban_coverage/field_ban_coverage.csv")
+          .drop_duplicates("field").set_index("field").field_en)
+print("B6 switch in the pipeline (Annex VII Part B read):", ces.APPLY_B6)
+```
+
+# Ingredient 1: which products are banned, from the official texts
+
+## The source documents
+
+Council Regulation (EU) No 833/2014 is amended by every sanctions package. The EU publishes a **consolidated
+version** after each amendment: one document with all annexes as they stand from that date. The project holds 35 of
+them (2014-2026), downloaded from the EU Publications Office as XHTML.
+
+```{python versions}
+files = sorted((ROOT / "data/raw/eu_sanctions").glob("02014R0833-*.xhtml"))
+versions = pd.DataFrame({"version": [p.stem.split("-")[1] for p in files],
+                         "size_kb": [p.stat().st_size // 1024 for p in files]})
+print(len(versions), "versions:", ", ".join(versions.version))
+```
+
+## What an annex looks like inside a version
+
+Each annex starts with a heading `ANNEX XXIII` and a title saying which Article of the Regulation it belongs to. The
+Article decides what the list does: Article 3k (Annex XXIII) is an export ban on goods that "could contribute to the
+enhancement of Russian industrial capacities"; Article 3h (Annex XVIII) is luxury goods; Article 3 (Annex II) is the
+2014 oil-industry list; import bans (Article 3i, Annex XXI) restrict the other direction and are not used here.
+
+The raw text of the first rows of Annex XXIII in the version of 26 Feb 2023:
+
+```{python raw-annex}
+t = (ROOT / "data/raw/eu_sanctions/02014R0833-20230226.xhtml").read_text(encoding="utf-8")
+heads = [(m.start(), m.group(1)) for m in
+         re.finditer(r'<p class="title-annex-1"[^>]*>\s*ANNEX\s*([IVXL]+[A-Z]?)\s*</p>', t)]
+pos = [p for p, a in heads if a == "XXIII"][0]
+seg = t[pos: pos + 30000]
+print(ces.clean(seg[:1200])[:420], "...\n")
+for tr in re.findall(r"<tr\b.*?</tr>", seg, re.S)[:6]:
+    print(" | ".join(ces.clean(td)[:70] for td in re.findall(r"<td\b.*?</td>", tr, re.S)))
+```
+
+Every table row starts with a **CN code** (the EU's 8-digit extension of the HS), sometimes shorter (a 4-digit
+heading bans the whole heading) and sometimes marked `ex` (only part of the code is banned; the description says which part).
+
+## Parsing: annex rows to codes (rules B1-B2 of the pipeline)
+
+`clean_eu_sanctions.parse()` keeps the export-ban annexes (identified by their Article) and reads the first cell of
+every table row as a code. What it finds in the 26 Feb 2023 version:
+
+```{python parse-one}
+codes_v = pd.DataFrame(ces.parse(ROOT / "data/raw/eu_sanctions/02014R0833-20230226.xhtml"))
+codes_v["digits"] = codes_v.code.str.len()
+by_annex = (codes_v.groupby(["annex", "article"])
+            .agg(codes=("code", "size"), ex_share=("ex", "mean"),
+                 two_digit=("digits", lambda s: (s == 2).sum()), four=("digits", lambda s: (s == 4).sum()),
+                 six=("digits", lambda s: (s == 6).sum()), eight=("digits", lambda s: (s == 8).sum()))
+            .reset_index())
+```
+
+```{r}
+tb("by_annex", 2)
+```
+
+Two choices of the current main list are visible here:
+
+* **Annex II (Article 3)** is read but then dropped for all versions from 2022 (rule B4): in 2014 it was an
+  authorisation requirement, not a ban. Since 16 March 2022 Article 3 prohibits these exports outright, so this is an
+  open decision (it adds about 21 HS codes: pipes 7304-7306, pumps 8413, drilling parts 8430/8431, vessels 8905).
+* **Annex VII** (advanced technology, Articles 2a/2b) is skipped while `APPLY_B6 = False`. Part A lists control
+  numbers without CN codes; Part B (from Oct 2022) has CN codes (semiconductors, electronics).
+
+```{python drop-annexII}
+codes_v = codes_v[codes_v.article != "3"]   # rule B4 as in the pipeline: Annex II not counted from 2022
+```
+
+## From CN codes to HS 2007 products, with a share (rule B3)
+
+Imports (BACI) and the maps use **HS 2007** six-digit codes; the 2023 Regulation is written in the CN based on
+**HS 2022**. Two steps:
+
+1. A code covers every HS 2022 six-digit code that starts with its first min(length, 6) digits. `8479` covers
+   all `8479xx`; `84798997` covers `847989`.
+2. HS 2022 codes are converted to HS 2007 with the UN correspondence. An HS 2007 product often splits into several
+   HS 2022 codes; the product's **ban share** $b_p$ is the fraction of its HS 2022 "children" that are banned.
+
+```{python to-hs07}
+conc = pd.read_csv(ROOT / "data/clean/concordances/concord_hsvintage_hs07.csv", dtype=str)
+conc["n_src"] = conc.groupby(["vintage", "hs07"]).src.transform("size")
+
+def to_hs07(codes, vintage="HS2022"):
+    """codes: DataFrame with columns code (2-10 digits), ex (bool) -> HS07 product, share banned, ex_only"""
+    c = conc[conc.vintage == vintage]
+    pre = codes.assign(pre=codes.code.str[:6]).groupby("pre").ex.all()      # a prefix is "ex only" if all its entries are
+    hits = pd.concat([c[c.src.str.startswith(p)][["src"]].assign(ex=e) for p, e in pre.items()])
+    hits = hits.groupby("src").ex.all().reset_index()
+    m = c.merge(hits, on="src")
+    out = m.groupby("hs07").agg(n_ban=("src", "nunique"), n_src=("n_src", "first"), ex_only=("ex", "all")).reset_index()
+    out["share"] = out.n_ban / out.n_src
+    return out
+
+b_v = to_hs07(codes_v)
+# manufactured HS07 products only partly banned because they split into several HS 2022 codes
+part = b_v[(b_v.share < 1) & b_v.hs07.str[:2].isin(["84", "85", "90"])].head(3)
+partial = part.drop(columns="ex_only")
+example = conc[(conc.vintage == "HS2022") & conc.hs07.isin(part.hs07)].drop(columns="vintage")
+example["banned in this version"] = example.src.isin(
+    [s for s in conc[conc.vintage == "HS2022"].src if any(s.startswith(c[:6]) for c in codes_v.code)])
+```
+
+```{r}
+tb("partial"); tb("example")
+```
+
+**Check against the pipeline file** `data/clean/eu_sanctions/eu_ban_hs07.csv` for this version:
+
+```{python check-one}
+off = pd.read_csv(ROOT / "data/clean/eu_sanctions/eu_ban_hs07.csv", dtype={"hs07": str, "version": str})
+o = off[off.version == "20230226"].merge(b_v, on="hs07", how="outer", suffixes=("_pipeline", "_here"))
+print(f"{len(b_v)} products here, {len(off[off.version == '20230226'])} in the pipeline file; "
+      f"max |share difference| = {(o.share_pipeline - o.share_here).abs().max():.2e}")
+assert (o.share_pipeline - o.share_here).abs().max() < 1e-12
+```
+
+## All versions: the ban list over time
+
+The same two steps for every version from 2022 give $b_{p,v}$: the share of product $p$ banned in version $v$. A
+version applies from its own date until the next one.
+
+```{python all-versions}
+ban = {}
+for p in files:
+    v = p.stem.split("-")[1]
+    if v < "20220101":
+        continue
+    c = pd.DataFrame(ces.parse(p))
+    if c.empty:
+        continue
+    ban[v] = to_hs07(c[c.article != "3"]).set_index("hs07").share
+for v, s in ban.items():
+    ref = off[off.version == v].set_index("hs07").share
+    assert s.reindex(ref.index).sub(ref).abs().max() < 1e-12 and len(s) == len(ref), v
+print(f"{len(ban)} versions from 2022 rebuilt; all equal to eu_ban_hs07.csv")
+n_products = pd.Series({v: (s > 0).sum() for v, s in ban.items()}, name="products with a ban")
+```
+
+# Ingredient 1b: the same from alta.ru, independently
+
+## What the site is
+
+alta.ru (Alta-Soft, a Russian customs-software firm) keeps one page listing trade restrictions against Russia by
+sanctioning country, with codes, descriptions, country and direction. Egorov, Korovkin, Makarin and Nigmatulina
+(2025) started from it. The project has the page as of 2 Dec 2026 (EU state "as of 24.04.2026, 20th package") and 30
+Wayback Machine snapshots from 2022-2026. The page has **no dates per row** and **no annex numbers**: rows sit under
+group headers that quote the Article in Russian.
+
+**Snapshots: use only complete ones.** The Wayback files saved as plain HTML stop at exactly 1 MB or 5 MB (the
+download was cut; the page itself is about 5-6 MB), so they lose every block after the cut. The files saved
+gzip-compressed are complete. The reader below opens both and refuses a page without its closing `</html>`.
+
+The complete snapshot of 15 Mar 2023 says its EU list is current "as of 03.03.2023, including the 10th package",
+which is the consolidated version of 26 Feb 2023 used above and lies inside 2023Q1, the quarter of the main dose.
+
+```{python alta-parse}
+ALTA = ROOT / "data/raw/alta_forbidden_codes"
+
+def cell(td):
+    td = re.sub(r"<br\s*/?>", " | ", td)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", td))).strip()
+
+def read_alta(path):
+    import gzip
+    raw = path.read_bytes()
+    t = (gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf-8", errors="replace")
+    assert t.rstrip().endswith("</html>"), f"{path.name} is truncated"
+    plain = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    asof = (re.search(r"ЕС\s*[–-]\s*актуально на\s*([\d.]+)", plain)          # EU date stated separately
+            or re.search(r"по состоянию на\s*([\d.]+)", plain))
+    rows, group = [], None
+    for tr in re.findall(r"<tr\b.*?</tr>", t, re.S):
+        if "jSortableGroupHeader" in tr:
+            group = cell(tr)
+            continue
+        tds = [cell(td) for td in re.findall(r"<td\b.*?</td>", tr, re.S)]
+        if len(tds) >= 5:
+            rows.append({"group": group, "code_raw": tds[0], "desc_en": tds[1], "country": tds[3], "flow": tds[4]})
+    return pd.DataFrame(rows), asof
+
+alta23, asof = read_alta(ALTA / "wayback/alta_forbidden_codes_20230315142432.html")
+print("all countries:", alta23.country.value_counts().to_dict())
+alta23 = alta23[alta23.country == "EU"].copy()
+print("EU list as of:", asof.group(1), "| EU rows:", len(alta23),
+      "| countries:", list(alta23.country.unique()), "| flows:", list(alta23.flow.unique()))
+```
+
+## Group headers: which Article each block is
+
+The headers are Russian paraphrases of the Articles. They are mapped to annexes by keyword, so that the alta list can
+be compared block by block with the official parse. Order matters: the first matching rule wins.
+
+```{python alta-groups}
+RULES = [  # (keyword in the lower-cased header, label)
+    ("днр", "Reg. 2022/263 Art. 4: occupied Ukrainian regions (not Russia)"),
+    ("двойного назначения", "Art. 2/2a/2b dual-use + Annex VII"),   # before "transit": its header mentions transit
+    ("импорт", "import ban (other direction)"),
+    ("транзит через территорию", "transit ban (Annex XXXVII)"),
+    ("реэкспорт", "no-re-export clause (Annex XL)"),
+    ("xxiiie", "Art. 3k Annexes XXIIIE-H (later additions)"), ("xxiiif", "Art. 3k Annexes XXIIIE-H (later additions)"),
+    ("xxiiig", "Art. 3k Annexes XXIIIE-H (later additions)"), ("xxiiih", "Art. 3k Annexes XXIIIE-H (later additions)"),
+    ("приложении ii ", "Art. 3 Annex II (oil, 2014 list)"),
+    ("нефтеперераб", "Art. 3b Annex X (refining)"), ("авиацион", "Art. 3c Annexes XI, XX (aviation, jet fuel)"),
+    ("роскош", "Art. 3h Annex XVIII (luxury)"), ("навигацион", "Art. 3f Annex XVI (maritime navigation)"),
+    ("укреплен", "Art. 3k Annex XXIII (industrial capacity)"), ("огнестрел", "Art. 2aa Annex XXXV (firearms)"),
+]
+def category(h):
+    h = h.lower()
+    return next((lab for key, lab in RULES if key in h), "unmatched: " + h[:60])
+
+alta23["category"] = alta23.group.map(category)
+cats = (alta23.groupby("category").agg(rows=("code_raw", "size"), empty_code=("code_raw", lambda s: (s == "").sum()),
+                                       flows=("flow", lambda s: ", ".join(sorted(s.unique()))))
+        .reset_index())
+```
+
+```{r}
+tb("cats")
+```
+
+Three things to note:
+
+* Rows with an empty code are technology descriptions (mostly dual-use items without a customs code); they cannot
+  be used.
+* alta gives customs codes for the **dual-use** and **maritime-navigation** lists, which the Regulation itself
+  defines by control numbers (Annex I of Regulation 2021/821, Annex XVI). These codes are alta's own correspondence,
+  not the legal text.
+* One export block is **not a sanction on Russia**: Article 4 of Regulation 2022/263 bans exports of whole HS
+  chapters 25-98 to the occupied Donetsk, Luhansk, Zaporizhzhia and Kherson regions. Counting it as a Russia ban
+  marks most manufactured goods as banned.
+
+## Codes in alta cells
+
+Cells come in many formats: `7304 11 00`, `321000`, `Группа 28` (a whole chapter), several 10-digit codes
+separated by commas, `ex 9303 20 10 ex 9303 20 95` in one cell, notes in brackets, and "за искл." (except)
+clauses. The splitter below keeps every 2-10 digit code and its `ex` flag and ignores the text after "except" (so
+the exception is not subtracted: a slight over-count). The rule from codes to HS 2007 products is then **the same
+function** `to_hs07` as for the official texts, so differences come from the lists, not from the conversion.
+
+```{python alta-codes}
+def split_codes(s):
+    s = re.sub(r"\([^)]*\)", " ", s)                       # notes in brackets
+    s = re.split(r"(?i)за\s*искл", s)[0]                   # "except ..." clauses: the exception is not read
+    out = []
+    for part in re.split(r"[,;|]|(?=\bex\b)", s, flags=re.I):
+        p = part.strip()
+        ex = bool(re.match(r"(?i)^ex\b", p))
+        p = re.sub(r"(?i)^ex\s*|^(группа|глава)\s*", "", p)
+        d = re.sub(r"[\s. ]", "", p)
+        if re.fullmatch(r"\d{2,10}", d):
+            out.append((d, ex))
+    return out
+
+def alta_codes(df):
+    x = df[df.flow.str.contains("Экспорт в РФ")].copy()
+    x["parsed"] = x.code_raw.map(split_codes)
+    x = x.explode("parsed").dropna(subset=["parsed"])
+    x["code"], x["ex"] = x.parsed.str[0], x.parsed.str[1]
+    return x[["category", "code", "ex", "desc_en"]].drop_duplicates(["category", "code", "ex"])
+
+ac23 = alta_codes(alta23)
+print(len(ac23), "codes in export rows; by number of digits:", dict(sorted(Counter(ac23.code.str.len()).items())))
+two = ac23[ac23.code.str.len() == 2]
+print("whole chapters:", two.groupby("category").code.apply(lambda s: ", ".join(sorted(s))).to_dict())
+```
+
+## Comparison with the official parse, 2023Q1, product by product
+
+Each alta block is converted to HS 2007 shares; the official list is the version of 26 Feb 2023 (in force 26 Feb -
+31 Mar 2023) as the pipeline uses it (no Annex II, no Annex VII). Products are weighted by their pre-war Western
+imports $W_p$ (section 5 explains $W$; it is loaded here early). "Share of W banned" is the import-weighted share of
+all Western manufactured imports under the list: the coverage of the whole economy, before any field split.
+
+```{python imports-early}
+imp = pd.read_parquet(ROOT / "data/processed/ru_imports/ru_imports_hs6.parquet").rename(columns={"hs6": "hs07"})
+W = (imp[(imp.group == "west") & imp.year.between(2019, 2021)].groupby("hs07").v.mean()
+     .loc[lambda s: s.index.str[:2].astype(int).isin(range(28, 98))])
+```
+
+```{python compare-fn}
+def wshare(s):  # import-weighted share of Western manufactured imports banned
+    return float((W * s.reindex(W.index).fillna(0)).sum() / W.sum())
+
+def union(series):
+    series = [s for s in series if s is not None and len(s)]
+    return pd.concat(series, axis=1).max(axis=1).fillna(0) if series else pd.Series(dtype=float)
+
+NOT_RUSSIA_EXPORT = ("Reg. 2022/263", "import ban", "transit ban", "no-re-export", "unmatched")
+
+def compare(ac, ours, same):
+    """ac: alta codes with category; ours: official b_p; same: alta categories that match the official parse"""
+    by = {c: to_hs07(g).set_index("hs07").share for c, g in ac.groupby("category")}
+    rus = [c for c in by if not c.startswith(NOT_RUSSIA_EXPORT)]
+    lists = {"official parse (pipeline)": ours}
+    lists |= {"alta: " + c: s for c, s in sorted(by.items())}
+    lists["alta, same annexes as the official parse"] = union([by.get(c) for c in same])
+    lists["alta, same + Annex II"] = union([by.get(c) for c in same + ["Art. 3 Annex II (oil, 2014 list)"]])
+    lists["alta, all Russia export blocks"] = union([by[c] for c in rus])
+    lists["alta, all export blocks incl. occupied regions"] = union(list(by.values()))
+    rows = []
+    for name, s in lists.items():
+        rows.append({"list": name, "products": int((s > 0).sum()), "share of W banned": wshare(s),
+                     "of which also official": wshare(pd.concat([ours, s], axis=1).fillna(0).min(axis=1))})
+    return pd.DataFrame(rows), lists
+
+SAME23 = ["Art. 3b Annex X (refining)", "Art. 3c Annexes XI, XX (aviation, jet fuel)", "Art. 3h Annex XVIII (luxury)",
+          "Art. 3k Annex XXIII (industrial capacity)"]
+ours = ban["20230226"]
+cmp23, L23 = compare(ac23, ours, SAME23)
+alta_core, alta_all = L23["alta, same annexes as the official parse"], L23["alta, all Russia export blocks"]
+share_official = wshare(ours)
+```
+
+```{r}
+tb("cmp23")
+```
+
+How to read it: the official parse bans `r round(100 * reticulate::py$share_official)`% of pre-war
+Western manufactured imports in early March 2023. alta's blocks for the **same annexes** give practically the same
+list. The extra alta blocks add Annex II (small), the dual-use codes (large, and alta's own mapping) and the occupied
+regions (very large, and not a Russia ban).
+
+Products where alta and the official parse disagree on the same annexes, largest by imports:
+
+```{python disagree}
+def disagreements(ours, alta_same, ac, n=12):
+    d = pd.DataFrame({"official": ours, "alta_same_annexes": alta_same}).fillna(0)
+    d = d[(d.official - d.alta_same_annexes).abs() > 0.01].join(W.rename("W_musd") / 1000, how="left").fillna({"W_musd": 0})
+    desc = ac.assign(hs6=ac.code.str[:6]).drop_duplicates("hs6").set_index("hs6").desc_en.str[:60]
+    d["alta description (if any)"] = d.index.map(desc).fillna("")
+    print(f"{len(d)} products differ by more than 0.01: official higher {(d.official > d.alta_same_annexes).sum()}, "
+          f"alta higher {(d.official < d.alta_same_annexes).sum()}")
+    return d.sort_values("W_musd", ascending=False).head(n).rename_axis("hs07").reset_index()
+
+disagree = disagreements(ours, alta_core, ac23)
+```
+
+```{r}
+tb("disagree", 2)
+```
+
+The large ones are turbojets and turboprops (8411 11-22, 8411 91): the official text has them in Annex XI
+(aviation); alta lists them in its dual-use block instead, so they drop out of alta's same-annex list but are in
+"all Russia export blocks". The two lists agree on everything else that matters.
+
+## Egorov et al.'s EU codes on the same date
+
+Their dataset (`data_sa_20241230.dta`) dates each code; codes dated 1 Jan 2022 - 3 Mar 2023 (as in their merge,
+which drops earlier codes):
+
+```{python egorov}
+eg = pd.read_stata(ROOT / "data/raw/egorov_et_al_repl_files/data_sa_20241230.dta")
+eg = eg[(eg.country2 == "EU") & (pd.to_datetime(eg.date_s) >= "2022-01-01") & (pd.to_datetime(eg.date_s) <= "2023-03-03")]
+eg_codes = pd.DataFrame({"code": eg.code.astype(str).str.replace(r"\D", "", regex=True), "ex": False}).drop_duplicates()
+eg_b = to_hs07(eg_codes).set_index("hs07").share
+three = pd.DataFrame([{"list": n, "products": int((s > 0).sum()), "share of W banned": wshare(s),
+                       "of which also in Egorov et al.": wshare(pd.concat([eg_b, s], axis=1).fillna(0).min(axis=1))}
+                      for n, s in [("official parse (pipeline)", ours), ("alta, same annexes", alta_core),
+                                   ("alta, all Russia export blocks", alta_all),
+                                   ("alta, all export blocks incl. occupied regions",
+                                    L23["alta, all export blocks incl. occupied regions"]),
+                                   ("Egorov et al., EU", eg_b)]])
+```
+
+```{r}
+tb("three")
+```
+
+# Ingredient 2: pre-war Western imports $W_p$
+
+CEPII BACI (HS 2007 release) gives bilateral trade by six-digit product, reconciled from both sides' reports.
+`process_ru_imports.py` keeps Russia as importer and groups exporters into the coalition ("west": EU27, US, UK, CA,
+JP, KR, TW, SG, AU, NZ, CH, NO, IS, LI), China (+HK, Macao) and other. $W_p$ is the mean of 2019, 2020 and 2021 in
+thousand US$; the sample is HS chapters 28-97 (manufactured goods; food, raw materials and fuels are left out).
+
+```{python imports}
+topW = (W.sort_values(ascending=False).head(10) / 1e3).round(0).rename("W, $m per year").reset_index()
+print(f"{len(W)} products, total {W.sum() / 1e6:.1f} bn US$ per year; top 10 products = {W.nlargest(10).sum() / W.sum():.0%}")
+```
+
+```{r}
+tb("topW", 0)
+```
+
+# Ingredient 3: the product-to-field maps $w_{pf}$
+
+This is the step that is easiest to misread. A map answers: **if one dollar of product $p$ is imported, how should it
+be split over the 35 technology fields?** Every map gives each product weights $w_{pf} \ge 0$ with
+$\sum_f w_{pf} = 1$. The three maps answer the question in different ways.
+
+```{python maps}
+MAPS = {m: pd.read_csv(ROOT / f"data/processed/hs_field_maps/hs07_field_{m}.csv", dtype={"hs07": str})
+        for m in ["industry", "text", "alp"]}
+for m, x in MAPS.items():
+    s = x.groupby("hs07").w.sum()
+    top = x.groupby("hs07").w.max()
+    print(f"{m:9s}: {x.hs07.nunique()} products, weights sum to 1: {np.allclose(s, 1)}, "
+          f"median weight of a product's top field {top.median():.2f}, "
+          f"share of W on mapped products {W[W.index.isin(x.hs07)].sum() / W.sum():.3f}")
+```
+
+## (a) Industry chain: who makes the product, and where that industry patents
+
+$$ w^{\text{ind}}_{pf} = \sum_{i} k_{pi}\, D_{if} $$
+
+* $k_{pi}$: product $p$ to ISIC Rev. 4 industry classes (UN concordance; equal split if several), then to NACE Rev. 2
+  groups (official correspondence).
+* $D_{if}$: the **Dorner-Harhoff (2018)** table: of the patents of German firms in industry $i$, the share in
+  field $f$.
+
+So a product counts toward the fields in which **its producing industry** patents. A medicament is made by the
+pharmaceutical industry, whose patents are in pharmaceuticals, organic chemistry, biotech, and some medical
+technology.
+
+## (b) Product names: what the product's description reads like
+
+$$ w^{\text{text}}_{pf} = \Pr(\text{field } f \mid \text{Russian tariff-line names of } p) $$
+
+The project's title classifier (trained on Russian patent titles with known fields) is applied to the joined names of
+all 10-digit TN VED lines of the product. A product counts toward the fields whose **patent titles** resemble its
+name.
+
+## (c) ALP: text-mined from patent abstracts
+
+$$ w^{\text{alp}}_{pf} = \sum_{c} \Pr(c \mid p)\, \sigma_{cf} $$
+
+* $\Pr(c\mid p)$: Lybbert-Zolas (2014) probability that product $p$ is linked to IPC subclass $c$ (from matching
+  product descriptions to patent abstracts).
+* $\sigma_{cf}$: the WIPO IPC-to-field table (1 for most subclasses; a few, like G01N or A61K, are split by groups
+  using Russian patents).
+
+## The same products under three maps
+
+```{python examples}
+EX = {"854231": "processors / integrated circuits", "300490": "medicaments, packaged", "901890": "medical instruments n.e.s.",
+      "845811": "CNC lathes", "847130": "laptops", "841199": "gas-turbine parts"}
+rows = []
+for hs, name in EX.items():
+    for m, x in MAPS.items():
+        g = x[x.hs07 == hs].sort_values("w", ascending=False).head(3)
+        rows.append({"product": f"{hs} {name}", "map": m,
+                     "top 3 fields (weight)": "; ".join(f"{FIELDS[f][:28]} {w:.2f}" for f, w in zip(g.field, g.w)),
+                     "b (26 Feb 2023)": ours.get(hs, 0.0), "W $m": W.get(hs, 0) / 1e3})
+ex_tab = pd.DataFrame(rows)
+```
+
+```{r}
+tb("ex_tab", 2)
+```
+
+How the industry chain arrives at its weights for one product (medical instruments, 901890):
+
+```{python chain}
+isic_nace = load("isic_nace", ROOT / "data/scripts/processing/isic_nace.py")
+c = pd.read_csv(ROOT / "data/clean/concordances/concord_hs_isic4.csv", dtype=str).rename(columns={"HS_6d": "hs07", "ISIC4_4d": "isic4"})
+c = c[(c.hs07 == "901890") & c.isic4.str.fullmatch(r"\d{4}", na=False)].drop_duplicates()
+c["k"] = 1 / len(c)
+print("HS 901890 -> ISIC4:", c[["isic4", "k"]].to_dict("records"))
+n = isic_nace.to_nace3(c, "k")
+print("-> NACE group:", n[["nace3", "k"]].to_dict("records"))
+v = pd.read_stata(ROOT / "data/raw/concordances/iab_dorner_harhoff/vertical tables/corrtab_w08_3_area35_ano.dta")
+key = v.columns[0]
+v["nace"] = v[key].astype(str).str.extract(r"^(\d+)")[0].astype(int)
+row = v[v.nace.isin(n.nace3)].drop(columns=key).melt(id_vars="nace", var_name="f", value_name="D")
+row["field"] = row.f.str.split("_").str[1].astype(int)
+row = row[row.D > 0.03].sort_values("D", ascending=False)
+row["field_en"] = row.field.map(FIELDS)
+dh_row = row[["nace", "field", "field_en", "D"]]
+```
+
+```{r}
+tb("dh_row", 2)
+```
+
+## The reverse view: what a field's basket is made of
+
+For a field, $s_{fp}$ is the share of its basket from product $p$, and $s_{fp} b_p$ is the product's contribution to
+coverage. These tables are the most direct answer to "why does field *f* have this coverage": they list the products
+that carry it. Coverage on 26 Feb 2023 (the version alta's snapshot matches).
+
+```{python basket}
+def basket(field, m, b, n=8):
+    x = MAPS[m][MAPS[m].field == field].set_index("hs07").w
+    d = pd.DataFrame({"w": x, "W": W.reindex(x.index)}).dropna()
+    d["s"] = d.w * d.W / (d.w * d.W).sum()
+    d["b"] = b.reindex(d.index).fillna(0)
+    d["contribution"] = d.s * d.b
+    return d, d.sort_values("s", ascending=False).head(n)
+
+out = []
+for f in [13, 8, 6, 26]:
+    for m in ["industry", "text", "alp"]:
+        d, top = basket(f, m, ours)
+        out.append({"field": FIELDS[f], "map": m, "cov.": d.contribution.sum(),
+                    "n products": len(d), "top-8 share": top.s.sum(),
+                    "top-8 products (s, b)": "; ".join(f"{p} ({s:.2f},{b:.1f})" for p, s, b in zip(top.index, top.s, top.b))})
+baskets = pd.DataFrame(out)
+```
+
+```{r}
+tb("baskets", 2)
+```
+
+Medical technology on the industry map, in full detail:
+
+```{python basket-med}
+d, top = basket(13, "industry", ours, n=12)
+top = top.assign(W_musd=top.W / 1e3).reset_index().rename(columns={"index": "hs07"})[["hs07", "w", "W_musd", "s", "b", "contribution"]]
+print(f"coverage = sum of contributions over {len(d)} products = {d.contribution.sum():.3f}")
+```
+
+```{r}
+tb("top", 3)
+```
+
+The weights $w$ of many products in medical technology are small (the field gets a slice of each), but because
+these are big import items the slices add up. This is why coverage depends so much on the map: the same banned
+product can sit mostly in one field under one map and be spread thinly under another.
+
+# Putting it together: coverage on a day, and the 2023Q1 dose
+
+## Coverage on one day
+
+On day $t$ the version in force gives $b_{p}(t)$, and $\text{coverage}_f(t) = \sum_p s_{fp}\, b_p(t)$ with $s_{fp}$
+fixed (pre-war imports, one map).
+
+```{python coverage-fn}
+def coverage(b, m):
+    x = MAPS[m].merge(W.rename("W").reset_index(), on="hs07")
+    x["den"] = x.w * x.W
+    x["num"] = x.den * x.hs07.map(b).fillna(0)
+    g = x.groupby("field")[["num", "den"]].sum()
+    return g.num / g.den
+
+cov_v = {m: pd.DataFrame({v: coverage(b, m) for v, b in ban.items()}) for m in MAPS}
+```
+
+## The 2023Q1 dose = average over the days of the quarter
+
+Four versions were in force in 2023Q1. The quarter's dose is the day-weighted mean of their coverages:
+
+```{python q1}
+q0, q1 = pd.Timestamp("2023-01-01"), pd.Timestamp("2023-03-31")
+vd = pd.to_datetime(pd.Series(list(ban)), format="%Y%m%d")
+days = pd.DataFrame({"date": pd.date_range(q0, q1)})
+days["version"] = [list(ban)[k] for k in vd.searchsorted(days.date, side="right") - 1]
+wts = days.version.value_counts(normalize=False).sort_index()
+print("versions in force in 2023Q1 (days):", wts.to_dict())
+dose = pd.DataFrame({m: (cov_v[m][wts.index] * wts).sum(axis=1) / wts.sum() for m in MAPS})
+
+per = pd.read_csv(ROOT / "data/processed/ban_coverage/field_ban_coverage_periods.csv")
+ref = per[(per.scheme == "quarter") & (per.period == "2023Q1")].pivot(index="field", columns="map", values="cov22")
+print("max |difference| to field_ban_coverage_periods.csv (cov22, 2023Q1):", f"{(dose - ref[dose.columns]).abs().max().max():.1e}")
+assert (dose - ref[dose.columns]).abs().max().max() < 1e-9
+e23 = pd.concat([pd.read_csv(ROOT / "data/processed/ban_coverage/field_ban_coverage.csv"),
+                 pd.read_csv(ROOT / "data/processed/ban_coverage/field_ban_coverage_alp.csv")])
+e23 = e23[(e23["sample"] == "manuf") & (e23.event == "eu2022") & (e23.year == 2023)].pivot(index="field", columns="map", values="coverage")
+last23 = max(v for v in ban if v <= "20231231")
+print(f"end-2023 (version {last23}) vs field_ban_coverage(_alp).csv:", f"{(pd.DataFrame({m: cov_v[m][last23] for m in MAPS}) - e23[list(MAPS)]).abs().max().max():.1e}")
+```
+
+The rebuilt dose equals the pipeline's file to machine precision, on all three maps; so does the fixed end-2023
+coverage.
+
+```{python dose-table}
+dose_tab = dose.assign(field=dose.index.map(FIELDS)).sort_values("industry")[["field", "industry", "text", "alp"]]
+```
+
+```{r}
+tb("dose_tab", 2)
+```
+
+## How coverage moves with each package
+
+```{python dose-path, fig.height = 3.6, results = 'hide'}
+fig, axes = facets(3, height=3.2)
+for ax, m, col in zip(axes, ["industry", "text", "alp"], [BLUE, ORANGE, AQUA]):
+    path = cov_v[m].T
+    path.index = pd.to_datetime(path.index, format="%Y%m%d")
+    for f in path.columns:
+        ax.step(path.index, path[f], where="post", color=GRID if f not in (6, 13) else col, lw=0.8 if f not in (6, 13) else 2)
+    for f, lab in [(6, "computer tech."), (13, "medical tech.")]:
+        ax.text(path.index[-1], path[f].iloc[-1], " " + lab, fontsize=7.5, color=col, va="center")
+    ax.axvspan(q0, q1, color=SHADE, zorder=0)
+    ax.set_title({"industry": "Industry map", "text": "Product-name map", "alp": "ALP map"}[m])
+    ax.set_xlim(pd.Timestamp("2022-01-01"), pd.Timestamp("2027-06-01"))
+axes[0].set_ylabel("coverage")
+fig.tight_layout(rect=(0, 0, 1, 0.86))
+title(fig, "Field coverage by consolidated version, 2022-2026", "Grey: all 35 fields; shaded: 2023Q1")
+plt.show()
+```
+
+# Coverage from the alta list vs the official parse
+
+Field coverage on 3 Mar 2023 from (i) the official parse (version of 26 Feb 2023, as the pipeline uses it), (ii) alta,
+same annexes, (iii) alta, all Russia export blocks (adds Annex II, alta's dual-use and maritime-navigation codes;
+the occupied-regions block is left out).
+
+```{python alta-cov, fig.height = 3.8, results = 'hide'}
+alt = {m: pd.DataFrame({"official": coverage(ours, m), "alta_same": coverage(alta_core, m),
+                        "alta_all": coverage(alta_all, m)}) for m in MAPS}
+fig, axes = facets(3, height=3.4)
+for ax, m, col in zip(axes, ["industry", "text", "alp"], [BLUE, ORANGE, AQUA]):
+    a = alt[m]
+    ax.plot([0, 1], [0, 1], color=MUTED, lw=0.8)
+    ax.scatter(a.official, a.alta_same, s=22, color=col, label="alta, same annexes")
+    ax.scatter(a.official, a.alta_all, s=22, facecolor="none", edgecolor=col, label="alta, all Russia export blocks")
+    ax.set_title({"industry": "Industry map", "text": "Product-name map", "alp": "ALP map"}[m])
+    ax.set_xlabel("official parse (pipeline)")
+axes[0].set_ylabel("alta.ru")
+axes[0].legend(loc="upper left", fontsize=7.5)
+fig.tight_layout(rect=(0, 0, 1, 0.86))
+title(fig, "Field coverage on 3 March 2023: alta.ru vs the official texts", "One dot per field; line = equal")
+plt.show()
+corr = pd.DataFrame([{"map": m, "corr (same annexes)": alt[m].official.corr(alt[m].alta_same),
+                      "corr (all Russia blocks)": alt[m].official.corr(alt[m].alta_all),
+                      "mean official": alt[m].official.mean(), "mean alta same": alt[m].alta_same.mean(),
+                      "mean alta all Russia": alt[m].alta_all.mean()} for m in MAPS])
+```
+
+```{r}
+tb("corr", 2)
+```
+
+# The current alta page (EU as of 24 Apr 2026) vs the official version of 24 Apr 2026
+
+```{python alta-now}
+altan, asof_n = read_alta(ALTA / "html/forbidden_codes_all_countries_all_flows.html")
+print("EU list as of:", asof_n.group(1))
+altan = altan[altan.country == "EU"].copy()
+altan["category"] = altan.group.map(category)
+acn = alta_codes(altan)
+ours_n = ban["20260424"]
+official_annexes = (pd.DataFrame(ces.parse(ROOT / "data/raw/eu_sanctions/02014R0833-20260424.xhtml"))
+                    .query("article != '3'").groupby(["annex", "article"]).size().to_dict())
+print("official parse, annexes read (codes):", official_annexes)
+SAME_NOW = SAME23 + ["Art. 3k Annexes XXIIIE-H (later additions)", "Art. 2aa Annex XXXV (firearms)"]
+cmp_now, LN = compare(acn, ours_n, SAME_NOW)
+```
+
+```{r}
+tb("cmp_now")
+```
+
+```{python disagree-now}
+disagree_now = disagreements(ours_n, LN["alta, same annexes as the official parse"], acn)
+```
+
+```{r}
+tb("disagree_now", 2)
+```
+
+The XXIIIE-H blocks on the current page are wind-down rules for codes added to Annex XXIII (contracts concluded
+before a date may still be executed for a few months); the codes themselves are banned, so they belong to the
+same-annex list. The official parse also reads Annex XL (the G7 Common High Priority List, rule B5: integrated
+circuits 8542, parts 8529), which alta puts in its dual-use block; that is why the official parse is higher on
+8542 in the same-annex comparison and the gap closes in "all Russia export blocks". alta is higher on ammunition
+(9306, 3601): Annex XXXV cells hold several `ex` codes in one cell, which the pipeline's parser does not read (small:
+a few $m of imports).
+
+**A check on the pipeline's list.** The official parse reads Annex XXXVII because its title refers to Article
+3k(1a). Annex XXXVII is the list of goods whose **transit through Russia** is banned (from 19 Dec 2023), not an export
+ban; alta files it under transit. Does reading it change anything?
+
+```{python xxxvii}
+rows = []
+for v in ["20231219", "20260424"]:
+    c = pd.DataFrame(ces.parse(ROOT / f"data/raw/eu_sanctions/02014R0833-{v}.xhtml")).query("article != '3'")
+    full, without = to_hs07(c).set_index("hs07").share, to_hs07(c[c.annex != "XXXVII"]).set_index("hs07").share
+    rows.append({"version": v, "XXXVII codes": int((c.annex == "XXXVII").sum()), "share of W, official list": wshare(full),
+                 "without XXXVII": wshare(without),
+                 "products only through XXXVII": int(((full > 0) & (without.reindex(full.index).fillna(0) == 0)).sum())})
+xxxvii = pd.DataFrame(rows)
+```
+
+```{r}
+tb("xxxvii")
+```
+
+No: every Annex XXXVII code is also banned through Annex XXIII, so the list and all coverages are the same with or
+without it (and the annex starts after 2023Q1 anyway).
+
+# What this shows
+
+* The coverage of a field is **the banned share of the import value that a map assigns to the field**; every
+  product's value is split over fields, so a field's coverage is a weighted mix of many products' ban shares. The
+  basket tables (section 6.5) show which products carry each field.
+* The pipeline's ban list and the 2023Q1 dose are rebuilt here from the official XHTML texts, and equal the pipeline
+  files exactly.
+* alta.ru, parsed independently (complete snapshot of 15 Mar 2023, EU list as of 3 Mar 2023) and converted with the
+  same rule, gives **the same list on the same annexes**: 36% vs 35% of Western manufactured imports, field coverage
+  correlation 1.00 on all three maps. The only sizeable gap is turbojets/turboprops (8411), which alta files under
+  dual-use.
+* alta's page as a whole is broader for three reasons: Annex II (small, +0.4 pp), its own customs codes for the
+  dual-use and maritime lists (+9 pp, not in the legal text), and a block that bans exports to the **occupied Ukrainian
+  regions** (Reg. 2022/263, whole chapters 25-98; +13 pp), which is not a sanction on Russia. Egorov et al.'s EU list
+  (60%) matches alta with all three included (57%).
+* On the current page (EU as of 24 Apr 2026) alta's Russia export blocks and the official parse cover the same 65%.
+* Nothing in the pipeline was changed. Open choices that this bears on, as already listed: Annex II from March 2022
+  (rule B4), Annex VII Part B (B6, switched off), a dual-use variant.
