@@ -1,0 +1,736 @@
+map,field,field_en,year,west
+industry,1,"Electrical machinery, apparatus, energy",2019,6.321421899850413
+industry,1,"Electrical machinery, apparatus, energy",2020,5.777293096808638
+industry,1,"Electrical machinery, apparatus, energy",2021,6.691310993057935
+industry,1,"Electrical machinery, apparatus, energy",2022,2.951307894320526
+industry,1,"Electrical machinery, apparatus, energy",2023,1.7108897158960719
+industry,1,"Electrical machinery, apparatus, energy",2024,1.2255944928797504
+industry,1,"Electrical machinery, apparatus, energy",pre,6.263341996572321
+industry,2,Audio-visual technology,2019,1.5565632144315389
+industry,2,Audio-visual technology,2020,1.4889762759669691
+industry,2,Audio-visual technology,2021,1.7115347067972602
+industry,2,Audio-visual technology,2022,0.8808226559372406
+industry,2,Audio-visual technology,2023,0.6122886700656812
+industry,2,Audio-visual technology,2024,0.5331474185941901
+industry,2,Audio-visual technology,pre,1.5856913990652557
+industry,3,Telecommunications,2019,1.2291253186805549
+industry,3,Telecommunications,2020,1.121110070889999
+industry,3,Telecommunications,2021,1.2865731930516886
+industry,3,Telecommunications,2022,0.49278662064780054
+industry,3,Telecommunications,2023,0.2557971557069654
+industry,3,Telecommunications,2024,0.18308034203407195
+industry,3,Telecommunications,pre,1.2122695275407467
+industry,4,Digital communication,2019,1.292081284350364
+industry,4,Digital communication,2020,1.1992839312464403
+industry,4,Digital communication,2021,1.3765433575921924
+industry,4,Digital communication,2022,0.574014052401947
+industry,4,Digital communication,2023,0.31989157557282866
+industry,4,Digital communication,2024,0.2138227049590864
+industry,4,Digital communication,pre,1.2893028577296621
+industry,5,Basic communication processes,2019,0.42444273000606336
+industry,5,Basic communication processes,2020,0.39940988630489777
+industry,5,Basic communication processes,2021,0.4530907336655526
+industry,5,Basic communication processes,2022,0.18865244395677988
+industry,5,Basic communication processes,2023,0.10271836180339311
+industry,5,Basic communication processes,2024,0.07245638575694045
+industry,5,Basic communication processes,pre,0.4256477833255047
+industry,6,Computer technology,2019,2.5190818314610066
+industry,6,Computer technology,2020,2.3319057418870246
+industry,6,Computer technology,2021,2.7351855703235066
+industry,6,Computer technology,2022,1.2623528864986644
+industry,6,Computer technology,2023,0.8050689437990802
+industry,6,Computer technology,2024,0.6207381971296917
+industry,6,Computer technology,pre,2.5287243812238387
+industry,7,IT methods for management,2019,0.18743384812510316
+industry,7,IT methods for management,2020,0.1639220236843128
+industry,7,IT methods for management,2021,0.19515051940679107
+industry,7,IT methods for management,2022,0.08935155815749415
+industry,7,IT methods for management,2023,0.053968315168065134
+industry,7,IT methods for management,2024,0.03954420182337717
+industry,7,IT methods for management,pre,0.18216879707206915
+industry,8,Semiconductors,2019,1.1048362032727557
+industry,8,Semiconductors,2020,1.0200222311333245
+industry,8,Semiconductors,2021,1.1722734986296528
+industry,8,Semiconductors,2022,0.47975911626298345
+industry,8,Semiconductors,2023,0.2533136643502656
+industry,8,Semiconductors,2024,0.19070306917004798
+industry,8,Semiconductors,pre,1.099043977678577
+industry,9,Optics,2019,1.4390549237159367
+industry,9,Optics,2020,1.262335293200761
+industry,9,Optics,2021,1.4992931604899913
+industry,9,Optics,2022,0.8089200950245269
+industry,9,Optics,2023,0.5660065708734031
+industry,9,Optics,2024,0.48629339406156097
+industry,9,Optics,pre,1.4002277924688962
+industry,10,Measurement,2019,5.830401020040552
+industry,10,Measurement,2020,5.158093292638217
+industry,10,Measurement,2021,6.087145325082776
+industry,10,Measurement,2022,2.888665196474709
+industry,10,Measurement,2023,1.834288498738593
+industry,10,Measurement,2024,1.3859300362658473
+industry,10,Measurement,pre,5.69187987925385
+industry,11,Analysis of biological materials,2019,0.7399424545396868
+industry,11,Analysis of biological materials,2020,0.6169673457205314
+industry,11,Analysis of biological materials,2021,0.7537991177308436
+industry,11,Analysis of biological materials,2022,0.5596263870094464
+industry,11,Analysis of biological materials,2023,0.4722208127900379
+industry,11,Analysis of biological materials,2024,0.43124068656891557
+industry,11,Analysis of biological materials,pre,0.7035696393303543
+industry,12,Control,2019,2.829201283274046
+industry,12,Control,2020,2.607752520210598
+industry,12,Control,2021,3.0127055429214233
+industry,12,Control,2022,1.4031621595028096
+industry,12,Control,2023,0.8703743667104911
+industry,12,Control,2024,0.6163157872843591
+industry,12,Control,pre,2.8165531154686816
+industry,13,Medical technology,2019,7.587357020103502
+industry,13,Medical technology,2020,6.373377598338483
+industry,13,Medical technology,2021,7.799022657373787
+industry,13,Medical technology,2022,6.2613729836441285
+industry,13,Medical technology,2023,5.524368497884303
+industry,13,Medical technology,2024,5.173914602411565
+industry,13,Medical technology,pre,7.25325242527194
+industry,14,Organic fine chemistry,2019,5.804978573738649
+industry,14,Organic fine chemistry,2020,4.946284621226786
+industry,14,Organic fine chemistry,2021,6.214808399253392
+industry,14,Organic fine chemistry,2022,4.551459269816769
+industry,14,Organic fine chemistry,2023,4.179845951411986
+industry,14,Organic fine chemistry,2024,3.8272979823301445
+industry,14,Organic fine chemistry,pre,5.655357198072963
+industry,15,Biotechnology,2019,1.3498299969694747
+industry,15,Biotechnology,2020,1.121282143977754
+industry,15,Biotechnology,2021,1.4062968763161405
+industry,15,Biotechnology,2022,1.1122877928507724
+industry,15,Biotechnology,2023,0.9607175517502394
+industry,15,Biotechnology,2024,0.9069720619256143
+industry,15,Biotechnology,pre,1.2924696724211238
+industry,16,Pharmaceuticals,2019,2.296204305126314
+industry,16,Pharmaceuticals,2020,1.8185958644664055
+industry,16,Pharmaceuticals,2021,2.316500016616868
+industry,16,Pharmaceuticals,2022,2.1119765521132297
+industry,16,Pharmaceuticals,2023,1.9354741795697379
+industry,16,Pharmaceuticals,2024,1.8605877170074696
+industry,16,Pharmaceuticals,pre,2.1437667287365247
+industry,17,"Macromolecular chemistry, polymers",2019,2.6449958574489574
+industry,17,"Macromolecular chemistry, polymers",2020,2.429531935365514
+industry,17,"Macromolecular chemistry, polymers",2021,3.0337332765042633
+industry,17,"Macromolecular chemistry, polymers",2022,1.5176595253844662
+industry,17,"Macromolecular chemistry, polymers",2023,1.0221661722448334
+industry,17,"Macromolecular chemistry, polymers",2024,0.9381978108347259
+industry,17,"Macromolecular chemistry, polymers",pre,2.702753689772918
+industry,18,Food chemistry,2019,0.6357683914526188
+industry,18,Food chemistry,2020,0.6190870031383883
+industry,18,Food chemistry,2021,0.7308310059971984
+industry,18,Food chemistry,2022,0.37236388127077136
+industry,18,Food chemistry,2023,0.24970869473260776
+industry,18,Food chemistry,2024,0.2438132921582435
+industry,18,Food chemistry,pre,0.6618954668627345
+industry,19,Basic materials chemistry,2019,3.1864464839042133
+industry,19,Basic materials chemistry,2020,2.877218302661124
+industry,19,Basic materials chemistry,2021,3.4606188955072876
+industry,19,Basic materials chemistry,2022,2.2931676042160705
+industry,19,Basic materials chemistry,2023,1.9390176458782016
+industry,19,Basic materials chemistry,2024,1.628720077307097
+industry,19,Basic materials chemistry,pre,3.174761227357538
+industry,20,"Materials, metallurgy",2019,2.2159660724469945
+industry,20,"Materials, metallurgy",2020,1.904317152464444
+industry,20,"Materials, metallurgy",2021,2.2984702798137127
+industry,20,"Materials, metallurgy",2022,1.136254897724536
+industry,20,"Materials, metallurgy",2023,0.664765432382072
+industry,20,"Materials, metallurgy",2024,0.5212516168933966
+industry,20,"Materials, metallurgy",pre,2.1395845015750448
+industry,21,"Surface technology, coating",2019,2.168924261811636
+industry,21,"Surface technology, coating",2020,1.886708400525953
+industry,21,"Surface technology, coating",2021,2.283795149073335
+industry,21,"Surface technology, coating",2022,1.0656763096360624
+industry,21,"Surface technology, coating",2023,0.6791468854062185
+industry,21,"Surface technology, coating",2024,0.5364932092513797
+industry,21,"Surface technology, coating",pre,2.1131426038036447
+industry,22,Micro-structural and nano-technology,2019,0.03827000563762111
+industry,22,Micro-structural and nano-technology,2020,0.036255700033297034
+industry,22,Micro-structural and nano-technology,2021,0.04038908530991805
+industry,22,Micro-structural and nano-technology,2022,0.016818763760912996
+industry,22,Micro-structural and nano-technology,2023,0.008228147704843697
+industry,22,Micro-structural and nano-technology,2024,0.004804999917900225
+industry,22,Micro-structural and nano-technology,pre,0.03830493032694544
+industry,23,Chemical engineering,2019,3.3674788056450664
+industry,23,Chemical engineering,2020,3.0055243018247038
+industry,23,Chemical engineering,2021,3.6375457598843877
+industry,23,Chemical engineering,2022,1.8561528315866338
+industry,23,Chemical engineering,2023,1.2630209126916712
+industry,23,Chemical engineering,2024,1.0658076583112384
+industry,23,Chemical engineering,pre,3.3368496224513913
+industry,24,Environmental technology,2019,1.6147980974790004
+industry,24,Environmental technology,2020,1.3671503830069742
+industry,24,Environmental technology,2021,1.7002755708605422
+industry,24,Environmental technology,2022,0.8280470450093457
+industry,24,Environmental technology,2023,0.506184416478049
+industry,24,Environmental technology,2024,0.36127853046742503
+industry,24,Environmental technology,pre,1.5607413504488394
+industry,25,Handling,2019,5.48289938710227
+industry,25,Handling,2020,4.94128271866468
+industry,25,Handling,2021,5.740928716455518
+industry,25,Handling,2022,2.6801067795956017
+industry,25,Handling,2023,1.7433209686702502
+industry,25,Handling,2024,1.300170975036606
+industry,25,Handling,pre,5.388370274074154
+industry,26,Machine tools,2019,4.0359360548653775
+industry,26,Machine tools,2020,3.513875017730869
+industry,26,Machine tools,2021,4.188689808717927
+industry,26,Machine tools,2022,1.8642233773831487
+industry,26,Machine tools,2023,1.137407006599591
+industry,26,Machine tools,2024,0.7879020166758016
+industry,26,Machine tools,pre,3.912833627104725
+industry,27,"Engines, pumps, turbines",2019,5.775610630024536
+industry,27,"Engines, pumps, turbines",2020,4.59377737389436
+industry,27,"Engines, pumps, turbines",2021,5.848286185034707
+industry,27,"Engines, pumps, turbines",2022,2.3089293181470887
+industry,27,"Engines, pumps, turbines",2023,1.2397318034518292
+industry,27,"Engines, pumps, turbines",2024,0.8385216277722518
+industry,27,"Engines, pumps, turbines",pre,5.40589139631786
+industry,28,Textile and paper machines,2019,4.119709730020725
+industry,28,Textile and paper machines,2020,3.471056764484595
+industry,28,Textile and paper machines,2021,4.256325682784554
+industry,28,Textile and paper machines,2022,1.9354659975337636
+industry,28,Textile and paper machines,2023,1.3475209797047987
+industry,28,Textile and paper machines,2024,1.0313570480605292
+industry,28,Textile and paper machines,pre,3.949030725763295
+industry,29,Other special machines,2019,4.179423884350432
+industry,29,Other special machines,2020,3.670432479406851
+industry,29,Other special machines,2021,4.475521954991604
+industry,29,Other special machines,2022,2.1366852540692842
+industry,29,Other special machines,2023,1.5269582739767005
+industry,29,Other special machines,2024,1.1641161653395324
+industry,29,Other special machines,pre,4.108459439582966
+industry,30,Thermal processes and apparatus,2019,1.922341895272203
+industry,30,Thermal processes and apparatus,2020,1.7433778661294612
+industry,30,Thermal processes and apparatus,2021,2.0202367680204305
+industry,30,Thermal processes and apparatus,2022,0.9304971487748545
+industry,30,Thermal processes and apparatus,2023,0.5665634636044332
+industry,30,Thermal processes and apparatus,2024,0.41164946289311455
+industry,30,Thermal processes and apparatus,pre,1.8953188431406958
+industry,31,Mechanical elements,2019,10.09755239027268
+industry,31,Mechanical elements,2020,8.591557835469672
+industry,31,Mechanical elements,2021,10.457827252032567
+industry,31,Mechanical elements,2022,4.420089459896511
+industry,31,Mechanical elements,2023,2.632679702957087
+industry,31,Mechanical elements,2024,1.8534741679253466
+industry,31,Mechanical elements,pre,9.715645825924964
+industry,32,Transport,2019,18.609653758314543
+industry,32,Transport,2020,15.390668289757102
+industry,32,Transport,2021,18.678539163076564
+industry,32,Transport,2022,7.7479814462526715
+industry,32,Transport,2023,4.56648450221394
+industry,32,Transport,2024,3.139328831002261
+industry,32,Transport,pre,17.559620403716046
+industry,33,"Furniture, games",2019,1.6202764587308816
+industry,33,"Furniture, games",2020,1.424932880836652
+industry,33,"Furniture, games",2021,1.6840652689575846
+industry,33,"Furniture, games",2022,0.9045969248102147
+industry,33,"Furniture, games",2023,0.760879355845186
+industry,33,"Furniture, games",2024,0.612743377714364
+industry,33,"Furniture, games",pre,1.5764248695083725
+industry,34,Other consumer goods,2019,2.96767859155135
+industry,34,Other consumer goods,2020,2.604076926905119
+industry,34,Other consumer goods,2021,3.0867492805365115
+industry,34,Other consumer goods,2022,1.7559258464626553
+industry,34,Other consumer goods,2023,1.587891659032416
+industry,34,Other consumer goods,2024,1.3065370144890431
+industry,34,Other consumer goods,pre,2.886168266330993
+industry,35,Civil engineering,2019,4.18856580498298
+industry,35,Civil engineering,2020,3.6309082859991015
+industry,35,Civil engineering,2021,4.317082565131598
+industry,35,Civil engineering,2022,2.1196867328655538
+industry,35,Civil engineering,2023,1.457723148334121
+industry,35,Civil engineering,2024,0.9594437207471155
+industry,35,Civil engineering,pre,4.0455188853712345
+text,1,"Electrical machinery, apparatus, energy",2019,3.829482332262734
+text,1,"Electrical machinery, apparatus, energy",2020,3.6675525826719926
+text,1,"Electrical machinery, apparatus, energy",2021,4.106638557239191
+text,1,"Electrical machinery, apparatus, energy",2022,1.6401727235006798
+text,1,"Electrical machinery, apparatus, energy",2023,0.742835324205478
+text,1,"Electrical machinery, apparatus, energy",2024,0.4392912007118619
+text,1,"Electrical machinery, apparatus, energy",pre,3.8678911573913064
+text,2,Audio-visual technology,2019,1.5742937472418397
+text,2,Audio-visual technology,2020,1.4826849718673205
+text,2,Audio-visual technology,2021,1.7245900640169218
+text,2,Audio-visual technology,2022,0.5981169720308751
+text,2,Audio-visual technology,2023,0.28836331511578744
+text,2,Audio-visual technology,2024,0.18238033691740216
+text,2,Audio-visual technology,pre,1.5938562610420242
+text,3,Telecommunications,2019,0.80302197221059
+text,3,Telecommunications,2020,0.752512342134468
+text,3,Telecommunications,2021,0.8862918394241884
+text,3,Telecommunications,2022,0.24305569953120387
+text,3,Telecommunications,2023,0.107201016564783
+text,3,Telecommunications,2024,0.07345995939397906
+text,3,Telecommunications,pre,0.8139420512564146
+text,4,Digital communication,2019,0.6843277841297196
+text,4,Digital communication,2020,0.6632347610865715
+text,4,Digital communication,2021,0.7657837206626559
+text,4,Digital communication,2022,0.21043799383194328
+text,4,Digital communication,2023,0.10386234380829287
+text,4,Digital communication,2024,0.07329676876522923
+text,4,Digital communication,pre,0.7044487552929817
+text,5,Basic communication processes,2019,0.2404974973797127
+text,5,Basic communication processes,2020,0.2187453887677085
+text,5,Basic communication processes,2021,0.2537904199881837
+text,5,Basic communication processes,2022,0.10216239395979537
+text,5,Basic communication processes,2023,0.05702434026995813
+text,5,Basic communication processes,2024,0.04284032185193694
+text,5,Basic communication processes,pre,0.23767776871186855
+text,6,Computer technology,2019,2.326062397078662
+text,6,Computer technology,2020,2.2678375719596118
+text,6,Computer technology,2021,2.5455664767624273
+text,6,Computer technology,2022,0.8226475404257279
+text,6,Computer technology,2023,0.3925405086336611
+text,6,Computer technology,2024,0.30596352807477023
+text,6,Computer technology,pre,2.379822148600238
+text,7,IT methods for management,2019,0.4443920045823491
+text,7,IT methods for management,2020,0.37247697394740814
+text,7,IT methods for management,2021,0.443931334523136
+text,7,IT methods for management,2022,0.2410934971439837
+text,7,IT methods for management,2023,0.17629685076073665
+text,7,IT methods for management,2024,0.15092570438008718
+text,7,IT methods for management,pre,0.4202667710176303
+text,8,Semiconductors,2019,0.3829183822707162
+text,8,Semiconductors,2020,0.3621560789582622
+text,8,Semiconductors,2021,0.3672760405913281
+text,8,Semiconductors,2022,0.16608414423878393
+text,8,Semiconductors,2023,0.06889635339301305
+text,8,Semiconductors,2024,0.04857194172932265
+text,8,Semiconductors,pre,0.3707835006067687
+text,9,Optics,2019,0.9170809141048581
+text,9,Optics,2020,0.8325045387199561
+text,9,Optics,2021,0.9940452043147247
+text,9,Optics,2022,0.4703652019172155
+text,9,Optics,2023,0.30461136184526916
+text,9,Optics,2024,0.2846224222487896
+text,9,Optics,pre,0.9145435523798455
+text,10,Measurement,2019,5.124713073943994
+text,10,Measurement,2020,4.596793337563832
+text,10,Measurement,2021,5.370604807246774
+text,10,Measurement,2022,2.172497361502003
+text,10,Measurement,2023,1.207516413723301
+text,10,Measurement,2024,0.9419762203924779
+text,10,Measurement,pre,5.030703739584869
+text,11,Analysis of biological materials,2019,1.0148807625506617
+text,11,Analysis of biological materials,2020,0.8677587993380564
+text,11,Analysis of biological materials,2021,1.1103751399672144
+text,11,Analysis of biological materials,2022,1.0245785859018153
+text,11,Analysis of biological materials,2023,0.8750438460909572
+text,11,Analysis of biological materials,2024,0.8875913682608202
+text,11,Analysis of biological materials,pre,0.9976715672853115
+text,12,Control,2019,1.53944623909077
+text,12,Control,2020,1.346830192588472
+text,12,Control,2021,1.5393666215460426
+text,12,Control,2022,0.6369473879125404
+text,12,Control,2023,0.3892897337932895
+text,12,Control,2024,0.3100587382608962
+text,12,Control,pre,1.4752143510750912
+text,13,Medical technology,2019,5.566092265003919
+text,13,Medical technology,2020,5.224640078565329
+text,13,Medical technology,2021,5.870236511021198
+text,13,Medical technology,2022,4.398732231039061
+text,13,Medical technology,2023,3.750571999900996
+text,13,Medical technology,2024,3.448351116126228
+text,13,Medical technology,pre,5.553656284863488
+text,14,Organic fine chemistry,2019,4.833750827063848
+text,14,Organic fine chemistry,2020,4.2368728516767105
+text,14,Organic fine chemistry,2021,5.2256995722882165
+text,14,Organic fine chemistry,2022,3.439595887317635
+text,14,Organic fine chemistry,2023,3.296880016458624
+text,14,Organic fine chemistry,2024,2.952635371471618
+text,14,Organic fine chemistry,pre,4.76544108367627
+text,15,Biotechnology,2019,2.4771743524633734
+text,15,Biotechnology,2020,2.130002500748452
+text,15,Biotechnology,2021,2.821966394654669
+text,15,Biotechnology,2022,1.431763230812311
+text,15,Biotechnology,2023,1.2758271429125254
+text,15,Biotechnology,2024,1.285123061345402
+text,15,Biotechnology,pre,2.476381082622158
+text,16,Pharmaceuticals,2019,7.690191021186404
+text,16,Pharmaceuticals,2020,6.03524265033901
+text,16,Pharmaceuticals,2021,7.508008143777082
+text,16,Pharmaceuticals,2022,7.539503549976348
+text,16,Pharmaceuticals,2023,6.860889331173297
+text,16,Pharmaceuticals,2024,6.512167651111444
+text,16,Pharmaceuticals,pre,7.077813938434177
+text,17,"Macromolecular chemistry, polymers",2019,3.160724836204551
+text,17,"Macromolecular chemistry, polymers",2020,2.916367025607979
+text,17,"Macromolecular chemistry, polymers",2021,3.6425731716321628
+text,17,"Macromolecular chemistry, polymers",2022,1.7966080471244745
+text,17,"Macromolecular chemistry, polymers",2023,1.043672329797759
+text,17,"Macromolecular chemistry, polymers",2024,0.8362211045434977
+text,17,"Macromolecular chemistry, polymers",pre,3.2398883444815723
+text,18,Food chemistry,2019,1.7299586640367326
+text,18,Food chemistry,2020,1.6512571080120988
+text,18,Food chemistry,2021,1.8724162054098676
+text,18,Food chemistry,2022,1.1493113828498565
+text,18,Food chemistry,2023,1.020027144481845
+text,18,Food chemistry,2024,0.9771369266946623
+text,18,Food chemistry,pre,1.7512106591529026
+text,19,Basic materials chemistry,2019,4.012085242194216
+text,19,Basic materials chemistry,2020,3.7370102465589454
+text,19,Basic materials chemistry,2021,4.371133470914829
+text,19,Basic materials chemistry,2022,2.2344475983330097
+text,19,Basic materials chemistry,2023,1.5237217662991736
+text,19,Basic materials chemistry,2024,1.2333208865531193
+text,19,Basic materials chemistry,pre,4.040076319889326
+text,20,"Materials, metallurgy",2019,4.556996237400256
+text,20,"Materials, metallurgy",2020,4.2604357254329175
+text,20,"Materials, metallurgy",2021,4.744818518857731
+text,20,"Materials, metallurgy",2022,2.524758071071855
+text,20,"Materials, metallurgy",2023,1.379341640272698
+text,20,"Materials, metallurgy",2024,1.1306989015224895
+text,20,"Materials, metallurgy",pre,4.520750160563639
+text,21,"Surface technology, coating",2019,2.0425164181898343
+text,21,"Surface technology, coating",2020,1.935726026104078
+text,21,"Surface technology, coating",2021,2.3274850479725435
+text,21,"Surface technology, coating",2022,1.0868612641808537
+text,21,"Surface technology, coating",2023,0.6642721613911113
+text,21,"Surface technology, coating",2024,0.48785986241986773
+text,21,"Surface technology, coating",pre,2.1019091640888194
+text,22,Micro-structural and nano-technology,2019,0.27947649511959916
+text,22,Micro-structural and nano-technology,2020,0.25019230482118066
+text,22,Micro-structural and nano-technology,2021,0.29652557566743565
+text,22,Micro-structural and nano-technology,2022,0.1646018171949702
+text,22,Micro-structural and nano-technology,2023,0.11919241827905067
+text,22,Micro-structural and nano-technology,2024,0.10202409430049403
+text,22,Micro-structural and nano-technology,pre,0.2753981252027386
+text,23,Chemical engineering,2019,3.7355904777601174
+text,23,Chemical engineering,2020,3.555903812509239
+text,23,Chemical engineering,2021,4.131903506724789
+text,23,Chemical engineering,2022,1.96534198335581
+text,23,Chemical engineering,2023,1.0434463906849447
+text,23,Chemical engineering,2024,0.7166939111988768
+text,23,Chemical engineering,pre,3.807799265664715
+text,24,Environmental technology,2019,1.1671487041193336
+text,24,Environmental technology,2020,1.0391517882914356
+text,24,Environmental technology,2021,1.2429186929243594
+text,24,Environmental technology,2022,0.5705891538426968
+text,24,Environmental technology,2023,0.3440959548125526
+text,24,Environmental technology,2024,0.24358520273587445
+text,24,Environmental technology,pre,1.149739728445043
+text,25,Handling,2019,3.628146692622687
+text,25,Handling,2020,3.286221155096955
+text,25,Handling,2021,3.666380016670356
+text,25,Handling,2022,2.081112683890181
+text,25,Handling,2023,1.475836140706488
+text,25,Handling,2024,1.1227788309287885
+text,25,Handling,pre,3.5269159547966717
+text,26,Machine tools,2019,5.195474819419723
+text,26,Machine tools,2020,4.674837041986428
+text,26,Machine tools,2021,5.358257931124631
+text,26,Machine tools,2022,2.3872142706507216
+text,26,Machine tools,2023,1.448020009613244
+text,26,Machine tools,2024,0.8002178495017601
+text,26,Machine tools,pre,5.076189930843594
+text,27,"Engines, pumps, turbines",2019,12.681283166873797
+text,27,"Engines, pumps, turbines",2020,10.177438341585878
+text,27,"Engines, pumps, turbines",2021,12.808336458689988
+text,27,"Engines, pumps, turbines",2022,4.901708296725184
+text,27,"Engines, pumps, turbines",2023,2.5556106771016474
+text,27,"Engines, pumps, turbines",2024,1.624806706190727
+text,27,"Engines, pumps, turbines",pre,11.889019322383222
+text,28,Textile and paper machines,2019,4.410573274812004
+text,28,Textile and paper machines,2020,3.8784696567473
+text,28,Textile and paper machines,2021,4.466025941042841
+text,28,Textile and paper machines,2022,2.6009590156285385
+text,28,Textile and paper machines,2023,2.1113835511032706
+text,28,Textile and paper machines,2024,1.6655822528437425
+text,28,Textile and paper machines,pre,4.251689624200721
+text,29,Other special machines,2019,5.638453879515926
+text,29,Other special machines,2020,5.072177134836438
+text,29,Other special machines,2021,6.313205838478244
+text,29,Other special machines,2022,3.3187812518582325
+text,29,Other special machines,2023,2.6671039786022375
+text,29,Other special machines,2024,1.9098595766241016
+text,29,Other special machines,pre,5.6746122842768605
+text,30,Thermal processes and apparatus,2019,1.8305818227596458
+text,30,Thermal processes and apparatus,2020,1.815756301619697
+text,30,Thermal processes and apparatus,2021,1.9755705308651998
+text,30,Thermal processes and apparatus,2022,0.8821646950283393
+text,30,Thermal processes and apparatus,2023,0.49650520551221494
+text,30,Thermal processes and apparatus,2024,0.33650099015478685
+text,30,Thermal processes and apparatus,pre,1.8739695517481736
+text,31,Mechanical elements,2019,3.4538668670815347
+text,31,Mechanical elements,2020,3.1597114144465124
+text,31,Mechanical elements,2021,3.7640624925346327
+text,31,Mechanical elements,2022,1.616227743831128
+text,31,Mechanical elements,2023,0.7708365953652566
+text,31,Mechanical elements,2024,0.4903637438566364
+text,31,Mechanical elements,pre,3.459213591354232
+text,32,Transport,2019,14.914122847331456
+text,32,Transport,2020,10.420372726418572
+text,32,Transport,2021,14.228211967841162
+text,32,Transport,2022,4.362788600674719
+text,32,Transport,2023,2.063714097064539
+text,32,Transport,2024,1.453690488291393
+text,32,Transport,pre,13.187569180530378
+text,33,"Furniture, games",2019,2.72361693755047
+text,33,"Furniture, games",2020,2.4000863141941218
+text,33,"Furniture, games",2021,2.8274611957316957
+text,33,"Furniture, games",2022,1.432100576994884
+text,33,"Furniture, games",2023,1.1492832010864371
+text,33,"Furniture, games",2024,0.9918323710023924
+text,33,"Furniture, games",pre,2.6503881491587675
+text,34,Other consumer goods,2019,3.3288541364139506
+text,34,Other consumer goods,2020,2.971382146471645
+text,34,Other consumer goods,2021,3.5093418746856893
+text,34,Other consumer goods,2022,2.0363226528685825
+text,34,Other consumer goods,2023,2.0270729467506654
+text,34,Other consumer goods,2024,1.663438140450005
+text,34,Other consumer goods,pre,3.269859385857092
+text,35,Civil engineering,2019,3.6823248170300067
+text,35,Civil engineering,2020,3.2258004733254375
+text,35,Civil engineering,2021,3.879836868207899
+text,35,Civil engineering,2022,2.344558121854048
+text,35,Civil engineering,2023,1.5650900874248714
+text,35,Civil engineering,2024,0.7521733501445436
+text,35,Civil engineering,pre,3.5959873861877796
+alp,1,"Electrical machinery, apparatus, energy",2019,5.159015568796376
+alp,1,"Electrical machinery, apparatus, energy",2020,4.984126022342501
+alp,1,"Electrical machinery, apparatus, energy",2021,5.3727892660296925
+alp,1,"Electrical machinery, apparatus, energy",2022,2.138393760284022
+alp,1,"Electrical machinery, apparatus, energy",2023,1.0826739660732554
+alp,1,"Electrical machinery, apparatus, energy",2024,0.6031884453443563
+alp,1,"Electrical machinery, apparatus, energy",pre,5.171976952389526
+alp,2,Audio-visual technology,2019,1.2240751314716931
+alp,2,Audio-visual technology,2020,1.1703346267599646
+alp,2,Audio-visual technology,2021,1.4246379590427318
+alp,2,Audio-visual technology,2022,0.5069871516641413
+alp,2,Audio-visual technology,2023,0.23028936971924052
+alp,2,Audio-visual technology,2024,0.14260784462819373
+alp,2,Audio-visual technology,pre,1.2730159057581312
+alp,3,Telecommunications,2019,0.48564353601443255
+alp,3,Telecommunications,2020,0.42418130863744413
+alp,3,Telecommunications,2021,0.4590485647490117
+alp,3,Telecommunications,2022,0.09709774829126526
+alp,3,Telecommunications,2023,0.03362153301536412
+alp,3,Telecommunications,2024,0.015188977343520062
+alp,3,Telecommunications,pre,0.4562911364669626
+alp,4,Digital communication,2019,0.6793093056589251
+alp,4,Digital communication,2020,0.7326156770338539
+alp,4,Digital communication,2021,0.797607559518043
+alp,4,Digital communication,2022,0.16637802549254088
+alp,4,Digital communication,2023,0.03374552752437364
+alp,4,Digital communication,2024,0.01284641765746991
+alp,4,Digital communication,pre,0.7365108474036076
+alp,5,Basic communication processes,2019,0.18448288216000622
+alp,5,Basic communication processes,2020,0.1747848094232824
+alp,5,Basic communication processes,2021,0.18689102165218116
+alp,5,Basic communication processes,2022,0.05602965465022262
+alp,5,Basic communication processes,2023,0.013649277028702013
+alp,5,Basic communication processes,2024,0.005785918243304253
+alp,5,Basic communication processes,pre,0.18205290441182323
+alp,6,Computer technology,2019,1.4743916800167143
+alp,6,Computer technology,2020,1.4406464586249175
+alp,6,Computer technology,2021,1.5957055404352616
+alp,6,Computer technology,2022,0.42769876456884043
+alp,6,Computer technology,2023,0.1243271924859333
+alp,6,Computer technology,2024,0.09655391554945189
+alp,6,Computer technology,pre,1.5035812263589636
+alp,7,IT methods for management,2019,0.034521059013214325
+alp,7,IT methods for management,2020,0.03293386748034221
+alp,7,IT methods for management,2021,0.03377362681201631
+alp,7,IT methods for management,2022,0.009196390405367145
+alp,7,IT methods for management,2023,0.003051751970465653
+alp,7,IT methods for management,2024,0.0019994629303776265
+alp,7,IT methods for management,pre,0.03374285110185762
+alp,8,Semiconductors,2019,0.2674570497604979
+alp,8,Semiconductors,2020,0.2615125153435699
+alp,8,Semiconductors,2021,0.22215245767708627
+alp,8,Semiconductors,2022,0.10345054204197775
+alp,8,Semiconductors,2023,0.021260716354503797
+alp,8,Semiconductors,2024,0.010004743664547464
+alp,8,Semiconductors,pre,0.250374007593718
+alp,9,Optics,2019,1.5390651383670135
+alp,9,Optics,2020,1.3139558510316438
+alp,9,Optics,2021,1.641382952773166
+alp,9,Optics,2022,0.6552852616431766
+alp,9,Optics,2023,0.4353397016539184
+alp,9,Optics,2024,0.39208207931017036
+alp,9,Optics,pre,1.4981346473906085
+alp,10,Measurement,2019,2.763442998051376
+alp,10,Measurement,2020,2.567900142398278
+alp,10,Measurement,2021,2.8257867499738505
+alp,10,Measurement,2022,1.1581669853314283
+alp,10,Measurement,2023,0.6015185894862207
+alp,10,Measurement,2024,0.49660226021905074
+alp,10,Measurement,pre,2.7190432968078335
+alp,11,Analysis of biological materials,2019,0.4301880210345486
+alp,11,Analysis of biological materials,2020,0.40087784809002314
+alp,11,Analysis of biological materials,2021,0.45579274952821885
+alp,11,Analysis of biological materials,2022,0.35156159890901756
+alp,11,Analysis of biological materials,2023,0.23858259446238578
+alp,11,Analysis of biological materials,2024,0.22922428472131415
+alp,11,Analysis of biological materials,pre,0.42895287288426365
+alp,12,Control,2019,1.3486796312291178
+alp,12,Control,2020,1.2439011305752754
+alp,12,Control,2021,1.3519194870693423
+alp,12,Control,2022,0.4546186440656069
+alp,12,Control,2023,0.300330271265547
+alp,12,Control,2024,0.20471933887512805
+alp,12,Control,pre,1.314833416291247
+alp,13,Medical technology,2019,5.756360883481832
+alp,13,Medical technology,2020,5.423706717511769
+alp,13,Medical technology,2021,5.978480600182754
+alp,13,Medical technology,2022,5.678946697135958
+alp,13,Medical technology,2023,5.24667036899826
+alp,13,Medical technology,2024,5.0486261604587925
+alp,13,Medical technology,pre,5.7195160670587875
+alp,14,Organic fine chemistry,2019,2.73678687328263
+alp,14,Organic fine chemistry,2020,2.5265828360307276
+alp,14,Organic fine chemistry,2021,3.126525137791601
+alp,14,Organic fine chemistry,2022,2.3921374756506295
+alp,14,Organic fine chemistry,2023,2.597769119735134
+alp,14,Organic fine chemistry,2024,2.4578009607897586
+alp,14,Organic fine chemistry,pre,2.7966316157016524
+alp,15,Biotechnology,2019,2.9412033797326473
+alp,15,Biotechnology,2020,2.465377079476708
+alp,15,Biotechnology,2021,3.4572227280953074
+alp,15,Biotechnology,2022,2.2305332932598283
+alp,15,Biotechnology,2023,1.973092517470103
+alp,15,Biotechnology,2024,2.137793537146247
+alp,15,Biotechnology,pre,2.954601062434886
+alp,16,Pharmaceuticals,2019,7.040798409223634
+alp,16,Pharmaceuticals,2020,5.404190759643468
+alp,16,Pharmaceuticals,2021,6.8703269916473575
+alp,16,Pharmaceuticals,2022,7.143361385635105
+alp,16,Pharmaceuticals,2023,6.722116416376214
+alp,16,Pharmaceuticals,2024,6.32382310678104
+alp,16,Pharmaceuticals,pre,6.438438720171482
+alp,17,"Macromolecular chemistry, polymers",2019,2.393222724524304
+alp,17,"Macromolecular chemistry, polymers",2020,2.213615525948359
+alp,17,"Macromolecular chemistry, polymers",2021,2.8987167464329904
+alp,17,"Macromolecular chemistry, polymers",2022,1.289184282648361
+alp,17,"Macromolecular chemistry, polymers",2023,0.6396910572904295
+alp,17,"Macromolecular chemistry, polymers",2024,0.5803141683066512
+alp,17,"Macromolecular chemistry, polymers",pre,2.5018516656352174
+alp,18,Food chemistry,2019,0.29325820064557856
+alp,18,Food chemistry,2020,0.278809492576373
+alp,18,Food chemistry,2021,0.3066286905821899
+alp,18,Food chemistry,2022,0.1400955295064921
+alp,18,Food chemistry,2023,0.09086140697307989
+alp,18,Food chemistry,2024,0.1088347003898085
+alp,18,Food chemistry,pre,0.2928987946013804
+alp,19,Basic materials chemistry,2019,4.444839437409115
+alp,19,Basic materials chemistry,2020,4.211767186093358
+alp,19,Basic materials chemistry,2021,5.152732134212889
+alp,19,Basic materials chemistry,2022,2.4839437631383308
+alp,19,Basic materials chemistry,2023,1.7382057115546172
+alp,19,Basic materials chemistry,2024,1.3400818851702043
+alp,19,Basic materials chemistry,pre,4.603112919238451
+alp,20,"Materials, metallurgy",2019,2.9225008312683576
+alp,20,"Materials, metallurgy",2020,2.7548507956745985
+alp,20,"Materials, metallurgy",2021,3.159987788993958
+alp,20,"Materials, metallurgy",2022,1.7509845917289757
+alp,20,"Materials, metallurgy",2023,0.867769719295327
+alp,20,"Materials, metallurgy",2024,0.7488053101413155
+alp,20,"Materials, metallurgy",pre,2.9457798053123025
+alp,21,"Surface technology, coating",2019,1.3287861789353466
+alp,21,"Surface technology, coating",2020,1.2424216069584604
+alp,21,"Surface technology, coating",2021,1.4664403852214787
+alp,21,"Surface technology, coating",2022,0.6507262650729115
+alp,21,"Surface technology, coating",2023,0.3667809670738893
+alp,21,"Surface technology, coating",2024,0.2952111416407914
+alp,21,"Surface technology, coating",pre,1.3458827237050957
+alp,22,Micro-structural and nano-technology,2019,0.05326890131926315
+alp,22,Micro-structural and nano-technology,2020,0.04703068617751879
+alp,22,Micro-structural and nano-technology,2021,0.04692419753329945
+alp,22,Micro-structural and nano-technology,2022,0.024433371665403124
+alp,22,Micro-structural and nano-technology,2023,0.00860603106760643
+alp,22,Micro-structural and nano-technology,2024,0.007540126129272185
+alp,22,Micro-structural and nano-technology,pre,0.049074595010027124
+alp,23,Chemical engineering,2019,3.192834867952054
+alp,23,Chemical engineering,2020,3.2452189416278365
+alp,23,Chemical engineering,2021,3.547366971439273
+alp,23,Chemical engineering,2022,1.8056053928910503
+alp,23,Chemical engineering,2023,1.0282564100356704
+alp,23,Chemical engineering,2024,0.77260729508138
+alp,23,Chemical engineering,pre,3.3284735936730536
+alp,24,Environmental technology,2019,0.9389262599611731
+alp,24,Environmental technology,2020,0.8575645768190847
+alp,24,Environmental technology,2021,1.0230869412058883
+alp,24,Environmental technology,2022,0.34294072980640833
+alp,24,Environmental technology,2023,0.15981112772329864
+alp,24,Environmental technology,2024,0.09361475195791091
+alp,24,Environmental technology,pre,0.9398592593287155
+alp,25,Handling,2019,1.3319739662133576
+alp,25,Handling,2020,1.2808090458814496
+alp,25,Handling,2021,1.4556878135432525
+alp,25,Handling,2022,0.8741030419088371
+alp,25,Handling,2023,0.6415184633522169
+alp,25,Handling,2024,0.5147167897417005
+alp,25,Handling,pre,1.3561569418793529
+alp,26,Machine tools,2019,4.166578746377656
+alp,26,Machine tools,2020,3.9024752080471443
+alp,26,Machine tools,2021,4.275277138841521
+alp,26,Machine tools,2022,2.1762063151535873
+alp,26,Machine tools,2023,1.3112055393008395
+alp,26,Machine tools,2024,0.6732285522176354
+alp,26,Machine tools,pre,4.114777031088771
+alp,27,"Engines, pumps, turbines",2019,7.421142767718847
+alp,27,"Engines, pumps, turbines",2020,7.250547729592762
+alp,27,"Engines, pumps, turbines",2021,8.593836991014163
+alp,27,"Engines, pumps, turbines",2022,3.0464800385113913
+alp,27,"Engines, pumps, turbines",2023,1.3235403713876899
+alp,27,"Engines, pumps, turbines",2024,0.7167411828110527
+alp,27,"Engines, pumps, turbines",pre,7.755175829441927
+alp,28,Textile and paper machines,2019,3.0691420885500866
+alp,28,Textile and paper machines,2020,2.781061372610661
+alp,28,Textile and paper machines,2021,3.172533711577783
+alp,28,Textile and paper machines,2022,1.7017527505997694
+alp,28,Textile and paper machines,2023,1.1576344913680032
+alp,28,Textile and paper machines,2024,0.887204243427549
+alp,28,Textile and paper machines,pre,3.0075790575795103
+alp,29,Other special machines,2019,4.3860314772152735
+alp,29,Other special machines,2020,4.24672321441328
+alp,29,Other special machines,2021,4.993201619698861
+alp,29,Other special machines,2022,2.973869205158268
+alp,29,Other special machines,2023,2.581862617550949
+alp,29,Other special machines,2024,1.8278550534754676
+alp,29,Other special machines,pre,4.541985437109133
+alp,30,Thermal processes and apparatus,2019,2.514968486605777
+alp,30,Thermal processes and apparatus,2020,2.4025625231776595
+alp,30,Thermal processes and apparatus,2021,2.5853276413604855
+alp,30,Thermal processes and apparatus,2022,1.419475318788134
+alp,30,Thermal processes and apparatus,2023,0.8774765308276145
+alp,30,Thermal processes and apparatus,2024,0.635639680816733
+alp,30,Thermal processes and apparatus,pre,2.50095288371464
+alp,31,Mechanical elements,2019,4.709681189480717
+alp,31,Mechanical elements,2020,4.40560184859988
+alp,31,Mechanical elements,2021,5.185623598979145
+alp,31,Mechanical elements,2022,2.0093905746780787
+alp,31,Mechanical elements,2023,0.9376053000154634
+alp,31,Mechanical elements,2024,0.5413354061788462
+alp,31,Mechanical elements,pre,4.766968879019915
+alp,32,Transport,2019,29.194376741525893
+alp,32,Transport,2020,20.295732117212484
+alp,32,Transport,2021,27.248490567082825
+alp,32,Transport,2022,9.09525233838456
+alp,32,Transport,2023,4.6147983543806195
+alp,32,Transport,2024,2.9661169249067227
+alp,32,Transport,pre,25.579533141940406
+alp,33,"Furniture, games",2019,1.977186947831053
+alp,33,"Furniture, games",2020,1.8629992953096295
+alp,33,"Furniture, games",2021,2.133198943469181
+alp,33,"Furniture, games",2022,1.0087562670334107
+alp,33,"Furniture, games",2023,0.7235933781102095
+alp,33,"Furniture, games",2024,0.6116368937008894
+alp,33,"Furniture, games",pre,1.9911283955366201
+alp,34,Other consumer goods,2019,4.281667558925987
+alp,34,Other consumer goods,2020,3.757785824713316
+alp,34,Other consumer goods,2021,4.380518353059268
+alp,34,Other consumer goods,2022,2.7303734394380554
+alp,34,Other consumer goods,2023,2.9573194593281285
+alp,34,Other consumer goods,2024,2.4664107463031537
+alp,34,Other consumer goods,pre,4.139990578899526
+alp,35,Civil engineering,2019,4.381909684245492
+alp,35,Civil engineering,2020,3.932043779162367
+alp,35,Civil engineering,2021,4.757023990773922
+alp,35,Civil engineering,2022,2.695996972858844
+alp,35,Civil engineering,2023,1.5738238897447252
+alp,35,Civil engineering,2024,0.7531789659401908
+alp,35,Civil engineering,pre,4.356992484727265

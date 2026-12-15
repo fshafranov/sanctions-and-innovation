@@ -1,0 +1,73 @@
+sample,map,n_fields,estimate,delta,se,assumption,lower,upper,ci_lower,ci_upper,excludes_zero
+all 35 fields,industry,35,"main slope, per SD (PPML)",-0.08725131748996173,0.02814138051974653,S+ (high-coverage fields no worse at equal dose),-Inf,-0.08725131748996173,-Inf,-0.04096286567463516,TRUE
+all 35 fields,industry,35,"main slope, per SD (PPML)",-0.08725131748996173,0.02814138051974653,S+ and MTR,-Inf,-0.08725131748996173,-Inf,-0.04096286567463516,TRUE
+all 35 fields,industry,35,"main slope, per SD (PPML)",-0.08725131748996173,0.02814138051974653,S- (high-coverage fields worse at equal dose) and MTR,-0.08725131748996173,0,-0.1335397693052883,0,FALSE
+all 35 fields,industry,35,"main slope, per SD (PPML)",-0.08725131748996173,0.02814138051974653,S- alone,-0.08725131748996173,Inf,-0.1335397693052883,Inf,FALSE
+all 35 fields,text,35,"main slope, per SD (PPML)",-0.07949188839961555,0.033091535586669885,S+ (high-coverage fields no worse at equal dose),-Inf,-0.07949188839961555,-Inf,-0.025061156068487897,TRUE
+all 35 fields,text,35,"main slope, per SD (PPML)",-0.07949188839961555,0.033091535586669885,S+ and MTR,-Inf,-0.07949188839961555,-Inf,-0.025061156068487897,TRUE
+all 35 fields,text,35,"main slope, per SD (PPML)",-0.07949188839961555,0.033091535586669885,S- (high-coverage fields worse at equal dose) and MTR,-0.07949188839961555,0,-0.13392262073074318,0,FALSE
+all 35 fields,text,35,"main slope, per SD (PPML)",-0.07949188839961555,0.033091535586669885,S- alone,-0.07949188839961555,Inf,-0.13392262073074318,Inf,FALSE
+all 35 fields,alp,35,"main slope, per SD (PPML)",-0.08795767770288737,0.032934746331879594,S+ (high-coverage fields no worse at equal dose),-Inf,-0.08795767770288737,-Inf,-0.03378484074616855,TRUE
+all 35 fields,alp,35,"main slope, per SD (PPML)",-0.08795767770288737,0.032934746331879594,S+ and MTR,-Inf,-0.08795767770288737,-Inf,-0.03378484074616855,TRUE
+all 35 fields,alp,35,"main slope, per SD (PPML)",-0.08795767770288737,0.032934746331879594,S- (high-coverage fields worse at equal dose) and MTR,-0.08795767770288737,0,-0.1421305146596062,0,FALSE
+all 35 fields,alp,35,"main slope, per SD (PPML)",-0.08795767770288737,0.032934746331879594,S- alone,-0.08795767770288737,Inf,-0.1421305146596062,Inf,FALSE
+all 35 fields,industry,35,"synthetic DiD slope, per SD (150)",-0.11162832857359045,0.022395945942752533,S+ (high-coverage fields no worse at equal dose),-Inf,-0.11162832857359045,-Inf,-0.07479027566064486,TRUE
+all 35 fields,industry,35,"synthetic DiD slope, per SD (150)",-0.11162832857359045,0.022395945942752533,S+ and MTR,-Inf,-0.11162832857359045,-Inf,-0.07479027566064486,TRUE
+all 35 fields,industry,35,"synthetic DiD slope, per SD (150)",-0.11162832857359045,0.022395945942752533,S- (high-coverage fields worse at equal dose) and MTR,-0.11162832857359045,0,-0.14846638148653604,0,FALSE
+all 35 fields,industry,35,"synthetic DiD slope, per SD (150)",-0.11162832857359045,0.022395945942752533,S- alone,-0.11162832857359045,Inf,-0.14846638148653604,Inf,FALSE
+all 35 fields,text,35,"synthetic DiD slope, per SD (150)",-0.06346817245485992,0.026663109956204672,S+ (high-coverage fields no worse at equal dose),-Inf,-0.06346817245485992,-Inf,-0.019611259337590774,TRUE
+all 35 fields,text,35,"synthetic DiD slope, per SD (150)",-0.06346817245485992,0.026663109956204672,S+ and MTR,-Inf,-0.06346817245485992,-Inf,-0.019611259337590774,TRUE
+all 35 fields,text,35,"synthetic DiD slope, per SD (150)",-0.06346817245485992,0.026663109956204672,S- (high-coverage fields worse at equal dose) and MTR,-0.06346817245485992,0,-0.10732508557212905,0,FALSE
+all 35 fields,text,35,"synthetic DiD slope, per SD (150)",-0.06346817245485992,0.026663109956204672,S- alone,-0.06346817245485992,Inf,-0.10732508557212905,Inf,FALSE
+all 35 fields,alp,35,"synthetic DiD slope, per SD (150)",-0.09556466295512485,0.024465736706534624,S+ (high-coverage fields no worse at equal dose),-Inf,-0.09556466295512485,-Inf,-0.055322107197341625,TRUE
+all 35 fields,alp,35,"synthetic DiD slope, per SD (150)",-0.09556466295512485,0.024465736706534624,S+ and MTR,-Inf,-0.09556466295512485,-Inf,-0.055322107197341625,TRUE
+all 35 fields,alp,35,"synthetic DiD slope, per SD (150)",-0.09556466295512485,0.024465736706534624,S- (high-coverage fields worse at equal dose) and MTR,-0.09556466295512485,0,-0.13580721871290807,0,FALSE
+all 35 fields,alp,35,"synthetic DiD slope, per SD (150)",-0.09556466295512485,0.024465736706534624,S- alone,-0.09556466295512485,Inf,-0.13580721871290807,Inf,FALSE
+all 35 fields,industry,35,top vs bottom third (PPML),-0.061405146722556994,0.06014133143565981,S+ (high-coverage fields no worse at equal dose),-Inf,-0.061405146722556994,-Inf,0.037518540419078594,FALSE
+all 35 fields,industry,35,top vs bottom third (PPML),-0.061405146722556994,0.06014133143565981,S+ and MTR,-Inf,-0.061405146722556994,-Inf,0,FALSE
+all 35 fields,industry,35,top vs bottom third (PPML),-0.061405146722556994,0.06014133143565981,S- (high-coverage fields worse at equal dose) and MTR,-0.061405146722556994,0,-0.16032883386419258,0,FALSE
+all 35 fields,industry,35,top vs bottom third (PPML),-0.061405146722556994,0.06014133143565981,S- alone,-0.061405146722556994,Inf,-0.16032883386419258,Inf,FALSE
+all 35 fields,text,35,top vs bottom third (PPML),-0.09403231222771505,0.06214923459729376,S+ (high-coverage fields no worse at equal dose),-Inf,-0.09403231222771505,-Inf,0.008194081711901474,FALSE
+all 35 fields,text,35,top vs bottom third (PPML),-0.09403231222771505,0.06214923459729376,S+ and MTR,-Inf,-0.09403231222771505,-Inf,0,FALSE
+all 35 fields,text,35,top vs bottom third (PPML),-0.09403231222771505,0.06214923459729376,S- (high-coverage fields worse at equal dose) and MTR,-0.09403231222771505,0,-0.19625870616733157,0,FALSE
+all 35 fields,text,35,top vs bottom third (PPML),-0.09403231222771505,0.06214923459729376,S- alone,-0.09403231222771505,Inf,-0.19625870616733157,Inf,FALSE
+all 35 fields,alp,35,top vs bottom third (PPML),-0.118530958757533,0.06851655927820219,S+ (high-coverage fields no worse at equal dose),-Inf,-0.118530958757533,-Inf,-0.005831247722546631,TRUE
+all 35 fields,alp,35,top vs bottom third (PPML),-0.118530958757533,0.06851655927820219,S+ and MTR,-Inf,-0.118530958757533,-Inf,-0.005831247722546631,TRUE
+all 35 fields,alp,35,top vs bottom third (PPML),-0.118530958757533,0.06851655927820219,S- (high-coverage fields worse at equal dose) and MTR,-0.118530958757533,0,-0.23123066979251938,0,FALSE
+all 35 fields,alp,35,top vs bottom third (PPML),-0.118530958757533,0.06851655927820219,S- alone,-0.118530958757533,Inf,-0.23123066979251938,Inf,FALSE
+without health fields 13-16,industry,31,"main slope, per SD (PPML)",0.004175644803693189,0.013073074096795348,S+ (high-coverage fields no worse at equal dose),-Inf,0.004175644803693189,-Inf,0.025678938147212352,FALSE
+without health fields 13-16,industry,31,"main slope, per SD (PPML)",0.004175644803693189,0.013073074096795348,S+ and MTR,-Inf,0,-Inf,0,FALSE
+without health fields 13-16,industry,31,"main slope, per SD (PPML)",0.004175644803693189,0.013073074096795348,S- (high-coverage fields worse at equal dose) and MTR,0.004175644803693189,0,-0.01732764853982597,0,FALSE
+without health fields 13-16,industry,31,"main slope, per SD (PPML)",0.004175644803693189,0.013073074096795348,S- alone,0.004175644803693189,Inf,-0.01732764853982597,Inf,FALSE
+without health fields 13-16,text,31,"main slope, per SD (PPML)",0.0014706844300093162,0.020233750651621567,S+ (high-coverage fields no worse at equal dose),-Inf,0.0014706844300093162,-Inf,0.03475224257616075,FALSE
+without health fields 13-16,text,31,"main slope, per SD (PPML)",0.0014706844300093162,0.020233750651621567,S+ and MTR,-Inf,0,-Inf,0,FALSE
+without health fields 13-16,text,31,"main slope, per SD (PPML)",0.0014706844300093162,0.020233750651621567,S- (high-coverage fields worse at equal dose) and MTR,0.0014706844300093162,0,-0.03181087371614212,0,FALSE
+without health fields 13-16,text,31,"main slope, per SD (PPML)",0.0014706844300093162,0.020233750651621567,S- alone,0.0014706844300093162,Inf,-0.03181087371614212,Inf,FALSE
+without health fields 13-16,alp,31,"main slope, per SD (PPML)",0.005068810793636119,0.020694854358273916,S+ (high-coverage fields no worse at equal dose),-Inf,0.005068810793636119,-Inf,0.03910881704407544,FALSE
+without health fields 13-16,alp,31,"main slope, per SD (PPML)",0.005068810793636119,0.020694854358273916,S+ and MTR,-Inf,0,-Inf,0,FALSE
+without health fields 13-16,alp,31,"main slope, per SD (PPML)",0.005068810793636119,0.020694854358273916,S- (high-coverage fields worse at equal dose) and MTR,0.005068810793636119,0,-0.0289711954568032,0,FALSE
+without health fields 13-16,alp,31,"main slope, per SD (PPML)",0.005068810793636119,0.020694854358273916,S- alone,0.005068810793636119,Inf,-0.0289711954568032,Inf,FALSE
+without health fields 13-16,industry,31,"synthetic DiD slope, per SD (150)",-0.04567213459685656,0.02794536313016492,S+ (high-coverage fields no worse at equal dose),-Inf,-0.04567213459685656,-Inf,2.9389730427113736e-4,FALSE
+without health fields 13-16,industry,31,"synthetic DiD slope, per SD (150)",-0.04567213459685656,0.02794536313016492,S+ and MTR,-Inf,-0.04567213459685656,-Inf,0,FALSE
+without health fields 13-16,industry,31,"synthetic DiD slope, per SD (150)",-0.04567213459685656,0.02794536313016492,S- (high-coverage fields worse at equal dose) and MTR,-0.04567213459685656,0,-0.09163816649798426,0,FALSE
+without health fields 13-16,industry,31,"synthetic DiD slope, per SD (150)",-0.04567213459685656,0.02794536313016492,S- alone,-0.04567213459685656,Inf,-0.09163816649798426,Inf,FALSE
+without health fields 13-16,text,31,"synthetic DiD slope, per SD (150)",-0.0027533786982828815,0.026032266661721582,S+ (high-coverage fields no worse at equal dose),-Inf,-0.0027533786982828815,-Inf,0.040065889538017735,FALSE
+without health fields 13-16,text,31,"synthetic DiD slope, per SD (150)",-0.0027533786982828815,0.026032266661721582,S+ and MTR,-Inf,-0.0027533786982828815,-Inf,0,FALSE
+without health fields 13-16,text,31,"synthetic DiD slope, per SD (150)",-0.0027533786982828815,0.026032266661721582,S- (high-coverage fields worse at equal dose) and MTR,-0.0027533786982828815,0,-0.0455726469345835,0,FALSE
+without health fields 13-16,text,31,"synthetic DiD slope, per SD (150)",-0.0027533786982828815,0.026032266661721582,S- alone,-0.0027533786982828815,Inf,-0.0455726469345835,Inf,FALSE
+without health fields 13-16,alp,31,"synthetic DiD slope, per SD (150)",-0.04157085792619056,0.019253705977888287,S+ (high-coverage fields no worse at equal dose),-Inf,-0.04157085792619056,-Inf,-0.009901329816203779,TRUE
+without health fields 13-16,alp,31,"synthetic DiD slope, per SD (150)",-0.04157085792619056,0.019253705977888287,S+ and MTR,-Inf,-0.04157085792619056,-Inf,-0.009901329816203779,TRUE
+without health fields 13-16,alp,31,"synthetic DiD slope, per SD (150)",-0.04157085792619056,0.019253705977888287,S- (high-coverage fields worse at equal dose) and MTR,-0.04157085792619056,0,-0.07324038603617733,0,FALSE
+without health fields 13-16,alp,31,"synthetic DiD slope, per SD (150)",-0.04157085792619056,0.019253705977888287,S- alone,-0.04157085792619056,Inf,-0.07324038603617733,Inf,FALSE
+without health fields 13-16,industry,31,top vs bottom third (PPML),0.028814625454610894,0.03705046193204258,S+ (high-coverage fields no worse at equal dose),-Inf,0.028814625454610894,-Inf,0.08975721214375856,FALSE
+without health fields 13-16,industry,31,top vs bottom third (PPML),0.028814625454610894,0.03705046193204258,S+ and MTR,-Inf,0,-Inf,0,FALSE
+without health fields 13-16,industry,31,top vs bottom third (PPML),0.028814625454610894,0.03705046193204258,S- (high-coverage fields worse at equal dose) and MTR,0.028814625454610894,0,-0.03212796123453677,0,FALSE
+without health fields 13-16,industry,31,top vs bottom third (PPML),0.028814625454610894,0.03705046193204258,S- alone,0.028814625454610894,Inf,-0.03212796123453677,Inf,FALSE
+without health fields 13-16,text,31,top vs bottom third (PPML),0.007087618764651256,0.03399475495480547,S+ (high-coverage fields no worse at equal dose),-Inf,0.007087618764651256,-Inf,0.06300401474938955,FALSE
+without health fields 13-16,text,31,top vs bottom third (PPML),0.007087618764651256,0.03399475495480547,S+ and MTR,-Inf,0,-Inf,0,FALSE
+without health fields 13-16,text,31,top vs bottom third (PPML),0.007087618764651256,0.03399475495480547,S- (high-coverage fields worse at equal dose) and MTR,0.007087618764651256,0,-0.048828777220087036,0,FALSE
+without health fields 13-16,text,31,top vs bottom third (PPML),0.007087618764651256,0.03399475495480547,S- alone,0.007087618764651256,Inf,-0.048828777220087036,Inf,FALSE
+without health fields 13-16,alp,31,top vs bottom third (PPML),-0.002365151706438623,0.044884113102061605,S+ (high-coverage fields no worse at equal dose),-Inf,-0.002365151706438623,-Inf,0.07146264452198747,FALSE
+without health fields 13-16,alp,31,top vs bottom third (PPML),-0.002365151706438623,0.044884113102061605,S+ and MTR,-Inf,-0.002365151706438623,-Inf,0,FALSE
+without health fields 13-16,alp,31,top vs bottom third (PPML),-0.002365151706438623,0.044884113102061605,S- (high-coverage fields worse at equal dose) and MTR,-0.002365151706438623,0,-0.07619294793486472,0,FALSE
+without health fields 13-16,alp,31,top vs bottom third (PPML),-0.002365151706438623,0.044884113102061605,S- alone,-0.002365151706438623,Inf,-0.07619294793486472,Inf,FALSE
