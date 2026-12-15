@@ -10,6 +10,10 @@ Output: data/processed/sanction_lists/field_sanctioner_coverage.csv
         data/processed/sanction_lists/national_sanctioner_coverage.csv   same without map/field (all products)
         data/processed/sanction_lists/field_sanctioner_trade_base.csv   map, sample, sanctioner, flow, field, base
           (the group's pre-war trade with Russia in the field, thousand US$/yr: denominator of "own")
+        data/processed/sanction_lists/field_sanctioner_coverage_2023q1.csv  as field_sanctioner_coverage.csv, one
+          period "2023Q1" (rule V6)
+        data/processed/sanction_lists/subclass_sanctioner_coverage_2023q1.csv  map, sanctioner, subclass, coverage,
+          west_pre, field: supplier export-ban coverage in 2023Q1 by IPC subclass, manuf, US/EU/Total (rule V9)
 
 Notation. c = coalition country, hs = HS07 product, f = field, w(hs,f) = map weight, t = quarter-end date.
   b^X_c(hs,t) = share of hs that country c bans for direction X in its list in force at t (latest version <= t);
@@ -41,7 +45,17 @@ Rules (V1-V5)
      field's total pre-war trade (imports plus exports) with the coalition (with the group, for "own").
   V4 samples as C3: manuf = HS chapters 28-97, all = every chapter.
   V5 coverage_noex sets products banned only through "ex" (partial) codes to zero (as C2).
+  V7 weighting "world", import bans only (added 14 Dec 2026, user: import bans next to export bans; market-size reading):
+        cov^import_G(f,t) = sum_hs w(hs,f) sum_{c in G} E_c(hs) b^import_c(hs,t) / sum_hs w(hs,f) E_World(hs)
+     = the share of the field's pre-war exports to the whole world (all partners, China and the rest included) that
+     group G's import bans closed. Additive over groups like "supplier".
+  V8 sample "manuf_no71" = manuf without HS chapter 71 (gold, precious metals and stones), whose UK/Other import bans
+     dominate import coverage (choice C6 of the 8 Dec report).
+  V6 2023Q1 (main dose, rule DOSE): b^X_c(hs) averaged over the days 1 Jan - 31 Mar 2023 (each consolidated version
+     weighted by the days it was in force); coverage is linear in b with fixed weights, so this equals the day-weighted
+     mean of daily coverage. Added 14 Dec 2026 (user: Total supplier coverage in 2023Q1 is the new main dose).
 """
+import importlib.util
 from pathlib import Path
 
 import numpy as np
@@ -60,15 +74,18 @@ GROUPS = {"US": ["US"], "EU": ["EU"], "UK": ["GB"], "Other": ["JP", "KR", "TW"],
           "Other_efta": ["JP", "KR", "TW"] + EFTA, "Total_efta": ["US", "EU", "GB", "JP", "KR", "TW"] + EFTA}
 FLOWS = {"export": "ru_imports", "import": "ru_exports"}
 DATES = pd.date_range("2021-12-31", "2026-09-30", freq="QE")
+Q1 = (pd.Timestamp("2023-01-01"), pd.Timestamp("2023-03-31"))  # V6
 
 
 def main():
     trade = pd.read_parquet(PROC / "ru_trade" / "ru_trade_partner_hs6.parquet")
-    trade = trade[trade.year.between(2019, 2021) & (trade.partner != "XX") & (trade.partner != "CN")]
+    trade = trade[trade.year.between(2019, 2021)]
+    Ew = trade[trade.flow == "ru_exports"].groupby("hs6").v.sum().div(3)  # V7: exports to all partners
+    trade = trade[(trade.partner != "XX") & (trade.partner != "CN")]
     trade["p"] = trade.partner.where(~trade.partner.isin(EU27), "EU")
     V = {X: trade[trade.flow == fl].groupby(["hs6", "p"]).v.sum().div(3).unstack(fill_value=0)
          for X, fl in FLOWS.items()}
-    hs = sorted(set(V["export"].index) | set(V["import"].index))
+    hs = sorted(set(V["export"].index) | set(V["import"].index) | set(Ew.index))  # V7: products sold only outside the coalition too
     for X in V:
         V[X] = V[X].reindex(hs, fill_value=0)
         V[X]["West"] = V[X].sum(axis=1)
@@ -85,12 +102,23 @@ def main():
         s = g.share.where(~g.ex_only, 0) if noex else g.share
         return s.reindex(hs, fill_value=0.0)
 
-    # per hs: numerators for each (date, group, flow, weighting, noex)
+    def b_avg(country, X, start, end, noex):
+        """V6: b averaged over the days start..end (inclusive), each version weighted by its days in force."""
+        g = ban[(ban.country == country) & (ban.flow == X)]
+        cuts = sorted({pd.Timestamp(v) for v in g.version.unique() if start < pd.Timestamp(v) <= end})
+        edges = [start] + cuts + [end + pd.Timedelta(days=1)]
+        days = (end - start).days + 1
+        return sum(b(country, X, edges[i], noex) * (edges[i + 1] - edges[i]).days / days for i in range(len(edges) - 1))
+
+    # per hs: numerators for each (date, group, flow, weighting, noex); "2023Q1" = V6 average
     rows = {}
-    for t in DATES:
+    for t in list(DATES) + ["2023Q1"]:
         for X in FLOWS:
             for noex in (False, True):
-                bb = {p: b(LIST_OF.get(p, "EU"), X, t, noex) for p in list(LIST_OF) + EFTA}
+                if t == "2023Q1":
+                    bb = {p: b_avg(LIST_OF.get(p, "EU"), X, *Q1, noex) for p in list(LIST_OF) + EFTA}
+                else:
+                    bb = {p: b(LIST_OF.get(p, "EU"), X, t, noex) for p in list(LIST_OF) + EFTA}
                 for G, members in GROUPS.items():
                     sup = sum(V[X][p] * bb[p] for p in members)
                     lst = V[X]["West"] * pd.concat([bb[p] for p in members], axis=1).max(axis=1)
@@ -112,7 +140,8 @@ def main():
 
     out, bases = [], []
     for mname, mp in maps.items():
-        for sname, keep in [("manuf", chap.between(28, 97)), ("all", chap > 0)]:
+        for sname, keep in [("manuf", chap.between(28, 97)), ("all", chap > 0),
+                            ("manuf_no71", chap.between(28, 97) & (chap != 71))]:
             W = (mp[mp.hs07.isin(chap.index[keep])].pivot_table(index="hs07", columns="field", values="w",
                                                                   aggfunc="sum").reindex(hs, fill_value=0).fillna(0))
             Nf = W.T.values @ num.values  # field x keys
@@ -126,6 +155,11 @@ def main():
                            .rename("cov").reset_index().assign(flow=X, map=mname, sample=sname))
             # "own": supplier numerators over the group's own trade
             sup = {X: nf.xs(X, axis=1, level="flow").xs("supplier", axis=1, level="weighting") for X in FLOWS}
+            # V7 "world": import-ban supplier numerators over the field's exports to the whole world
+            dw = pd.Series(W.T.values @ Ew.reindex(hs, fill_value=0).values, index=W.columns)
+            out.append(sup["import"].div(dw.replace(0, np.nan), axis=0)
+                       .stack(["date", "sanctioner", "noex"], future_stack=True).rename("cov").reset_index()
+                       .assign(flow="import", map=mname, sample=sname, weighting="world"))
             for X, num_x, den_x in [("export", sup["export"], lambda G: dg[(G, "export")]),
                                     ("import", sup["import"], lambda G: dg[(G, "import")]),
                                     ("both", sup["export"] + sup["import"],
@@ -142,10 +176,13 @@ def main():
             out.append(both.stack(["date", "sanctioner", "weighting", "noex"], future_stack=True)
                        .rename("cov").reset_index().assign(flow="both", map=mname, sample=sname))
     r = pd.concat(out)
+    r["date"] = r.date.map(lambda d: d if isinstance(d, str) else d.strftime("%Y-%m-%d"))  # mixed with "2023Q1"
     r = (r.pivot_table(index=["map", "sample", "weighting", "date", "sanctioner", "flow", "field"], columns="noex",
                        values="cov").rename(columns={False: "coverage", True: "coverage_noex"}).reset_index())
     r.columns.name = None
-    r["date"] = r.date.dt.strftime("%Y-%m-%d")
+    r["date"] = r.date.map(lambda d: d if isinstance(d, str) else d.strftime("%Y-%m-%d"))
+    q1 = r[r.date == "2023Q1"]
+    r = r[r.date != "2023Q1"]
     names = (pd.read_csv(PROC / "title_fields" / "ru_domestic_field_year_imputed.csv")
              .drop_duplicates("field").set_index("field").field_en)
     nat = r[r["map"] == "national"].drop(columns=["map", "field"])
@@ -153,9 +190,40 @@ def main():
     f = r[r["map"] != "national"].copy()
     f["field_en"] = f.field.map(names)
     f.to_csv(OUT / "field_sanctioner_coverage.csv", index=False)
+    f1 = q1[q1["map"] != "national"].copy()
+    f1["field_en"] = f1.field.map(names)
+    f1.to_csv(OUT / "field_sanctioner_coverage_2023q1.csv", index=False)
     bs = pd.concat(bases)
     bs[bs["map"] != "national"][["map", "sample", "sanctioner", "flow", "field", "base"]].to_csv(
         OUT / "field_sanctioner_trade_base.csv", index=False)
+
+    # V9 subclass level (14 Dec 2026, user: subclass design with the main dose): supplier export-ban coverage in 2023Q1
+    # (V6) for US, EU and Total, sample manuf, by IPC subclass on the three maps; subclass maps as
+    # process_subclass_coverage_points.py (industry, text: hs07_subclass_*.csv; alp: Lybbert-Zolas HS2007 -> IPC4).
+    sp = importlib.util.spec_from_file_location("scp", ROOT / "data" / "scripts" / "processing" / "process_subclass_coverage_points.py")
+    scp = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(scp)
+    smaps = {k: pd.read_csv(PROC / "subclass_ban_coverage" / f"hs07_subclass_{k}.csv", dtype={"hs07": str})[["hs07", "subclass", "w"]]
+             for k in ("industry", "text")}
+    smaps["alp"] = scp.alp_map()
+    pts = pd.read_csv(PROC / "subclass_ban_coverage" / "subclass_ban_coverage_points.csv")
+    sfield = pts.drop_duplicates("subclass").set_index("subclass").field
+    manuf = chap.index[chap.between(28, 97)]
+    srows = []
+    for k, mp in smaps.items():
+        Wm = (mp[mp.hs07.isin(manuf)].pivot_table(index="hs07", columns="subclass", values="w", aggfunc="sum")
+              .reindex(hs, fill_value=0).fillna(0))
+        dsub = Wm.T.values @ den["export"].values
+        for G in ["US", "EU", "Total"]:
+            nsub = Wm.T.values @ num[("2023Q1", G, "export", "supplier", False)].values
+            srows.append(pd.DataFrame({"map": k, "sanctioner": G, "subclass": Wm.columns, "coverage": nsub / dsub,
+                                       "west_pre": dsub}))
+    sc = pd.concat(srows)
+    sc = sc[sc.west_pre > 0]
+    sc["field"] = sc.subclass.map(sfield)
+    sc.to_csv(OUT / "subclass_sanctioner_coverage_2023q1.csv", index=False)
+    print("\nsubclass Total supplier coverage 2023Q1 (manuf):")
+    print(sc[sc.sanctioner == "Total"].groupby("map").coverage.describe().round(3).to_string())
 
     q4 = nat[nat.date.str[5:] == "12-31"]
     for w in ["supplier", "own", "list"]:
