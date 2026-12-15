@@ -373,6 +373,31 @@ wheels = [
 ]
 
 [[package]]
+name = "diff-diff"
+version = "4.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/18/bd/6958b7d5feedcb72d1f6bff1ddf1d127d9cb1929ce30fd3818a9e9010951/diff_diff-4.1.0.tar.gz", hash = "sha256:c51331dcc690aa2f66633a02b82d3d4e6a20feaa9acc36450b832fe82f22ffa2", size = 2244037, upload-time = "2026-11-27T01:07:20.655Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/bc/b1bdba71839952e58825676f809b933dc6350675de99bd9e0c9674d8544b/diff_diff-4.1.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:02924db2d4f20c62dd8cff0d95ed36111c6d588852178590b97537511d8cef55", size = 2973058, upload-time = "2026-11-27T01:06:53.006Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/60/7f561b13a53fa2bd2bce06c33ae23ed0b4e27c9514129387ae018f8454bc/diff_diff-4.1.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:da3500437ef11c2f6a17ae23dc6070aac22b0211822443477f4d68d615b19b75", size = 8199138, upload-time = "2026-11-27T01:06:54.744Z" },
+    { url = "https://files.pythonhosted.org/packages/28/ee/13c1ee273345fcc24b09e0d4f4c47aef61a316a427ac8e131acc4ed643ef/diff_diff-4.1.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:a3ea1b0e30987e81d7fabbbc6d9841084ba70fc030cb9c84a4539c96c2725b65", size = 15762234, upload-time = "2026-11-27T01:06:56.44Z" },
+    { url = "https://files.pythonhosted.org/packages/44/5a/6b17cd414d158e99b259d294e1796e7b96845a2f526397a802fa4eb35b3a/diff_diff-4.1.0-cp313-cp313-win_amd64.whl", hash = "sha256:31e8ddff03cb2329126966304af88ef1645183fc2fd9fd158b5492541513d5ae", size = 3275880, upload-time = "2026-11-27T01:06:58.336Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/1d/78a5862874943aa94beec14f9df5ae19c53606047b1eb6c80a29c71edcbb/diff_diff-4.1.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:af17e337ad5d1c692cf5f1ccfb8cf47378cd0791c1b0092a6e13986a2713e44b", size = 2972730, upload-time = "2026-11-27T01:06:59.752Z" },
+    { url = "https://files.pythonhosted.org/packages/51/35/47bfa23c501448c047544d37bc50ba10f29d936bac80b0cec4a1c4780632/diff_diff-4.1.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:43ee6eb857c623af7d083eb02359c4c7e888742f03a583147d3c7cb3527cfd9f", size = 8199042, upload-time = "2026-11-27T01:07:01.281Z" },
+    { url = "https://files.pythonhosted.org/packages/da/fb/75679bef7168f010c69bd63b80fd4ff1fb3da149614a8fdbac10b6882468/diff_diff-4.1.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:c3271ff8754734c4a8b03ce23cd8d26e9de824d149ac7252211975497203b1c7", size = 15762163, upload-time = "2026-11-27T01:07:02.977Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/11/7243cee63d23c7555311aedbe1f3611c00b563a0eba973b9f3479e52f2d6/diff_diff-4.1.0-cp314-cp314-win_amd64.whl", hash = "sha256:ef759ae47e6b5882d5e790645d24505a8da34df2ca39cc1b8784f627db2e3c4e", size = 3275429, upload-time = "2026-11-27T01:07:05.173Z" },
+    { url = "https://files.pythonhosted.org/packages/0f/38/4fe951d22aaa91fa556c95cec7e3717fd62eba9249e197883e8a7548c69f/diff_diff-4.1.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:095f4a5ad5edde7c9562675b1f3d96c44eabffc4bdd11b771e33f33258670508", size = 2972697, upload-time = "2026-11-27T01:07:06.615Z" },
+    { url = "https://files.pythonhosted.org/packages/88/6f/74198a77ec14ffc8a8c3ebe9416676ffe455e693f336e2307bae4f3c6d4f/diff_diff-4.1.0-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:9ea08ae966e99368ee282484695c6cdbd2d8b2d4699ee758829d184c54191b93", size = 8199005, upload-time = "2026-11-27T01:07:08.523Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/1b/6cfa5b47ae1bfe57790d2098d9205ed9bdda94aeec8892d48f7f781d6eeb/diff_diff-4.1.0-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:19b70a8d7a2d2a183ac605e3da6bc5642c8b8ff578050260401e3064666ffe8b", size = 15762009, upload-time = "2026-11-27T01:07:10.304Z" },
+    { url = "https://files.pythonhosted.org/packages/68/d5/a4fabf1619b00b60b58226f275e3046c41a0ae58719cedf46e8f39a2521d/diff_diff-4.1.0-cp315-cp315-win_amd64.whl", hash = "sha256:e38ada0d0c0d16b3976b592d63fd1b4f9f7f3512302c607052c6fa971b394f86", size = 3275562, upload-time = "2026-11-27T01:07:12.154Z" },
+]
+
+[[package]]
 name = "et-xmlfile"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1186,6 +1211,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "db-dtypes" },
+    { name = "diff-diff" },
     { name = "google-cloud-bigquery" },
     { name = "matplotlib" },
     { name = "openpyxl" },
@@ -1200,6 +1226,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "db-dtypes", specifier = ">=1.9.0" },
+    { name = "diff-diff", specifier = ">=4.1.0" },
     { name = "google-cloud-bigquery", specifier = ">=3.47.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "openpyxl", specifier = ">=3.1.5" },

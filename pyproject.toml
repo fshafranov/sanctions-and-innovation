@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "db-dtypes>=1.9.0",
+    "diff-diff>=4.1.0",
     "google-cloud-bigquery>=3.47.0",
     "matplotlib>=3.11.2",
     "openpyxl>=3.1.5",

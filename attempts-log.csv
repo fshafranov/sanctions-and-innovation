@@ -145,3 +145,66 @@ timestamp,actor,what,command,outcome,details,git_commit
 2026-12-09 16:34:01,run_all,pipeline run,run_all.py --only process_subclass_coverage_points,success,1 steps,0f1ea67-dirty
 2026-12-09 16:34:15,run_all,pipeline run,run_all.py --only 113_robust_contdid,success,1 steps,0f1ea67-dirty
 2026-12-09 16:34:20,run_all,pipeline run,run_all.py --only 114_explore_contdid,success,1 steps,0f1ea67-dirty
+2026-12-14 15:06:15,run_all,pipeline run,run_all.py --only clean_eu_sanctions,success,1 steps,fcce614-dirty
+2026-12-14 15:06:16,run_all,pipeline run,run_all.py --only clean_eu_import_bans,success,1 steps,fcce614-dirty
+2026-12-14 15:06:17,run_all,pipeline run,run_all.py --only process_ban_coverage,success,1 steps,fcce614-dirty
+2026-12-14 15:06:18,run_all,pipeline run,run_all.py --only process_alp_map,success,1 steps,fcce614-dirty
+2026-12-14 15:07:05,run_all,pipeline run,run_all.py --only process_sanction_lists_hs07,success,1 steps,fcce614-dirty
+2026-12-14 15:07:14,run_all,pipeline run,run_all.py --only process_sanctioner_coverage,success,1 steps,fcce614-dirty
+2026-12-14 15:07:26,run_all,pipeline run,run_all.py --only process_subclass_ban_coverage,success,1 steps,fcce614-dirty
+2026-12-14 15:07:27,run_all,pipeline run,run_all.py --only process_subclass_coverage_points,success,1 steps,fcce614-dirty
+2026-12-14 15:07:29,run_all,pipeline run,run_all.py --only process_expected_coverage,success,1 steps,fcce614-dirty
+2026-12-14 15:07:30,run_all,pipeline run,run_all.py --only process_industry_panel,success,1 steps,fcce614-dirty
+2026-12-14 15:07:34,run_all,pipeline run,run_all.py --only process_input_exposure,success,2 steps,fcce614-dirty
+2026-12-14 15:07:35,run_all,pipeline run,run_all.py --only process_input_exposure_ru,success,1 steps,fcce614-dirty
+2026-12-14 15:07:35,run_all,pipeline run,run_all.py --only process_final_panels,success,1 steps,fcce614-dirty
+2026-12-14 15:07:39,run_all,pipeline run,run_all.py --only process_map_variants,success,1 steps,fcce614-dirty
+2026-12-14 15:07:41,run_all,pipeline run,run_all.py --only process_dualuse_2022,success,1 steps,fcce614-dirty
+2026-12-14 15:07:43,run_all,pipeline run,run_all.py --only process_ban_timing_panels,success,1 steps,fcce614-dirty
+2026-12-14 15:07:43,run_all,pipeline run,run_all.py --only process_isic4_panel,success,1 steps,fcce614-dirty
+2026-12-14 15:13:23,run_all,pipeline run,run_all.py --only process_sanctioner_coverage,success,1 steps,fcce614-dirty
+2026-12-14 15:15:37,run_all,pipeline run,run_all.py --only 145_analyze,success,1 steps,fcce614-dirty
+2026-12-14 15:15:41,run_all,pipeline run,run_all.py --only 146_explore,success,1 steps,fcce614-dirty
+2026-12-14 15:19:19,run_all,pipeline run,run_all.py --only 145_analyze,success,1 steps,fcce614-dirty
+2026-12-14 15:19:20,run_all,pipeline run,run_all.py --only 146_explore,success,1 steps,fcce614-dirty
+2026-12-14 15:22:13,run_all,pipeline run,run_all.py --only 145_analyze,failure,failed at empirics/02_main_design/scripts/145_analyze_main_total_supplier.R,fcce614-dirty
+2026-12-14 15:22:15,run_all,pipeline run,run_all.py --only 146_explore,success,1 steps,fcce614-dirty
+2026-12-14 15:25:56,run_all,pipeline run,run_all.py --only 145_analyze,success,1 steps,fcce614-dirty
+2026-12-14 15:25:57,run_all,pipeline run,run_all.py --only 146_explore,success,1 steps,fcce614-dirty
+2026-12-14 15:26:36,run_all,pipeline run,run_all.py --only process_sanctioner_coverage,success,1 steps,fcce614-dirty
+2026-12-14 15:27:38,run_all,pipeline run,run_all.py --only 147_analyze,failure,failed at empirics/02_main_design/scripts/147_analyze_export_import_bans.R,fcce614-dirty
+2026-12-14 15:32:32,run_all,pipeline run,run_all.py --only 147_analyze,success,1 steps,fcce614-dirty
+2026-12-14 15:32:43,run_all,pipeline run,run_all.py --only 148_explore,success,1 steps,fcce614-dirty
+2026-12-14 15:40:52,run_all,pipeline run,run_all.py --only process_sanctioner_coverage,success,1 steps,fcce614-dirty
+2026-12-14 15:42:38,run_all,pipeline run,run_all.py --only 145_analyze,success,1 steps,fcce614-dirty
+2026-12-14 15:42:39,run_all,pipeline run,run_all.py --only 146_explore,success,1 steps,fcce614-dirty
+2026-12-14 15:47:13,run_all,pipeline run,run_all.py --only 147_analyze,success,1 steps,fcce614-dirty
+2026-12-14 15:47:15,run_all,pipeline run,run_all.py --only 148_explore,success,1 steps,fcce614-dirty
+2026-12-14 18:43:10,run_all,pipeline run,run_all.py --only 149_robust_contdid_overall_total_q1,success,1 steps,fcce614-dirty
+2026-12-14 18:44:01,run_all,pipeline run,run_all.py --only 150_robust_sdid_fields,failure,failed at empirics/03_main_robustness/scripts/150_robust_sdid_fields.R,fcce614-dirty
+2026-12-14 18:44:12,run_all,pipeline run,run_all.py --only 150_robust_sdid_fields,success,1 steps,fcce614-dirty
+2026-12-14 18:44:34,run_all,pipeline run,run_all.py --only 150_robust_sdid_fields,success,1 steps,fcce614-dirty
+2026-12-14 18:44:55,run_all,pipeline run,run_all.py --only 150_robust_sdid_fields,success,1 steps,fcce614-dirty
+2026-12-14 18:45:44,run_all,pipeline run,run_all.py --only 151_explore_sdid_fields_figure,success,1 steps,fcce614-dirty
+2026-12-14 18:45:47,run_all,pipeline run,run_all.py --only 152_explore_sdid_fields_paths_figure,success,1 steps,fcce614-dirty
+2026-12-14 18:51:20,run_all,pipeline run,run_all.py --only 150_robust_sdid_fields,success,1 steps,fcce614-dirty
+2026-12-14 18:51:21,run_all,pipeline run,run_all.py --only 151_explore_sdid_fields_figure,success,1 steps,fcce614-dirty
+2026-12-14 18:51:23,run_all,pipeline run,run_all.py --only 152_explore_sdid_fields_paths_figure,success,1 steps,fcce614-dirty
+2026-12-14 19:53:35,run_all,pipeline run,run_all.py --only 153_robust_selection_bounds,success,1 steps,fcce614-dirty
+2026-12-14 20:13:46,run_all,pipeline run,run_all.py --only 154_explore_west_trade_base_figure,success,1 steps,fcce614-dirty
+2026-12-14 20:17:01,run_all,pipeline run,run_all.py --only 155_explore_west_trade_latest_figure,success,1 steps,fcce614-dirty
+2026-12-14 20:34:24,run_all,pipeline run,run_all.py --only 153_robust_selection_bounds,success,1 steps,fcce614-dirty
+2026-12-14 20:46:57,run_all,pipeline run,run_all.py --only process_sanctioner_coverage,success,1 steps,fcce614-dirty
+2026-12-14 20:57:29,run_all,pipeline run,run_all.py --only 156_robust_subclass_total_no_health,success,1 steps,fcce614-dirty
+2026-12-14 20:57:32,run_all,pipeline run,run_all.py --only 157_explore_subclass_total_no_health_figure,success,1 steps,fcce614-dirty
+2026-12-15 20:15:51,run_all,pipeline run,run_all.py --only 158_robust_had_main,failure,failed at empirics/03_main_robustness/scripts/158_robust_had_main.py,fcce614-dirty
+2026-12-15 20:15:59,run_all,pipeline run,run_all.py --only 158_robust_had_main,success,1 steps,fcce614-dirty
+2026-12-15 20:16:17,run_all,pipeline run,run_all.py --only 159_explore_had_main_figure,failure,failed at empirics/03_main_robustness/scripts/159_explore_had_main_figure.R,fcce614-dirty
+2026-12-15 20:16:24,run_all,pipeline run,run_all.py --only 159_explore_had_main_figure,success,1 steps,fcce614-dirty
+2026-12-15 20:28:18,run_all,pipeline run,run_all.py --only 158_robust_had_main,success,1 steps,fcce614-dirty
+2026-12-15 20:28:20,run_all,pipeline run,run_all.py --only 159_explore_had_main_figure,success,1 steps,fcce614-dirty
+2026-12-15 20:28:27,run_all,pipeline run,run_all.py --only 159_explore_had_main_figure,success,1 steps,fcce614-dirty
+2026-12-15 20:31:03,run_all,pipeline run,run_all.py --only 158_robust_had_main,success,1 steps,fcce614-dirty
+2026-12-15 20:31:05,run_all,pipeline run,run_all.py --only 159_explore_had_main_figure,success,1 steps,fcce614-dirty
+2026-12-15 21:08:22,run_all,pipeline run,run_all.py --only 160_robust_had_subclass,success,1 steps,fcce614-dirty
+2026-12-15 21:08:24,run_all,pipeline run,run_all.py --only 161_explore_had_subclass_figure,success,1 steps,fcce614-dirty
