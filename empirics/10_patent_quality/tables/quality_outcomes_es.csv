@@ -1,0 +1,817 @@
+year,beta,se,sample,map,outcome,label,spec
+2015,0.036514268265499916,0.04736439080882632,all fields,industry,n,"All patents, 2015-25 (main)",count
+2016,0.025967142157408786,0.03900472474709459,all fields,industry,n,"All patents, 2015-25 (main)",count
+2017,0.020159678021140957,0.0318633035685122,all fields,industry,n,"All patents, 2015-25 (main)",count
+2018,0.01884196033912032,0.019480925078165623,all fields,industry,n,"All patents, 2015-25 (main)",count
+2019,0.0017450651347055424,0.016641410473472704,all fields,industry,n,"All patents, 2015-25 (main)",count
+2020,-0.0053670254530914716,0.012291440463442115,all fields,industry,n,"All patents, 2015-25 (main)",count
+2022,-0.050185393561763436,0.00924313831643981,all fields,industry,n,"All patents, 2015-25 (main)",count
+2023,-0.08417055569642407,0.013292716598457849,all fields,industry,n,"All patents, 2015-25 (main)",count
+2024,-0.07864683450711009,0.018559075258242918,all fields,industry,n,"All patents, 2015-25 (main)",count
+2025,-0.07736356261161492,0.025572802053989915,all fields,industry,n,"All patents, 2015-25 (main)",count
+2021,0,0,all fields,industry,n,"All patents, 2015-25 (main)",count
+2015,0.03661427805279569,0.047503692130041096,all fields,industry,n,"All patents, 2015-23",count
+2016,0.026035896284988928,0.03911504731748324,all fields,industry,n,"All patents, 2015-23",count
+2017,0.020212048598751302,0.031971069072372835,all fields,industry,n,"All patents, 2015-23",count
+2018,0.018890694713591543,0.019564366106199785,all fields,industry,n,"All patents, 2015-23",count
+2019,0.001749324190520811,0.016675531655649983,all fields,industry,n,"All patents, 2015-23",count
+2020,-0.005379801217364359,0.012318333464720329,all fields,industry,n,"All patents, 2015-23",count
+2022,-0.05028611676869639,0.00928912399884899,all fields,industry,n,"All patents, 2015-23",count
+2023,-0.08431621157113554,0.01328862820864932,all fields,industry,n,"All patents, 2015-23",count
+2021,0,0,all fields,industry,n,"All patents, 2015-23",count
+2015,0.06803811955871858,0.049028634263084875,all fields,industry,q_cited,Cited patents (3 years),count
+2016,0.07293264449518047,0.04915600576081912,all fields,industry,q_cited,Cited patents (3 years),count
+2017,0.05354455283470252,0.037393836632945196,all fields,industry,q_cited,Cited patents (3 years),count
+2018,0.03223225308507395,0.02949221984373272,all fields,industry,q_cited,Cited patents (3 years),count
+2019,0.0620673730592427,0.02592846528083708,all fields,industry,q_cited,Cited patents (3 years),count
+2020,0.02959209333078526,0.02666578727614553,all fields,industry,q_cited,Cited patents (3 years),count
+2022,-0.016838077128812586,0.017150552379596878,all fields,industry,q_cited,Cited patents (3 years),count
+2023,-0.07347636598959809,0.02030130916788315,all fields,industry,q_cited,Cited patents (3 years),count
+2021,0,0,all fields,industry,q_cited,Cited patents (3 years),count
+2015,0.027452807208244282,0.03342512452068074,all fields,industry,q_cited,Cited patents (3 years),share
+2016,0.04498929977786791,0.025418279438116628,all fields,industry,q_cited,Cited patents (3 years),share
+2017,0.030417580884626885,0.022246158759325695,all fields,industry,q_cited,Cited patents (3 years),share
+2018,0.011831718595728475,0.027031307318990346,all fields,industry,q_cited,Cited patents (3 years),share
+2019,0.05789935588413049,0.02329174140010087,all fields,industry,q_cited,Cited patents (3 years),share
+2020,0.037708820041403704,0.01877335417755057,all fields,industry,q_cited,Cited patents (3 years),share
+2022,0.031002896092977173,0.014801045402619091,all fields,industry,q_cited,Cited patents (3 years),share
+2023,0.007863097933483849,0.020064209576436995,all fields,industry,q_cited,Cited patents (3 years),share
+2021,0,0,all fields,industry,q_cited,Cited patents (3 years),share
+2015,0.09690100931506987,0.04820096558179419,all fields,industry,q_top10,Top-decile cited patents,count
+2016,0.10183292515959087,0.04816398973865133,all fields,industry,q_top10,Top-decile cited patents,count
+2017,0.08229839980233362,0.03816460029488798,all fields,industry,q_top10,Top-decile cited patents,count
+2018,0.06083021281992847,0.03259523438084413,all fields,industry,q_top10,Top-decile cited patents,count
+2019,0.08043282486621214,0.02586115498079501,all fields,industry,q_top10,Top-decile cited patents,count
+2020,0.05077740974016705,0.025721559805911183,all fields,industry,q_top10,Top-decile cited patents,count
+2022,0.027501458291828734,0.016920407309318083,all fields,industry,q_top10,Top-decile cited patents,count
+2023,-0.0654057001522268,0.020479444845237057,all fields,industry,q_top10,Top-decile cited patents,count
+2021,0,0,all fields,industry,q_top10,Top-decile cited patents,count
+2015,0.05501988384960682,0.03488248932233276,all fields,industry,q_top10,Top-decile cited patents,share
+2016,0.07212168159675783,0.02669889074476774,all fields,industry,q_top10,Top-decile cited patents,share
+2017,0.05816845215979642,0.024841215070780322,all fields,industry,q_top10,Top-decile cited patents,share
+2018,0.04077924130121073,0.029458389653568496,all fields,industry,q_top10,Top-decile cited patents,share
+2019,0.07670686195865828,0.024366232439639115,all fields,industry,q_top10,Top-decile cited patents,share
+2020,0.05878626168542373,0.01861238656326467,all fields,industry,q_top10,Top-decile cited patents,share
+2022,0.07587013653282823,0.01800093063021706,all fields,industry,q_top10,Top-decile cited patents,share
+2023,0.015808415260766276,0.020588114996196626,all fields,industry,q_top10,Top-decile cited patents,share
+2021,0,0,all fields,industry,q_top10,Top-decile cited patents,share
+2015,0.04718578420558876,0.06995371888557178,all fields,industry,q_cit3,Forward citations (3 years),count
+2016,0.038661677431911574,0.06643244518738291,all fields,industry,q_cit3,Forward citations (3 years),count
+2017,0.05046854565170597,0.057374726659535774,all fields,industry,q_cit3,Forward citations (3 years),count
+2018,-0.0010478173227018578,0.0479592403974746,all fields,industry,q_cit3,Forward citations (3 years),count
+2019,0.034267586105672945,0.041346766473803635,all fields,industry,q_cit3,Forward citations (3 years),count
+2020,-0.012380893811700239,0.04333779419470334,all fields,industry,q_cit3,Forward citations (3 years),count
+2022,-0.04097419180275355,0.034857464296791235,all fields,industry,q_cit3,Forward citations (3 years),count
+2023,-0.09492803704354491,0.042190328451736675,all fields,industry,q_cit3,Forward citations (3 years),count
+2021,0,0,all fields,industry,q_cit3,Forward citations (3 years),count
+2015,0.00983729178161142,0.049501084927182186,all fields,industry,q_cit3,Forward citations (3 years),share
+2016,0.011473757910705047,0.05139806337605991,all fields,industry,q_cit3,Forward citations (3 years),share
+2017,0.02758136680850129,0.04713947736057055,all fields,industry,q_cit3,Forward citations (3 years),share
+2018,-0.020796954782223515,0.04365931471780736,all fields,industry,q_cit3,Forward citations (3 years),share
+2019,0.02990555788859261,0.04174308527748345,all fields,industry,q_cit3,Forward citations (3 years),share
+2020,-0.0038232441184341756,0.041848326694039054,all fields,industry,q_cit3,Forward citations (3 years),share
+2022,0.007098797567115997,0.03406778311851982,all fields,industry,q_cit3,Forward citations (3 years),share
+2023,-0.012803279959807554,0.038559690237221,all fields,industry,q_cit3,Forward citations (3 years),share
+2021,0,0,all fields,industry,q_cit3,Forward citations (3 years),share
+2015,0.0753887594727926,0.05586534905262026,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2016,0.10009374892497086,0.044636745365137225,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2017,0.04820986013594679,0.04499976382038958,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2018,0.053483742429688876,0.05296753519050946,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2019,0.08573557323370368,0.0398528042984318,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2020,-0.022676931756794694,0.023709710690841334,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2022,-0.008234831021278817,0.02840032101709284,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2023,-0.06248635727917738,0.04288897142361014,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2021,0,0,all fields,industry,q_cit3x,"Forward citations, no self-citations",count
+2015,0.03117878011528186,0.04236507155661942,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2016,0.06983049379544327,0.0419381380202978,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2017,0.02334125661193527,0.04127264045312142,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2018,0.032980374375007546,0.05558325012801439,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2019,0.08074509860726915,0.044785098030411474,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2020,-0.012498956290032393,0.021447341325772775,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2022,0.0392433565321286,0.03363412753937498,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2023,0.016555516267389034,0.04581045843859258,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2021,0,0,all fields,industry,q_cit3x,"Forward citations, no self-citations",share
+2015,-0.005652461627929876,0.04656331793370864,all fields,industry,q_npl,Science-linked patents,count
+2016,-0.00452618073583795,0.039481540132239507,all fields,industry,q_npl,Science-linked patents,count
+2017,-0.043210506295844775,0.03883973298306957,all fields,industry,q_npl,Science-linked patents,count
+2018,-0.05524363368829111,0.0257640106735616,all fields,industry,q_npl,Science-linked patents,count
+2019,-0.06783359963627017,0.018273247734594412,all fields,industry,q_npl,Science-linked patents,count
+2020,-0.05430038162719302,0.02664250469659647,all fields,industry,q_npl,Science-linked patents,count
+2022,-0.036352288322409325,0.012324645203425542,all fields,industry,q_npl,Science-linked patents,count
+2023,-0.058320588361176845,0.013804827303435446,all fields,industry,q_npl,Science-linked patents,count
+2024,-0.06351411233712048,0.026007144254059374,all fields,industry,q_npl,Science-linked patents,count
+2025,-0.07010999255281739,0.03677172588802884,all fields,industry,q_npl,Science-linked patents,count
+2021,0,0,all fields,industry,q_npl,Science-linked patents,count
+2015,-0.06235915073806612,0.03258347379393614,all fields,industry,q_npl,Science-linked patents,share
+2016,-0.046184096173271856,0.024242821506147125,all fields,industry,q_npl,Science-linked patents,share
+2017,-0.056766045903098826,0.024393323243789972,all fields,industry,q_npl,Science-linked patents,share
+2018,-0.06567551706263774,0.026854785435243816,all fields,industry,q_npl,Science-linked patents,share
+2019,-0.06235671574213152,0.022562586439782463,all fields,industry,q_npl,Science-linked patents,share
+2020,-0.049053162663058356,0.0161379641205639,all fields,industry,q_npl,Science-linked patents,share
+2022,0.010468510450277179,0.013539410514990627,all fields,industry,q_npl,Science-linked patents,share
+2023,0.016589855583187894,0.017391847548785866,all fields,industry,q_npl,Science-linked patents,share
+2024,0.01086528739580982,0.02299818337719899,all fields,industry,q_npl,Science-linked patents,share
+2025,0.0038261766950913045,0.019977480125000672,all fields,industry,q_npl,Science-linked patents,share
+2021,0,0,all fields,industry,q_npl,Science-linked patents,share
+2015,0.0901231269689852,0.12015470665903082,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2016,0.049810733606973884,0.10270921684267548,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2017,-0.015960015767700036,0.11520274574554368,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2018,-0.0051861429933569014,0.08830343200036378,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2019,0.08277734625779165,0.06603351882839653,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2020,-0.09254880659330678,0.07469915426297379,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2022,0.06853023452026194,0.11211736895406861,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2023,-0.08148035177933072,0.10791041791741685,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2024,0.11533861992996755,0.11430868505335291,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2025,0.017468327510177822,0.12846397236024923,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2021,0,0,all fields,industry,q_newcomb,Patents with a new subclass pair,count
+2015,0.1329757979575645,0.12686234577879263,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2016,0.06310629757303043,0.1021471322019295,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2017,-0.041405166956131806,0.10798464513449846,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2018,-0.03369852256044792,0.08702538576665052,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2019,0.06810373173626189,0.06334383681264892,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2020,-0.08170722627420046,0.06568637931907724,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2022,0.12893506494402415,0.11196605543202594,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2023,0.010245892774628479,0.11155252768980971,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2024,0.18264778174655893,0.10328829424301957,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2025,0.08835478264896582,0.10633358746739509,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2021,0,0,all fields,industry,q_newcomb,Patents with a new subclass pair,share
+2015,0.01516407533886887,0.04696728427607621,all fields,text,n,"All patents, 2015-25 (main)",count
+2016,0.003180658433275959,0.0384933801273118,all fields,text,n,"All patents, 2015-25 (main)",count
+2017,0.024779671343252232,0.028896348954630207,all fields,text,n,"All patents, 2015-25 (main)",count
+2018,0.03521388670913945,0.01861416257712511,all fields,text,n,"All patents, 2015-25 (main)",count
+2019,0.017854556799647352,0.01601940228045136,all fields,text,n,"All patents, 2015-25 (main)",count
+2020,0.02239462167818187,0.016181994656307794,all fields,text,n,"All patents, 2015-25 (main)",count
+2022,-0.043425759225923975,0.012208749067280172,all fields,text,n,"All patents, 2015-25 (main)",count
+2023,-0.0809556242088473,0.018732678477290453,all fields,text,n,"All patents, 2015-25 (main)",count
+2024,-0.06567183824178847,0.0318757620494852,all fields,text,n,"All patents, 2015-25 (main)",count
+2025,-0.05953892859904984,0.034464495362273063,all fields,text,n,"All patents, 2015-25 (main)",count
+2021,0,0,all fields,text,n,"All patents, 2015-25 (main)",count
+2015,0.015423397441870872,0.047767586426852665,all fields,text,n,"All patents, 2015-23",count
+2016,0.003234889838691555,0.03913479764894526,all fields,text,n,"All patents, 2015-23",count
+2017,0.02520440908377289,0.02949206058093286,all fields,text,n,"All patents, 2015-23",count
+2018,0.03581893867835028,0.019068869822470552,all fields,text,n,"All patents, 2015-23",count
+2019,0.01816008826496264,0.016355318656151353,all fields,text,n,"All patents, 2015-23",count
+2020,0.022778261200294372,0.016477917758445343,all fields,text,n,"All patents, 2015-23",count
+2022,-0.044156952022189375,0.012410642595087997,all fields,text,n,"All patents, 2015-23",count
+2023,-0.08230349731954,0.018930079977970693,all fields,text,n,"All patents, 2015-23",count
+2021,0,0,all fields,text,n,"All patents, 2015-23",count
+2015,0.06882516557763448,0.05929407321849761,all fields,text,q_cited,Cited patents (3 years),count
+2016,0.04859701409515266,0.05617126654246448,all fields,text,q_cited,Cited patents (3 years),count
+2017,0.0787707974328438,0.03430345819586941,all fields,text,q_cited,Cited patents (3 years),count
+2018,0.052875175011279724,0.03435199491971809,all fields,text,q_cited,Cited patents (3 years),count
+2019,0.05270907282554903,0.03155502239900298,all fields,text,q_cited,Cited patents (3 years),count
+2020,0.0630823603400629,0.028611894400354904,all fields,text,q_cited,Cited patents (3 years),count
+2022,-0.03450610978177795,0.022978100285352084,all fields,text,q_cited,Cited patents (3 years),count
+2023,-0.08144688193827539,0.032693741856909236,all fields,text,q_cited,Cited patents (3 years),count
+2021,0,0,all fields,text,q_cited,Cited patents (3 years),count
+2015,0.05701806941568256,0.03547833091469183,all fields,text,q_cited,Cited patents (3 years),share
+2016,0.04842038663447181,0.030184850943369316,all fields,text,q_cited,Cited patents (3 years),share
+2017,0.05265986749402749,0.024055498221216953,all fields,text,q_cited,Cited patents (3 years),share
+2018,0.015623454153784674,0.02853080706548643,all fields,text,q_cited,Cited patents (3 years),share
+2019,0.03345288202023872,0.02826513466567807,all fields,text,q_cited,Cited patents (3 years),share
+2020,0.0442859922453002,0.02113053930004375,all fields,text,q_cited,Cited patents (3 years),share
+2022,0.006717561533139687,0.025093748674257114,all fields,text,q_cited,Cited patents (3 years),share
+2023,-0.0017070116861859184,0.025631741238250388,all fields,text,q_cited,Cited patents (3 years),share
+2021,0,0,all fields,text,q_cited,Cited patents (3 years),share
+2015,0.1075805123827126,0.06147569754705529,all fields,text,q_top10,Top-decile cited patents,count
+2016,0.0872406154012512,0.06179644371662645,all fields,text,q_top10,Top-decile cited patents,count
+2017,0.1175810357773809,0.037871436152674215,all fields,text,q_top10,Top-decile cited patents,count
+2018,0.09154242126545276,0.041636512852782914,all fields,text,q_top10,Top-decile cited patents,count
+2019,0.07927520091164453,0.030876181242933093,all fields,text,q_top10,Top-decile cited patents,count
+2020,0.09382454080969946,0.029590866975089367,all fields,text,q_top10,Top-decile cited patents,count
+2022,0.016439927920558817,0.02702453577468547,all fields,text,q_top10,Top-decile cited patents,count
+2023,-0.08708084712087226,0.0332382262801132,all fields,text,q_top10,Top-decile cited patents,count
+2021,0,0,all fields,text,q_top10,Top-decile cited patents,count
+2015,0.09502182486156256,0.03886456028831295,all fields,text,q_top10,Top-decile cited patents,share
+2016,0.08629629152649099,0.038479971764818786,all fields,text,q_top10,Top-decile cited patents,share
+2017,0.09104671745812348,0.02864901207048615,all fields,text,q_top10,Top-decile cited patents,share
+2018,0.0552798185544128,0.03398574213351258,all fields,text,q_top10,Top-decile cited patents,share
+2019,0.060299685733373805,0.028995697096927158,all fields,text,q_top10,Top-decile cited patents,share
+2020,0.07457318849746153,0.02460991510883749,all fields,text,q_top10,Top-decile cited patents,share
+2022,0.05821909358569138,0.026931960543436884,all fields,text,q_top10,Top-decile cited patents,share
+2023,-0.004943103552406555,0.02770787327196818,all fields,text,q_top10,Top-decile cited patents,share
+2021,0,0,all fields,text,q_top10,Top-decile cited patents,share
+2015,0.06311218347244611,0.0664618124837362,all fields,text,q_cit3,Forward citations (3 years),count
+2016,0.044282875255169434,0.061767798434716095,all fields,text,q_cit3,Forward citations (3 years),count
+2017,0.08873843018749242,0.04440085340719872,all fields,text,q_cit3,Forward citations (3 years),count
+2018,0.02520738568994947,0.04299958825347762,all fields,text,q_cit3,Forward citations (3 years),count
+2019,0.027455968356862155,0.04044040713113086,all fields,text,q_cit3,Forward citations (3 years),count
+2020,0.019969781783477622,0.0366509049494191,all fields,text,q_cit3,Forward citations (3 years),count
+2022,-0.05537147805360941,0.03316819734295516,all fields,text,q_cit3,Forward citations (3 years),count
+2023,-0.10743937966863949,0.04690234267866391,all fields,text,q_cit3,Forward citations (3 years),count
+2021,0,0,all fields,text,q_cit3,Forward citations (3 years),count
+2015,0.054147567363128965,0.04710873328412796,all fields,text,q_cit3,Forward citations (3 years),share
+2016,0.04400026292380909,0.04763347384458146,all fields,text,q_cit3,Forward citations (3 years),share
+2017,0.06068322315848378,0.04077566730659581,all fields,text,q_cit3,Forward citations (3 years),share
+2018,-0.013590948324355208,0.03872297594608755,all fields,text,q_cit3,Forward citations (3 years),share
+2019,0.006678647716848056,0.042208224630408665,all fields,text,q_cit3,Forward citations (3 years),share
+2020,1.2778126674561213e-4,0.0350156718145498,all fields,text,q_cit3,Forward citations (3 years),share
+2022,-0.014867706408799839,0.03795120655806185,all fields,text,q_cit3,Forward citations (3 years),share
+2023,-0.02678811461398175,0.04306064269905118,all fields,text,q_cit3,Forward citations (3 years),share
+2021,0,0,all fields,text,q_cit3,Forward citations (3 years),share
+2015,0.05619966356075872,0.06921987362571232,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2016,0.0679157062538023,0.06073706915958404,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2017,0.0805590243308179,0.04737334212396615,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2018,0.07042235168084818,0.05263036438804638,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2019,0.052808805115291305,0.04269431883252918,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2020,0.01272384267168191,0.032191385562134356,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2022,-0.05674468873201349,0.03119735957521166,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2023,-0.11983687949376137,0.0501461250698511,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2021,0,0,all fields,text,q_cit3x,"Forward citations, no self-citations",count
+2015,0.039985319170856695,0.05206297195595397,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2016,0.0664904721382948,0.04919695445919394,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2017,0.05181689631607248,0.045733090087677133,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2018,0.031605604649861674,0.05163160252604688,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2019,0.03221278947331692,0.0463704436528703,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2020,-0.0055997440704822835,0.02566673008270559,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2022,-0.015584630651841153,0.03495953870308693,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2023,-0.03856342331797599,0.048391736072750366,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2021,0,0,all fields,text,q_cit3x,"Forward citations, no self-citations",share
+2015,-0.022668309406230398,0.05949208754720659,all fields,text,q_npl,Science-linked patents,count
+2016,-0.040620324732638845,0.05339023454992768,all fields,text,q_npl,Science-linked patents,count
+2017,-0.05349797921849102,0.053781811225646375,all fields,text,q_npl,Science-linked patents,count
+2018,-0.08949412533390325,0.03843553875301708,all fields,text,q_npl,Science-linked patents,count
+2019,-0.09085185047554027,0.023018337492640092,all fields,text,q_npl,Science-linked patents,count
+2020,-0.04611941146869283,0.03199834134964868,all fields,text,q_npl,Science-linked patents,count
+2022,-0.05037972227536744,0.02179047289092561,all fields,text,q_npl,Science-linked patents,count
+2023,-0.07058880660793834,0.02349214873508393,all fields,text,q_npl,Science-linked patents,count
+2024,-0.0865826736303992,0.03930295674899379,all fields,text,q_npl,Science-linked patents,count
+2025,-0.09927688019255713,0.04847701761013276,all fields,text,q_npl,Science-linked patents,count
+2021,0,0,all fields,text,q_npl,Science-linked patents,count
+2015,-0.0762568184125788,0.03857813538327422,all fields,text,q_npl,Science-linked patents,share
+2016,-0.07477616422175773,0.03054035991377845,all fields,text,q_npl,Science-linked patents,share
+2017,-0.07131318135838575,0.030727748067742203,all fields,text,q_npl,Science-linked patents,share
+2018,-0.11520033652545764,0.03515049296122682,all fields,text,q_npl,Science-linked patents,share
+2019,-0.09611446215707779,0.027977509671914553,all fields,text,q_npl,Science-linked patents,share
+2020,-0.06473032050406598,0.020223493168885866,all fields,text,q_npl,Science-linked patents,share
+2022,0.005956130804140449,0.021955818875930955,all fields,text,q_npl,Science-linked patents,share
+2023,0.025612645354091544,0.021694999471523486,all fields,text,q_npl,Science-linked patents,share
+2024,0.00602740550375996,0.02357742485024009,all fields,text,q_npl,Science-linked patents,share
+2025,-0.010222198814473967,0.02867449542682415,all fields,text,q_npl,Science-linked patents,share
+2021,0,0,all fields,text,q_npl,Science-linked patents,share
+2015,-0.0036407900326229092,0.09013603848624573,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2016,-0.046032156987656,0.07495582196150992,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2017,0.015153768565738357,0.09370043335829341,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2018,-0.01835435688966583,0.07147522894835177,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2019,0.032702866099386524,0.05504569954801828,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2020,-0.023651999491766634,0.08288304770980427,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2022,-0.017003281154291394,0.07338050725018366,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2023,-0.14433872809926337,0.07982344841608964,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2024,0.013821540048160164,0.07738337395780187,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2025,-0.018329300067473242,0.11013398676075635,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2021,0,0,all fields,text,q_newcomb,Patents with a new subclass pair,count
+2015,0.032736511974031574,0.08757490617245253,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2016,-0.020527469407126575,0.07149871836667383,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2017,-0.019829109553883312,0.10209080906880036,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2018,-0.06014834247846321,0.06678591452927993,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2019,0.002444801944907371,0.051988673002636494,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2020,-0.05675587266603613,0.07694367752548664,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2022,0.004744787084579483,0.0782186853427852,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2023,-0.1097718595001026,0.0865435572212782,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2024,0.026633498495918617,0.06982718077359568,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2025,-0.020732825515598824,0.09422947775459789,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2021,0,0,all fields,text,q_newcomb,Patents with a new subclass pair,share
+2015,0.01918614490537133,0.05214427032122024,all fields,alp,n,"All patents, 2015-25 (main)",count
+2016,0.018194954575837526,0.0402562891169188,all fields,alp,n,"All patents, 2015-25 (main)",count
+2017,0.031495491070588036,0.028226517038266168,all fields,alp,n,"All patents, 2015-25 (main)",count
+2018,0.023786621736974184,0.019714891550614934,all fields,alp,n,"All patents, 2015-25 (main)",count
+2019,0.014435229171716954,0.016284900208296205,all fields,alp,n,"All patents, 2015-25 (main)",count
+2020,0.006408183323946062,0.015538770406952809,all fields,alp,n,"All patents, 2015-25 (main)",count
+2022,-0.05276710072125284,0.012967446303222035,all fields,alp,n,"All patents, 2015-25 (main)",count
+2023,-0.08333515218203408,0.01843877024715579,all fields,alp,n,"All patents, 2015-25 (main)",count
+2024,-0.07468522152042231,0.031647536284942275,all fields,alp,n,"All patents, 2015-25 (main)",count
+2025,-0.07504779291538397,0.0363177921037869,all fields,alp,n,"All patents, 2015-25 (main)",count
+2021,0,0,all fields,alp,n,"All patents, 2015-25 (main)",count
+2015,0.01950259561423607,0.05297755230101728,all fields,alp,n,"All patents, 2015-23",count
+2016,0.01849498678114826,0.04091740584915539,all fields,alp,n,"All patents, 2015-23",count
+2017,0.03201647496048354,0.028781902949968383,all fields,alp,n,"All patents, 2015-23",count
+2018,0.024179376658993244,0.020100589947915595,all fields,alp,n,"All patents, 2015-23",count
+2019,0.014673053073383284,0.01657033649955126,all fields,alp,n,"All patents, 2015-23",count
+2020,0.0065135597068625185,0.015786102223100264,all fields,alp,n,"All patents, 2015-23",count
+2022,-0.05362266574369248,0.013169916075432301,all fields,alp,n,"All patents, 2015-23",count
+2023,-0.08467646599928874,0.018643937908887093,all fields,alp,n,"All patents, 2015-23",count
+2021,0,0,all fields,alp,n,"All patents, 2015-23",count
+2015,0.0779156950679906,0.0613327214803205,all fields,alp,q_cited,Cited patents (3 years),count
+2016,0.06400648045347727,0.053922798488522584,all fields,alp,q_cited,Cited patents (3 years),count
+2017,0.073698419931171,0.03458952569184104,all fields,alp,q_cited,Cited patents (3 years),count
+2018,0.03718801371233446,0.03117730770657136,all fields,alp,q_cited,Cited patents (3 years),count
+2019,0.04503667938160784,0.03100881775634838,all fields,alp,q_cited,Cited patents (3 years),count
+2020,0.04085303727967162,0.02731397617827659,all fields,alp,q_cited,Cited patents (3 years),count
+2022,-0.03263870257015671,0.021108573714908405,all fields,alp,q_cited,Cited patents (3 years),count
+2023,-0.08664350019130113,0.027782173754556907,all fields,alp,q_cited,Cited patents (3 years),count
+2021,0,0,all fields,alp,q_cited,Cited patents (3 years),count
+2015,0.06022509615299727,0.037639349797551354,all fields,alp,q_cited,Cited patents (3 years),share
+2016,0.04748183875650398,0.0256709615946227,all fields,alp,q_cited,Cited patents (3 years),share
+2017,0.04101299914584243,0.0234134975670539,all fields,alp,q_cited,Cited patents (3 years),share
+2018,0.010549029886598824,0.02959008907503134,all fields,alp,q_cited,Cited patents (3 years),share
+2019,0.029001222233894283,0.025616601717963552,all fields,alp,q_cited,Cited patents (3 years),share
+2020,0.03736341580753493,0.01926928184113799,all fields,alp,q_cited,Cited patents (3 years),share
+2022,0.016448637028693452,0.021966566905445784,all fields,alp,q_cited,Cited patents (3 years),share
+2023,-0.005210698854593781,0.023575126409693028,all fields,alp,q_cited,Cited patents (3 years),share
+2021,0,0,all fields,alp,q_cited,Cited patents (3 years),share
+2015,0.12102585045428385,0.061281702465171256,all fields,alp,q_top10,Top-decile cited patents,count
+2016,0.10691181314944781,0.05306501708600433,all fields,alp,q_top10,Top-decile cited patents,count
+2017,0.11674608286180499,0.03287767621763549,all fields,alp,q_top10,Top-decile cited patents,count
+2018,0.07970873950926703,0.03632864013769736,all fields,alp,q_top10,Top-decile cited patents,count
+2019,0.06671078244651962,0.026863644453250086,all fields,alp,q_top10,Top-decile cited patents,count
+2020,0.06903365554189286,0.026301548533947904,all fields,alp,q_top10,Top-decile cited patents,count
+2022,0.02244883570295493,0.025267843811205115,all fields,alp,q_top10,Top-decile cited patents,count
+2023,-0.08376724721785678,0.029549304401493417,all fields,alp,q_top10,Top-decile cited patents,count
+2021,0,0,all fields,alp,q_top10,Top-decile cited patents,count
+2015,0.10265394624571442,0.04491943419178082,all fields,alp,q_top10,Top-decile cited patents,share
+2016,0.08907384779917321,0.03004354751677006,all fields,alp,q_top10,Top-decile cited patents,share
+2017,0.08336671542789736,0.02474851960603059,all fields,alp,q_top10,Top-decile cited patents,share
+2018,0.054469538293292624,0.03286233469954702,all fields,alp,q_top10,Top-decile cited patents,share
+2019,0.051589531255113216,0.02546533260684315,all fields,alp,q_top10,Top-decile cited patents,share
+2020,0.06534986940368309,0.020778462994468408,all fields,alp,q_top10,Top-decile cited patents,share
+2022,0.07294922745688272,0.02234058161262241,all fields,alp,q_top10,Top-decile cited patents,share
+2023,-2.1077148947801216e-4,0.024776748277857367,all fields,alp,q_top10,Top-decile cited patents,share
+2021,0,0,all fields,alp,q_top10,Top-decile cited patents,share
+2015,0.0786182113174909,0.06782431012117192,all fields,alp,q_cit3,Forward citations (3 years),count
+2016,0.05150211116990014,0.0600108984914664,all fields,alp,q_cit3,Forward citations (3 years),count
+2017,0.07837544414995501,0.047239780775125875,all fields,alp,q_cit3,Forward citations (3 years),count
+2018,0.009059888819971572,0.043803042689493484,all fields,alp,q_cit3,Forward citations (3 years),count
+2019,0.014249076081192441,0.04205847026802403,all fields,alp,q_cit3,Forward citations (3 years),count
+2020,0.0016238147593178598,0.03519909186243921,all fields,alp,q_cit3,Forward citations (3 years),count
+2022,-0.04636478214848795,0.031181858946757703,all fields,alp,q_cit3,Forward citations (3 years),count
+2023,-0.10916106681070001,0.0425616113942652,all fields,alp,q_cit3,Forward citations (3 years),count
+2021,0,0,all fields,alp,q_cit3,Forward citations (3 years),count
+2015,0.06587980030516027,0.046446105842884396,all fields,alp,q_cit3,Forward citations (3 years),share
+2016,0.03645081277045205,0.04228604982576083,all fields,alp,q_cit3,Forward citations (3 years),share
+2017,0.04601092740411981,0.04070563306353079,all fields,alp,q_cit3,Forward citations (3 years),share
+2018,-0.01817444965028136,0.04029254339680047,all fields,alp,q_cit3,Forward citations (3 years),share
+2019,-0.002103278184379387,0.038005504963055006,all fields,alp,q_cit3,Forward citations (3 years),share
+2020,-0.001888391614407521,0.03464360182839518,all fields,alp,q_cit3,Forward citations (3 years),share
+2022,0.0021792159304535458,0.03371557267078389,all fields,alp,q_cit3,Forward citations (3 years),share
+2023,-0.026744806051863246,0.03877560896994081,all fields,alp,q_cit3,Forward citations (3 years),share
+2021,0,0,all fields,alp,q_cit3,Forward citations (3 years),share
+2015,0.06953539758283393,0.06774622365314231,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2016,0.07289265709748217,0.05511401516045749,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2017,0.06800956454613731,0.049255246581670874,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2018,0.03734949206385706,0.04829524082229862,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2019,0.03201509098790496,0.04259072933886654,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2020,-0.020047695314177896,0.026020147874307852,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2022,-0.049968929741246386,0.028081356578859375,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2023,-0.12678429037005304,0.048648474024669736,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2021,0,0,all fields,alp,q_cit3x,"Forward citations, no self-citations",count
+2015,0.0468017174097152,0.047091025487494935,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2016,0.05338082621136173,0.044969994756818836,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2017,0.03290828509533739,0.04797574305529168,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2018,0.009600111723624856,0.05001425635384223,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2019,0.01552441375525914,0.04274780080547796,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2020,-0.021360079042051623,0.025130869374472602,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2022,-6.235992493941675e-4,0.03327152324123356,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2023,-0.044635571089772105,0.04912587945202449,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2021,0,0,all fields,alp,q_cit3x,"Forward citations, no self-citations",share
+2015,-0.013331459370308225,0.054650176868146175,all fields,alp,q_npl,Science-linked patents,count
+2016,-0.01611242380651302,0.04878287804258641,all fields,alp,q_npl,Science-linked patents,count
+2017,-0.04297543820663366,0.04519900240043208,all fields,alp,q_npl,Science-linked patents,count
+2018,-0.09565876398523224,0.03376722628965792,all fields,alp,q_npl,Science-linked patents,count
+2019,-0.09963324885849727,0.017319360781453422,all fields,alp,q_npl,Science-linked patents,count
+2020,-0.0659400628198685,0.03241979001932188,all fields,alp,q_npl,Science-linked patents,count
+2022,-0.042160313596229584,0.020486522485367014,all fields,alp,q_npl,Science-linked patents,count
+2023,-0.08432749895671997,0.020275776644968012,all fields,alp,q_npl,Science-linked patents,count
+2024,-0.09487233661383174,0.03388073699734383,all fields,alp,q_npl,Science-linked patents,count
+2025,-0.11392569079481088,0.0463088531563678,all fields,alp,q_npl,Science-linked patents,count
+2021,0,0,all fields,alp,q_npl,Science-linked patents,count
+2015,-0.08605002412809398,0.03449455785807526,all fields,alp,q_npl,Science-linked patents,share
+2016,-0.07393602898107372,0.02618261413036396,all fields,alp,q_npl,Science-linked patents,share
+2017,-0.07850871780334745,0.02450394468300653,all fields,alp,q_npl,Science-linked patents,share
+2018,-0.10903599043751835,0.03008585332890504,all fields,alp,q_npl,Science-linked patents,share
+2019,-0.10425500213032318,0.021929288999687727,all fields,alp,q_npl,Science-linked patents,share
+2020,-0.06826548215420879,0.018437303346790918,all fields,alp,q_npl,Science-linked patents,share
+2022,0.017871352904809734,0.019209455525951106,all fields,alp,q_npl,Science-linked patents,share
+2023,0.008913685059100153,0.02366322791641669,all fields,alp,q_npl,Science-linked patents,share
+2024,0.0033899806329508626,0.026359157705028412,all fields,alp,q_npl,Science-linked patents,share
+2025,-0.010397242181026724,0.029176529051955672,all fields,alp,q_npl,Science-linked patents,share
+2021,0,0,all fields,alp,q_npl,Science-linked patents,share
+2015,-0.06211942799019581,0.1141630523770084,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2016,0.024524474875001562,0.09760063342147993,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2017,0.01879551906079059,0.10122640115505192,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2018,-3.9795790072828796e-4,0.06954359716076355,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2019,-0.004236275726304584,0.06343070429688526,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2020,-0.03225581758499431,0.07840785173920452,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2022,0.06654263379259441,0.0691365503752638,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2023,-0.12257396017104247,0.09064561044603334,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2024,0.053527474983298115,0.07692388455971927,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2025,0.01834362449448665,0.10144444317719273,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2021,0,0,all fields,alp,q_newcomb,Patents with a new subclass pair,count
+2015,0.005717279423477925,0.08689600037760528,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2016,0.06628753970470248,0.08546546938682227,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2017,0.006435678449909998,0.10408324986654106,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2018,0.004892123710504376,0.06348549819399237,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2019,-0.007408735330966601,0.05078776013077244,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2020,-0.033422900849981285,0.06793724426365,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2022,0.11353197435424105,0.07206866112618036,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2023,-0.0736928239285558,0.09052925136642181,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2024,0.08388892306750048,0.07311679417033917,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2025,0.04107970392111426,0.08534896967000478,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2021,0,0,all fields,alp,q_newcomb,Patents with a new subclass pair,share
+2015,-0.06737652404829399,0.036035991723096766,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2016,-0.0521686790832014,0.022739750712122087,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2017,-0.009600898577584754,0.024053060643347515,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2018,0.01497454708295419,0.016898910017120725,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2019,-0.0037729805948464226,0.015256753888339499,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2020,-0.02071902893363839,0.012440791328440733,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2022,-0.034163593818928154,0.014980361789824809,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2023,-0.03033254543154246,0.015488734023106557,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2024,-0.00954907410701113,0.020552885934735934,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2025,0.003850963802333386,0.01639919273037101,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2021,0,0,without health (fields 13-16),industry,n,"All patents, 2015-25 (main)",count
+2015,-0.06771006375081898,0.036303110959016956,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2016,-0.05242944635915696,0.022872926133020166,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2017,-0.00965009218668528,0.02415940753363836,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2018,0.015052254607673836,0.016959439102224624,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2019,-0.003792373157374432,0.015326744152553484,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2020,-0.020824541391392292,0.012529162758145288,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2022,-0.03433623307664025,0.015055923169489737,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2023,-0.03048616877893339,0.015562035301859432,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2021,0,0,without health (fields 13-16),industry,n,"All patents, 2015-23",count
+2015,-0.08983632232374353,0.08521887815249887,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2016,-0.05083393013161905,0.06084425864937993,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2017,0.03160379830833889,0.04969151676889971,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2018,0.014662579732494938,0.053283737172210334,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2019,0.037340816371229296,0.033001320246220656,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2020,-0.021211192530399724,0.03983013749167737,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2022,-0.023020112215512104,0.028458127451964965,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2023,0.020231179290202593,0.03871361047079794,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2021,0,0,without health (fields 13-16),industry,q_cited,Cited patents (3 years),count
+2015,-0.026030057442041545,0.06053806880507133,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2016,0.001910049887521234,0.050757341963048756,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2017,0.041534781802460605,0.05596509714065102,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2018,1.0527777330327989e-4,0.05099792242728642,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2019,0.04066643417398122,0.03336343166619979,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2020,-0.001975398979026575,0.036488156103598075,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2022,0.009215251261865861,0.022311220110412217,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2023,0.050667383279911916,0.03079469572593294,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2021,0,0,without health (fields 13-16),industry,q_cited,Cited patents (3 years),share
+2015,-0.04885951687269133,0.07513688842651159,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2016,-0.009319346799014212,0.052648902633660954,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2017,0.07425322334766729,0.042160939799341775,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2018,0.05708086419555277,0.048856437988046675,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2019,0.061238521549888056,0.02478371774008858,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2020,0.007584300681802131,0.030942696705870437,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2022,0.020214212620962433,0.03175409934313866,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2023,0.04222239097961087,0.032011810816018886,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2021,0,0,without health (fields 13-16),industry,q_top10,Top-decile cited patents,count
+2015,0.01506839730447458,0.05465058567916812,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2016,0.04220022049493263,0.045521015142742906,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2017,0.08298457703556873,0.04792652717475964,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2018,0.04355300615528074,0.044742919539193175,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2019,0.06556977499618263,0.028894972440362824,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2020,0.026486372506698167,0.030311202157439158,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2022,0.05382669292441284,0.02981152772869559,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2023,0.07253501639114711,0.025793596961320293,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2021,0,0,without health (fields 13-16),industry,q_top10,Top-decile cited patents,share
+2015,-0.1537989852914196,0.14212251380605895,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2016,-0.13070105850203065,0.13278359466483877,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2017,-0.050281948739810074,0.12679528098814694,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2018,-0.07503540836627194,0.11338295710698743,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2019,-0.011418800920125302,0.09160833054429697,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2020,-0.09491499004836428,0.10920806638906118,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2022,-0.07419388489146285,0.0695755316933507,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2023,-0.058080793378649215,0.09391835817134296,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2021,0,0,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),count
+2015,-0.08432000161896208,0.11763177912794759,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2016,-0.07572759738918634,0.12791684705554104,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2017,-0.03658738965867544,0.13174245959350037,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2018,-0.087281616143359525,0.11075500892278528,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2019,-0.008192352519501553,0.09456545237078441,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2020,-0.07333827469835413,0.10629699839001154,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2022,-0.042060548719283504,0.06847191021947807,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2023,-0.02574308266082613,0.08683691973196801,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2021,0,0,without health (fields 13-16),industry,q_cit3,Forward citations (3 years),share
+2015,-0.09961103488578005,0.09033895937924621,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2016,-0.041489234936917405,0.08102608118619375,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2017,0.03461479744227258,0.0702983548449647,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2018,0.033968395302354196,0.06502589634402244,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2019,0.06818846926214102,0.04465458315606538,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2020,-0.038612166695803744,0.05521183599131325,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2022,-0.02554609814746462,0.03339306522065856,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2023,0.003500548923613494,0.059300951399949564,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2021,0,0,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",count
+2015,-0.034544983170656574,0.067381226934119,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2016,0.013069834466746186,0.07225324196512582,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2017,0.04703596899656676,0.07673264556635943,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2018,0.021801102873275992,0.061941954693390144,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2019,0.07330757292025145,0.04466112783053678,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2020,-0.016930301347648703,0.050984454630311635,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2022,0.007454869780312557,0.03591068731975007,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2023,0.03444781473571825,0.04997566265870161,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2021,0,0,without health (fields 13-16),industry,q_cit3x,"Forward citations, no self-citations",share
+2015,-0.06452997585311807,0.028998985915469608,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2016,-0.07277526092881084,0.024074142740908903,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2017,-0.08622451013574028,0.026482903127581718,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2018,-0.05871844818311996,0.02343151027045762,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2019,-0.05943642310602804,0.019350520643919907,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2020,-0.05445662862956915,0.01743638629405257,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2022,-0.0060331416068670676,0.018981000911911693,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2023,0.014994753139531053,0.014235058491838048,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2024,0.013123842345138404,0.01947357271026773,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2025,0.030866268750174723,0.026259787077685833,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2021,0,0,without health (fields 13-16),industry,q_npl,Science-linked patents,count
+2015,-0.04772432268742133,0.02780451463745172,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2016,-0.03740770850932546,0.020361766615660668,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2017,-0.05545351376980285,0.021653404644578638,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2018,-0.06751645982880661,0.01996750400135397,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2019,-0.0446685339015876,0.017708507375951293,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2020,-0.03006289464212977,0.013764817170941428,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2022,0.017399826304080827,0.015010668729575696,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2023,0.03055224590382513,0.014281844391135666,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2024,0.023509689887052543,0.018145649537898392,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2025,0.020789380371582723,0.02068277626964608,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2021,0,0,without health (fields 13-16),industry,q_npl,Science-linked patents,share
+2015,-0.08585919818325491,0.14000309266265115,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2016,-0.020788089330179678,0.11131689025882274,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2017,-0.07953884854363436,0.10394385614954384,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2018,-0.06526255413609208,0.09171009939077769,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2019,0.030660128967011382,0.08514556396002815,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2020,-0.1357529108336113,0.11323180301417606,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2022,-0.02284588406278222,0.115064291587884,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2023,-0.07599857137833882,0.10879356299709399,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2024,0.06212541770190763,0.1121841453552939,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2025,0.13247740715254808,0.09219655611382994,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2021,0,0,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,count
+2015,0.04744671877555681,0.12345843394109478,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2016,0.05728112421401074,0.08612181828211583,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2017,-0.07899609061125597,0.10779221509741775,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2018,-0.08218476771071079,0.08716256930824057,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2019,0.026009873115054677,0.07192613117420465,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2020,-0.11452169650536907,0.10146044807454277,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2022,0.023214806963031798,0.1104541878460467,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2023,-0.028106512742367237,0.10837802553134934,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2024,0.0738967516478822,0.09988712912397822,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2025,0.13536837321659073,0.08814831118596733,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2021,0,0,without health (fields 13-16),industry,q_newcomb,Patents with a new subclass pair,share
+2015,-0.05441073073439308,0.02925704311138471,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2016,-0.05508167531621193,0.019003812939453205,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2017,0.0045461466373964005,0.019626866811324598,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2018,0.034960477971786336,0.017491882724755256,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2019,0.023595540991431845,0.016250132073083713,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2020,0.03173269216811446,0.01919291780959324,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2022,-0.011400935488476767,0.01515604396374624,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2023,-0.019559993828375317,0.023884808985465193,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2024,0.0063139593095638095,0.035415679952692396,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2025,0.016424274990809763,0.028907057562639893,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2021,0,0,without health (fields 13-16),text,n,"All patents, 2015-25 (main)",count
+2015,-0.05497273025294211,0.029663229127620847,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2016,-0.05565071686140583,0.019235020365605506,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2017,0.004592231655987301,0.01981993672006734,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2018,0.03531108470690271,0.017708283137586073,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2019,0.023833146525481963,0.016458100607691966,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2020,0.03205130328181463,0.019488486292300447,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2022,-0.01151712812226268,0.015300345179999056,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2023,-0.01975986959144785,0.024163248073030105,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2021,0,0,without health (fields 13-16),text,n,"All patents, 2015-23",count
+2015,-0.025710171046105408,0.05104874632657787,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2016,-0.045600176919941185,0.04808594163498981,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2017,0.06122662173025184,0.036807737503333646,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2018,0.03939916922651386,0.04568168878521061,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2019,0.01104576241448726,0.03401595298745906,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2020,0.046828955331181005,0.030531431654412137,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2022,-0.040683586662993355,0.03014272771569681,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2023,-0.015504400292453618,0.042202452389108705,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2021,0,0,without health (fields 13-16),text,q_cited,Cited patents (3 years),count
+2015,0.03243545302891539,0.04974252927010778,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2016,0.012103679595442698,0.04598023538724396,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2017,0.055679627901856134,0.037308633945421124,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2018,0.003339450355960728,0.03954220729276402,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2019,-0.012245299656193932,0.03719395493368969,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2020,0.016969293244733338,0.02270054000956382,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2022,-0.02993476589567812,0.032560797749637625,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2023,0.00566381549130678,0.03867967375281401,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2021,0,0,without health (fields 13-16),text,q_cited,Cited patents (3 years),share
+2015,0.012618300297177087,0.05278391020170323,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2016,-0.007301545644239592,0.056905234255774456,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2017,0.09967749492307619,0.04067554124533073,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2018,0.07782031539235906,0.053612798119577906,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2019,0.03631448043058579,0.030837319802291256,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2020,0.07721699763623513,0.031785685539823895,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2022,-0.0026269260337992636,0.03577550384731463,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2023,-0.025373097832142935,0.04517249665579476,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2021,0,0,without health (fields 13-16),text,q_top10,Top-decile cited patents,count
+2015,0.07050449003441898,0.0526103899826387,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2016,0.05013650615579422,0.054643563775355314,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2017,0.09402609245140249,0.041569757325831076,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2018,0.043197461276416,0.04538451646558404,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2019,0.01322038495976933,0.036658470234399276,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2020,0.04655194428149806,0.02801704147872075,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2022,0.009229474988716383,0.03402910023925683,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2023,-0.0029362562494496154,0.04395556036777805,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2021,0,0,without health (fields 13-16),text,q_top10,Top-decile cited patents,share
+2015,-0.03174101258940462,0.06488180846490176,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2016,-0.040953969870504835,0.06592504775342824,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2017,0.04896200520607259,0.051666354120606856,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2018,0.00512672255522943,0.06027071989921587,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2019,-0.010197056303749976,0.05053556574501172,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2020,0.010412478232104387,0.04871405712164762,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2022,-0.060496058024184944,0.042120755483189505,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2023,-0.05343080816385525,0.06186706306698195,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2021,0,0,without health (fields 13-16),text,q_cit3,Forward citations (3 years),count
+2015,0.027844567734790777,0.06717999367962856,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2016,0.015003990512107839,0.06646540340673095,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2017,0.040889282793221626,0.056427262083450495,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2018,-0.03310110269306405,0.05681432763212371,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2019,-0.03544107512979786,0.057588942658515156,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2020,-0.02093286345009377,0.04468288085230164,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2022,-0.051226744277473195,0.04994423267556874,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2023,-0.03091335564318994,0.05540108466045718,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2021,0,0,without health (fields 13-16),text,q_cit3,Forward citations (3 years),share
+2015,-0.0627718966562977,0.0704656190576953,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2016,-0.04772647797254083,0.06945700493611363,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2017,0.06423200723388377,0.05825615245661892,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2018,0.040172583437393106,0.06645602585970749,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2019,-0.009972899924027443,0.05204935946895687,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2020,0.037017376644162985,0.047862650424408903,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2022,-0.0930741287225376,0.04230511387196992,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2023,-0.10897860759364394,0.07250899129077919,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2021,0,0,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",count
+2015,-0.0056090167818388615,0.07678852708347932,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2016,0.009793733895581566,0.07100244137471809,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2017,0.057249781731700214,0.06018933536846441,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2018,0.002639831099811295,0.0631559398855875,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2019,-0.03378814873598655,0.06033027260699257,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2020,0.005240859682697364,0.038667186989295485,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2022,-0.08254956835536471,0.04565778157186723,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2023,-0.08274202605462193,0.06349234341532924,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2021,0,0,without health (fields 13-16),text,q_cit3x,"Forward citations, no self-citations",share
+2015,-0.08458331619130145,0.05251207307226367,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2016,-0.1312658654384931,0.039642615738494015,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2017,-0.08144230017704228,0.06545920455242239,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2018,-0.10447654215861607,0.0393529422622478,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2019,-0.06945373460657998,0.04211780869170225,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2020,-0.02046425682517028,0.0473501438197522,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2022,-0.019085460869616738,0.029987132313219856,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2023,0.0012366974684983566,0.027261504145867133,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2024,-0.01783095582383242,0.04310651791235745,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2025,-0.026902421287646066,0.05458804740525687,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2021,0,0,without health (fields 13-16),text,q_npl,Science-linked patents,count
+2015,-0.04779048104652901,0.06314268399963463,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2016,-0.07191997624009966,0.03911738423554445,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2017,-0.054143715595189865,0.048950424510632196,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2018,-0.1331286371707365,0.03335541146107301,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2019,-0.08031797639666355,0.033683345855433235,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2020,-0.042012443821415536,0.02420890768080798,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2022,-0.0023521741161601772,0.029917369718774418,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2023,0.02744076425862564,0.026347521930047992,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2024,-0.0012302601650734657,0.030615555256566285,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2025,-0.020054662310635775,0.03706001881717408,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2021,0,0,without health (fields 13-16),text,q_npl,Science-linked patents,share
+2015,-0.07696801118346196,0.0817420914271023,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2016,-0.0800058144082731,0.07223571014334731,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2017,0.0011167986750669767,0.09131017954615143,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2018,-0.03608884267295347,0.0678389249839906,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2019,0.0022719860041627016,0.05882802201955785,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2020,-0.015254221735709644,0.08407960813847613,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2022,-0.0658095403876813,0.06311613210087005,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2023,-0.1383322832545444,0.07404899184987299,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2024,-0.026090586540275164,0.07733052679718781,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2025,0.017141009602451282,0.10164799249794457,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2021,0,0,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,count
+2015,-0.011699001071495144,0.07369526920278677,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2016,-0.031107686530225852,0.0608135140816786,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2017,-0.02358927615601715,0.09977671341473694,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2018,-0.07149413243144981,0.058388491756678707,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2019,-0.025502741293419215,0.05201321832676345,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2020,-0.05022545057699069,0.07997029248121511,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2022,-0.060812939758754306,0.06717762759716217,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2023,-0.14060349311759981,0.08556455317709159,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2024,-0.04830271684558511,0.06741267058892675,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2025,-0.02528956845168282,0.09962658242189079,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2021,0,0,without health (fields 13-16),text,q_newcomb,Patents with a new subclass pair,share
+2015,-0.07324780392288015,0.03792512109898566,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2016,-0.047885218652804006,0.028612216322524264,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2017,0.008108844863795803,0.022386365484664262,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2018,0.013164795089570545,0.02445876892573358,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2019,0.016035424148786132,0.01925905044462673,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2020,0.010283314177262293,0.017633994374945044,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2022,-0.0265812032017649,0.017586729060657738,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2023,-0.017695406068355256,0.020729432944912096,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2024,0.005072549505327404,0.032272169458155045,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2025,0.01051028887966543,0.023200864842364815,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2021,0,0,without health (fields 13-16),alp,n,"All patents, 2015-25 (main)",count
+2015,-0.07347403466287206,0.038009179380319724,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2016,-0.048040536963224856,0.028620082322187768,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2017,0.008137908373199583,0.022468485560822357,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2018,0.013212383230006054,0.024563292528150316,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2019,0.01609366774031649,0.019325038048900425,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2020,0.010320306854660347,0.01769896665140532,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2022,-0.026670873002681696,0.01764459641996811,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2023,-0.017756057130077153,0.020802058859000192,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2021,0,0,without health (fields 13-16),alp,n,"All patents, 2015-23",count
+2015,-0.03075837499432476,0.058850464936581894,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2016,-0.04282000963198979,0.049045124668292944,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2017,0.04787856656077674,0.04506437473817655,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2018,0.014588502311477042,0.04766603655714574,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2019,-0.00894019970343057,0.03581624951122584,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2020,0.017159243799119712,0.030122700088021,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2022,-0.0430937125071048,0.027087569305962872,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2023,-0.015717892307793066,0.04004507946096263,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2021,0,0,without health (fields 13-16),alp,q_cited,Cited patents (3 years),count
+2015,0.044805490480068634,0.05427279851134483,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2016,0.008115039173812403,0.04227896652201869,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2017,0.04098450879673614,0.0414469902616369,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2018,-0.0018942694188605357,0.040843596556893125,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2019,-0.02496567861368491,0.03293631505706219,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2020,0.006830337325964269,0.023670479664177135,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2022,-0.019479907780242833,0.03262975796432418,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2023,0.0026924162702081844,0.040572191171547305,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2021,0,0,without health (fields 13-16),alp,q_cited,Cited patents (3 years),share
+2015,0.017731477412254143,0.06480365357150204,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2016,0.005515893481416687,0.05486890326823928,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2017,0.09743024192288147,0.04361104082053422,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2018,0.06367821492267267,0.05487600409513801,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2019,0.00918081505541533,0.027999283256598773,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2020,0.04590518421129216,0.028404982552627522,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2022,0.003802852542372977,0.03781201579254436,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2023,-0.010959773170829495,0.043063352533511096,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2021,0,0,without health (fields 13-16),alp,q_top10,Top-decile cited patents,count
+2015,0.09469824222925449,0.0629843944383541,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2016,0.056924796907687314,0.0497554370010782,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2017,0.09115812088696859,0.041068085833499746,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2018,0.05002395542496476,0.043321239025058404,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2019,-0.004958873803240294,0.03283651854855622,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2020,0.03549263038983028,0.028124014394980735,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2022,0.030859950652535925,0.034661166540448915,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2023,0.008581925976172168,0.04347750798724899,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2021,0,0,without health (fields 13-16),alp,q_top10,Top-decile cited patents,share
+2015,-0.027436573361654306,0.06839196656540406,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2016,-0.04701516788351047,0.06353097269762929,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2017,0.023744938636059674,0.057081466108064693,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2018,-0.026098138010624643,0.0636076404366614,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2019,-0.039671660597016115,0.05333811096174689,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2020,-0.021556504419143557,0.04597488072753933,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2022,-0.050856774866872026,0.03940846612162571,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2023,-0.05526520793025309,0.06338146863453813,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2021,0,0,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),count
+2015,0.050135443778279415,0.06998144512574894,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2016,0.004321193093122096,0.061456171489940536,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2017,0.016546045547276032,0.0584626421894406,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2018,-0.04360187013760461,0.05637675934921572,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2019,-0.056461419889362346,0.05029307722898149,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2020,-0.032370494386145504,0.045737375439628906,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2022,-0.028958919027504672,0.04754721873834706,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2023,-0.03569893954927923,0.05835668384525216,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2021,0,0,without health (fields 13-16),alp,q_cit3,Forward citations (3 years),share
+2015,-0.0704266004039375,0.0708984825403804,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2016,-0.06406917279622407,0.06678664397882425,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2017,0.04658225707623044,0.06374406721762219,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2018,-0.009339008735829737,0.05736492213017368,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2019,-0.05514015498057061,0.0534148448392358,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2020,-0.017338058767925275,0.03972578575685646,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2022,-0.08834743183216673,0.04153343927461062,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2023,-0.12521134254692026,0.08566035175763195,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2021,0,0,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",count
+2015,0.004903986030087397,0.08003227072766127,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2016,-0.013996996097916685,0.07254891670779352,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2017,0.03920491811479621,0.06501027686794729,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2018,-0.02729660961302183,0.055168964683584995,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2019,-0.07071542456026908,0.0556778216683964,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2020,-0.02891555844465584,0.03930702274804156,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2022,-0.06410794506415927,0.04625366966753647,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2023,-0.1043574673243467,0.07861399091852407,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2021,0,0,without health (fields 13-16),alp,q_cit3x,"Forward citations, no self-citations",share
+2015,-0.1338602563095333,0.06028527496745134,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2016,-0.14556292503101123,0.05687434885797462,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2017,-0.10401582871938073,0.06561704027101127,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2018,-0.15557803876495244,0.05871786504567605,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2019,-0.11177089975250318,0.044947610798598325,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2020,-0.04452207134900853,0.04250136400473874,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2022,0.005731568044086963,0.032168141868441226,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2023,-0.01702450495401054,0.03321910426719875,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2024,-0.005878598882601553,0.050593369235050846,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2025,-0.015607331353231831,0.05683787806406142,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2021,0,0,without health (fields 13-16),alp,q_npl,Science-linked patents,count
+2015,-0.06810148745190647,0.056039375544093384,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2016,-0.07932396527779241,0.04628296084112962,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2017,-0.08016907365771113,0.04359149204924313,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2018,-0.13934115692998264,0.04993239090678075,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2019,-0.10852386107113107,0.03969905605160983,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2020,-0.045824533220149066,0.030142783841245902,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2022,0.03582482339175689,0.030856118487720234,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2023,-0.0019303036625045334,0.04131078671378743,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2024,-2.760831564664265e-4,0.0420173428568897,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2025,-0.024023862288950766,0.053132039534911114,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2021,0,0,without health (fields 13-16),alp,q_npl,Science-linked patents,share
+2015,-0.136710960405444,0.11378558161612982,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2016,5.118466883681921e-4,0.10162008871999988,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2017,0.0036136787573640555,0.09503474656554554,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2018,-0.01294554366031207,0.06586329323233887,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2019,-0.034287671948937656,0.067061015096221,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2020,-0.02124707053748181,0.07892113210694092,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2022,0.03588572036162855,0.061714601770089673,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2023,-0.10660796292405968,0.0912710087750158,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2024,0.02440182968908907,0.07703999361456915,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2025,0.06290555463670693,0.08979329831129908,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2021,0,0,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,count
+2015,-0.032386329474099765,0.08023741718340505,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2016,0.06345586603853445,0.08119873690578464,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2017,0.004387450027554252,0.09981463825349292,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2018,0.0027850125065492295,0.05694000651220851,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2019,-0.031898885356801056,0.05041938183384,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2020,-0.02251553986589666,0.06851513832487612,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2022,0.06923869052856324,0.06460550766450147,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2023,-0.0933503519406201,0.09782115524855671,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2024,0.020756871622995117,0.0728018850804324,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2025,0.047998500536651965,0.08966021513728335,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share
+2021,0,0,without health (fields 13-16),alp,q_newcomb,Patents with a new subclass pair,share

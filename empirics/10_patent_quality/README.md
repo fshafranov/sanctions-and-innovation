@@ -8,6 +8,8 @@ Run: `uv run python empirics/10_patent_quality/run.py` (add `--list` to see the 
 
 | Script | What it does |
 |---|---|
+| `164_analyze_quality_outcomes.R` | the main field design (Total supplier export-ban coverage in 2023Q1, three maps) with quality-weighted patent counts as outcomes (18 Dec 2026; user request: run the "next step" of the 28 Nov quality note, i.e. |
+| `165_explore_quality_outcomes_figure.R` | event studies of the main design (Total supplier ban coverage, 2023Q1) with quality-weighted patent counts, from the tables of 164_analyze_quality_outcomes.R. |
 | `73_explore_patent_quality.R` | fig88, yearly means of the patent-level quality measures (Q1) for Russian domestic invention patents by filing year, 2005-2025. |
 | `74_explore_quality_artefacts.R` | fig89, are the post-2022 rises in the quality measures real? |
 | `77_explore_citation_concentration.py` | Which holders receive and make the forward citations, and does leaving one out change the citation measures? |
@@ -22,3 +24,5 @@ Run: `uv run python empirics/10_patent_quality/run.py` (add `--list` to see the 
 | [`fig89_quality_artefacts`](figures/fig89_quality_artefacts.png) | `74_explore_quality_artefacts.R` |
 | [`fig90_quality_health_split`](figures/fig90_quality_health_split.png) | `74_explore_quality_artefacts.R` |
 | [`fig101_claims_text_es`](figures/fig101_claims_text_es.png) | `87_explore_claims_text_figure.R` |
+| [`fig174_quality_outcomes_es_all`](figures/fig174_quality_outcomes_es_all.png) | `` |
+| [`fig175_quality_outcomes_es_nohealth`](figures/fig175_quality_outcomes_es_nohealth.png) | `` |

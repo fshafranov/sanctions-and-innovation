@@ -208,3 +208,4 @@ timestamp,actor,what,command,outcome,details,git_commit
 2026-12-15 20:31:05,run_all,pipeline run,run_all.py --only 159_explore_had_main_figure,success,1 steps,fcce614-dirty
 2026-12-15 21:08:22,run_all,pipeline run,run_all.py --only 160_robust_had_subclass,success,1 steps,fcce614-dirty
 2026-12-15 21:08:24,run_all,pipeline run,run_all.py --only 161_explore_had_subclass_figure,success,1 steps,fcce614-dirty
+2026-12-18 16:55:25,claude,"quality-weighted outcomes on the main 2023Q1 design (164, 165)",,success,"Rscript run directly (~35 min, 499-draw bootstrap); 84 cells; figs 174-175",e69a24b-dirty
