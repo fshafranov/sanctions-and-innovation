@@ -10,6 +10,12 @@ Run: `uv run python empirics/02_main_design/run.py` (add `--list` to see the ste
 |---|---|
 | `111_explore_patents_by_field_figure.py` | domestic invention patents per WIPO field and filing year, in levels (FD1, 2 Dec 2026; user request: a picture of how many patents each field has). |
 | `115_explore_sanctioner_coverage.py` | Coverage by sanctioner (US, EU, UK, Other = Japan/Korea/Taiwan, Total) and direction (export bans, import bans, both): national series over time and agreement of the 12 field measures (descriptive; no estimation). |
+| `145_analyze_main_total_supplier.R` | the main field design with the new main dose (14 Dec 2026, user): Total supplier export-ban coverage in force in 2023Q1, on the three maps; with the EU list including Annex VII Part B and Annex II (rules B6, B7). |
+| `146_explore_main_total_supplier_figure.R` | event studies of the main field design with the new main dose (Total supplier export-ban coverage, 2023Q1), EU and US supplier coverage separately, and Total at end-2023, from the tables of 145_analyze_main_total_supplier.R. |
+| `147_analyze_export_import_bans.R` | export bans and import bans in the main field design, for Total, EU and US (user, 14 Dec 2026: "now do for export and imports"; groups "us, eu, total"), 2023Q1, three maps. |
+| `148_explore_export_import_bans_figure.R` | event studies of export and import bans estimated jointly, for Total, EU and US (2023Q1 doses, HS 28-97), from the tables of 147_analyze_export_import_bans.R. |
+| `154_explore_west_trade_base_figure.py` | Fields ordered by their pre-war trade with the West: the denominator of the main ban coverage (14 Dec 2026; user request). |
+| `155_explore_west_trade_latest_figure.py` | Pre-war vs latest trade with the West by field: the denominator of ban coverage (fig165) next to the same basket in the last year of trade data (14 Dec 2026; user request). |
 | `16_analyze_import_exposure_first_stage.R` | first stage of the import-substitution design (notes/09_import_exposure.md). |
 | `17_analyze_ban_first_stage.R` | first stage with EU ban coverage as exposure (notes/10_ban_coverage.md). |
 | `18_analyze_patents_ban_test.R` | main test, pre-registered in notes/11_patents_ban_test.md (do not change the main spec). |
@@ -45,6 +51,10 @@ Run: `uv run python empirics/02_main_design/run.py` (add `--list` to see the ste
 | [`fig127_sanctioner_coverage_national`](figures/fig127_sanctioner_coverage_national.png) | `` |
 | [`fig128_sanctioner_coverage_field_corr`](figures/fig128_sanctioner_coverage_field_corr.png) | `` |
 | [`fig129_sanctioned_product_counts`](figures/fig129_sanctioned_product_counts.png) | `` |
+| [`fig160_main_total_supplier_es`](figures/fig160_main_total_supplier_es.png) | `` |
+| [`fig161_export_import_bans_es`](figures/fig161_export_import_bans_es.png) | `` |
+| [`fig165_west_trade_base`](figures/fig165_west_trade_base.png) | `` |
+| [`fig166_west_trade_latest`](figures/fig166_west_trade_latest.png) | `` |
 
 ## Reads from other topics
 

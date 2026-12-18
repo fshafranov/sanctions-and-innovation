@@ -31,7 +31,22 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | `140_explore_contdid_sanctioners_figure.R` | figures for the continuous-treatment DiD by sanctioner (CD2, 9 Dec 2026), from the tables of 139_robust_contdid_sanctioners.R, in the style of fig123 (Callaway, Goodman-Bacon and Sant'Anna, Figures 5 and 8): curve, 95% pointwise interval (dark), 95% uniform ba |
 | `141_robust_sanctioners_main.R` | the main field design with ban coverage by sanctioner on the three maps (SC2, 9 Dec 2026; user request: the coverage of the different sanctioning countries in the main specification, three maps). |
 | `142_explore_sanctioners_main_figure.R` | event studies and a LaTeX table for the main field design with ban coverage by sanctioner on three maps (SC2, 9 Dec 2026), from the tables of 141_robust_sanctioners_main.R. |
+| `143_robust_subclass_three_maps.R` | the main design at the IPC subclass level on the three maps, and own vs rest-of-field exposure (SUB3, 11 Dec 2026; user request: subclass-level figures with the main method on three maps, then own vs rest of field). |
+| `144_explore_subclass_three_maps_figure.R` | figures for the subclass-level main design and own vs rest of field on the three maps (SUB3, 11 Dec 2026), from the tables of 143_robust_subclass_three_maps.R. |
+| `149_robust_contdid_overall_total_q1.R` | one-number summaries of the continuous-treatment DiD (Callaway, Goodman-Bacon and Sant'Anna; R package contdid) with the main dose (14 Dec 2026; user request: "the one number", then "save the results"). |
+| `150_robust_sdid_fields.R` | synthetic difference-in-differences for each Russian technology field, with the same field in other countries as donors (14 Dec 2026; user request: a synthetic control group per field from other countries' patents, instead of the least-covered Russian fields a |
+| `151_explore_sdid_fields_figure.R` | yearly dose slope of the per-field synthetic DiD gaps (14 Dec 2026), from the tables of 150_robust_sdid_fields.R. |
+| `152_explore_sdid_fields_paths_figure.py` | Per-field synthetic DiD figures (14 Dec 2026), from the tables of 150_robust_sdid_fields.R (donor pool: the same field abroad, main). |
+| `153_robust_selection_bounds.R` | bounds on the causal effect of more ban coverage without strong parallel trends, from assumptions on the sign of selection (Callaway, Goodman-Bacon and Sant'Anna, Section 5.1) and on monotone treatment response (14 Dec 2026; user request: bounds for the main r |
+| `156_robust_subclass_total_no_health.R` | the main design at IPC subclass level with the main dose, on all subclasses and without the health subclasses (14 Dec 2026; user request: after the field-level result vanished without fields 13-16, check the subclass level). |
+| `157_explore_subclass_total_no_health_figure.R` | event studies of the subclass-level main design with Total supplier coverage in 2023Q1, all subclasses and without the health subclasses (14 Dec 2026), from 156_robust_subclass_total_no_health.R. |
+| `158_robust_had_main.py` | Heterogeneous adoption design (de Chaisemartin, Ciccia, D'Haultfoeuille and Knau, arXiv 2405.04465) for the main field design with the Python package diff-diff 4.1.0 (HeterogeneousAdoptionDiD; 15 Dec 2026, user request: "python did using HAD on our data, for t |
+| `159_explore_had_main_figure.R` | event study of the heterogeneous adoption design (diff-diff, design continuous_near_d_lower) for the main field design, from 158_robust_had_main.py (15 Dec 2026). |
 | `15_explore_title_classifier_check.R` | does the title-based field imputation (data/scripts/processing/process_title_fields.py) reproduce IPC-based field counts? |
+| `160_robust_had_subclass.py` | Heterogeneous adoption design (de Chaisemartin, Ciccia, D'Haultfoeuille and Knau, arXiv 2405.04465; diff-diff 4.1.0 HeterogeneousAdoptionDiD) at IPC subclass level (15 Dec 2026; user request: "do HAD on subclasses"). |
+| `161_explore_had_subclass_figure.R` | event studies of the heterogeneous adoption design at subclass level (diff-diff), all subclasses and without health, from 160_robust_had_subclass.py (15 Dec 2026). |
+| `162_robust_contdid_subclass_zero.R` | continuous-treatment DiD (Callaway, Goodman-Bacon and Sant'Anna; R package contdid) at IPC subclass level against subclasses with exactly zero coverage (15 Dec 2026; user request: run contdid on subclasses against the true zero-coverage group, the paper's sett |
+| `163_explore_contdid_subclass_zero_figure.R` | figures for the subclass contdid against zero-coverage subclasses (162), in the style of Callaway, Goodman-Bacon and Sant'Anna (Figures 5, 6 and 8) and with the package's own plots, as 114. |
 | `19_robust_patents_ban_trends.R` | EXPLORATORY trend checks for the main test (not pre-registered; notes/11 §Exploratory). |
 | `21_robust_patents_staggered.R` | EXPLORATORY (notes/11 §Staggered). Domestic invention patents (n_top) by field x year. |
 | `22_robust_patents_sector_fe.R` | EXPLORATORY (not pre-registered; next step 1 in AI_CONTEXT, session 5). |
@@ -97,6 +112,20 @@ Run: `uv run python empirics/03_main_robustness/run.py` (add `--list` to see the
 | [`fig155_contdid_sanctioners_curves`](figures/fig155_contdid_sanctioners_curves.png) | `140_explore_contdid_sanctioners_figure.R` |
 | [`fig156_contdid_sanctioners_es`](figures/fig156_contdid_sanctioners_es.png) | `140_explore_contdid_sanctioners_figure.R` |
 | [`fig157_sanctioners_main_es`](figures/fig157_sanctioners_main_es.png) | `142_explore_sanctioners_main_figure.R` |
+| [`fig158_subclass_three_maps_es`](figures/fig158_subclass_three_maps_es.png) | `144_explore_subclass_three_maps_figure.R` |
+| [`fig159_subclass_own_rest_es`](figures/fig159_subclass_own_rest_es.png) | `144_explore_subclass_three_maps_figure.R` |
+| [`fig162_sdid_fields_es`](figures/fig162_sdid_fields_es.png) | `` |
+| [`fig163_sdid_fields_dose`](figures/fig163_sdid_fields_dose.png) | `` |
+| [`fig164_sdid_fields_paths`](figures/fig164_sdid_fields_paths.png) | `` |
+| [`fig167_subclass_total_no_health_es`](figures/fig167_subclass_total_no_health_es.png) | `` |
+| [`fig168_had_main_es`](figures/fig168_had_main_es.png) | `` |
+| [`fig169_had_subclass_es`](figures/fig169_had_subclass_es.png) | `` |
+| [`fig170_contdid_subclass_zero_curves_all`](figures/fig170_contdid_subclass_zero_curves_all.png) | `` |
+| [`fig170_contdid_subclass_zero_curves_nohealth`](figures/fig170_contdid_subclass_zero_curves_nohealth.png) | `` |
+| [`fig171_contdid_subclass_zero_weights`](figures/fig171_contdid_subclass_zero_weights.png) | `` |
+| [`fig172_contdid_subclass_zero_es_all`](figures/fig172_contdid_subclass_zero_es_all.png) | `` |
+| [`fig172_contdid_subclass_zero_es_nohealth`](figures/fig172_contdid_subclass_zero_es_nohealth.png) | `` |
+| [`fig173_contdid_subclass_zero_package`](figures/fig173_contdid_subclass_zero_package.png) | `` |
 
 ## Reads from other topics
 
