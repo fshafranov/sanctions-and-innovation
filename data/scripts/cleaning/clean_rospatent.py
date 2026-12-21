@@ -14,6 +14,9 @@ Rules (notes/data_decisions.md, P1-P7):
      295-299 (Crimea, Sevastopol) -> "Crimea"; other annexed Ukrainian regions do not use Russian codes here.
   P2 holder country codes "(XX)" after each holder; domestic = all holders RU (no holders: all authors RU);
      foreign priority (Paris convention country other than RU) also makes a patent non-domestic.
+  P2b filings up to 2003: the register gives a country code only for foreign holders and authors (70-79% of 1994-2001
+     filings have none; 95% of those have Russian-style holder names). A patent filed <= 2003 with no country code
+     for any holder or author is domestic (unless foreign priority). Later filings are unchanged.
   P3 Western co-invention = at least one author with a 2022-coalition country code and at least one RU author.
   P4 holder type from the holder name: university, research institute / state science, firm, individual.
   P5 attorney address = correspondence address mentions a patent attorney ("пат. пов", "патентн").
@@ -112,7 +115,9 @@ def main():
     hold_ru = df.holder_cc.map(lambda l: len(l) > 0 and all(c == "RU" for c in l))
     no_hold = df.holder_cc.map(len).eq(0)
     auth_ru = df.author_cc.map(lambda l: len(l) > 0 and all(c == "RU" for c in l))
-    df["domestic"] = (hold_ru | (no_hold & auth_ru)) & ~prio_foreign
+    no_codes = no_hold & df.author_cc.map(len).eq(0)
+    early_ru = no_codes & df.app_year.le(2003)  # P2b
+    df["domestic"] = (hold_ru | (no_hold & auth_ru) | early_ru) & ~prio_foreign
     # P3 Western co-invention
     df["n_auth_ru"] = df.author_cc.map(lambda l: sum(c == "RU" for c in l))
     df["n_auth_west"] = df.author_cc.map(lambda l: sum(c in COALITION for c in l))
