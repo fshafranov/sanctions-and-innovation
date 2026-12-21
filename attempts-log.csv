@@ -209,3 +209,22 @@ timestamp,actor,what,command,outcome,details,git_commit
 2026-12-15 21:08:22,run_all,pipeline run,run_all.py --only 160_robust_had_subclass,success,1 steps,fcce614-dirty
 2026-12-15 21:08:24,run_all,pipeline run,run_all.py --only 161_explore_had_subclass_figure,success,1 steps,fcce614-dirty
 2026-12-18 16:55:25,claude,"quality-weighted outcomes on the main 2023Q1 design (164, 165)",,success,"Rscript run directly (~35 min, 499-draw bootstrap); 84 cells; figs 174-175",e69a24b-dirty
+2026-12-21 12:30:36,run_all,pipeline run,run_all.py --only process_official_ipc_panels,success,1 steps,7f0bd14-dirty
+2026-12-21 12:32:30,run_all,pipeline run,run_all.py --only process_patent_quality,success,1 steps,7f0bd14-dirty
+2026-12-21 12:32:38,run_all,pipeline run,run_all.py --only process_holder_ownership,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:25,run_all,pipeline run,run_all.py --only process_filings_panel,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:26,run_all,pipeline run,run_all.py --only process_prewar_characteristics,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:27,run_all,pipeline run,run_all.py --only process_industry_panel,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:27,run_all,pipeline run,run_all.py --only process_isic4_panel,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:28,run_all,pipeline run,run_all.py --only process_input_exposure_ru,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:28,run_all,pipeline run,run_all.py --only process_final_panels,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:29,run_all,pipeline run,run_all.py --only process_ru_quarterly_panels,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:31,run_all,pipeline run,run_all.py --only process_firm_panels,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:36,run_all,pipeline run,run_all.py --only process_listed_holders,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:40,run_all,pipeline run,run_all.py --only process_claims_text,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:41,run_all,pipeline run,run_all.py --only process_priority2030_match,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:42,run_all,pipeline run,run_all.py --only process_country_field_panel,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:46,run_all,pipeline run,run_all.py --only process_ru_ua_comparable,success,1 steps,7f0bd14-dirty
+2026-12-21 12:33:48,run_all,pipeline run,run_all.py --only process_ru_ua_monthly,success,1 steps,7f0bd14-dirty
+2026-12-21 12:34:42,run_all,pipeline run,run_all.py --only 52_check_final_panels,failure,failed at empirics/02_main_design/scripts/52_check_final_panels.R,7f0bd14-dirty
+2026-12-21 12:35:18,run_all,pipeline run,run_all.py --only 52_check_final_panels,failure,failed at empirics/02_main_design/scripts/52_check_final_panels.R,7f0bd14-dirty

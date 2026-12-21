@@ -55,6 +55,9 @@ STEPS = [
     ("collection", "data/scripts/collection/acquire_rospatent_api_docs.py", []),
     ("collection", "data/scripts/collection/acquire_rospatent_opendata.py", []),
     ("collection", "data/scripts/collection/acquire_alp_crosswalk.py", []),
+    ("collection", "data/scripts/collection/acquire_wipo_ipc_scheme.py", []),
+    ("collection", "data/scripts/collection/acquire_fips_ipc_ru.py", ["acquire_wipo_ipc_scheme"]),
+    ("collection", "data/scripts/collection/acquire_cpc_scheme.py", []),
     ("collection", "data/scripts/collection/acquire_ua_patents.py", []),
     ("collection", "data/scripts/collection/acquire_rfsd.py", []),
     ("collection", "data/scripts/collection/acquire_ofac_sdn.py", []),
@@ -85,6 +88,7 @@ STEPS = [
     ("cleaning", "data/scripts/cleaning/clean_ua_sis_other.py", []),
     ("cleaning", "data/scripts/cleaning/clean_rospatent_citations.py", []),
     ("cleaning", "data/scripts/cleaning/clean_rospatent_api_docs.py", []),
+    ("cleaning", "data/scripts/cleaning/clean_ipc_cpc_titles.py", ["clean_rospatent_api"]),
     ("processing", "data/scripts/processing/process_country_panel.py", ["clean_gsdb"]),
     ("processing", "data/scripts/processing/process_field_panel_2014.py", []),
     ("processing", "data/scripts/processing/process_ru_patents_google.py", []),
@@ -153,6 +157,9 @@ STEPS = [
     ("processing", "data/scripts/processing/process_country_field_panel.py", []),
     ("processing", "data/scripts/processing/process_claims_text.py", ["clean_rospatent_api_docs", "process_patent_quality"]),
     ("processing", "data/scripts/processing/process_priority2030_match.py", ["process_patent_quality"]),
+    ("processing", "data/scripts/processing/process_patent_types.py",
+     ["clean_rospatent", "clean_rospatent_api", "process_ru_patents_google", "process_official_ipc_panels"]),
+    ("processing", "data/scripts/checks/check_patent_type_labels.py", ["process_patent_types"]),
     ("processing", "data/scripts/processing/process_inventor_panel.py",
      ["clean_rospatent_api", "clean_rospatent_api_apps"]),
     ("empirics", "empirics/01_cross_country/scripts/01_explore_descriptives.R", ["process_country_panel"]),
@@ -342,6 +349,9 @@ STEPS = [
     ("empirics", "empirics/10_patent_quality/scripts/164_analyze_quality_outcomes.R",
      ["process_sanctioner_coverage", "process_patent_quality"]),
     ("empirics", "empirics/10_patent_quality/scripts/165_explore_quality_outcomes_figure.R", ["164_analyze_quality_outcomes"]),
+    ("empirics", "empirics/02_main_design/scripts/166_analyze_input_relevant_patents.R",
+     ["process_patent_types", "process_sanctioner_coverage", "145_analyze_main_total_supplier"]),
+    ("empirics", "empirics/02_main_design/scripts/167_explore_input_relevant_figure.R", ["166_analyze_input_relevant_patents"]),
 ]
 STAGES = ["collection", "cleaning", "processing", "empirics"]
 # data/ is not in git, so its output folders are created before a run
