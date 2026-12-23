@@ -50,6 +50,6 @@ empirics/all_figures/
 
 # Advisor meeting recordings, transcripts and notes on them (private)
 advisor feedbacks/
-# Rendered HTML of the exploratory notebooks (large; the PDF is kept)
-exploratory_notebooks/**/*.html
+# Exploratory notebooks (private, versioned in .git-private)
+/exploratory_notebooks/
 reports/**/*.toc
