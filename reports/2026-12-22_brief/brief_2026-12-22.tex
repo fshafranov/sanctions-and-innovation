@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype,amsmath,booktabs,graphicx,enumitem,caption,xcolor,placeins}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}\captionsetup{font=small,labelfont=bf,skip=4pt}
+\newcommand{\Ban}{\mathrm{Ban}}\newcommand{\Post}{\mathrm{Post}}
+\title{\vspace{-1.2cm}\textbf{Sanctions and Innovation in Russia: where we stand}\\[2pt]\large Work of 14--22 December and the monthly regressions}
+\author{Fyodor Shafranov}\date{22 December 2026}
+\begin{document}\maketitle\vspace{-0.6cm}
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{Main estimate.} A field with one standard deviation more export-ban coverage has about 8--9\% fewer domestic
+patents after the invasion than other fields ($-0.087$, $-0.079$, $-0.088$ on the industry, product-name and ALP maps;
+yearly data, coverage by all major sanctioning countries in 2023Q1).
+\item \textbf{The main problem.} This slope is a comparison with health. Without the four health fields (medical technology,
+organic fine chemistry, biotechnology, pharmaceuticals) the answer depends on the date of the dose: zero with average coverage in January--March 2023
+($+0.007$, $+0.002$, $+0.006$, SE $0.023$), $-0.04$ to $-0.06$ and borderline with coverage at the end of 2023. Health had
+little coverage and grew after 2022 for reasons that may have nothing to do with the bans.
+\item \textbf{Monthly data (new).} Year, quarter and month effects give the same estimate, $-0.10$. Monthly data add timing,
+not precision. The effect is about $-0.07$ in 2022, $-0.11$ in 2023, and flat after that.
+\item \textbf{Against synthetic Russia} (the same fields in other countries), Russia has about 1,600 more patents a year after 2022 ($+11\%$; average field $+7\%$), but the size is uncertain;
+bans lower this by 5 to 10 points per SD of coverage.
+\item \textbf{Firm exits (new).} Eight measures of foreign firms leaving Russia. Coverage keeps its sign next to every one of
+them; without health every exit effect is small ($0.04$ or less in size) and changes sign across maps.
+\item \textbf{Clinical methods.} Patents on treatments and diagnoses need no imported goods. Dropping them reduces the estimate by
+about a third to a half ($-0.061$, $-0.046$, $-0.049$).
+\end{enumerate}
+
+\paragraph{To discuss.}
+\begin{enumerate}[label=(\alph*)]
+\item What is the claim: ``bans reduced innovation'', or ``patenting shifted toward health, and the bans' effect on other
+fields is small and bounded''?
+\item Is health a valid comparison group? If not, which design leads: the same fields abroad, or product groups with zero coverage?
+\item Which date should the dose have, 2023Q1 or end-2023? Without health the answer depends on it.
+\item Should we contact one of the authors of the HAD package (Section~\ref{sec:had})?
+\item[] Equations and code: see the accompanying notebook.
+\end{enumerate}
+
+\section{The health problem}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{figures/fig_health.pdf}
+\caption{Main design with and without the health fields (13--16).}\end{figure}
+
+\noindent The pattern repeats across designs: clearly negative with health in the comparison, smaller or zero without it.
+\begin{center}\small
+\begin{tabular}{@{}p{5.6cm}p{5.1cm}p{5.1cm}@{}}
+\toprule
+Per SD of coverage (industry / product-name / ALP) & All & Without health \\ \midrule
+Main design, coverage in 2023Q1 & $-0.087$ / $-0.079$ / $-0.088$ & $+0.007$ / $+0.002$ / $+0.006$ \\
+Main design, coverage at end-2023 & $-0.098$ / $-0.093$ / $-0.102$ & $-0.058$ / $-0.039$ / $-0.055$ \\
+Main design, IPC subclasses & $-0.111$ / $-0.079$ / $-0.065$ & $-0.041$ / $-0.024$ / $+0.015$ \\
+Same fields abroad (synthetic control), slope & $-0.095$ / $-0.054$ / $-0.084$ & $-0.073$ / $-0.006$ / $-0.049$ \\
+Without clinical methods & $-0.061$ / $-0.046$ / $-0.049$ & $+0.012$ / $+0.002$ / $+0.006$ \\ \bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item \textbf{The date of the dose matters only without health.} The 2023Q1 dose averages January to March, so it counts the large packages of late
+February 2023 only in part; the end-2023 dose counts them fully. The $+0.007$ is a zero, not a positive effect.
+\end{itemize}
+
+\subsection*{Russia against synthetic Russia (synthetic control)}
+Each Russian field is compared with a synthetic Russia: a weighted average of the same field in up to 12 other countries, with weights chosen to match
+Russia in every year before the war. The total is off by about 300 patents in a typical pre-war year and by 650 in 2017, when Russian
+filings fell by 11\% and the other countries' did not.
+\begin{figure}[h!]\centering\includegraphics[width=0.82\textwidth]{figures/fig_sc.pdf}
+\caption{Domestic patents per year, Russia and synthetic Russia, all 35 fields.}\end{figure}
+
+\noindent\textbf{Step 1, Russia against synthetic Russia.} The effect $\hat\tau_f$ is the gap after 2022. In total Russia has about
+1,600 more patents a year than synthetic Russia in 2022--24 (SE 540 across fields; about 1,000 when each other country takes Russia's place, so the total alone is not significant), or $+11\%$. The average field, with equal weights, is $+7.0\%$ (SE 3.0) higher.
+Synthetic DiD, which matches trends and subtracts the pre-war gap, gives $+1{,}725$.
+
+\noindent\textbf{Step 2, the effect of bans:} $\hat\tau_f=a+b\,\Ban_f+e_f$.
+\begin{table}[h!]\centering\caption{Effect of bans on Russia's gap to synthetic Russia ($b$, percentage points per SD of coverage, SE in brackets)}\small
+\begin{tabular}{@{}lccc@{}}\toprule & Industry map & Product-name map & ALP map \\ \midrule
+Synthetic control, all fields & $-9.5$ (2.2) & $-5.4$ (2.5) & $-8.4$ (2.1) \\
+Synthetic control, without health & $-7.3$ (5.6) & $-0.6$ (3.6) & $-4.9$ (2.6) \\ \midrule
+Synthetic DiD, all fields & $-11.2$ (2.2) & $-6.3$ (2.7) & $-9.6$ (2.4) \\
+Synthetic DiD, without health & $-8.0$ (4.9) & $-0.3$ (3.0) & $-4.9$ (2.3) \\ \bottomrule\end{tabular}\end{table}
+
+\noindent Russian patenting rose relative to synthetic Russia, but less in fields with more bans. Before 2022 the gap is unrelated to coverage
+($p=0.39$, $0.70$, $0.80$). Health fields rose by 25--36\%.
+
+\noindent\textbf{What is counted.} All countries are domestic (resident) patenting, but Russia is granted patents and the others are applications. With
+Russian applications the pre-war fit is worse (typical error 930) and the total effect is half as large ($+830$), while the effect of bans stays the same
+($-9.7$, $-6.2$, $-8.7$). The total depends on the measure; the effect of bans does not.
+
+\subsection*{Heterogeneous adoption design (HAD)}\label{sec:had}
+Every field is covered by some bans, so there is no untreated group. HAD (de Chaisemartin, Ciccia, D'Haultf\oe uille and Knau; R package
+\texttt{DIDHAD}) uses the units with coverage close to zero as the comparison.
+\begin{itemize}
+\item \textbf{Fields:} $-0.096$, $-0.169$, $-0.108$ per SD; only the ALP estimate is significant. The lowest-coverage fields are mostly health, so the
+problem is the same. Without health no field is close to zero coverage, and the design is not identified.
+\item \textbf{Subclasses} (about 400--600): no significant effect with equal weights on the product-name and ALP maps ($-0.06$ and $-0.01$ per SD). Weighted by
+pre-war patents (second package, \texttt{diff-diff}), the product-name map gives $-0.13$ ($-0.09$, $p=0.07$, without health). The industry map has no zero-coverage subclasses and gives an unstable
+positive number.
+\item \textbf{Proposal: talk to one of the package's authors.} The notebook is ready to send. Questions: how few units near zero are too few; what to do
+when the lowest-coverage units have their own trend (health); weighted or unweighted; what is identified when nobody is at zero.
+\end{itemize}
+
+\subsection*{Other checks}
+\begin{itemize}
+\item \textbf{Patent quality:} citations and top-decile patents fall about in line with all patents. No sign of ``more but worse'' patents.
+\item \textbf{First stage:} imports from the West fell from about \$115bn a year before the war to \$36bn in 2024 (partners' reports), and more so in covered fields. The bans did bite on trade.
+\end{itemize}
+
+\section{Monthly regressions}\label{sec:monthly}
+These are the regressions of the first notebook (field panel, Tables 1--3), on field $\times$ month data, January 2015 to December 2025
+($35\times132=4{,}620$ observations). The main one, for field $f$ and month $m$ with year or quarter effects $\gamma$:
+\[E[P_{fm}]=\exp\big(\alpha_f+\gamma_{q(m)}+\lambda\,\Post_m+\beta\,\Ban_f\,\Post_m\big),\qquad \Post_m=\mathbf 1\{m\ge\text{March 2022}\}.\]
+$\Post_m$ enters by itself because, unlike in yearly data, year and quarter effects do not absorb it. The dose is the notebook's: EU
+coverage at end-2023, per SD. PPML, SEs clustered by field, no bootstrap.
+
+\begin{table}[h]\centering\caption{Year, quarter or month effects (industry map; estimate and 95\% CI)}\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/time_effects.tex}\end{table}
+
+\noindent With a \textbf{fixed dose} the choice of time effects does not matter, and neither does using months: the dose only changes once, in
+March 2022, so months within a period add no new comparison between fields. With a dose that \textbf{changes over time}, it matters.
+Year effects leave the common rise of coverage within a year in the estimate and pull it toward zero ($-0.073$); month effects remove it
+($-0.104$).
+
+\begin{table}[h!]\centering\caption{The notebook's regressions on monthly data, quarter effects (estimate and 95\% CI)}\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/monthly_main.tex}\end{table}
+
+\begin{figure}[h!]\centering\includegraphics[width=\textwidth]{figures/fig_monthly_es.pdf}
+\caption{Quarter-by-quarter effects from monthly data, notebook dose.}\end{figure}
+
+\subsection*{Variation over time}
+\begin{table}[h!]\centering\caption{Time-varying dose and time-varying effect, month effects (estimate and 95\% CI)}\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/time_variation.tex}\end{table}
+\begin{itemize}
+\item \textbf{Coverage added in 2023 has the largest precise effect per unit}, about twice that of 2022. The 2024 and 2025 additions are too
+small or too recent to say anything.
+\item \textbf{It is the one result that survives without health} ($-0.084$ to $-0.096$). This is a lead, not a finding: without health the
+pre-war trends are doubtful (bootstrap $p=0.06$, $0.06$, $0.15$), and coverage added in 2022 has the opposite sign on two maps.
+\item \textbf{Field-specific slopes hold.} Letting every field have its own trend, also one that breaks at the war, halves the estimate to about $-0.05$, and it stays
+significant on all maps. Different trends across fields do not explain the result; a sudden jump of health in 2022 would not be captured by a trend.
+\item \textbf{Pre-trends, all fields:} not rejected once the test accounts for 35 clusters (bootstrap $p=0.52$, $0.36$, $0.50$; the plain Wald
+test rejects). Months are not the issue: with a fixed dose the yearly leads are identical in monthly and yearly data. The leads do drift down slightly ($-0.003$ to
+$-0.007$ a year, not significant); field trends allow for this and give about $-0.05$ to $-0.06$.
+\item \textbf{Pre-trends, without health:} covered fields rose until about 2017--18. This is borderline (bootstrap $p=0.06$, $0.06$, $0.15$), so these estimates are weak evidence.
+\item \textbf{Field trends without health should not be used as evidence.} They turn the zero into $-0.07$ to $-0.10$, but only because covered
+fields were catching up in 2015--17 and the linear trend extends that rise into the war years.
+\end{itemize}
+
+\subsection*{The same regressions on IPC subclasses}
+Subclass $\times$ month, each subclass with its own coverage; $\alpha_s$ and trends are per subclass, SEs clustered by subclass. Column logic as in Table 3;
+(2f) compares only subclasses of the same field. (7) is left out: many subclasses have too few patents for a relative share.
+\begin{table}[h!]\centering\caption{IPC subclasses, monthly data, quarter effects (estimate and 95\% CI)}\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/monthly_subclass.tex}\end{table}
+\begin{figure}[h!]\centering\includegraphics[width=\textwidth]{figures/fig_monthly_subclass_es.pdf}
+\caption{Quarter-by-quarter effects on IPC subclasses, notebook dose.}\end{figure}
+\begin{itemize}
+\item \textbf{All subclasses:} the same result as for fields, about $-0.09$ to $-0.11$, with no rejected pre-trend (bootstrap $p=0.42$, $0.14$, $0.52$).
+\item \textbf{Only the industry map holds up} within fields ($-0.063$) and without health ($-0.065$), but without health its pre-trend is rejected ($p=0.02$). On the other two maps
+both are small and not significant.
+\end{itemize}
+
+\FloatBarrier
+\section{Types of patents}
+Types come from patent titles (precision 0.96, recall 0.92 for clinical methods on hand-labelled titles).
+\begin{table}[h!]\centering\caption{Patents per year by type, before and after 2022}\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/types_change.tex}\end{table}
+\begin{table}[h!]\centering\caption{Patents by type and filing year, all fields}\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/types_years.tex}}\end{table}
+\begin{itemize}
+\item \textbf{Health grew by 23\%, all other fields fell by 2\%.} More than half of the health growth (57\%) is clinical methods, which Russia
+grants and the European Patent Office does not.
+\item \textbf{Outside health} products are flat, production processes grew, and testing and other methods fell. Testing methods were already falling before 2022.
+\item No single non-clinical type drives the main result: the estimates per SD run from $0.00$ to $-0.09$, and only one of twelve is significant (other methods, industry map).
+\end{itemize}
+
+\FloatBarrier
+\section{Firm exits}
+The question: do foreign firms that left on their own, not only the bans, cut Russian inventors off from inputs? Exit status is from the KSE
+``Leave Russia'' database; foreign patent holders were matched to it by name, home country and industry (43\% of foreign-held patents).
+
+\begin{table}[h!]\centering\caption{Selected exit measures, per SD, yearly data (estimate and 95\% CI)}\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\input{tables/exits.tex}}\end{table}
+\begin{itemize}
+\item \textbf{The sign depends on where health sits in the measure.} Most pharmaceutical firms stayed (58\% still operating, against 40\% in other
+industries), so measures by industry put health low and turn negative; measures from named suppliers put health high and turn positive.
+\item Revenue-weighted exits keep an effect next to coverage on two maps, but they are correlated with coverage and are zero without health.
+\item Exits are partly caused by the bans, so the joint regression splits the effect only if most firms left because of the war itself.
+\item \textbf{Next step if we continue:} compare Russian applicants \emph{within} health whose named suppliers left with those whose suppliers stayed.
+\end{itemize}
+
+\FloatBarrier
+\section{Data and measurement}
+\begin{itemize}
+\item \textbf{Ban lists:} EU list extended (Annex VII Part B and Annex II). An independent source, alta.ru, gives the same coverage for US and EU export bans.
+\item \textbf{Suppliers named in patent texts:} Western suppliers appear in about 13\% of patents before and after 2022. Chinese suppliers rose from 0.9\% to
+1.9\%, in health from 1.2\% to 4.1\%, and rose \emph{less} in fields with more coverage.
+\item \textbf{Patents to products:} no public map exists below the IPC subclass. Using all codes of a patent together looks more promising than single
+codes; probably a separate paper.
+\end{itemize}
+
+\medskip
+\noindent\footnotesize Sources: monthly results in \texttt{notes/chat\_tables/2026-12-22\_monthly\_regressions}; subclasses and pre-trend tests in
+\texttt{2026-12-22\_monthly\_pretrends\_subclass}; exits in
+\texttt{2026-12-21\_exit\_doses} (same folder); synthetic control in \texttt{2026-12-22\_sdid\_vs\_sc}; other numbers from \texttt{empirics/} scripts 145, 150, 156, 160--166. The monthly and exit
+results are first versions without bootstrap.
+\end{document}
